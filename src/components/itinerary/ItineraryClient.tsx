@@ -36,6 +36,7 @@ import {
   getStopMedia,
 } from "@/lib/destination-media";
 import { getActivityMedia } from "@/lib/activity-media";
+import { withBasePath } from "@/lib/base-path";
 import { formatEur, formatLocalCurrency } from "@/lib/fx";
 import { cn, parseHostelsJson, parseStringArray } from "@/lib/utils";
 import type { getItineraryData } from "@/server/services/itinerary";
@@ -170,7 +171,7 @@ export function ItineraryClient({
     setSavingStopId(stopId);
     const draft = getDraft(stop);
     try {
-      const res = await fetch(`/api/stops/${stopId}`, {
+      const res = await fetch(withBasePath(`/api/stops/${stopId}`), {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -191,7 +192,7 @@ export function ItineraryClient({
 
   async function toggleActivity(activityId: string, current: boolean): Promise<void> {
     try {
-      const res = await fetch(`/api/activities/${activityId}`, {
+      const res = await fetch(withBasePath(`/api/activities/${activityId}`), {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ isCompleted: !current }),
@@ -205,7 +206,7 @@ export function ItineraryClient({
   async function addActivity(dayId: string): Promise<void> {
     if (!newActTitle.trim()) return;
     try {
-      const res = await fetch("/api/activities", {
+      const res = await fetch(withBasePath("/api/activities"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -362,7 +363,7 @@ export function ItineraryClient({
                 {/* Country Stage Photographic Chapter Header */}
                 <div className="relative overflow-hidden rounded-2xl border border-stone-200 bg-stone-950 text-white shadow-sm">
                   <Image
-                    src={theme.image}
+                    src={withBasePath(theme.image)}
                     alt={theme.name}
                     width={1280}
                     height={320}
@@ -433,7 +434,7 @@ export function ItineraryClient({
                               {/* Destination Thumbnail */}
                               <div className="relative h-20 w-24 shrink-0 overflow-hidden rounded-xl border border-stone-200 bg-stone-100 sm:h-20 sm:w-28">
                                 <Image
-                                  src={media.image}
+                                  src={withBasePath(media.image)}
                                   alt={media.alt}
                                   width={240}
                                   height={160}
@@ -788,7 +789,7 @@ export function ItineraryClient({
                                                   ) : null}
                                                 </button>
                                                 <Image
-                                                  src={actMedia.image}
+                                                  src={withBasePath(actMedia.image)}
                                                   alt={actMedia.alt}
                                                   width={160}
                                                   height={112}
@@ -901,7 +902,7 @@ export function ItineraryClient({
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                   <div className="flex items-start gap-3">
                     <Image
-                      src={media.image}
+                      src={withBasePath(media.image)}
                       alt={media.alt}
                       width={160}
                       height={112}
@@ -949,7 +950,7 @@ export function ItineraryClient({
                           className="flex items-center gap-2.5 rounded-xl border border-stone-200 bg-stone-50/70 p-2"
                         >
                           <Image
-                            src={actMedia.image}
+                            src={withBasePath(actMedia.image)}
                             alt={actMedia.alt}
                             width={128}
                             height={96}

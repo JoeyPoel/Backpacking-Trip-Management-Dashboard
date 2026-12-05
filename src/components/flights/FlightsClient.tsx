@@ -12,6 +12,7 @@ import {
   VerificationBadge,
 } from "@/components/ui/Primitives";
 import { getTransitMedia } from "@/lib/activity-media";
+import { withBasePath } from "@/lib/base-path";
 import { formatHumanDate } from "@/lib/destination-media";
 import { formatEur } from "@/lib/fx";
 import type { getFlightsAndTransitData } from "@/server/services/flights";
@@ -68,7 +69,7 @@ export function FlightsClient({ data }: { data: FlightsData }) {
     setSavingFlightId(f.id);
     const d = getFlightDraft(f);
     try {
-      const res = await fetch(`/api/flights/${f.id}`, {
+      const res = await fetch(withBasePath(`/api/flights/${f.id}`), {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -89,7 +90,7 @@ export function FlightsClient({ data }: { data: FlightsData }) {
     setSavingTransitId(t.id);
     const d = getTransitDraft(t);
     try {
-      const res = await fetch(`/api/transit/${t.id}`, {
+      const res = await fetch(withBasePath(`/api/transit/${t.id}`), {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -237,7 +238,7 @@ export function FlightsClient({ data }: { data: FlightsData }) {
               <Card key={fl.id} className="overflow-hidden">
                 <div className="relative h-24 w-full bg-stone-900">
                   <Image
-                    src={flPhoto}
+                    src={withBasePath(flPhoto)}
                     alt={fl.title}
                     width={640}
                     height={200}
@@ -460,7 +461,9 @@ export function FlightsClient({ data }: { data: FlightsData }) {
                       <td className="px-4 py-3 align-top">
                         <div className="flex items-start gap-2.5">
                           <Image
-                            src={getTransitMedia(tr.title, tr.mode, tr.countryCode)}
+                            src={withBasePath(
+                              getTransitMedia(tr.title, tr.mode, tr.countryCode),
+                            )}
                             alt={tr.title}
                             width={112}
                             height={80}

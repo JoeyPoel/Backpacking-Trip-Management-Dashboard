@@ -12,6 +12,7 @@ import {
   VerificationBadge,
 } from "@/components/ui/Primitives";
 import { getActivityMedia } from "@/lib/activity-media";
+import { withBasePath } from "@/lib/base-path";
 import { getCountryTheme } from "@/lib/destination-media";
 import { formatEur } from "@/lib/fx";
 import type { getRisksData } from "@/server/services/domain";
@@ -35,7 +36,7 @@ export function RisksClient({ data }: { data: RisksData }) {
 
   async function updateRisk(id: string, payload: Record<string, unknown>): Promise<void> {
     try {
-      const res = await fetch(`/api/risks/${id}`, {
+      const res = await fetch(withBasePath(`/api/risks/${id}`), {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -144,13 +145,13 @@ export function RisksClient({ data }: { data: RisksData }) {
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div className="flex items-start gap-3">
                   <Image
-                    src={
+                    src={withBasePath(
                       getActivityMedia({
                         title: `${risk.title} ${risk.affectedStops}`,
                         category: "ADMIN",
                         countryCode: risk.countryCode,
-                      }).image
-                    }
+                      }).image,
+                    )}
                     alt={risk.title}
                     width={128}
                     height={96}

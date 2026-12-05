@@ -26,6 +26,7 @@ import {
 } from "lucide-react";
 import { GearImageThumb } from "@/components/gear/GearImageThumb";
 import { Card, PageHeader } from "@/components/ui/Primitives";
+import { withBasePath } from "@/lib/base-path";
 import { formatEur } from "@/lib/fx";
 import {
   BAG_CAPACITY_LITERS,
@@ -172,7 +173,7 @@ export function GearClient({ data }: { data: GearPageData }) {
   ): Promise<boolean> {
     setBusyId(id);
     try {
-      const res = await fetch(`/api/gear/${id}`, {
+      const res = await fetch(withBasePath(`/api/gear/${id}`), {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -218,7 +219,7 @@ export function GearClient({ data }: { data: GearPageData }) {
   async function handleDeleteItem(item: GearItemRow): Promise<void> {
     setBusyId(item.id);
     try {
-      const res = await fetch(`/api/gear/${item.id}`, { method: "DELETE" });
+      const res = await fetch(withBasePath(`/api/gear/${item.id}`), { method: "DELETE" });
       if (res.ok) router.refresh();
     } catch (error: unknown) {
       console.error("Failed to delete gear item:", error);
@@ -251,7 +252,7 @@ export function GearClient({ data }: { data: GearPageData }) {
     setBusy(true);
     setStatusMsg(null);
     try {
-      const res = await fetch("/api/gear/fetch-metadata", {
+      const res = await fetch(withBasePath("/api/gear/fetch-metadata"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ url: urlToFetch.trim() }),
@@ -296,7 +297,7 @@ export function GearClient({ data }: { data: GearPageData }) {
     try {
       const fd = new FormData();
       fd.append("file", file);
-      const res = await fetch("/api/gear/upload", { method: "POST", body: fd });
+      const res = await fetch(withBasePath("/api/gear/upload"), { method: "POST", body: fd });
       const json = (await res.json()) as { imageUrl?: string; error?: string };
       if (!res.ok || !json.imageUrl) {
         setMsg({ ok: false, text: json.error ?? "Upload failed" });
@@ -335,7 +336,7 @@ export function GearClient({ data }: { data: GearPageData }) {
     setAddingItem(true);
     setAddError(null);
     try {
-      const res = await fetch("/api/gear", {
+      const res = await fetch(withBasePath("/api/gear"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -384,7 +385,7 @@ export function GearClient({ data }: { data: GearPageData }) {
   async function handleCloneStarterKit(): Promise<void> {
     setCloningStarter(true);
     try {
-      const res = await fetch("/api/gear/clone-starter", { method: "POST" });
+      const res = await fetch(withBasePath("/api/gear/clone-starter"), { method: "POST" });
       if (res.ok) router.refresh();
     } catch (error: unknown) {
       console.error("Failed to clone 40L starter kit:", error);

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { AlertTriangle, ExternalLink, Plus, Search, Trash2 } from "lucide-react";
 import { Card, CountryBadge, OfficialGovBadge, PageHeader } from "@/components/ui/Primitives";
+import { withBasePath } from "@/lib/base-path";
 import type { getLinksData } from "@/server/services/domain";
 
 type LinksData = Awaited<ReturnType<typeof getLinksData>>;
@@ -50,7 +51,7 @@ export function LinksClient({ links }: { links: LinksData }) {
     e.preventDefault();
     if (!newTitle.trim() || !newUrl.trim()) return;
     try {
-      const res = await fetch("/api/links", {
+      const res = await fetch(withBasePath("/api/links"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -72,7 +73,7 @@ export function LinksClient({ links }: { links: LinksData }) {
 
   async function deleteLink(id: string): Promise<void> {
     try {
-      const res = await fetch(`/api/links/${id}`, { method: "DELETE" });
+      const res = await fetch(withBasePath(`/api/links/${id}`), { method: "DELETE" });
       if (res.ok) router.refresh();
     } catch (error: unknown) {
       console.error("Failed to delete link:", error);

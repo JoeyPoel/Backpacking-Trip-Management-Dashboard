@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Search, X } from "lucide-react";
+import { withBasePath } from "@/lib/base-path";
 
 interface SearchHit {
   id: string;
@@ -42,7 +43,7 @@ export function CommandSearchModal({
     const handle = setTimeout(async () => {
       setIsLoading(true);
       try {
-        const res = await fetch(`/api/search?q=${encodeURIComponent(trimmed)}`);
+        const res = await fetch(withBasePath(`/api/search?q=${encodeURIComponent(trimmed)}`));
         if (res.ok) {
           const data = (await res.json()) as { results?: SearchHit[] };
           setResults(data.results ?? []);

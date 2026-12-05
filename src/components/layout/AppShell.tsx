@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import { CommandSearchModal } from "@/components/modals/CommandSearchModal";
 import { QuickAddModal } from "@/components/modals/QuickAddModal";
+import { withBasePath } from "@/lib/base-path";
 import { formatHumanRange, getCountryTheme } from "@/lib/destination-media";
 import { cn } from "@/lib/utils";
 
@@ -105,7 +106,7 @@ export function AppShell({
     if (slug === activePlanSlug || isSwitchingPlan) return;
     setIsSwitchingPlan(true);
     try {
-      const res = await fetch("/api/plans", {
+      const res = await fetch(withBasePath("/api/plans"), {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ slug }),
@@ -124,7 +125,7 @@ export function AppShell({
     if (!tripId || tripId === activeTrip?.id || isSwitchingTrip) return;
     setIsSwitchingTrip(true);
     try {
-      const res = await fetch(`/api/trips/${tripId}/activate`, {
+      const res = await fetch(withBasePath(`/api/trips/${tripId}/activate`), {
         method: "PATCH",
       });
       if (res.ok) {
@@ -187,7 +188,7 @@ export function AppShell({
         <div className="p-3.5">
           <div className="relative overflow-hidden rounded-xl border border-stone-800 bg-stone-900">
             <Image
-              src={coverImage}
+              src={withBasePath(coverImage)}
               alt={tripTitle}
               width={480}
               height={270}

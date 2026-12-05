@@ -22,6 +22,7 @@ import {
   buildTripAdjustmentPrompt,
   SAMPLE_JAPAN_DEMO_TRIP,
 } from "@/lib/ai-prompts";
+import { BASE_PATH, withBasePath } from "@/lib/base-path";
 import { formatHumanRange } from "@/lib/destination-media";
 import { formatEur } from "@/lib/fx";
 import {
@@ -71,11 +72,11 @@ export function AiStudioClient({
 }) {
   const router = useRouter();
   const [tab, setTab] = useState<StudioTab>("plan");
-  const [originUrl, setOriginUrl] = useState("http://localhost:3000");
+  const [originUrl, setOriginUrl] = useState(`http://localhost:3000${BASE_PATH}`);
 
   useEffect(() => {
     if (typeof window !== "undefined" && window.location.origin) {
-      setOriginUrl(window.location.origin);
+      setOriginUrl(`${window.location.origin}${BASE_PATH}`);
     }
   }, []);
 
@@ -208,7 +209,7 @@ export function AiStudioClient({
     setImportingSample(true);
     setSampleMessage(null);
     try {
-      const res = await fetch("/api/trips/import", {
+      const res = await fetch(withBasePath("/api/trips/import"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(SAMPLE_JAPAN_DEMO_TRIP),
@@ -239,7 +240,7 @@ export function AiStudioClient({
     setImportingJson(true);
     setImportStatus(null);
     try {
-      const res = await fetch("/api/trips/import", {
+      const res = await fetch(withBasePath("/api/trips/import"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(parsedImportPreview.payload),
@@ -282,7 +283,7 @@ export function AiStudioClient({
     setAdjustTripId(tripId);
     setLoadingExport(true);
     try {
-      const res = await fetch(`/api/trips/${tripId}/export`);
+      const res = await fetch(withBasePath(`/api/trips/${tripId}/export`));
       if (res.ok) {
         const json = (await res.json()) as unknown;
         setExportedJson(JSON.stringify(json, null, 2));
@@ -300,7 +301,7 @@ export function AiStudioClient({
     setApplyingPatch(true);
     setAdjustStatus(null);
     try {
-      const res = await fetch(`/api/trips/${adjustTripId}/adjust`, {
+      const res = await fetch(withBasePath(`/api/trips/${adjustTripId}/adjust`), {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: patchJsonText,
@@ -335,7 +336,7 @@ export function AiStudioClient({
     setBusyTourId(tripId);
     setTourStatus(null);
     try {
-      const res = await fetch(`/api/trips/${tripId}/activate`, { method: "PATCH" });
+      const res = await fetch(withBasePath(`/api/trips/${tripId}/activate`), { method: "PATCH" });
       if (res.ok) {
         setTourStatus({ ok: true, text: "Switched active saved tour." });
         router.refresh();
@@ -354,7 +355,7 @@ export function AiStudioClient({
     setBusyTourId(tour.id);
     setTourStatus(null);
     try {
-      const res = await fetch(`/api/trips/${tour.id}`, { method: "DELETE" });
+      const res = await fetch(withBasePath(`/api/trips/${tour.id}`), { method: "DELETE" });
       const json = (await res.json()) as { error?: string };
       if (!res.ok) {
         setTourStatus({ ok: false, text: json.error ?? "Failed to delete tour" });
@@ -837,7 +838,7 @@ export function AiStudioClient({
               >
                 <div className="relative h-32 w-full bg-stone-900">
                   <Image
-                    src={tour.coverImage || "/images/destinations/komodo-rinjani.png"}
+                    src={withBasePath(tour.coverImage || "/images/destinations/komodo-rinjani.png")}
                     alt={tour.title}
                     width={640}
                     height={320}
@@ -898,7 +899,7 @@ export function AiStudioClient({
                         </Link>
                       )}
                       <a
-                        href={`/api/trips/${tour.id}/export`}
+                        href={withBasePath(`/api/trips/${tour.id}/export`)}
                         download={`${tour.slug}.json`}
                         className="inline-flex items-center gap-1 rounded-xl border border-stone-200 bg-white px-3 py-1.5 text-xs font-medium text-stone-700 hover:bg-stone-50"
                       >

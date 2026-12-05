@@ -42,16 +42,26 @@ Switch between saved tours anytime from the sidebar dropdown or build new trips 
 
 See [docs/AI-TRIP-PLANNING-GUIDE.md](./docs/AI-TRIP-PLANNING-GUIDE.md) and `GET /api/trips/schema` for the complete prompt workflow and API examples.
 
-## Supabase + Vercel Deployment (`trip-management-dashboard`)
+## Supabase + Vercel Deployment (`/trip-management-dashboard` on `connectcultures.world`)
 
-This repository is configured for **Supabase PostgreSQL** (`prisma/schema.prisma` using `postgresql`, `DATABASE_URL`, and `DIRECT_URL`) and public **Vercel** hosting without login gating.
+This repository is configured with `basePath: "/trip-management-dashboard"` in `next.config.ts`, **Supabase PostgreSQL** (`prisma/schema.prisma`), and zero login gating so it can be served cleanly at **`https://www.connectcultures.world/trip-management-dashboard`**.
 
-1. Set environment variables in Vercel Project Settings (`joeypoels-projects/trip-management-dashboard` or `https://vercel.com/joeypoels-projects`):
+### Step A — Deploy This Repo as a Separate Vercel Project
+1. Open `https://vercel.com/new` under team **`joeypoels-projects`** and import GitHub repo **`JoeyPoel/Backpacking-Trip-Management-Dashboard`** (recommended project name: **`trip-management-dashboard`**).
+2. Add the environment variables from [`.env.example`](./.env.example):
    - `DATABASE_URL`: Supabase Supavisor Transaction Pooler URL (`:6543/postgres?pgbouncer=true&connection_limit=1`)
    - `DIRECT_URL`: Supabase Supavisor Session Pooler URL (`:5432/postgres`)
-   - See [`.env.example`](./.env.example) for exact placeholder format.
-2. Vercel runs `npm run build` (`prisma generate && next build`) automatically on every push to `main`.
-3. To re-push schema or seed Supabase PostgreSQL from local CLI:
-   ```bash
-   npx prisma db push && npx prisma db seed && npm run verify:seed
-   ```
+3. Deploy — Vercel builds with `npm run build` (`prisma generate && next build`) and serves the app under `<your-project>.vercel.app/trip-management-dashboard`.
+
+### Step B — Proxy from `https://www.connectcultures.world/trip-management-dashboard`
+In the existing **`ConnectCultures.world`** repository (`vercel.json`), place these two rewrite rules **above** the `"source": "/(.*)"` SPA catch-all (replacing `<TRIP_APP_URL>` with the Vercel URL from Step A):
+```json
+{
+  "source": "/trip-management-dashboard",
+  "destination": "https://<TRIP_APP_URL>/trip-management-dashboard"
+},
+{
+  "source": "/trip-management-dashboard/:path*",
+  "destination": "https://<TRIP_APP_URL>/trip-management-dashboard/:path*"
+}
+```

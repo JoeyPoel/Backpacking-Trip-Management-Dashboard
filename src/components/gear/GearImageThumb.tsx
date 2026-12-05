@@ -10,6 +10,7 @@ import {
   HeartPulse,
   Tent,
 } from "lucide-react";
+import { withBasePath } from "@/lib/base-path";
 import { GEAR_CATEGORY_META, type GearCategoryValue } from "@/lib/gear";
 import { cn } from "@/lib/utils";
 
@@ -62,7 +63,7 @@ export function GearImageThumb({
     >
       {showImage && imageUrl ? (
         <Image
-          src={imageUrl}
+          src={withBasePath(imageUrl)}
           alt={name}
           width={320}
           height={240}

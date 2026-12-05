@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { withBasePath } from "@/lib/base-path";
 import { formatHumanDate, formatHumanRange, getCountryTheme, getStopMedia } from "@/lib/destination-media";
 import { cn } from "@/lib/utils";
 
@@ -195,7 +196,7 @@ export function JourneyTimelineRibbon({
             >
               <div className="relative h-14 w-full overflow-hidden bg-stone-200">
                 <Image
-                  src={m.image}
+                  src={withBasePath(m.image)}
                   alt={m.title}
                   width={224}
                   height={112}

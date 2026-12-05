@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { Check, Plus, Trash2 } from "lucide-react";
 import { Card, CountryBadge, PageHeader, VerificationBadge } from "@/components/ui/Primitives";
 import { getActivityMedia } from "@/lib/activity-media";
+import { withBasePath } from "@/lib/base-path";
 import {
   convertToEur,
   ECB_RATES_2026_12_04,
@@ -42,7 +43,7 @@ export function BudgetClient({ data }: { data: BudgetData }) {
 
   async function toggleScenario(id: string, isEnabled: boolean, deltaEur?: number): Promise<void> {
     try {
-      const res = await fetch(`/api/budget/toggles/${id}`, {
+      const res = await fetch(withBasePath(`/api/budget/toggles/${id}`), {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ isEnabled, ...(deltaEur !== undefined ? { deltaEur } : {}) }),
@@ -55,7 +56,7 @@ export function BudgetClient({ data }: { data: BudgetData }) {
 
   async function updateBudgetItem(id: string, payload: Record<string, unknown>): Promise<void> {
     try {
-      const res = await fetch(`/api/budget/items/${id}`, {
+      const res = await fetch(withBasePath(`/api/budget/items/${id}`), {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -70,7 +71,7 @@ export function BudgetClient({ data }: { data: BudgetData }) {
     e.preventDefault();
     if (!newTitle.trim() || !newAmount) return;
     try {
-      const res = await fetch("/api/budget/items", {
+      const res = await fetch(withBasePath("/api/budget/items"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -93,7 +94,7 @@ export function BudgetClient({ data }: { data: BudgetData }) {
 
   async function deleteExpense(id: string): Promise<void> {
     try {
-      const res = await fetch(`/api/budget/items/${id}`, { method: "DELETE" });
+      const res = await fetch(withBasePath(`/api/budget/items/${id}`), { method: "DELETE" });
       if (res.ok) router.refresh();
     } catch (error: unknown) {
       console.error("Failed to delete expense:", error);
@@ -440,13 +441,13 @@ export function BudgetClient({ data }: { data: BudgetData }) {
                             <div className="flex items-center gap-2.5">
                               {pillar === "HEADLINE_ACTIVITIES" ? (
                                 <Image
-                                  src={
+                                  src={withBasePath(
                                     getActivityMedia({
                                       title: item.title,
                                       category: "SIGHT",
                                       countryCode: item.countryCode,
-                                    }).image
-                                  }
+                                    }).image,
+                                  )}
                                   alt={item.title}
                                   width={96}
                                   height={72}

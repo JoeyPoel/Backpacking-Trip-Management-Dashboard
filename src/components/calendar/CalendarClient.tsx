@@ -11,6 +11,7 @@ import {
   X,
 } from "lucide-react";
 import { Card, CountryBadge, PageHeader } from "@/components/ui/Primitives";
+import { withBasePath } from "@/lib/base-path";
 import { formatHumanDate, getCountryTheme } from "@/lib/destination-media";
 import { getActivityMedia } from "@/lib/activity-media";
 import { buildGoogleCalendarUrl } from "@/lib/google-calendar";
@@ -308,7 +309,7 @@ export function CalendarClient({
                     className="flex min-w-0 flex-1 items-center gap-3 text-left"
                   >
                     <Image
-                      src={evMedia.image}
+                      src={withBasePath(evMedia.image)}
                       alt={ev.title}
                       width={112}
                       height={80}
@@ -365,7 +366,7 @@ export function CalendarClient({
             <div className="overflow-y-auto">
               <div className="relative h-32 w-full bg-stone-900">
                 <Image
-                  src={
+                  src={withBasePath(
                     getActivityMedia({
                       title: selectedEvent.title,
                       category:
@@ -373,8 +374,8 @@ export function CalendarClient({
                           ? "TRANSIT"
                           : "SIGHT",
                       countryCode: selectedEvent.countryCode,
-                    }).image
-                  }
+                    }).image,
+                  )}
                   alt={selectedEvent.title}
                   width={640}
                   height={256}
@@ -522,21 +523,21 @@ export function CalendarClient({
             </p>
             <div className="mt-4 space-y-2">
               <a
-                href="/api/calendar/ics?scope=full"
+                href={withBasePath("/api/calendar/ics?scope=full")}
                 className="flex items-center justify-between rounded-xl border border-stone-200 px-3.5 py-2.5 text-xs font-medium text-stone-900 hover:bg-stone-50"
               >
                 <span>(a) Full {trip.title} Itinerary + Deadlines</span>
                 <Download className="h-4 w-4 text-stone-500" />
               </a>
               <a
-                href="/api/calendar/ics?scope=deadlines"
+                href={withBasePath("/api/calendar/ics?scope=deadlines")}
                 className="flex items-center justify-between rounded-xl border border-stone-200 px-3.5 py-2.5 text-xs font-medium text-stone-900 hover:bg-stone-50"
               >
                 <span>(b) Pre-Trip Booking Deadlines &amp; T-72h Visa Reminders</span>
                 <Download className="h-4 w-4 text-stone-500" />
               </a>
               <a
-                href="/api/calendar/ics?scope=transit"
+                href={withBasePath("/api/calendar/ics?scope=transit")}
                 className="flex items-center justify-between rounded-xl border border-stone-200 px-3.5 py-2.5 text-xs font-medium text-stone-900 hover:bg-stone-50"
               >
                 <span>(c) Flights &amp; Transit Only</span>
@@ -558,7 +559,7 @@ export function CalendarClient({
                   </select>
                 </div>
                 <a
-                  href={`/api/calendar/ics?scope=stage&country=${exportCountry}`}
+                  href={withBasePath(`/api/calendar/ics?scope=stage&country=${exportCountry}`)}
                   className="inline-flex items-center gap-1 rounded-lg bg-stone-900 px-2.5 py-1 text-xs font-medium text-white"
                 >
                   <Download className="h-3.5 w-3.5" /> .ics

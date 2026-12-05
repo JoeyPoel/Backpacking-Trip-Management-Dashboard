@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Check, ExternalLink, Plus, Trash2 } from "lucide-react";
+import { withBasePath } from "@/lib/base-path";
 import {
   Card,
   CountryBadge,
@@ -52,7 +53,7 @@ export function TodosClient({ todos }: { todos: TodosData }) {
 
   async function updateTodo(id: string, data: Record<string, unknown>): Promise<void> {
     try {
-      const res = await fetch(`/api/todos/${id}`, {
+      const res = await fetch(withBasePath(`/api/todos/${id}`), {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
@@ -65,7 +66,7 @@ export function TodosClient({ todos }: { todos: TodosData }) {
 
   async function deleteTodo(id: string): Promise<void> {
     try {
-      const res = await fetch(`/api/todos/${id}`, { method: "DELETE" });
+      const res = await fetch(withBasePath(`/api/todos/${id}`), { method: "DELETE" });
       if (res.ok) router.refresh();
     } catch (error: unknown) {
       console.error("Failed to delete todo:", error);
@@ -77,7 +78,7 @@ export function TodosClient({ todos }: { todos: TodosData }) {
     if (!newTitle.trim()) return;
     setIsAdding(true);
     try {
-      const res = await fetch("/api/todos", {
+      const res = await fetch(withBasePath("/api/todos"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

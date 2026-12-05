@@ -29,6 +29,7 @@ import {
   getStopMedia,
 } from "@/lib/destination-media";
 import { getActivityMedia } from "@/lib/activity-media";
+import { withBasePath } from "@/lib/base-path";
 import { formatEur, formatLocalCurrency } from "@/lib/fx";
 import { parseHostelsJson, parseStringArray } from "@/lib/utils";
 import type { getDashboardData } from "@/server/services/dashboard";
@@ -94,7 +95,7 @@ export function DashboardClient({ data }: { data: DashboardData }) {
     setUpdatingTodoId(todoId);
     try {
       const nextStatus = currentStatus === "DONE" ? "TODO" : "DONE";
-      const res = await fetch(`/api/todos/${todoId}`, {
+      const res = await fetch(withBasePath(`/api/todos/${todoId}`), {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ status: nextStatus }),
@@ -114,7 +115,7 @@ export function DashboardClient({ data }: { data: DashboardData }) {
       {/* Full-Bleed Photographic Hero Banner */}
       <section className="relative overflow-hidden rounded-2xl border border-stone-200 bg-stone-950 text-white shadow-sm">
         <Image
-          src={focusMedia.image}
+          src={withBasePath(focusMedia.image)}
           alt={focusMedia.alt}
           width={1280}
           height={720}
@@ -273,7 +274,7 @@ export function DashboardClient({ data }: { data: DashboardData }) {
             >
               <div className="relative h-24 w-full overflow-hidden bg-stone-200">
                 <Image
-                  src={theme.image}
+                  src={withBasePath(theme.image)}
                   alt={theme.name}
                   width={640}
                   height={360}
@@ -494,7 +495,7 @@ export function DashboardClient({ data }: { data: DashboardData }) {
             <Card className="overflow-hidden">
               <div className="relative h-32 w-full bg-stone-900">
                 <Image
-                  src={focusMedia.image}
+                  src={withBasePath(focusMedia.image)}
                   alt={focusMedia.alt}
                   width={640}
                   height={360}
@@ -548,7 +549,7 @@ export function DashboardClient({ data }: { data: DashboardData }) {
                               className="flex items-center gap-2.5 rounded-lg border border-stone-200 bg-white p-2"
                             >
                               <Image
-                                src={actMedia.image}
+                                src={withBasePath(actMedia.image)}
                                 alt={actMedia.alt}
                                 width={144}
                                 height={104}

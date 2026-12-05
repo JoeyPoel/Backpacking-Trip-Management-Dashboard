@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { X } from "lucide-react";
+import { withBasePath } from "@/lib/base-path";
 
 type QuickAddTab = "task" | "expense" | "link" | "note";
 
@@ -54,7 +55,7 @@ export function QuickAddModal({
     try {
       let res: Response;
       if (tab === "task") {
-        res = await fetch("/api/todos", {
+        res = await fetch(withBasePath("/api/todos"), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -66,7 +67,7 @@ export function QuickAddModal({
           }),
         });
       } else if (tab === "expense") {
-        res = await fetch("/api/budget/items", {
+        res = await fetch(withBasePath("/api/budget/items"), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -78,7 +79,7 @@ export function QuickAddModal({
           }),
         });
       } else if (tab === "link") {
-        res = await fetch("/api/links", {
+        res = await fetch(withBasePath("/api/links"), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -89,7 +90,7 @@ export function QuickAddModal({
           }),
         });
       } else {
-        res = await fetch("/api/notes", {
+        res = await fetch(withBasePath("/api/notes"), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
