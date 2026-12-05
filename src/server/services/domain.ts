@@ -7,7 +7,7 @@ import { calculateScenarioTotal } from "@/lib/fx";
 export async function getTodosData() {
   return prisma.todoTask.findMany({
     orderBy: [{ orderIndex: "asc" }, { dueDate: "asc" }],
-    include: { stop: true, flight: true },
+    include: { stop: { include: { stage: true } }, flight: true },
   });
 }
 

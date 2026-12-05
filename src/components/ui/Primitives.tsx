@@ -1,5 +1,6 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { AlertTriangle, CheckCircle2, CloudRain, Info, ShieldCheck } from "lucide-react";
+import { getCountryTheme } from "@/lib/destination-media";
 import { cn } from "@/lib/utils";
 
 export type VerificationStatusType =
@@ -26,7 +27,7 @@ const VERIFICATION_STYLES: Record<
   },
   ESTIMATE_IN_DOC: {
     label: "Doc Estimate",
-    className: "bg-zinc-100 text-zinc-700 border-zinc-200",
+    className: "bg-stone-100 text-stone-700 border-stone-200",
   },
 };
 
@@ -67,20 +68,20 @@ const PILL_STYLES: Record<string, string> = {
   COMPLETED: "bg-emerald-50 text-emerald-700 border-emerald-200",
   DONE: "bg-emerald-50 text-emerald-700 border-emerald-200",
   MITIGATED: "bg-emerald-50 text-emerald-700 border-emerald-200",
-  TARGETED: "bg-blue-50 text-blue-700 border-blue-200",
-  TARGET_LOCKED: "bg-blue-50 text-blue-700 border-blue-200",
-  ALERT_SET: "bg-blue-50 text-blue-700 border-blue-200",
-  IN_PROGRESS: "bg-blue-50 text-blue-700 border-blue-200",
+  TARGETED: "bg-sky-50 text-sky-700 border-sky-200",
+  TARGET_LOCKED: "bg-sky-50 text-sky-700 border-sky-200",
+  ALERT_SET: "bg-sky-50 text-sky-700 border-sky-200",
+  IN_PROGRESS: "bg-sky-50 text-sky-700 border-sky-200",
   MONITORING: "bg-amber-50 text-amber-800 border-amber-200",
   HIGH: "bg-amber-50 text-amber-800 border-amber-200",
   CRITICAL: "bg-rose-50 text-rose-700 border-rose-200",
   OPEN: "bg-rose-50 text-rose-700 border-rose-200",
-  UNBOOKED: "bg-zinc-100 text-zinc-700 border-zinc-200",
-  RESEARCHING: "bg-zinc-100 text-zinc-700 border-zinc-200",
-  TODO: "bg-zinc-100 text-zinc-700 border-zinc-200",
-  MEDIUM: "bg-zinc-100 text-zinc-700 border-zinc-200",
-  LOW: "bg-zinc-50 text-zinc-600 border-zinc-200",
-  SKIPPED: "bg-zinc-50 text-zinc-500 border-zinc-200",
+  UNBOOKED: "bg-stone-100 text-stone-700 border-stone-200",
+  RESEARCHING: "bg-stone-100 text-stone-700 border-stone-200",
+  TODO: "bg-stone-100 text-stone-700 border-stone-200",
+  MEDIUM: "bg-stone-100 text-stone-700 border-stone-200",
+  LOW: "bg-stone-50 text-stone-600 border-stone-200",
+  SKIPPED: "bg-stone-50 text-stone-500 border-stone-200",
 };
 
 /**
@@ -95,7 +96,7 @@ export function StatusPill({
   label?: string;
   className?: string;
 }) {
-  const style = PILL_STYLES[value] ?? "bg-zinc-100 text-zinc-700 border-zinc-200";
+  const style = PILL_STYLES[value] ?? "bg-stone-100 text-stone-700 border-stone-200";
   return (
     <span
       className={cn(
@@ -105,6 +106,36 @@ export function StatusPill({
       )}
     >
       {label ?? value.replace(/_/g, " ")}
+    </span>
+  );
+}
+
+/**
+ * Renders a color-coded country badge (`TH`, `MY`, `SG`, `ID`) using COUNTRY_THEMES.
+ */
+export function CountryBadge({
+  countryCode,
+  showName = false,
+  className,
+}: {
+  countryCode: string | null | undefined;
+  showName?: boolean;
+  className?: string;
+}) {
+  const theme = getCountryTheme(countryCode);
+  return (
+    <span
+      className={cn(
+        "inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap",
+        theme.badgeClass,
+        className,
+      )}
+    >
+      <span
+        style={{ backgroundColor: theme.dotHex }}
+        className="h-1.5 w-1.5 rounded-full"
+      />
+      <span>{showName ? theme.name : theme.code}</span>
     </span>
   );
 }
@@ -122,19 +153,22 @@ export function OfficialGovBadge() {
 }
 
 /**
- * Minimalist elevated card container.
+ * Warm elevated card container with subtle border and light shadow.
  */
 export function Card({
   children,
   className,
+  style,
 }: {
   children: ReactNode;
   className?: string;
+  style?: CSSProperties;
 }) {
   return (
     <div
+      style={style}
       className={cn(
-        "rounded-xl border border-zinc-200 bg-white transition-colors",
+        "rounded-2xl border border-stone-200/90 bg-white shadow-[0_1px_2px_rgba(28,25,23,0.04)] transition-colors",
         className,
       )}
     >
@@ -144,7 +178,7 @@ export function Card({
 }
 
 /**
- * Consistent page header with optional right-hand controls.
+ * Editorial page header using Fraunces display typography and crisp subtitle.
  */
 export function PageHeader({
   title,
@@ -156,12 +190,12 @@ export function PageHeader({
   actions?: ReactNode;
 }) {
   return (
-    <div className="flex flex-col gap-3 border-b border-zinc-200 pb-4 sm:flex-row sm:items-end sm:justify-between">
+    <div className="flex flex-col gap-3 border-b border-stone-200/80 pb-4 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <h1 className="text-xl font-semibold tracking-tight text-zinc-900 sm:text-2xl">
+        <h1 className="font-serif text-2xl font-medium tracking-tight text-stone-900 sm:text-3xl">
           {title}
         </h1>
-        <p className="mt-1 text-sm text-zinc-500">{subtitle}</p>
+        <p className="mt-1 text-sm text-stone-600">{subtitle}</p>
       </div>
       {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
     </div>

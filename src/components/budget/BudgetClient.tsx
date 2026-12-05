@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Check, Plus, Trash2 } from "lucide-react";
-import { Card, PageHeader, VerificationBadge } from "@/components/ui/Primitives";
+import { Card, CountryBadge, PageHeader, VerificationBadge } from "@/components/ui/Primitives";
+import { getActivityMedia } from "@/lib/activity-media";
 import {
   convertToEur,
   ECB_RATES_2026_12_04,
@@ -105,70 +107,62 @@ export function BudgetClient({ data }: { data: BudgetData }) {
         subtitle="ECB 4 Dec 2026 spot rates: €1 = $1.0801 USD = £0.83413 GBP = 36.783 THB = 4.5235 MYR = 1.4002 SGD = 19,880.54 IDR."
       />
 
-      {/* Summary Cards */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Card className="p-4">
-          <p className="text-[11px] font-medium uppercase tracking-wider text-zinc-500">
+          <p className="text-[11px] font-medium uppercase tracking-wider text-stone-500">
             {data.is73 ? "73n Plan B Base" : "77n Carry-On Base"}
           </p>
-          <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-zinc-900">
+          <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-stone-900">
             {formatEur(data.totals.effectiveBaseEur)}
           </p>
-          <p className="mt-1 text-xs text-zinc-500">
-            77n audit base: €4,933.05 (€64.07/night)
-          </p>
+          <p className="mt-1 text-xs text-stone-500">77n audit base: €4,933.05 (€64.07/night)</p>
         </Card>
 
-        <Card className="border-zinc-900 p-4">
-          <p className="text-[11px] font-medium uppercase tracking-wider text-zinc-500">
+        <Card className="border-stone-900 p-4">
+          <p className="text-[11px] font-medium uppercase tracking-wider text-stone-500">
             Scenario-Adjusted Total
           </p>
-          <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-zinc-900">
+          <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-stone-900">
             {formatEur(data.totals.scenarioTotalEur)}
           </p>
-          <p className="mt-1 text-xs text-zinc-500">
+          <p className="mt-1 text-xs text-stone-500">
             {data.toggles.filter((t) => t.isEnabled).length} active modular toggles
           </p>
         </Card>
 
         <Card className="p-4">
-          <p className="text-[11px] font-medium uppercase tracking-wider text-zinc-500">
+          <p className="text-[11px] font-medium uppercase tracking-wider text-stone-500">
             Actual Logged Spend
           </p>
           <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-emerald-700">
             {formatEur(data.totals.actualSpentEur)}
           </p>
-          <p className="mt-1 text-xs text-zinc-500">
+          <p className="mt-1 text-xs text-stone-500">
             {data.items.filter((i) => i.isPaid).length} of {data.items.length} items paid
           </p>
         </Card>
 
         <Card className="p-4">
-          <p className="text-[11px] font-medium uppercase tracking-wider text-zinc-500">
+          <p className="text-[11px] font-medium uppercase tracking-wider text-stone-500">
             73-Night Zero-Ext Alt
           </p>
-          <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-zinc-900">
+          <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-stone-900">
             {formatEur(4781.26)}
           </p>
-          <p className="mt-1 text-xs text-zinc-500">
-            Saves €151.79 vs 77n base (29d e-VOA)
-          </p>
+          <p className="mt-1 text-xs text-stone-500">Saves €151.79 vs 77n base (29d e-VOA)</p>
         </Card>
       </div>
 
-      {/* Modular Scenario Toggles */}
       <Card className="p-5">
-        <h2 className="text-sm font-semibold text-zinc-900">
+        <h2 className="font-serif text-base font-medium text-stone-900">
           Modular Scenario Toggles (Instant Recalculation)
         </h2>
         <div className="mt-3 grid grid-cols-1 gap-2.5 md:grid-cols-2">
           {data.toggles.map((t) => (
             <div
               key={t.id}
-              className={`flex items-start justify-between gap-3 rounded-lg border p-3 transition-colors ${
-                t.isEnabled
-                  ? "border-zinc-900 bg-zinc-50"
-                  : "border-zinc-200 bg-white"
+              className={`flex items-start justify-between gap-3 rounded-xl border p-3 transition-colors ${
+                t.isEnabled ? "border-stone-900 bg-stone-50" : "border-stone-200 bg-white"
               }`}
             >
               <label className="flex flex-1 cursor-pointer items-start gap-2.5">
@@ -176,17 +170,17 @@ export function BudgetClient({ data }: { data: BudgetData }) {
                   type="checkbox"
                   checked={t.isEnabled}
                   onChange={(e) => toggleScenario(t.id, e.target.checked)}
-                  className="mt-0.5 rounded border-zinc-300"
+                  className="mt-0.5 rounded border-stone-300"
                 />
                 <div>
-                  <p className="text-xs font-semibold text-zinc-900">{t.title}</p>
-                  <p className="mt-0.5 text-[11px] text-zinc-500">{t.description}</p>
+                  <p className="text-xs font-semibold text-stone-900">{t.title}</p>
+                  <p className="mt-0.5 text-[11px] text-stone-500">{t.description}</p>
                 </div>
               </label>
               <div className="shrink-0 text-right">
                 <span
                   className={`font-mono text-xs font-semibold ${
-                    t.deltaEur < 0 ? "text-emerald-700" : "text-zinc-900"
+                    t.deltaEur < 0 ? "text-emerald-700" : "text-stone-900"
                   }`}
                 >
                   {t.deltaEur >= 0 ? `+${formatEur(t.deltaEur)}` : formatEur(t.deltaEur)}
@@ -201,7 +195,7 @@ export function BudgetClient({ data }: { data: BudgetData }) {
                       onChange={(e) =>
                         toggleScenario(t.id, t.isEnabled, Number(e.target.value))
                       }
-                      className="w-20 rounded border border-zinc-200 px-1.5 py-0.5 text-right font-mono text-[10px]"
+                      className="w-20 rounded border border-stone-200 px-1.5 py-0.5 text-right font-mono text-[10px]"
                     />
                   </div>
                 ) : null}
@@ -211,14 +205,13 @@ export function BudgetClient({ data }: { data: BudgetData }) {
         </div>
       </Card>
 
-      {/* Log Ad-Hoc Expense */}
       <Card className="p-4">
         <form onSubmit={addExpense} className="flex flex-wrap items-center gap-2">
           <input
             value={newTitle}
             onChange={(e) => setNewTitle(e.target.value)}
             placeholder="Log ad-hoc road expense (e.g., Batu Bolong surfboard rental)..."
-            className="min-w-52 flex-1 rounded-lg border border-zinc-200 px-3 py-1.5 text-xs"
+            className="min-w-52 flex-1 rounded-xl border border-stone-200 px-3 py-1.5 text-xs"
           />
           <input
             type="number"
@@ -227,12 +220,12 @@ export function BudgetClient({ data }: { data: BudgetData }) {
             value={newAmount}
             onChange={(e) => setNewAmount(e.target.value)}
             placeholder="Amount"
-            className="w-24 rounded-lg border border-zinc-200 px-2.5 py-1.5 font-mono text-xs"
+            className="w-24 rounded-xl border border-stone-200 px-2.5 py-1.5 font-mono text-xs"
           />
           <select
             value={newCurrency}
             onChange={(e) => setNewCurrency(e.target.value as SupportedCurrency)}
-            className="rounded-lg border border-zinc-200 px-2.5 py-1.5 text-xs"
+            className="rounded-xl border border-stone-200 px-2.5 py-1.5 text-xs"
           >
             {(Object.keys(ECB_RATES_2026_12_04) as SupportedCurrency[]).map((cur) => (
               <option key={cur} value={cur}>
@@ -243,7 +236,7 @@ export function BudgetClient({ data }: { data: BudgetData }) {
           <select
             value={newPillar}
             onChange={(e) => setNewPillar(e.target.value)}
-            className="rounded-lg border border-zinc-200 px-2.5 py-1.5 text-xs"
+            className="rounded-xl border border-stone-200 px-2.5 py-1.5 text-xs"
           >
             {pillars.map((p) => (
               <option key={p} value={p}>
@@ -253,7 +246,7 @@ export function BudgetClient({ data }: { data: BudgetData }) {
           </select>
           <button
             type="submit"
-            className="inline-flex items-center gap-1 rounded-lg bg-zinc-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-zinc-800"
+            className="inline-flex items-center gap-1 rounded-xl bg-stone-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-stone-800"
           >
             <Plus className="h-3.5 w-3.5" />
             Log ({newAmount ? formatEur(convertToEur(Number(newAmount), newCurrency)) : "€0.00"})
@@ -261,7 +254,6 @@ export function BudgetClient({ data }: { data: BudgetData }) {
         </form>
       </Card>
 
-      {/* 4-Pillar Line-by-Line Table */}
       <div className="space-y-4">
         {pillars.map((pillar) => {
           const pillarItems = data.items.filter((i) => i.pillar === pillar);
@@ -273,17 +265,19 @@ export function BudgetClient({ data }: { data: BudgetData }) {
 
           return (
             <Card key={pillar} className="overflow-hidden">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 bg-zinc-50 px-4 py-3">
-                <h3 className="text-xs font-semibold text-zinc-900">{PILLAR_TITLES[pillar]}</h3>
-                <div className="font-mono text-xs text-zinc-600">
-                  Planned: <strong className="text-zinc-900">{formatEur(pillarPlanned)}</strong> ·
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 bg-stone-50 px-4 py-3">
+                <h3 className="font-serif text-sm font-medium text-stone-900">
+                  {PILLAR_TITLES[pillar]}
+                </h3>
+                <div className="font-mono text-xs text-stone-600">
+                  Planned: <strong className="text-stone-900">{formatEur(pillarPlanned)}</strong> ·
                   Actual: <strong className="text-emerald-700">{formatEur(pillarActual)}</strong>
                 </div>
               </div>
 
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="border-b border-zinc-100 text-[10px] uppercase tracking-wider text-zinc-400">
+                  <thead className="border-b border-stone-100 text-[10px] uppercase tracking-wider text-stone-400">
                     <tr>
                       <th className="px-4 py-2">Paid</th>
                       <th className="px-4 py-2">Line Item</th>
@@ -292,7 +286,7 @@ export function BudgetClient({ data }: { data: BudgetData }) {
                       <th className="px-4 py-2 text-right">Actual Spend Logger</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-zinc-100">
+                  <tbody className="divide-y divide-stone-100">
                     {pillarItems.map((item) => {
                       const draft = actualDrafts[item.id] ?? {
                         amount:
@@ -323,7 +317,7 @@ export function BudgetClient({ data }: { data: BudgetData }) {
                               className={`flex h-4 w-4 items-center justify-center rounded border ${
                                 item.isPaid
                                   ? "border-emerald-600 bg-emerald-600 text-white"
-                                  : "border-zinc-300 bg-white"
+                                  : "border-stone-300 bg-white"
                               }`}
                               aria-label={`Mark ${item.title} paid`}
                             >
@@ -331,15 +325,35 @@ export function BudgetClient({ data }: { data: BudgetData }) {
                             </button>
                           </td>
                           <td className="px-4 py-2.5">
-                            <div className="flex flex-wrap items-center gap-1.5">
-                              <span className="font-medium text-zinc-900">{item.title}</span>
-                              <VerificationBadge status={item.verificationStatus} />
+                            <div className="flex items-center gap-2.5">
+                              {pillar === "HEADLINE_ACTIVITIES" ? (
+                                <Image
+                                  src={
+                                    getActivityMedia({
+                                      title: item.title,
+                                      category: "SIGHT",
+                                      countryCode: item.countryCode,
+                                    }).image
+                                  }
+                                  alt={item.title}
+                                  width={96}
+                                  height={72}
+                                  className="hidden h-9 w-12 shrink-0 rounded-md border border-stone-200 object-cover sm:block"
+                                />
+                              ) : null}
+                              <div className="flex flex-wrap items-center gap-1.5">
+                                {item.countryCode ? (
+                                  <CountryBadge countryCode={item.countryCode} />
+                                ) : null}
+                                <span className="font-medium text-stone-900">{item.title}</span>
+                                <VerificationBadge status={item.verificationStatus} />
+                              </div>
                             </div>
                           </td>
-                          <td className="px-4 py-2.5 font-mono text-[11px] text-zinc-600 whitespace-nowrap">
+                          <td className="px-4 py-2.5 font-mono text-[11px] text-stone-600 whitespace-nowrap">
                             {item.localPriceText}
                           </td>
-                          <td className="px-4 py-2.5 text-right font-mono font-semibold text-zinc-900">
+                          <td className="px-4 py-2.5 text-right font-mono font-semibold text-stone-900">
                             {formatEur(item.plannedEur)}
                           </td>
                           <td className="px-4 py-2.5 text-right">
@@ -355,7 +369,7 @@ export function BudgetClient({ data }: { data: BudgetData }) {
                                   }))
                                 }
                                 placeholder={String(item.plannedEur)}
-                                className="w-20 rounded border border-zinc-200 px-1.5 py-1 text-right font-mono text-[11px]"
+                                className="w-20 rounded-md border border-stone-200 px-1.5 py-1 text-right font-mono text-[11px]"
                               />
                               <select
                                 value={draft.currency}
@@ -368,7 +382,7 @@ export function BudgetClient({ data }: { data: BudgetData }) {
                                     },
                                   }))
                                 }
-                                className="rounded border border-zinc-200 px-1 py-1 font-mono text-[10px]"
+                                className="rounded-md border border-stone-200 px-1 py-1 font-mono text-[10px]"
                               >
                                 {(Object.keys(ECB_RATES_2026_12_04) as SupportedCurrency[]).map(
                                   (cur) => (
@@ -387,7 +401,7 @@ export function BudgetClient({ data }: { data: BudgetData }) {
                                     actualLocalCurrency: draft.currency,
                                   })
                                 }
-                                className="rounded bg-zinc-900 px-2 py-1 text-[10px] font-medium text-white"
+                                className="rounded-md bg-stone-900 px-2 py-1 text-[10px] font-medium text-white"
                               >
                                 Save
                               </button>
@@ -395,7 +409,7 @@ export function BudgetClient({ data }: { data: BudgetData }) {
                                 <button
                                   type="button"
                                   onClick={() => deleteExpense(item.id)}
-                                  className="p-1 text-zinc-400 hover:text-rose-600"
+                                  className="p-1 text-stone-400 hover:text-rose-600"
                                 >
                                   <Trash2 className="h-3.5 w-3.5" />
                                 </button>

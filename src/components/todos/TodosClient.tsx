@@ -3,7 +3,13 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Check, ExternalLink, Plus, Trash2 } from "lucide-react";
-import { Card, PageHeader, StatusPill, VerificationBadge } from "@/components/ui/Primitives";
+import {
+  Card,
+  CountryBadge,
+  PageHeader,
+  StatusPill,
+  VerificationBadge,
+} from "@/components/ui/Primitives";
 import type { getTodosData } from "@/server/services/domain";
 
 type TodosData = Awaited<ReturnType<typeof getTodosData>>;
@@ -21,8 +27,8 @@ const PHASE_LABELS: Record<string, string> = {
 };
 
 /**
- * To-Do List & Verification Center (`/todos`) grouped by execution phase with completion progress,
- * status/phase filters, booking reference capture, and inline task creation.
+ * To-Do List & Verification Center (`/todos`) with warm stone editorial styling,
+ * phase progress bars, booking reference input, and inline task creation.
  */
 export function TodosClient({ todos }: { todos: TodosData }) {
   const router = useRouter();
@@ -101,7 +107,6 @@ export function TodosClient({ todos }: { todos: TodosData }) {
         subtitle={`${doneCount} of ${todos.length} tasks completed across Dec 2026–Sep 2027 pre-trip windows, T-72h border checks, and 6 live verification audits.`}
       />
 
-      {/* Quick Inline Add + Filters */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <Card className="p-4 lg:col-span-2">
           <form onSubmit={handleAddTodo} className="flex flex-wrap items-center gap-2">
@@ -109,12 +114,12 @@ export function TodosClient({ todos }: { todos: TodosData }) {
               value={newTitle}
               onChange={(e) => setNewTitle(e.target.value)}
               placeholder="Add custom task or reminder..."
-              className="min-w-52 flex-1 rounded-lg border border-zinc-200 px-3 py-1.5 text-xs focus:border-zinc-900 focus:outline-none"
+              className="min-w-52 flex-1 rounded-xl border border-stone-200 px-3 py-1.5 text-xs focus:border-stone-900 focus:outline-none"
             />
             <select
               value={newPhase}
               onChange={(e) => setNewPhase(e.target.value)}
-              className="rounded-lg border border-zinc-200 px-2.5 py-1.5 text-xs"
+              className="rounded-xl border border-stone-200 px-2.5 py-1.5 text-xs"
             >
               {phases.map((p) => (
                 <option key={p} value={p}>
@@ -126,18 +131,18 @@ export function TodosClient({ todos }: { todos: TodosData }) {
               value={newWindow}
               onChange={(e) => setNewWindow(e.target.value)}
               placeholder="Window"
-              className="w-24 rounded-lg border border-zinc-200 px-2.5 py-1.5 text-xs"
+              className="w-24 rounded-xl border border-stone-200 px-2.5 py-1.5 text-xs"
             />
             <input
               type="date"
               value={newDue}
               onChange={(e) => setNewDue(e.target.value)}
-              className="rounded-lg border border-zinc-200 px-2 py-1.5 font-mono text-xs"
+              className="rounded-xl border border-stone-200 px-2 py-1.5 font-mono text-xs"
             />
             <button
               type="submit"
               disabled={isAdding}
-              className="inline-flex items-center gap-1 rounded-lg bg-zinc-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-zinc-800"
+              className="inline-flex items-center gap-1 rounded-xl bg-stone-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-stone-800"
             >
               <Plus className="h-3.5 w-3.5" /> Add
             </button>
@@ -148,7 +153,7 @@ export function TodosClient({ todos }: { todos: TodosData }) {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="flex-1 rounded-lg border border-zinc-200 px-2.5 py-1.5 text-xs"
+            className="flex-1 rounded-xl border border-stone-200 px-2.5 py-1.5 text-xs"
           >
             <option value="ALL">All Statuses</option>
             <option value="TODO">TODO</option>
@@ -159,7 +164,7 @@ export function TodosClient({ todos }: { todos: TodosData }) {
           <select
             value={phaseFilter}
             onChange={(e) => setPhaseFilter(e.target.value)}
-            className="flex-1 rounded-lg border border-zinc-200 px-2.5 py-1.5 text-xs"
+            className="flex-1 rounded-xl border border-stone-200 px-2.5 py-1.5 text-xs"
           >
             <option value="ALL">All Phases</option>
             {phases.map((p) => (
@@ -171,7 +176,6 @@ export function TodosClient({ todos }: { todos: TodosData }) {
         </Card>
       </div>
 
-      {/* Grouped Phase Sections */}
       <div className="space-y-5">
         {phases.map((phase) => {
           const phaseTasks = visibleTodos.filter((t) => t.phase === phase);
@@ -181,19 +185,21 @@ export function TodosClient({ todos }: { todos: TodosData }) {
 
           return (
             <Card key={phase} className="overflow-hidden">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 bg-zinc-50 px-4 py-3">
-                <h2 className="text-xs font-semibold text-zinc-900">{PHASE_LABELS[phase]}</h2>
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 bg-stone-50 px-4 py-3">
+                <h2 className="font-serif text-sm font-medium text-stone-900">
+                  {PHASE_LABELS[phase]}
+                </h2>
                 <div className="flex items-center gap-2.5">
-                  <div className="h-1.5 w-24 overflow-hidden rounded-full bg-zinc-200">
+                  <div className="h-1.5 w-24 overflow-hidden rounded-full bg-stone-200">
                     <div className="h-full bg-emerald-600" style={{ width: `${pct}%` }} />
                   </div>
-                  <span className="font-mono text-[11px] text-zinc-600">
+                  <span className="font-mono text-[11px] text-stone-600">
                     {phaseDone}/{phaseTasks.length}
                   </span>
                 </div>
               </div>
 
-              <div className="divide-y divide-zinc-100">
+              <div className="divide-y divide-stone-100">
                 {phaseTasks.map((task) => {
                   const isDone = task.status === "DONE";
                   const refValue = refDrafts[task.id] ?? task.bookingRef ?? "";
@@ -203,10 +209,10 @@ export function TodosClient({ todos }: { todos: TodosData }) {
                       <button
                         type="button"
                         onClick={() => updateTodo(task.id, { status: isDone ? "TODO" : "DONE" })}
-                        className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border ${
+                        className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border ${
                           isDone
                             ? "border-emerald-600 bg-emerald-600 text-white"
-                            : "border-zinc-300 bg-white hover:border-zinc-500"
+                            : "border-stone-300 bg-white hover:border-stone-500"
                         }`}
                         aria-label={`Toggle ${task.title}`}
                       >
@@ -215,22 +221,25 @@ export function TodosClient({ todos }: { todos: TodosData }) {
 
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-mono text-[11px] font-medium text-zinc-500">
+                          <span className="font-mono text-[11px] font-medium text-stone-500">
                             {task.windowLabel}
                           </span>
                           <StatusPill value={task.priority} />
                           <StatusPill value={task.status} />
                           <VerificationBadge status={task.verificationStatus} />
+                          {task.stop ? (
+                            <CountryBadge countryCode={task.stop.stage.countryCode} />
+                          ) : null}
                         </div>
                         <p
                           className={`mt-1 text-sm font-medium ${
-                            isDone ? "text-zinc-400 line-through" : "text-zinc-900"
+                            isDone ? "text-stone-400 line-through" : "text-stone-900"
                           }`}
                         >
                           {task.title}
                         </p>
                         {task.description ? (
-                          <p className="mt-0.5 text-xs text-zinc-600">{task.description}</p>
+                          <p className="mt-0.5 text-xs text-stone-600">{task.description}</p>
                         ) : null}
                       </div>
 
@@ -241,14 +250,12 @@ export function TodosClient({ todos }: { todos: TodosData }) {
                             setRefDrafts((prev) => ({ ...prev, [task.id]: e.target.value }))
                           }
                           placeholder="Ref / PNR"
-                          className="w-24 rounded border border-zinc-200 px-2 py-1 font-mono text-[11px]"
+                          className="w-24 rounded-lg border border-stone-200 px-2 py-1 font-mono text-[11px]"
                         />
                         <button
                           type="button"
-                          onClick={() =>
-                            updateTodo(task.id, { bookingRef: refValue || null })
-                          }
-                          className="rounded border border-zinc-200 px-2 py-1 text-[11px] font-medium text-zinc-700 hover:bg-zinc-50"
+                          onClick={() => updateTodo(task.id, { bookingRef: refValue || null })}
+                          className="rounded-lg border border-stone-200 px-2 py-1 text-[11px] font-medium text-stone-700 hover:bg-stone-50"
                         >
                           Save Ref
                         </button>
@@ -257,7 +264,7 @@ export function TodosClient({ todos }: { todos: TodosData }) {
                             href={task.linkedUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className="rounded border border-zinc-200 p-1.5 text-zinc-500 hover:text-zinc-900"
+                            className="rounded-lg border border-stone-200 p-1.5 text-stone-500 hover:text-stone-900"
                           >
                             <ExternalLink className="h-3.5 w-3.5" />
                           </a>
@@ -266,7 +273,7 @@ export function TodosClient({ todos }: { todos: TodosData }) {
                           <button
                             type="button"
                             onClick={() => deleteTodo(task.id)}
-                            className="rounded border border-zinc-200 p-1.5 text-zinc-400 hover:text-rose-600"
+                            className="rounded-lg border border-stone-200 p-1.5 text-stone-400 hover:text-rose-600"
                             aria-label="Delete custom task"
                           >
                             <Trash2 className="h-3.5 w-3.5" />

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -8,13 +9,27 @@ import {
   ArrowRight,
   CalendarClock,
   CheckCircle2,
+  Compass,
   ExternalLink,
   MapPin,
   Pin,
   ShieldCheck,
 } from "lucide-react";
-import { Card, PageHeader, StatusPill, VerificationBadge } from "@/components/ui/Primitives";
-import { formatEur } from "@/lib/fx";
+import { JourneyTimelineRibbon } from "@/components/ui/JourneyTimelineRibbon";
+import {
+  Card,
+  CountryBadge,
+  StatusPill,
+  VerificationBadge,
+} from "@/components/ui/Primitives";
+import {
+  formatFullDate,
+  formatHumanRange,
+  getCountryTheme,
+  getStopMedia,
+} from "@/lib/destination-media";
+import { getActivityMedia } from "@/lib/activity-media";
+import { formatEur, formatLocalCurrency } from "@/lib/fx";
 import { parseHostelsJson, parseStringArray } from "@/lib/utils";
 import type { getDashboardData } from "@/server/services/dashboard";
 
@@ -27,8 +42,8 @@ function daysBetween(fromIso: string, toIso: string): number {
 }
 
 /**
- * Interactive Command Dashboard (`/`) with countdown/on-the-road mode toggle,
- * 4-country visa health strip, live budget progress, urgent deadlines, and next-stop focus.
+ * Redesigned Command Center (`/`) featuring a full-bleed photographic hero banner with Day 1–80 scrubber,
+ * interactive 80-day JourneyTimelineRibbon, 4 Country Stage postcards, urgent deadlines, and road notes.
  */
 export function DashboardClient({ data }: { data: DashboardData }) {
   const router = useRouter();
@@ -40,6 +55,8 @@ export function DashboardClient({ data }: { data: DashboardData }) {
   const daysUntilDeparture = daysBetween(referenceToday, outboundDate);
 
   const visibleDays = data.is73 ? data.days.slice(0, 76) : data.days;
+  const maxDayNumber = visibleDays[visibleDays.length - 1]?.dayNumber ?? 80;
+
   const activeDay =
     roadSimDay !== null
       ? (visibleDays.find((d) => d.dayNumber === roadSimDay) ?? visibleDays[0])
@@ -49,14 +66,19 @@ export function DashboardClient({ data }: { data: DashboardData }) {
     ? data.stops.find((s) => s.id === activeDay.stopId) ?? data.stops[1]
     : data.stops[1];
 
+  const focusMedia = focusStop
+    ? getStopMedia(focusStop.slug, focusStop.stage.countryCode)
+    : getStopMedia("bangkok", "TH");
+
   const focusWarnings = focusStop ? parseStringArray(focusStop.operationalWarningsJson) : [];
   const focusHostels = focusStop ? parseHostelsJson(focusStop.recommendedHostelsJson) : [];
 
-  const urgentTodos = data.todos.filter((t) => t.status !== "DONE" && t.status !== "SKIPPED").slice(0, 6);
+  const urgentTodos = data.todos
+    .filter((t) => t.status !== "DONE" && t.status !== "SKIPPED")
+    .slice(0, 5);
   const priorityRisks = data.risks
     .filter((r) => r.status !== "MITIGATED" || r.verificationStatus === "NEEDS_LIVE_CHECK")
-    .slice(0, 5);
-
+    .slice(0, 4);
   const pinnedNotes = data.notes.filter((n) => n.isPinned);
 
   async function toggleTodoDone(todoId: string, currentStatus: string): Promise<void> {
@@ -80,138 +102,236 @@ export function DashboardClient({ data }: { data: DashboardData }) {
 
   return (
     <div className="space-y-6">
-      <PageHeader
-        title="Command Center"
-        subtitle={
-          data.activePlan
-            ? `${data.activePlan.name} · ${data.activePlan.outboundDate} → ${data.activePlan.returnLandNlDate}`
-            : "Southeast Asia 2027 Solo Backpacking"
-        }
-        actions={
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="flex items-center gap-1 rounded-lg border border-zinc-200 bg-white p-1">
+      {/* Full-Bleed Photographic Hero Banner */}
+      <section className="relative overflow-hidden rounded-2xl border border-stone-200 bg-stone-950 text-white shadow-sm">
+        <Image
+          src={focusMedia.image}
+          alt={focusMedia.alt}
+          width={1280}
+          height={720}
+          priority
+          className="h-72 w-full object-cover opacity-75 transition-all duration-500 sm:h-80"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/60 to-stone-950/20" />
+
+        <div className="absolute inset-0 flex flex-col justify-between p-5 sm:p-7">
+          {/* Top Hero Badges */}
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 font-mono text-[11px] font-medium text-white backdrop-blur-md">
+                <Compass className="h-3.5 w-3.5 text-amber-300" />
+                {roadSimDay !== null
+                  ? `Road Preview · Day ${activeDay?.dayNumber} of ${maxDayNumber}`
+                  : `T-${daysUntilDeparture} days to departure`}
+              </span>
+              {focusStop ? <CountryBadge countryCode={focusStop.stage.countryCode} showName /> : null}
+            </div>
+
+            <div className="flex items-center gap-1 rounded-xl bg-stone-950/65 p-1 backdrop-blur-md">
               <button
                 type="button"
                 onClick={() => setRoadSimDay(null)}
-                className={`rounded-md px-2.5 py-1 text-xs font-medium ${
-                  roadSimDay === null ? "bg-zinc-900 text-white" : "text-zinc-600 hover:text-zinc-900"
+                className={`rounded-lg px-2.5 py-1 text-xs font-medium transition-colors ${
+                  roadSimDay === null
+                    ? "bg-white text-stone-950"
+                    : "text-stone-200 hover:text-white"
                 }`}
               >
-                Pre-Trip (T-{daysUntilDeparture}d)
+                Pre-Trip
               </button>
               <button
                 type="button"
                 onClick={() => setRoadSimDay(roadSimDay ?? 2)}
-                className={`rounded-md px-2.5 py-1 text-xs font-medium ${
-                  roadSimDay !== null ? "bg-zinc-900 text-white" : "text-zinc-600 hover:text-zinc-900"
+                className={`rounded-lg px-2.5 py-1 text-xs font-medium transition-colors ${
+                  roadSimDay !== null
+                    ? "bg-white text-stone-950"
+                    : "text-stone-200 hover:text-white"
                 }`}
               >
-                On-the-Road Day
+                Road Scrubber
               </button>
             </div>
-            {roadSimDay !== null ? (
-              <select
-                value={roadSimDay}
+          </div>
+
+          {/* Bottom Hero Headline + Interactive Day Scrubber */}
+          <div className="space-y-3">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="font-mono text-xs uppercase tracking-wider text-amber-300">
+                  {activeDay
+                    ? `${activeDay.dayOfWeek}, ${formatFullDate(activeDay.date)} · ${focusStop?.location ?? ""}`
+                    : "Jul 5 – Sep 22, 2027"}
+                </p>
+                <h1 className="mt-1 font-serif text-2xl font-medium tracking-tight text-white sm:text-4xl">
+                  {roadSimDay !== null
+                    ? (activeDay?.title ?? "Southeast Asia 2027")
+                    : "Southeast Asia 2027 Expedition"}
+                </h1>
+                <p className="mt-1 max-w-2xl text-xs text-stone-200 sm:text-sm">
+                  {roadSimDay !== null
+                    ? activeDay?.summary
+                    : `${data.activePlan?.totalNights ?? 77} nights across Thailand, Malaysia, Singapore & Indonesia · ${focusMedia.tagline}`}
+                </p>
+              </div>
+
+              <Link
+                href={focusStop ? `/itinerary?stop=${focusStop.slug}` : "/itinerary"}
+                className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-xl bg-white px-4 py-2 text-xs font-semibold text-stone-950 shadow-sm hover:bg-stone-100 sm:self-auto"
+              >
+                Open in Itinerary <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+
+            {/* Interactive Day Scrubber */}
+            <div className="flex flex-wrap items-center gap-3 rounded-xl border border-white/15 bg-stone-950/65 px-3.5 py-2 backdrop-blur-md">
+              <span className="font-mono text-[11px] font-medium text-stone-300">
+                Scrub Trip Day:
+              </span>
+              <input
+                type="range"
+                min={1}
+                max={maxDayNumber}
+                value={roadSimDay ?? 2}
                 onChange={(e) => setRoadSimDay(Number(e.target.value))}
-                className="rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 font-mono text-xs text-zinc-800"
-                aria-label="Select simulated trip day"
+                className="h-1.5 min-w-36 flex-1 cursor-pointer accent-amber-400"
+                aria-label="Scrub trip day"
+              />
+              <select
+                value={roadSimDay ?? 2}
+                onChange={(e) => setRoadSimDay(Number(e.target.value))}
+                className="rounded-lg border border-white/20 bg-stone-900 px-2.5 py-1 font-mono text-[11px] text-white focus:outline-none"
+                aria-label="Select trip day"
               >
                 {visibleDays.map((d) => (
                   <option key={d.id} value={d.dayNumber}>
-                    Day {d.dayNumber} · {d.date} ({d.countryCode})
+                    D{d.dayNumber} · {d.date} ({d.countryCode})
                   </option>
                 ))}
               </select>
-            ) : null}
+            </div>
           </div>
-        }
+        </div>
+      </section>
+
+      {/* Interactive 80-Day Journey Ribbon */}
+      <JourneyTimelineRibbon
+        is73={data.is73}
+        activeDayNumber={activeDay?.dayNumber}
+        onSelectDay={(dayNum) => setRoadSimDay(dayNum)}
       />
 
-      {/* Top Status Strip */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      {/* 4 Country Stage Postcards */}
+      <section className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-4">
+        {data.stages.map((st) => {
+          const theme = getCountryTheme(st.countryCode);
+          const used = data.is73 ? st.inclusiveCalendarDays73 : st.inclusiveCalendarDays;
+          const limit = data.is73 ? st.visaLimitDays73 : st.visaLimitDays;
+          const margin = limit - used;
+          const nights = data.is73 && st.countryCode === "ID" ? 28 : st.nights;
+
+          return (
+            <Link
+              key={st.id}
+              href={`/itinerary?country=${st.countryCode}`}
+              className="group overflow-hidden rounded-2xl border border-stone-200/90 bg-white shadow-[0_1px_2px_rgba(28,25,23,0.04)] transition-all hover:-translate-y-0.5 hover:border-stone-300"
+            >
+              <div className="relative h-24 w-full overflow-hidden bg-stone-200">
+                <Image
+                  src={theme.image}
+                  alt={theme.name}
+                  width={640}
+                  height={360}
+                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-stone-950/80 via-stone-950/20 to-transparent" />
+                <div className="absolute inset-x-3 bottom-2 flex items-end justify-between">
+                  <div>
+                    <p className="font-serif text-base font-medium text-white">{theme.name}</p>
+                    <p className="font-mono text-[10px] text-stone-200">
+                      {formatHumanRange(st.entryDate, st.exitDate)} · {nights}n
+                    </p>
+                  </div>
+                  <span
+                    className={`rounded-md px-2 py-0.5 font-mono text-[10px] font-semibold ${
+                      margin <= 2
+                        ? "bg-amber-400 text-stone-950"
+                        : "bg-emerald-500/90 text-white"
+                    }`}
+                  >
+                    {used}/{limit}d (+{margin}d)
+                  </span>
+                </div>
+              </div>
+              <div className="flex items-center justify-between px-3.5 py-2.5 text-xs">
+                <span className="truncate text-stone-600">{st.arrivalCardName}</span>
+                <span className="shrink-0 font-mono text-[11px] font-semibold text-stone-900">
+                  €{st.dailyLivingRateEur}/n
+                </span>
+              </div>
+            </Link>
+          );
+        })}
+      </section>
+
+      {/* Budget + Execution Snapshot Strip */}
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <Card className="p-4">
-          <p className="text-[11px] font-medium uppercase tracking-wider text-zinc-500">
-            {roadSimDay !== null ? "Active Road Simulation" : "Departure Countdown"}
-          </p>
-          <p className="mt-1.5 font-mono text-2xl font-semibold tabular-nums text-zinc-900">
-            {roadSimDay !== null
-              ? `Day ${activeDay?.dayNumber ?? 1} / ${data.activePlan?.totalDaysDoorToDoor ?? 80}`
-              : `${daysUntilDeparture} days`}
-          </p>
-          <p className="mt-1 text-xs text-zinc-500">
-            {roadSimDay !== null
-              ? `${activeDay?.date} · ${activeDay?.title}`
-              : `Mon Jul 5, 2027 (AMS/DUS → BKK)`}
+          <div className="flex items-center justify-between">
+            <p className="text-[11px] font-medium uppercase tracking-wider text-stone-500">
+              Scenario-Adjusted Budget
+            </p>
+            <Link href="/budget" className="text-xs font-medium text-stone-800 hover:underline">
+              Open FX &amp; Toggles →
+            </Link>
+          </div>
+          <div className="mt-1.5 flex items-baseline gap-2">
+            <span className="font-mono text-2xl font-semibold tabular-nums text-stone-900">
+              {formatEur(data.budgetSummary.scenarioTotalEur)}
+            </span>
+            <span className="font-mono text-xs text-stone-500">
+              (base {formatEur(data.budgetSummary.plannedBaseEur)})
+            </span>
+          </div>
+          <p className="mt-1 text-xs text-stone-500">
+            Actual spent:{" "}
+            <strong className="font-mono text-emerald-700">
+              {formatEur(data.budgetSummary.actualSpentEur)}
+            </strong>
           </p>
         </Card>
 
         <Card className="p-4">
           <div className="flex items-center justify-between">
-            <p className="text-[11px] font-medium uppercase tracking-wider text-zinc-500">
-              Visa Compliance (4 Countries)
+            <p className="text-[11px] font-medium uppercase tracking-wider text-stone-500">
+              Visa Guardrail Health
             </p>
             <span className="inline-flex items-center gap-1 rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-700">
-              <ShieldCheck className="h-3 w-3" /> All Clear
+              <ShieldCheck className="h-3 w-3" /> All 4 Clear
             </span>
           </div>
-          <div className="mt-2 grid grid-cols-4 gap-1.5 font-mono text-[11px] tabular-nums">
-            {data.stages.map((st) => {
-              const used = data.is73 ? st.inclusiveCalendarDays73 : st.inclusiveCalendarDays;
-              const limit = data.is73 ? st.visaLimitDays73 : st.visaLimitDays;
-              const margin = limit - used;
-              return (
-                <div key={st.id} className="rounded-md border border-zinc-200 bg-zinc-50 px-2 py-1">
-                  <div className="font-semibold text-zinc-800">{st.countryCode}</div>
-                  <div className="text-zinc-600">
-                    {used}/{limit}d
-                  </div>
-                  <div className={margin <= 2 ? "text-amber-700" : "text-emerald-700"}>
-                    +{margin}d
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+          <p className="mt-1.5 font-serif text-lg font-medium text-stone-900">
+            {data.is73 ? "30d B1 e-VOA (+1d margin)" : "C1 60d e-Visa (+27d margin)"}
+          </p>
+          <p className="mt-1 text-xs text-stone-500">
+            Zero in-person biometric extension required.
+          </p>
         </Card>
 
         <Card className="p-4">
-          <p className="text-[11px] font-medium uppercase tracking-wider text-zinc-500">
-            Base + Scenario Budget
-          </p>
-          <div className="mt-1.5 flex items-baseline gap-2">
-            <span className="font-mono text-2xl font-semibold tabular-nums text-zinc-900">
-              {formatEur(data.budgetSummary.scenarioTotalEur)}
-            </span>
-            <span className="font-mono text-xs text-zinc-500">
-              (base {formatEur(data.budgetSummary.plannedBaseEur)})
-            </span>
-          </div>
-          <div className="mt-2 flex items-center justify-between text-xs text-zinc-500">
-            <span>
-              Actual spent:{" "}
-              <strong className="font-mono text-zinc-800">
-                {formatEur(data.budgetSummary.actualSpentEur)}
-              </strong>
-            </span>
-            <Link href="/budget" className="font-medium text-zinc-900 hover:underline">
-              Details →
+          <div className="flex items-center justify-between">
+            <p className="text-[11px] font-medium uppercase tracking-wider text-stone-500">
+              Pre-Trip &amp; Audit Tasks
+            </p>
+            <Link href="/todos" className="text-xs font-medium text-stone-800 hover:underline">
+              Open Checklist →
             </Link>
           </div>
-        </Card>
-
-        <Card className="p-4">
-          <p className="text-[11px] font-medium uppercase tracking-wider text-zinc-500">
-            Execution Progress
-          </p>
-          <p className="mt-1.5 font-mono text-2xl font-semibold tabular-nums text-zinc-900">
+          <p className="mt-1.5 font-mono text-2xl font-semibold tabular-nums text-stone-900">
             {data.todos.filter((t) => t.status === "DONE").length} / {data.todos.length}
           </p>
-          <p className="mt-1 text-xs text-zinc-500">
+          <p className="mt-1 text-xs text-stone-500">
             {data.todos.filter((t) => t.phase === "VERIFICATION_AUDIT" && t.status !== "DONE").length}{" "}
-            pre-booking checks open ·{" "}
-            <Link href="/todos" className="font-medium text-zinc-900 hover:underline">
-              Open Checklist
-            </Link>
+            live verification checks remaining
           </p>
         </Card>
       </div>
@@ -221,45 +341,47 @@ export function DashboardClient({ data }: { data: DashboardData }) {
         {/* Left: Next Urgent Actions + Risks */}
         <div className="space-y-6 lg:col-span-7">
           <Card className="p-5">
-            <div className="flex items-center justify-between border-b border-zinc-100 pb-3">
+            <div className="flex items-center justify-between border-b border-stone-100 pb-3">
               <div className="flex items-center gap-2">
-                <CalendarClock className="h-4 w-4 text-zinc-700" />
-                <h2 className="text-sm font-semibold text-zinc-900">Next Urgent Deadlines</h2>
+                <CalendarClock className="h-4 w-4 text-stone-700" />
+                <h2 className="font-serif text-base font-medium text-stone-900">
+                  Next Urgent Deadlines
+                </h2>
               </div>
-              <Link href="/todos" className="text-xs font-medium text-zinc-600 hover:text-zinc-900">
+              <Link href="/todos" className="text-xs font-medium text-stone-600 hover:text-stone-900">
                 View all {data.todos.length} →
               </Link>
             </div>
 
-            <div className="mt-3 divide-y divide-zinc-100">
+            <div className="mt-2 divide-y divide-stone-100">
               {urgentTodos.map((todo) => (
                 <div key={todo.id} className="flex items-start gap-3 py-3">
                   <button
                     type="button"
                     disabled={updatingTodoId === todo.id}
                     onClick={() => toggleTodoDone(todo.id, todo.status)}
-                    className="mt-0.5 shrink-0 text-zinc-400 hover:text-emerald-600"
+                    className="mt-0.5 shrink-0 text-stone-400 hover:text-emerald-600"
                     title="Mark as DONE"
                   >
                     <CheckCircle2 className="h-4 w-4" />
                   </button>
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-mono text-[11px] font-medium text-zinc-500">
+                      <span className="font-mono text-[11px] font-medium text-stone-500">
                         {todo.windowLabel}
                       </span>
                       <StatusPill value={todo.priority} />
                       <VerificationBadge status={todo.verificationStatus} />
                     </div>
-                    <p className="mt-1 text-sm font-medium text-zinc-900">{todo.title}</p>
-                    <p className="mt-0.5 text-xs text-zinc-600">{todo.description}</p>
+                    <p className="mt-1 text-sm font-medium text-stone-900">{todo.title}</p>
+                    <p className="mt-0.5 text-xs text-stone-600">{todo.description}</p>
                   </div>
                   {todo.linkedUrl ? (
                     <a
                       href={todo.linkedUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="shrink-0 rounded-md border border-zinc-200 p-1.5 text-zinc-500 hover:bg-zinc-50 hover:text-zinc-900"
+                      className="shrink-0 rounded-lg border border-stone-200 p-1.5 text-stone-500 hover:bg-stone-50 hover:text-stone-900"
                       title="Open verification/booking link"
                     >
                       <ExternalLink className="h-3.5 w-3.5" />
@@ -271,14 +393,14 @@ export function DashboardClient({ data }: { data: DashboardData }) {
           </Card>
 
           <Card className="p-5">
-            <div className="flex items-center justify-between border-b border-zinc-100 pb-3">
+            <div className="flex items-center justify-between border-b border-stone-100 pb-3">
               <div className="flex items-center gap-2">
                 <AlertTriangle className="h-4 w-4 text-amber-600" />
-                <h2 className="text-sm font-semibold text-zinc-900">
-                  Live Verification & Active Risks
+                <h2 className="font-serif text-base font-medium text-stone-900">
+                  Live Verification &amp; Active Risks
                 </h2>
               </div>
-              <Link href="/risks" className="text-xs font-medium text-zinc-600 hover:text-zinc-900">
+              <Link href="/risks" className="text-xs font-medium text-stone-600 hover:text-stone-900">
                 Full Risk Matrix →
               </Link>
             </div>
@@ -286,18 +408,18 @@ export function DashboardClient({ data }: { data: DashboardData }) {
               {priorityRisks.map((risk) => (
                 <div
                   key={risk.id}
-                  className="rounded-lg border border-zinc-200 bg-zinc-50/70 p-3"
+                  className="rounded-xl border border-stone-200 bg-stone-50/70 p-3.5"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-xs font-semibold text-zinc-900">{risk.title}</span>
+                    <span className="text-xs font-semibold text-stone-900">{risk.title}</span>
                     <div className="flex items-center gap-1.5">
                       <StatusPill value={risk.severity} />
                       <VerificationBadge status={risk.verificationStatus} />
                     </div>
                   </div>
-                  <p className="mt-1 text-xs text-zinc-600">{risk.builtInMitigation}</p>
-                  <p className="mt-1 text-[11px] font-medium text-zinc-800">
-                    Plan B: <span className="font-normal text-zinc-600">{risk.planBAction}</span>
+                  <p className="mt-1 text-xs text-stone-600">{risk.builtInMitigation}</p>
+                  <p className="mt-1 text-[11px] font-medium text-stone-800">
+                    Plan B: <span className="font-normal text-stone-600">{risk.planBAction}</span>
                   </p>
                 </div>
               ))}
@@ -305,56 +427,119 @@ export function DashboardClient({ data }: { data: DashboardData }) {
           </Card>
         </div>
 
-        {/* Right: Focus Stop Card + Pinned Operational Notes */}
+        {/* Right: Active Stop Focus Card + Pinned Operational Notes */}
         <div className="space-y-6 lg:col-span-5">
           {focusStop ? (
-            <Card className="p-5">
-              <div className="flex items-center justify-between border-b border-zinc-100 pb-3">
-                <div className="flex items-center gap-2">
-                  <MapPin className="h-4 w-4 text-blue-600" />
-                  <h2 className="text-sm font-semibold text-zinc-900">
-                    {roadSimDay !== null ? `Day ${activeDay?.dayNumber} Focus` : "First Ground Stop Focus"}
-                  </h2>
+            <Card className="overflow-hidden">
+              <div className="relative h-32 w-full bg-stone-900">
+                <Image
+                  src={focusMedia.image}
+                  alt={focusMedia.alt}
+                  width={640}
+                  height={360}
+                  className="h-full w-full object-cover opacity-85"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-stone-950/30 to-transparent" />
+                <div className="absolute inset-x-4 bottom-3 flex items-end justify-between gap-2">
+                  <div>
+                    <p className="font-mono text-[10px] uppercase tracking-wider text-amber-300">
+                      {formatHumanRange(focusStop.startDate, focusStop.endDate)} ·{" "}
+                      {data.is73 ? focusStop.nights73 : focusStop.nights} nights
+                    </p>
+                    <h3 className="font-serif text-lg font-medium text-white">{focusStop.title}</h3>
+                  </div>
+                  <VerificationBadge status={focusStop.verificationStatus} />
                 </div>
-                <span className="font-mono text-[11px] text-zinc-500">
-                  {focusStop.startDate} → {focusStop.endDate} ({data.is73 ? focusStop.nights73 : focusStop.nights}n)
-                </span>
               </div>
 
-              <div className="mt-3 space-y-3">
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <h3 className="text-base font-semibold text-zinc-900">{focusStop.title}</h3>
-                    <VerificationBadge status={focusStop.verificationStatus} />
-                  </div>
-                  <p className="text-xs text-zinc-500">
+              <div className="space-y-3 p-5">
+                <div className="flex items-center gap-1.5 text-xs text-stone-500">
+                  <MapPin className="h-3.5 w-3.5" />
+                  <span>
                     {focusStop.location} · {focusStop.timezone}
-                  </p>
+                  </span>
                 </div>
 
                 {activeDay ? (
-                  <div className="rounded-lg border border-blue-200 bg-blue-50/50 p-3">
-                    <p className="font-mono text-[11px] font-medium text-blue-800">
-                      {activeDay.dayOfWeek} {activeDay.date}
-                    </p>
-                    <p className="mt-0.5 text-xs font-semibold text-zinc-900">{activeDay.title}</p>
-                    <p className="mt-0.5 text-xs text-zinc-600">{activeDay.summary}</p>
+                  <div className="space-y-2 rounded-xl border border-stone-200 bg-stone-50 p-3">
+                    <div>
+                      <p className="font-mono text-[11px] font-medium text-stone-600">
+                        Day {activeDay.dayNumber} · {activeDay.dayOfWeek},{" "}
+                        {formatHumanDateInline(activeDay.date)}
+                      </p>
+                      <p className="mt-0.5 text-xs font-semibold text-stone-900">
+                        {activeDay.title}
+                      </p>
+                      <p className="mt-0.5 text-xs text-stone-600">{activeDay.summary}</p>
+                    </div>
+                    {activeDay.activities.length > 0 ? (
+                      <div className="space-y-1.5 pt-1">
+                        {activeDay.activities.map((act) => {
+                          const actMedia = getActivityMedia({
+                            title: act.title,
+                            category: act.category,
+                            countryCode: activeDay.countryCode,
+                            stopSlug: focusStop.slug,
+                          });
+                          return (
+                            <div
+                              key={act.id}
+                              className="flex items-center gap-2.5 rounded-lg border border-stone-200 bg-white p-2"
+                            >
+                              <Image
+                                src={actMedia.image}
+                                alt={actMedia.alt}
+                                width={144}
+                                height={104}
+                                className="h-[52px] w-[72px] shrink-0 rounded-md object-cover"
+                              />
+                              <div className="min-w-0 flex-1">
+                                <div className="flex flex-wrap items-center gap-1.5">
+                                  <span
+                                    className={`rounded border px-1.5 py-0.5 text-[9px] font-semibold ${actMedia.meta.badgeClass}`}
+                                  >
+                                    {actMedia.meta.label}
+                                  </span>
+                                  {act.timeSlot ? (
+                                    <span className="font-mono text-[10px] text-stone-500">
+                                      {act.timeSlot}
+                                    </span>
+                                  ) : null}
+                                </div>
+                                <p className="mt-0.5 line-clamp-2 text-xs font-medium text-stone-900">
+                                  {act.title}
+                                </p>
+                              </div>
+                              {act.localCostAmount && act.localCurrency ? (
+                                <span className="shrink-0 font-mono text-[10px] font-semibold text-stone-600">
+                                  {formatLocalCurrency(act.localCostAmount, act.localCurrency)}
+                                </span>
+                              ) : act.eurCost ? (
+                                <span className="shrink-0 font-mono text-[10px] font-semibold text-stone-600">
+                                  {formatEur(act.eurCost)}
+                                </span>
+                              ) : null}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    ) : null}
                   </div>
                 ) : null}
 
                 {focusHostels.length > 0 ? (
                   <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-stone-500">
                       Verified Hostel Shortlist
                     </p>
-                    <ul className="mt-1.5 space-y-1">
+                    <ul className="mt-1.5 space-y-1.5">
                       {focusHostels.map((h) => (
                         <li
                           key={h.name}
-                          className="flex items-center justify-between rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-1.5 text-xs"
+                          className="flex items-center justify-between rounded-lg border border-stone-200 bg-stone-50/70 px-3 py-1.5 text-xs"
                         >
-                          <span className="font-medium text-zinc-800">{h.name}</span>
-                          <span className="font-mono text-[11px] text-zinc-600">{h.priceRange}</span>
+                          <span className="font-medium text-stone-800">{h.name}</span>
+                          <span className="font-mono text-[11px] text-stone-600">{h.priceRange}</span>
                         </li>
                       ))}
                     </ul>
@@ -369,7 +554,7 @@ export function DashboardClient({ data }: { data: DashboardData }) {
                     {focusWarnings.map((w) => (
                       <div
                         key={w}
-                        className="rounded-md border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-xs text-amber-900"
+                        className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs text-amber-950"
                       >
                         {w}
                       </div>
@@ -380,13 +565,13 @@ export function DashboardClient({ data }: { data: DashboardData }) {
                 <div className="flex items-center justify-between pt-1">
                   <Link
                     href={`/itinerary?stop=${focusStop.slug}`}
-                    className="inline-flex items-center gap-1 text-xs font-medium text-zinc-900 hover:underline"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-stone-900 hover:underline"
                   >
-                    Open stop & edit booking <ArrowRight className="h-3.5 w-3.5" />
+                    Open stop &amp; edit booking <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                   <Link
                     href="/calendar"
-                    className="text-xs font-medium text-zinc-600 hover:text-zinc-900"
+                    className="text-xs font-medium text-stone-600 hover:text-stone-900"
                   >
                     Export .ics
                   </Link>
@@ -396,18 +581,25 @@ export function DashboardClient({ data }: { data: DashboardData }) {
           ) : null}
 
           <Card className="p-5">
-            <div className="flex items-center justify-between border-b border-zinc-100 pb-3">
+            <div className="flex items-center justify-between border-b border-stone-100 pb-3">
               <div className="flex items-center gap-2">
-                <Pin className="h-4 w-4 text-zinc-700" />
-                <h2 className="text-sm font-semibold text-zinc-900">Pinned Reference Notes</h2>
+                <Pin className="h-4 w-4 text-stone-700" />
+                <h2 className="font-serif text-base font-medium text-stone-900">
+                  Pinned Reference Notes
+                </h2>
               </div>
-              <span className="font-mono text-[11px] text-zinc-400">{pinnedNotes.length} pinned</span>
+              <span className="font-mono text-[11px] text-stone-400">
+                {pinnedNotes.length} pinned
+              </span>
             </div>
             <div className="mt-3 space-y-3">
               {pinnedNotes.map((note) => (
-                <div key={note.id} className="rounded-lg border border-zinc-200 bg-zinc-50/70 p-3">
-                  <p className="text-xs font-semibold text-zinc-900">{note.title}</p>
-                  <p className="mt-1 whitespace-pre-line text-xs leading-relaxed text-zinc-600">
+                <div
+                  key={note.id}
+                  className="rounded-xl border border-stone-200 bg-stone-50/70 p-3.5"
+                >
+                  <p className="text-xs font-semibold text-stone-900">{note.title}</p>
+                  <p className="mt-1 whitespace-pre-line text-xs leading-relaxed text-stone-600">
                     {note.content}
                   </p>
                 </div>
@@ -418,4 +610,8 @@ export function DashboardClient({ data }: { data: DashboardData }) {
       </div>
     </div>
   );
+}
+
+function formatHumanDateInline(isoDate: string): string {
+  return formatFullDate(isoDate);
 }

@@ -7,7 +7,7 @@
     color-scheme: light;
   }
   body {
-    @apply bg-zinc-50 text-zinc-900 antialiased;
+    @apply bg-[#F7F6F2] text-stone-900 antialiased;
   }
 }
 
