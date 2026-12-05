@@ -4,7 +4,10 @@ import { VerificationStatus, type PrismaClient } from "@prisma/client";
  * Seeds the 4 CountryStages (Thailand, Malaysia, Singapore, Indonesia) idempotently.
  * Returns a map from countryCode ("TH", "MY", "SG", "ID") to CountryStage id.
  */
-export async function seedStages(prisma: PrismaClient): Promise<Record<string, string>> {
+export async function seedStages(
+  prisma: PrismaClient,
+  tripId: string,
+): Promise<Record<string, string>> {
   const stagesData = [
     {
       slug: "stage-thailand",
@@ -108,8 +111,9 @@ export async function seedStages(prisma: PrismaClient): Promise<Record<string, s
   for (const stage of stagesData) {
     const record = await prisma.countryStage.upsert({
       where: { slug: stage.slug },
-      create: stage,
+      create: { ...stage, tripId },
       update: {
+        tripId,
         name: stage.name,
         orderIndex: stage.orderIndex,
         entryDate: stage.entryDate,

@@ -1,13 +1,16 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { createLinkSchema } from "@/lib/validations";
+import { getActiveTrip } from "@/server/services/trips";
 
 /**
- * Lists all BookingLinks.
+ * Lists all BookingLinks for the active Trip.
  */
 export async function GET(): Promise<NextResponse> {
   try {
+    const activeTrip = await getActiveTrip();
     const links = await prisma.bookingLink.findMany({
+      where: { tripId: activeTrip.id },
       orderBy: [{ isOfficialGov: "desc" }, { category: "asc" }],
     });
     return NextResponse.json({ links });
@@ -18,7 +21,7 @@ export async function GET(): Promise<NextResponse> {
 }
 
 /**
- * Creates a user-defined BookingLink.
+ * Creates a user-defined BookingLink on the active Trip.
  */
 export async function POST(request: Request): Promise<NextResponse> {
   try {
@@ -27,8 +30,10 @@ export async function POST(request: Request): Promise<NextResponse> {
     if (!parsed.success) {
       return NextResponse.json({ error: parsed.error.flatten() }, { status: 400 });
     }
+    const activeTrip = await getActiveTrip();
     const link = await prisma.bookingLink.create({
       data: {
+        tripId: activeTrip.id,
         slug: `user-lnk-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
         title: parsed.data.title,
         url: parsed.data.url,

@@ -51,24 +51,33 @@ export function DashboardClient({ data }: { data: DashboardData }) {
   const [updatingTodoId, setUpdatingTodoId] = useState<string | null>(null);
 
   const referenceToday = "2026-12-05";
-  const outboundDate = data.activePlan?.outboundDate ?? "2027-07-05";
+  const outboundDate = data.activePlan?.outboundDate ?? data.stages[0]?.entryDate ?? "2027-07-05";
+  const returnDate =
+    data.activePlan?.returnDepartDate ?? data.stages[data.stages.length - 1]?.exitDate ?? outboundDate;
   const daysUntilDeparture = daysBetween(referenceToday, outboundDate);
+  const isSea = data.activeTrip.slug === "sea-2027-solo";
 
   const visibleDays = data.is73 ? data.days.slice(0, 76) : data.days;
-  const maxDayNumber = visibleDays[visibleDays.length - 1]?.dayNumber ?? 80;
+  const maxDayNumber = visibleDays[visibleDays.length - 1]?.dayNumber ?? 1;
 
   const activeDay =
     roadSimDay !== null
       ? (visibleDays.find((d) => d.dayNumber === roadSimDay) ?? visibleDays[0])
-      : visibleDays.find((d) => d.dayNumber === 2) ?? visibleDays[0];
+      : isSea
+        ? (visibleDays.find((d) => d.dayNumber === 2) ?? visibleDays[0])
+        : visibleDays[0];
 
   const focusStop = activeDay
-    ? data.stops.find((s) => s.id === activeDay.stopId) ?? data.stops[1]
-    : data.stops[1];
+    ? (data.stops.find((s) => s.id === activeDay.stopId) ?? data.stops[0])
+    : (data.stops[1] ?? data.stops[0]);
 
   const focusMedia = focusStop
-    ? getStopMedia(focusStop.slug, focusStop.stage.countryCode)
-    : getStopMedia("bangkok", "TH");
+    ? getStopMedia(focusStop.slug, focusStop.stage.countryCode, focusStop.imageUrl)
+    : {
+        image: data.activeTrip.coverImage || "/images/destinations/komodo-rinjani.png",
+        alt: data.activeTrip.title,
+        tagline: data.activeTrip.subtitle,
+      };
 
   const focusWarnings = focusStop ? parseStringArray(focusStop.operationalWarningsJson) : [];
   const focusHostels = focusStop ? parseHostelsJson(focusStop.recommendedHostelsJson) : [];
@@ -122,9 +131,17 @@ export function DashboardClient({ data }: { data: DashboardData }) {
                 <Compass className="h-3.5 w-3.5 text-amber-300" />
                 {roadSimDay !== null
                   ? `Road Preview · Day ${activeDay?.dayNumber} of ${maxDayNumber}`
-                  : `T-${daysUntilDeparture} days to departure`}
+                  : daysUntilDeparture >= 0
+                    ? `T-${daysUntilDeparture} days to departure`
+                    : `${formatHumanRange(outboundDate, returnDate)}`}
               </span>
-              {focusStop ? <CountryBadge countryCode={focusStop.stage.countryCode} showName /> : null}
+              {focusStop ? (
+                <CountryBadge
+                  countryCode={focusStop.stage.countryCode}
+                  countryName={focusStop.stage.name}
+                  showName
+                />
+              ) : null}
             </div>
 
             <div className="flex items-center gap-1 rounded-xl bg-stone-950/65 p-1 backdrop-blur-md">
@@ -160,17 +177,17 @@ export function DashboardClient({ data }: { data: DashboardData }) {
                 <p className="font-mono text-xs uppercase tracking-wider text-amber-300">
                   {activeDay
                     ? `${activeDay.dayOfWeek}, ${formatFullDate(activeDay.date)} · ${focusStop?.location ?? ""}`
-                    : "Jul 5 – Sep 22, 2027"}
+                    : formatHumanRange(outboundDate, returnDate)}
                 </p>
                 <h1 className="mt-1 font-serif text-2xl font-medium tracking-tight text-white sm:text-4xl">
                   {roadSimDay !== null
-                    ? (activeDay?.title ?? "Southeast Asia 2027")
-                    : "Southeast Asia 2027 Expedition"}
+                    ? (activeDay?.title ?? data.activeTrip.title)
+                    : data.activeTrip.title}
                 </h1>
                 <p className="mt-1 max-w-2xl text-xs text-stone-200 sm:text-sm">
                   {roadSimDay !== null
                     ? activeDay?.summary
-                    : `${data.activePlan?.totalNights ?? 77} nights across Thailand, Malaysia, Singapore & Indonesia · ${focusMedia.tagline}`}
+                    : `${data.activePlan?.totalNights ?? data.stages.reduce((acc, s) => acc + s.nights, 0)} nights across ${data.stages.map((s) => s.name).join(", ")} · ${focusMedia.tagline}`}
                 </p>
               </div>
 
@@ -213,17 +230,36 @@ export function DashboardClient({ data }: { data: DashboardData }) {
         </div>
       </section>
 
-      {/* Interactive 80-Day Journey Ribbon */}
+      {/* Interactive Journey Ribbon */}
       <JourneyTimelineRibbon
+        tripSlug={data.activeTrip.slug}
         is73={data.is73}
+        stages={data.stages}
+        stops={data.stops.map((s) => ({
+          slug: s.slug,
+          title: s.title,
+          startDate: s.startDate,
+          nights: s.nights,
+          imageUrl: s.imageUrl,
+          countryCode: s.stage.countryCode,
+        }))}
+        days={visibleDays.map((d) => ({
+          dayNumber: d.dayNumber,
+          date: d.date,
+          stopSlug: d.stop.slug,
+        }))}
+        dateWindowLabel={formatHumanRange(
+          outboundDate,
+          data.activePlan?.returnLandNlDate ?? returnDate,
+        )}
         activeDayNumber={activeDay?.dayNumber}
         onSelectDay={(dayNum) => setRoadSimDay(dayNum)}
       />
 
-      {/* 4 Country Stage Postcards */}
+      {/* Country Stage Postcards */}
       <section className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-4">
         {data.stages.map((st) => {
-          const theme = getCountryTheme(st.countryCode);
+          const theme = getCountryTheme(st.countryCode, st.name);
           const used = data.is73 ? st.inclusiveCalendarDays73 : st.inclusiveCalendarDays;
           const limit = data.is73 ? st.visaLimitDays73 : st.visaLimitDays;
           const margin = limit - used;
@@ -306,14 +342,20 @@ export function DashboardClient({ data }: { data: DashboardData }) {
               Visa Guardrail Health
             </p>
             <span className="inline-flex items-center gap-1 rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-700">
-              <ShieldCheck className="h-3 w-3" /> All 4 Clear
+              <ShieldCheck className="h-3 w-3" /> All {data.stages.length} Clear
             </span>
           </div>
           <p className="mt-1.5 font-serif text-lg font-medium text-stone-900">
-            {data.is73 ? "30d B1 e-VOA (+1d margin)" : "C1 60d e-Visa (+27d margin)"}
+            {isSea
+              ? data.is73
+                ? "30d B1 e-VOA (+1d margin)"
+                : "C1 60d e-Visa (+27d margin)"
+              : (data.activePlan?.indonesiaVisaType ?? data.stages[0]?.visaType ?? "Verified")}
           </p>
           <p className="mt-1 text-xs text-stone-500">
-            Zero in-person biometric extension required.
+            {isSea
+              ? "Zero in-person biometric extension required."
+              : `${data.stages.map((s) => `${s.countryCode}: ${s.inclusiveCalendarDays}/${s.visaLimitDays}d`).join(" · ")}`}
           </p>
         </Card>
 

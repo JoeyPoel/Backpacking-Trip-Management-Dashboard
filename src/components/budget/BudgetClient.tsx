@@ -16,11 +16,11 @@ import type { getBudgetData } from "@/server/services/domain";
 
 type BudgetData = Awaited<ReturnType<typeof getBudgetData>>;
 
-const PILLAR_TITLES: Record<string, string> = {
-  PRE_TRIP_FIXED: "1. Pre-Trip Fixed Costs (€1,271.60)",
-  INTRA_ASIA_TRANSPORT: "2. Intra-Asia & Overland Transport (€601.01)",
-  HEADLINE_ACTIVITIES: "3. Headline Bucket-List Activities (€1,035.99)",
-  DAILY_LIVING_ATM: "4. Daily Living & ATM Friction (€2,024.44)",
+const PILLAR_LABELS: Record<string, string> = {
+  PRE_TRIP_FIXED: "1. Pre-Trip Fixed Costs",
+  INTRA_ASIA_TRANSPORT: "2. Intra-Asia / Intercity Transport",
+  HEADLINE_ACTIVITIES: "3. Headline Bucket-List Activities",
+  DAILY_LIVING_ATM: "4. Daily Living & Cash / ATM",
 };
 
 /**
@@ -98,24 +98,55 @@ export function BudgetClient({ data }: { data: BudgetData }) {
     }
   }
 
-  const pillars = Object.keys(PILLAR_TITLES);
+  const pillars = Object.keys(PILLAR_LABELS);
+  const isSea = data.activeTrip.slug === "sea-2027-solo";
+  const totalNights = data.activePlan?.totalNights || 1;
+  const perNightEur = data.totals.effectiveBaseEur / totalNights;
+
+  const fxRefDate = data.activePlan?.fxReferenceDate ?? "2026-12-04";
+  let fxSummaryLine =
+    "ECB 4 Dec 2026 spot rates: €1 = $1.0801 USD = £0.83413 GBP = 36.783 THB = 4.5235 MYR = 1.4002 SGD = 19,880.54 IDR.";
+  if (!isSea && data.activePlan?.fxRatesJson) {
+    try {
+      const fx = JSON.parse(data.activePlan.fxRatesJson) as Record<string, number>;
+      const pairs = Object.entries(fx)
+        .filter(([k]) => k !== "EUR")
+        .map(([k, v]) => `1 EUR = ${v} ${k}`);
+      fxSummaryLine =
+        pairs.length > 0
+          ? `FX Reference (${fxRefDate}): ${pairs.join(" · ")}`
+          : `FX Reference (${fxRefDate}) · Base Currency: ${data.activeTrip.homeCurrency}`;
+    } catch {
+      fxSummaryLine = `Base Currency: ${data.activeTrip.homeCurrency}`;
+    }
+  } else if (!isSea) {
+    fxSummaryLine = `FX Reference (${fxRefDate}) · Base Currency: ${data.activeTrip.homeCurrency}`;
+  }
 
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Budget & Scenario Tracker"
-        subtitle="ECB 4 Dec 2026 spot rates: €1 = $1.0801 USD = £0.83413 GBP = 36.783 THB = 4.5235 MYR = 1.4002 SGD = 19,880.54 IDR."
+        title={`${data.activeTrip.title} — Budget & FX`}
+        subtitle={fxSummaryLine}
       />
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Card className="p-4">
           <p className="text-[11px] font-medium uppercase tracking-wider text-stone-500">
-            {data.is73 ? "73n Plan B Base" : "77n Carry-On Base"}
+            {isSea
+              ? data.is73
+                ? "73n Plan B Base"
+                : "77n Carry-On Base"
+              : `${totalNights}n Tour Base Budget`}
           </p>
           <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-stone-900">
             {formatEur(data.totals.effectiveBaseEur)}
           </p>
-          <p className="mt-1 text-xs text-stone-500">77n audit base: €4,933.05 (€64.07/night)</p>
+          <p className="mt-1 text-xs text-stone-500">
+            {isSea
+              ? "77n audit base: €4,933.05 (€64.07/night)"
+              : `${formatEur(perNightEur)}/night across ${totalNights} nights`}
+          </p>
         </Card>
 
         <Card className="border-stone-900 p-4">
@@ -142,15 +173,29 @@ export function BudgetClient({ data }: { data: BudgetData }) {
           </p>
         </Card>
 
-        <Card className="p-4">
-          <p className="text-[11px] font-medium uppercase tracking-wider text-stone-500">
-            73-Night Zero-Ext Alt
-          </p>
-          <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-stone-900">
-            {formatEur(4781.26)}
-          </p>
-          <p className="mt-1 text-xs text-stone-500">Saves €151.79 vs 77n base (29d e-VOA)</p>
-        </Card>
+        {isSea ? (
+          <Card className="p-4">
+            <p className="text-[11px] font-medium uppercase tracking-wider text-stone-500">
+              73-Night Zero-Ext Alt
+            </p>
+            <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-stone-900">
+              {formatEur(4781.26)}
+            </p>
+            <p className="mt-1 text-xs text-stone-500">Saves €151.79 vs 77n base (29d e-VOA)</p>
+          </Card>
+        ) : (
+          <Card className="p-4">
+            <p className="text-[11px] font-medium uppercase tracking-wider text-stone-500">
+              Remaining Unpaid
+            </p>
+            <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-stone-900">
+              {formatEur(Math.max(0, data.totals.scenarioTotalEur - data.totals.actualSpentEur))}
+            </p>
+            <p className="mt-1 text-xs text-stone-500">
+              Planned reserve: {formatEur(data.activePlan?.reserveEur ?? 0)}
+            </p>
+          </Card>
+        )}
       </div>
 
       <Card className="p-5">
@@ -267,7 +312,7 @@ export function BudgetClient({ data }: { data: BudgetData }) {
             <Card key={pillar} className="overflow-hidden">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 bg-stone-50 px-4 py-3">
                 <h3 className="font-serif text-sm font-medium text-stone-900">
-                  {PILLAR_TITLES[pillar]}
+                  {PILLAR_LABELS[pillar]} ({formatEur(pillarPlanned)})
                 </h3>
                 <div className="font-mono text-xs text-stone-600">
                   Planned: <strong className="text-stone-900">{formatEur(pillarPlanned)}</strong> ·

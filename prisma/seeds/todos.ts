@@ -6,6 +6,7 @@ import { TaskPhase, TaskPriority, VerificationStatus, type PrismaClient } from "
  */
 export async function seedTodos(
   prisma: PrismaClient,
+  tripId: string,
   stopIds: Record<string, string>,
   flightIds: Record<string, string>,
 ): Promise<void> {
@@ -469,6 +470,7 @@ export async function seedTodos(
       await prisma.todoTask.update({
         where: { slug: t.slug },
         data: {
+          tripId,
           orderIndex: t.orderIndex,
           title: t.title,
           description: t.description,
@@ -486,6 +488,7 @@ export async function seedTodos(
     } else {
       await prisma.todoTask.create({
         data: {
+          tripId,
           slug: t.slug,
           orderIndex: t.orderIndex,
           title: t.title,

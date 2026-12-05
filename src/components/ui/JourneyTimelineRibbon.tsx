@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { getCountryTheme } from "@/lib/destination-media";
+import { formatHumanDate, formatHumanRange, getCountryTheme, getStopMedia } from "@/lib/destination-media";
 import { cn } from "@/lib/utils";
 
 export interface JourneyMilestone {
@@ -10,141 +10,138 @@ export interface JourneyMilestone {
   dateLabel: string;
   title: string;
   stopSlug: string;
-  countryCode: "TH" | "MY" | "SG" | "ID";
+  countryCode: string;
   image: string;
 }
 
-const MILESTONES_77: JourneyMilestone[] = [
-  {
-    dayNumber: 1,
-    dateLabel: "Jul 5",
-    title: "Depart NL",
-    stopSlug: "outbound-flight",
-    countryCode: "TH",
-    image: "/images/destinations/bangkok.png",
-  },
-  {
-    dayNumber: 5,
-    dateLabel: "Jul 9",
-    title: "Sleeper #9",
-    stopSlug: "srt-sleeper-9",
-    countryCode: "TH",
-    image: "/images/destinations/chiang-mai.png",
-  },
-  {
-    dayNumber: 16,
-    dateLabel: "Jul 20",
-    title: "Full Moon",
-    stopSlug: "koh-phangan",
-    countryCode: "TH",
-    image: "/images/destinations/thai-islands.png",
-  },
-  {
-    dayNumber: 28,
-    dateLabel: "Aug 1",
-    title: "PADI Course",
-    stopSlug: "perhentian-kecil",
-    countryCode: "MY",
-    image: "/images/destinations/perhentian.png",
-  },
-  {
-    dayNumber: 34,
-    dateLabel: "Aug 7",
-    title: "Canopy Walk",
-    stopSlug: "taman-negara",
-    countryCode: "MY",
-    image: "/images/destinations/taman-negara.png",
-  },
-  {
-    dayNumber: 44,
-    dateLabel: "Aug 17",
-    title: "Singapore",
-    stopSlug: "singapore",
-    countryCode: "SG",
-    image: "/images/destinations/singapore.png",
-  },
-  {
-    dayNumber: 51,
-    dateLabel: "Aug 24",
-    title: "Mt. Bromo",
-    stopSlug: "cemoro-lawang-bromo",
-    countryCode: "ID",
-    image: "/images/destinations/java-bromo.png",
-  },
-  {
-    dayNumber: 68,
-    dateLabel: "Sep 10",
-    title: "Rinjani 3D2N",
-    stopSlug: "mount-rinjani",
-    countryCode: "ID",
-    image: "/images/destinations/bali-ubud.png",
-  },
-  {
-    dayNumber: 72,
-    dateLabel: "Sep 14",
-    title: "Komodo 4D3N",
-    stopSlug: "komodo-liveaboard",
-    countryCode: "ID",
-    image: "/images/destinations/komodo-rinjani.png",
-  },
-  {
-    dayNumber: 79,
-    dateLabel: "Sep 21",
-    title: "Fly Home",
-    stopSlug: "return-flight",
-    countryCode: "ID",
-    image: "/images/destinations/bali-ubud.png",
-  },
+export interface RibbonStageInput {
+  countryCode: string;
+  name: string;
+  nights: number;
+  entryDate: string;
+  exitDate: string;
+}
+
+export interface RibbonStopInput {
+  slug: string;
+  title: string;
+  startDate: string;
+  nights: number;
+  imageUrl?: string | null;
+  countryCode: string;
+}
+
+export interface RibbonDayInput {
+  dayNumber: number;
+  date: string;
+  stopSlug: string;
+}
+
+const SEA_MILESTONES_77: JourneyMilestone[] = [
+  { dayNumber: 1, dateLabel: "Jul 5", title: "Depart NL", stopSlug: "outbound-flight", countryCode: "TH", image: "/images/destinations/bangkok.png" },
+  { dayNumber: 5, dateLabel: "Jul 9", title: "Sleeper #9", stopSlug: "srt-sleeper-9", countryCode: "TH", image: "/images/activities/sleeper-train.png" },
+  { dayNumber: 16, dateLabel: "Jul 20", title: "Full Moon", stopSlug: "koh-phangan", countryCode: "TH", image: "/images/destinations/thai-islands.png" },
+  { dayNumber: 28, dateLabel: "Aug 1", title: "PADI Course", stopSlug: "perhentian-kecil", countryCode: "MY", image: "/images/activities/scuba-diving.png" },
+  { dayNumber: 34, dateLabel: "Aug 7", title: "Canopy Walk", stopSlug: "taman-negara", countryCode: "MY", image: "/images/destinations/taman-negara.png" },
+  { dayNumber: 44, dateLabel: "Aug 17", title: "Singapore", stopSlug: "singapore", countryCode: "SG", image: "/images/destinations/singapore.png" },
+  { dayNumber: 51, dateLabel: "Aug 24", title: "Mt. Bromo", stopSlug: "cemoro-lawang-bromo", countryCode: "ID", image: "/images/destinations/java-bromo.png" },
+  { dayNumber: 68, dateLabel: "Sep 10", title: "Rinjani 3D2N", stopSlug: "mount-rinjani", countryCode: "ID", image: "/images/destinations/bali-ubud.png" },
+  { dayNumber: 72, dateLabel: "Sep 14", title: "Komodo 4D3N", stopSlug: "komodo-liveaboard", countryCode: "ID", image: "/images/destinations/komodo-rinjani.png" },
+  { dayNumber: 79, dateLabel: "Sep 21", title: "Fly Home", stopSlug: "return-flight", countryCode: "ID", image: "/images/destinations/bali-ubud.png" },
 ];
 
-const MILESTONES_73: JourneyMilestone[] = [
-  ...MILESTONES_77.slice(0, 7),
-  {
-    dayNumber: 66,
-    dateLabel: "Sep 8",
-    title: "Rinjani 3D2N",
-    stopSlug: "mount-rinjani",
-    countryCode: "ID",
-    image: "/images/destinations/bali-ubud.png",
-  },
-  {
-    dayNumber: 69,
-    dateLabel: "Sep 11",
-    title: "Komodo Sat",
-    stopSlug: "komodo-liveaboard",
-    countryCode: "ID",
-    image: "/images/destinations/komodo-rinjani.png",
-  },
-  {
-    dayNumber: 75,
-    dateLabel: "Sep 17",
-    title: "Fly Home",
-    stopSlug: "return-flight",
-    countryCode: "ID",
-    image: "/images/destinations/bali-ubud.png",
-  },
+const SEA_MILESTONES_73: JourneyMilestone[] = [
+  ...SEA_MILESTONES_77.slice(0, 7),
+  { dayNumber: 66, dateLabel: "Sep 8", title: "Rinjani 3D2N", stopSlug: "mount-rinjani", countryCode: "ID", image: "/images/destinations/bali-ubud.png" },
+  { dayNumber: 69, dateLabel: "Sep 11", title: "Komodo Sat", stopSlug: "komodo-liveaboard", countryCode: "ID", image: "/images/destinations/komodo-rinjani.png" },
+  { dayNumber: 75, dateLabel: "Sep 17", title: "Fly Home", stopSlug: "return-flight", countryCode: "ID", image: "/images/destinations/bali-ubud.png" },
 ];
+
+function buildDynamicMilestones(
+  stops: RibbonStopInput[],
+  days: RibbonDayInput[],
+): JourneyMilestone[] {
+  const nonZeroStops = stops.filter((s) => s.nights > 0);
+  const pool = nonZeroStops.length > 0 ? nonZeroStops : stops;
+  const maxItems = Math.min(10, pool.length);
+  const selected: RibbonStopInput[] = [];
+
+  if (pool.length <= maxItems) {
+    selected.push(...pool);
+  } else {
+    for (let i = 0; i < maxItems; i += 1) {
+      const idx = Math.round((i * (pool.length - 1)) / (maxItems - 1));
+      const candidate = pool[idx];
+      if (candidate && !selected.some((s) => s.slug === candidate.slug)) {
+        selected.push(candidate);
+      }
+    }
+  }
+
+  return selected.map((stop) => {
+    const matchingDay = days.find((d) => d.stopSlug === stop.slug) ?? days[0];
+    const media = getStopMedia(stop.slug, stop.countryCode, stop.imageUrl);
+    return {
+      dayNumber: matchingDay?.dayNumber ?? 1,
+      dateLabel: formatHumanDate(stop.startDate),
+      title: stop.title,
+      stopSlug: stop.slug,
+      countryCode: stop.countryCode,
+      image: media.image,
+    };
+  });
+}
 
 /**
- * Interactive 80-day visual journey ribbon with proportional 4-country bars and 10 signature milestone cards.
+ * Dynamic visual journey ribbon supporting both the SEA 2027 77n/73n plan AND any AI-imported tour.
  */
 export function JourneyTimelineRibbon({
+  tripSlug = "sea-2027-solo",
   is73 = false,
+  stages: customStages,
+  stops: customStops,
+  days: customDays,
+  dateWindowLabel,
   activeDayNumber,
   onSelectDay,
 }: {
+  tripSlug?: string;
   is73?: boolean;
+  stages?: RibbonStageInput[];
+  stops?: RibbonStopInput[];
+  days?: RibbonDayInput[];
+  dateWindowLabel?: string;
   activeDayNumber?: number;
   onSelectDay?: (dayNumber: number) => void;
 }) {
-  const stages = [
-    { code: "TH" as const, nights: 21, dates: "Jul 6 – Jul 27" },
-    { code: "MY" as const, nights: 21, dates: "Jul 27 – Aug 17" },
-    { code: "SG" as const, nights: 3, dates: "Aug 17 – Aug 20" },
-    { code: "ID" as const, nights: is73 ? 28 : 32, dates: is73 ? "Aug 20 – Sep 17" : "Aug 20 – Sep 21" },
-  ];
-  const totalNights = stages.reduce((acc, s) => acc + s.nights, 0);
-  const milestones = is73 ? MILESTONES_73 : MILESTONES_77;
+  const isSea = tripSlug === "sea-2027-solo";
+
+  const stages: RibbonStageInput[] =
+    customStages && customStages.length > 0
+      ? customStages.map((s) => ({
+          ...s,
+          nights: isSea && is73 && s.countryCode === "ID" ? 28 : s.nights,
+        }))
+      : [
+          { countryCode: "TH", name: "Thailand", nights: 21, entryDate: "2027-07-06", exitDate: "2027-07-27" },
+          { countryCode: "MY", name: "Malaysia", nights: 21, entryDate: "2027-07-27", exitDate: "2027-08-17" },
+          { countryCode: "SG", name: "Singapore", nights: 3, entryDate: "2027-08-17", exitDate: "2027-08-20" },
+          { countryCode: "ID", name: "Indonesia", nights: is73 ? 28 : 32, entryDate: "2027-08-20", exitDate: is73 ? "2027-09-17" : "2027-09-21" },
+        ];
+
+  const totalNights = stages.reduce((acc, s) => acc + s.nights, 0) || 1;
+  const milestones = isSea
+    ? is73
+      ? SEA_MILESTONES_73
+      : SEA_MILESTONES_77
+    : buildDynamicMilestones(customStops ?? [], customDays ?? []);
+
+  const firstEntry = stages[0]?.entryDate;
+  const lastExit = stages[stages.length - 1]?.exitDate;
+  const fallbackWindow =
+    firstEntry && lastExit
+      ? `${formatHumanRange(firstEntry, lastExit)} (${totalNights}n)`
+      : `${totalNights} nights`;
 
   return (
     <div className="rounded-2xl border border-stone-200/90 bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.04)] sm:p-5">
@@ -154,36 +151,36 @@ export function JourneyTimelineRibbon({
             The {totalNights}-Night Arc at a Glance
           </h2>
           <p className="text-xs text-stone-500">
-            North-to-south monsoon-proof corridor · Click any country or milestone to explore
+            Click any country segment or milestone card to jump directly
           </p>
         </div>
         <span className="font-mono text-[11px] font-medium text-stone-500">
-          {is73 ? "Jul 5 – Sep 18 (76d)" : "Jul 5 – Sep 22 (80d)"}
+          {dateWindowLabel ?? (isSea ? (is73 ? "Jul 5 – Sep 18 (76d)" : "Jul 5 – Sep 22 (80d)") : fallbackWindow)}
         </span>
       </div>
 
-      {/* Proportional 4-Country Bar */}
+      {/* Proportional Multi-Country Bar */}
       <div className="mt-3 flex h-8 w-full overflow-hidden rounded-xl border border-stone-200 bg-stone-100">
         {stages.map((s) => {
-          const theme = getCountryTheme(s.code);
+          const theme = getCountryTheme(s.countryCode, s.name);
           const pct = (s.nights / totalNights) * 100;
           return (
             <Link
-              key={s.code}
-              href={`/itinerary?country=${s.code}`}
+              key={`${s.countryCode}-${s.entryDate}`}
+              href={`/itinerary?country=${s.countryCode}`}
               style={{ width: `${pct}%`, backgroundColor: theme.barHex }}
               className="group relative flex items-center justify-center px-1.5 text-[11px] font-semibold text-white transition-opacity hover:opacity-90"
-              title={`${theme.name}: ${s.nights} nights (${s.dates})`}
+              title={`${theme.name}: ${s.nights} nights (${formatHumanRange(s.entryDate, s.exitDate)})`}
             >
               <span className="truncate">
-                {s.code === "SG" ? "SG 3n" : `${theme.name} ${s.nights}n`}
+                {pct < 9 ? `${s.countryCode} ${s.nights}n` : `${theme.name} ${s.nights}n`}
               </span>
             </Link>
           );
         })}
       </div>
 
-      {/* 10 Signature Milestone Thumbnails */}
+      {/* Signature Milestone Thumbnails */}
       <div className="mt-4 flex gap-2.5 overflow-x-auto pb-1">
         {milestones.map((m) => {
           const theme = getCountryTheme(m.countryCode);
@@ -193,7 +190,7 @@ export function JourneyTimelineRibbon({
             <div
               className={cn(
                 "group flex w-28 shrink-0 flex-col overflow-hidden rounded-xl border bg-stone-50/70 text-left transition-all hover:-translate-y-0.5 hover:border-stone-400 hover:bg-white",
-                isSelected ? "border-stone-900 ring-2 ring-stone-900/15 bg-white" : "border-stone-200",
+                isSelected ? "border-stone-900 bg-white ring-2 ring-stone-900/15" : "border-stone-200",
               )}
             >
               <div className="relative h-14 w-full overflow-hidden bg-stone-200">

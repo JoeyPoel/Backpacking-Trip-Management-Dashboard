@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { getActiveTrip } from "@/server/services/trips";
 
 interface SearchHit {
   id: string;
@@ -10,7 +11,7 @@ interface SearchHit {
 }
 
 /**
- * Global Command Search (`⌘K`) across all trip models.
+ * Global Command Search (`⌘K`) scoped to the active Trip across all trip models.
  */
 export async function GET(request: Request): Promise<NextResponse> {
   try {
@@ -20,17 +21,20 @@ export async function GET(request: Request): Promise<NextResponse> {
       return NextResponse.json({ results: [] });
     }
 
+    const activeTrip = await getActiveTrip();
+    const tripId = activeTrip.id;
+
     const [stops, days, flights, transit, todos, links, risks, budget, notes] =
       await Promise.all([
-        prisma.itineraryStop.findMany(),
-        prisma.itineraryDay.findMany(),
-        prisma.flight.findMany(),
-        prisma.transitLeg.findMany(),
-        prisma.todoTask.findMany(),
-        prisma.bookingLink.findMany(),
-        prisma.riskAndPlanB.findMany(),
-        prisma.budgetItem.findMany(),
-        prisma.tripNote.findMany(),
+        prisma.itineraryStop.findMany({ where: { tripId } }),
+        prisma.itineraryDay.findMany({ where: { tripId } }),
+        prisma.flight.findMany({ where: { tripId } }),
+        prisma.transitLeg.findMany({ where: { tripId } }),
+        prisma.todoTask.findMany({ where: { tripId } }),
+        prisma.bookingLink.findMany({ where: { tripId } }),
+        prisma.riskAndPlanB.findMany({ where: { tripId } }),
+        prisma.budgetItem.findMany({ where: { tripId } }),
+        prisma.tripNote.findMany({ where: { tripId } }),
       ]);
 
     const hits: SearchHit[] = [];

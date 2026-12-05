@@ -81,19 +81,24 @@ export function ItineraryClient({
   const router = useRouter();
   const initialStopRecord = initialStopSlug
     ? data.stops.find((s) => s.slug === initialStopSlug)
-    : data.stops[1];
+    : (data.stops[1] ?? data.stops[0]);
 
   const [viewMode, setViewMode] = useState<ViewMode>(
-    initialView === "days" ? "days" : initialView === "compare" ? "compare" : "stages",
+    initialView === "days"
+      ? "days"
+      : initialView === "compare" && data.plans.length > 1
+        ? "compare"
+        : "stages",
   );
   const [countryFilter, setCountryFilter] = useState<string>(
-    initialCountry && ["TH", "MY", "SG", "ID"].includes(initialCountry.toUpperCase())
+    initialCountry &&
+      data.stages.some((s) => s.countryCode.toUpperCase() === initialCountry.toUpperCase())
       ? initialCountry.toUpperCase()
       : "ALL",
   );
   const [tagFilter, setTagFilter] = useState<string>("ALL");
   const [expandedStopId, setExpandedStopId] = useState<string | null>(
-    initialStopRecord?.id ?? data.stops[1]?.id ?? null,
+    initialStopRecord?.id ?? data.stops[1]?.id ?? data.stops[0]?.id ?? null,
   );
   const [savingStopId, setSavingStopId] = useState<string | null>(null);
   const [addingDayId, setAddingDayId] = useState<string | null>(null);
@@ -113,7 +118,9 @@ export function ItineraryClient({
     >
   >({});
 
-  const is73 = data.activePlan?.slug === "alt-73n";
+  const isSea = data.activeTrip.slug === "sea-2027-solo";
+  const is73 = isSea && data.activePlan?.slug === "alt-73n";
+  const visibleDaysCount = is73 ? 76 : data.days.length;
 
   function stopMatchesTag(stopId: string): boolean {
     if (tagFilter === "ALL") return true;
@@ -220,20 +227,21 @@ export function ItineraryClient({
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Master Itinerary"
+        title={`${data.activeTrip.title} — Itinerary`}
         subtitle={
-          is73
-            ? "73-Night Zero-Extension Plan B (Jul 5 – Sep 18, 2027 · 29d Indonesia e-VOA)"
-            : "77-Night Master Plan (Jul 5 – Sep 22, 2027 · 80 days door-to-door · C1 60d e-Visa)"
+          data.activePlan?.notes ??
+          `${data.activeTrip.subtitle} · ${data.activePlan?.totalNights ?? data.stages.reduce((a, s) => a + s.nights, 0)} nights`
         }
         actions={
           <div className="flex rounded-xl border border-stone-200 bg-white p-1">
             {(
               [
-                { id: "stages", label: "Visual Journey" },
-                { id: "days", label: "80-Day Storyline" },
-                { id: "compare", label: "77n vs 73n" },
-              ] as const
+                { id: "stages" as const, label: "Visual Journey" },
+                { id: "days" as const, label: `${visibleDaysCount}-Day Storyline` },
+                ...(data.plans.length > 1
+                  ? [{ id: "compare" as const, label: "77n vs 73n" }]
+                  : []),
+              ]
             ).map((tab) => (
               <button
                 key={tab.id}
@@ -252,18 +260,47 @@ export function ItineraryClient({
         }
       />
 
-      {viewMode !== "compare" ? <JourneyTimelineRibbon is73={is73} /> : null}
+      {viewMode !== "compare" ? (
+        <JourneyTimelineRibbon
+          tripSlug={data.activeTrip.slug}
+          is73={is73}
+          stages={data.stages}
+          stops={data.stops.map((s) => ({
+            slug: s.slug,
+            title: s.title,
+            startDate: s.startDate,
+            nights: s.nights,
+            imageUrl: s.imageUrl,
+            countryCode: s.stage.countryCode,
+          }))}
+          days={data.days.map((d) => ({
+            dayNumber: d.dayNumber,
+            date: d.date,
+            stopSlug: d.stop.slug,
+          }))}
+          dateWindowLabel={formatHumanRange(
+            data.activePlan?.outboundDate ?? data.stages[0]?.entryDate ?? "",
+            data.activePlan?.returnLandNlDate ??
+              data.activePlan?.returnDepartDate ??
+              data.stages[data.stages.length - 1]?.exitDate ??
+              "",
+          )}
+        />
+      ) : null}
 
       {/* Filter Bar */}
       {viewMode !== "compare" ? (
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap gap-1.5">
             {[
-              { code: "ALL", label: "All 4 Countries" },
-              { code: "TH", label: "Thailand (21n)" },
-              { code: "MY", label: "Malaysia (21n)" },
-              { code: "SG", label: "Singapore (3n)" },
-              { code: "ID", label: is73 ? "Indonesia (28n)" : "Indonesia (32n)" },
+              { code: "ALL", label: `All ${data.stages.length} ${data.stages.length === 1 ? "Country" : "Countries"}` },
+              ...data.stages.map((st) => {
+                const stNights = is73 && st.countryCode === "ID" ? 28 : st.nights;
+                return {
+                  code: st.countryCode,
+                  label: `${st.name} (${stNights}n)`,
+                };
+              }),
             ].map((c) => (
               <button
                 key={c.code}
@@ -310,7 +347,7 @@ export function ItineraryClient({
       {viewMode === "stages" ? (
         <div className="space-y-8">
           {visibleStages.map((stage) => {
-            const theme = getCountryTheme(stage.countryCode);
+            const theme = getCountryTheme(stage.countryCode, stage.name);
             const stageStops = data.stops.filter(
               (s) => s.stageId === stage.id && stopMatchesTag(s.id),
             );
@@ -335,7 +372,10 @@ export function ItineraryClient({
                   <div className="absolute inset-0 flex flex-col justify-between p-4 sm:p-6">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
-                        <CountryBadge countryCode={stage.countryCode} />
+                        <CountryBadge
+                          countryCode={stage.countryCode}
+                          countryName={stage.name}
+                        />
                         <span className="font-mono text-xs text-stone-200">
                           {formatHumanRange(stage.entryDate, stage.exitDate)} · {nights} nights
                         </span>
@@ -370,7 +410,7 @@ export function ItineraryClient({
                     const stopDays = data.days.filter((d) => d.stopId === stop.id);
                     const draft = getDraft(stop);
                     const displayNights = is73 ? stop.nights73 : stop.nights;
-                    const media = getStopMedia(stop.slug, stage.countryCode);
+                    const media = getStopMedia(stop.slug, stage.countryCode, stop.imageUrl);
 
                     return (
                       <div key={stop.id} className="relative">

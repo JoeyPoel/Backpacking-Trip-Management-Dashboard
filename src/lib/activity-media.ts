@@ -70,11 +70,15 @@ export function getActivityMedia(input: {
   category?: string | null;
   countryCode?: string | null;
   stopSlug?: string | null;
+  customImageUrl?: string | null;
 }): ActivityMediaResult {
   const catKey = (
     input.category && input.category in ACTIVITY_CATEGORY_META ? input.category : "SIGHT"
   ) as ActivityCategoryKey;
   const meta = ACTIVITY_CATEGORY_META[catKey];
+  if (input.customImageUrl) {
+    return { image: input.customImageUrl, alt: input.title, meta };
+  }
   const lower = input.title.toLowerCase();
   const stopSlug = input.stopSlug ?? "";
   const cc = input.countryCode ?? "TH";

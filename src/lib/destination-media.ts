@@ -1,7 +1,7 @@
-export type CountryCode = "TH" | "MY" | "SG" | "ID";
+export type CountryCode = string;
 
 export interface CountryTheme {
-  code: CountryCode;
+  code: string;
   name: string;
   subtitle: string;
   image: string;
@@ -23,11 +23,97 @@ export interface StopMediaMeta {
   transitToNext?: string;
 }
 
+const FALLBACK_PALETTES: Array<Omit<CountryTheme, "code" | "name" | "subtitle" | "image">> = [
+  {
+    barHex: "#0D9488",
+    dotHex: "#14B8A6",
+    borderHex: "#14B8A6",
+    badgeClass: "border-teal-200 bg-teal-50 text-teal-800",
+    dotClass: "bg-teal-500",
+    barClass: "bg-teal-600",
+    borderClass: "border-l-teal-500",
+    softBgClass: "bg-teal-50/70",
+    textAccentClass: "text-teal-800",
+  },
+  {
+    barHex: "#E11D48",
+    dotHex: "#F43F5E",
+    borderHex: "#F43F5E",
+    badgeClass: "border-rose-200 bg-rose-50 text-rose-800",
+    dotClass: "bg-rose-500",
+    barClass: "bg-rose-600",
+    borderClass: "border-l-rose-500",
+    softBgClass: "bg-rose-50/70",
+    textAccentClass: "text-rose-800",
+  },
+  {
+    barHex: "#7C3AED",
+    dotHex: "#8B5CF6",
+    borderHex: "#8B5CF6",
+    badgeClass: "border-violet-200 bg-violet-50 text-violet-800",
+    dotClass: "bg-violet-500",
+    barClass: "bg-violet-600",
+    borderClass: "border-l-violet-500",
+    softBgClass: "bg-violet-50/70",
+    textAccentClass: "text-violet-800",
+  },
+  {
+    barHex: "#0284C7",
+    dotHex: "#0EA5E9",
+    borderHex: "#0EA5E9",
+    badgeClass: "border-sky-200 bg-sky-50 text-sky-800",
+    dotClass: "bg-sky-500",
+    barClass: "bg-sky-600",
+    borderClass: "border-l-sky-500",
+    softBgClass: "bg-sky-50/70",
+    textAccentClass: "text-sky-800",
+  },
+  {
+    barHex: "#65A30D",
+    dotHex: "#84CC16",
+    borderHex: "#84CC16",
+    badgeClass: "border-lime-200 bg-lime-50 text-lime-800",
+    dotClass: "bg-lime-500",
+    barClass: "bg-lime-600",
+    borderClass: "border-l-lime-500",
+    softBgClass: "bg-lime-50/70",
+    textAccentClass: "text-lime-800",
+  },
+  {
+    barHex: "#0891B2",
+    dotHex: "#06B6D4",
+    borderHex: "#06B6D4",
+    badgeClass: "border-cyan-200 bg-cyan-50 text-cyan-800",
+    dotClass: "bg-cyan-500",
+    barClass: "bg-cyan-600",
+    borderClass: "border-l-cyan-500",
+    softBgClass: "bg-cyan-50/70",
+    textAccentClass: "text-cyan-800",
+  },
+];
+
+const FALLBACK_IMAGES = [
+  "/images/destinations/chiang-mai.png",
+  "/images/destinations/penang-kl.png",
+  "/images/destinations/singapore.png",
+  "/images/destinations/java-bromo.png",
+  "/images/destinations/bali-ubud.png",
+  "/images/destinations/komodo-rinjani.png",
+] as const;
+
+function hashCountryCode(code: string): number {
+  let hash = 0;
+  for (let i = 0; i < code.length; i += 1) {
+    hash = (hash * 31 + code.charCodeAt(i)) >>> 0;
+  }
+  return hash;
+}
+
 /**
  * Unmistakable visual identity tokens (Tailwind classes + guaranteed hex fallbacks)
- * for each of the 4 countries in the itinerary.
+ * for SEA 2027 countries, plus deterministic palettes for any world country code.
  */
-export const COUNTRY_THEMES: Record<CountryCode, CountryTheme> = {
+export const COUNTRY_THEMES: Record<"TH" | "MY" | "SG" | "ID", CountryTheme> = {
   TH: {
     code: "TH",
     name: "Thailand",
@@ -267,28 +353,50 @@ const STOP_MEDIA_MAP: Record<string, StopMediaMeta> = {
 };
 
 /**
- * Resolves destination photo, alt text, tagline, and transit connector for any ItineraryStop slug.
+ * Resolves destination photo, alt text, tagline, and transit connector for any ItineraryStop slug,
+ * honoring optional custom `imageUrl` on user-created or AI-imported stops.
  */
-export function getStopMedia(stopSlug: string, countryCode: string): StopMediaMeta {
+export function getStopMedia(
+  stopSlug: string,
+  countryCode: string,
+  customImageUrl?: string | null,
+): StopMediaMeta {
   const direct = STOP_MEDIA_MAP[stopSlug];
-  if (direct) return direct;
+  if (direct) {
+    return customImageUrl ? { ...direct, image: customImageUrl } : direct;
+  }
 
-  const theme = COUNTRY_THEMES[(countryCode as CountryCode) ?? "TH"] ?? COUNTRY_THEMES.TH;
+  const theme = getCountryTheme(countryCode);
   return {
-    image: theme.image,
+    image: customImageUrl || theme.image,
     alt: `${theme.name} destination view`,
     tagline: theme.subtitle,
   };
 }
 
 /**
- * Safely gets country theme tokens, defaulting to Thailand if an unknown code appears.
+ * Gets country theme tokens for SEA 2027 or deterministically generates a vivid theme
+ * for any arbitrary ISO country code (e.g., JP, VN, PE, IS, IT).
  */
-export function getCountryTheme(countryCode: string | null | undefined): CountryTheme {
-  if (countryCode && countryCode in COUNTRY_THEMES) {
-    return COUNTRY_THEMES[countryCode as CountryCode];
+export function getCountryTheme(
+  countryCode: string | null | undefined,
+  countryName?: string,
+): CountryTheme {
+  const upper = (countryCode ?? "TH").trim().toUpperCase();
+  if (upper === "TH" || upper === "MY" || upper === "SG" || upper === "ID") {
+    return COUNTRY_THEMES[upper];
   }
-  return COUNTRY_THEMES.TH;
+
+  const idx = hashCountryCode(upper) % FALLBACK_PALETTES.length;
+  const palette = FALLBACK_PALETTES[idx] ?? FALLBACK_PALETTES[0]!;
+  const fallbackImg = FALLBACK_IMAGES[idx % FALLBACK_IMAGES.length] ?? FALLBACK_IMAGES[0];
+  return {
+    code: upper,
+    name: countryName || upper,
+    subtitle: `${countryName || upper} stage`,
+    image: fallbackImg,
+    ...palette,
+  };
 }
 
 const SHORT_MONTHS = [

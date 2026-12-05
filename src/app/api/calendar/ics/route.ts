@@ -1,12 +1,13 @@
 import { NextResponse } from "next/server";
 import { buildIcsCalendar } from "@/lib/ics";
 import { getCalendarEvents, type CalendarExportScope } from "@/server/services/calendar";
+import { getActiveTrip } from "@/server/services/trips";
 
 const VALID_SCOPES: CalendarExportScope[] = ["full", "deadlines", "transit", "stage"];
 
 /**
- * Downloads an RFC 5545 `.ics` file for direct Google Calendar / Apple Calendar import.
- * Supports `?scope=full|deadlines|transit|stage&country=TH|MY|SG|ID`.
+ * Downloads an RFC 5545 `.ics` file for the active Trip for Google Calendar / Apple Calendar import.
+ * Supports `?scope=full|deadlines|transit|stage&country=<ISO2>`.
  */
 export async function GET(request: Request): Promise<NextResponse> {
   try {
@@ -15,21 +16,25 @@ export async function GET(request: Request): Promise<NextResponse> {
     const scope: CalendarExportScope = VALID_SCOPES.includes(rawScope) ? rawScope : "full";
     const country = searchParams.get("country")?.toUpperCase() || undefined;
 
-    const events = await getCalendarEvents({ scope, countryCode: country });
+    const [activeTrip, events] = await Promise.all([
+      getActiveTrip(),
+      getCalendarEvents({ scope, countryCode: country }),
+    ]);
+
     const labelSuffix =
       scope === "stage" && country
         ? `Stage ${country}`
         : scope === "deadlines"
-          ? "Pre-Trip Deadlines & T-72h"
+          ? "Pre-Trip Deadlines & Reminders"
           : scope === "transit"
             ? "Flights & Transit Only"
-            : "Full 80-Day Trip";
+            : "Full Itinerary";
 
-    const icsContent = buildIcsCalendar(events, `SEA 2027 — ${labelSuffix}`);
+    const icsContent = buildIcsCalendar(events, `${activeTrip.title} — ${labelSuffix}`);
     const filename =
       scope === "stage" && country
-        ? `sea-2027-${country.toLowerCase()}.ics`
-        : `sea-2027-${scope}.ics`;
+        ? `${activeTrip.slug}-${country.toLowerCase()}.ics`
+        : `${activeTrip.slug}-${scope}.ics`;
 
     return new NextResponse(icsContent, {
       status: 200,

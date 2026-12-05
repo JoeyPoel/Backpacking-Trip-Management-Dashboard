@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Fraunces, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import type { ReactNode } from "react";
-import { AppShell } from "@/components/layout/AppShell";
-import { prisma } from "@/lib/prisma";
+import { AppShell, type SavedTourSummary } from "@/components/layout/AppShell";
+import { getActiveTrip, listTripsWithCounts } from "@/server/services/trips";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -23,27 +23,65 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
-  title: "SEA 2027 Solo Command Center",
+  title: "Trip Command Center — Solo & AI Multi-Tour Planner",
   description:
-    "Feasibility-audited personal trip management dashboard for Thailand, Malaysia, Singapore, and Indonesia (July 5 – September 22, 2027).",
+    "Feasibility-audited multi-tour personal trip command center with AI tour planning, live JSON import/adjustment, itinerary timeline, and RFC 5545 calendar export.",
 };
 
 /**
- * Root application layout loading Plus Jakarta Sans, Fraunces, and JetBrains Mono and wrapping pages in AppShell.
+ * Root application layout loading fonts, active Trip tour, and saved tour list for AppShell.
  */
 export default async function RootLayout({ children }: { children: ReactNode }) {
+  let serializedTrips: SavedTourSummary[] = [];
+  let activeTripSummary: SavedTourSummary | null = null;
   let activePlanSlug = "master-77n";
+
   try {
-    const active = await prisma.tripPlan.findFirst({
-      where: { isActive: true },
-      select: { slug: true },
+    const [activeTrip, allTrips] = await Promise.all([getActiveTrip(), listTripsWithCounts()]);
+    serializedTrips = allTrips.map((t) => {
+      const primaryPlan = t.plans.find((p) => p.isActive) ?? t.plans[0];
+      return {
+        id: t.id,
+        slug: t.slug,
+        title: t.title,
+        subtitle: t.subtitle,
+        regionLabel: t.regionLabel,
+        coverImage: t.coverImage,
+        outboundDate: primaryPlan?.outboundDate ?? t.stages[0]?.entryDate ?? "",
+        returnDepartDate:
+          primaryPlan?.returnDepartDate ?? t.stages[t.stages.length - 1]?.exitDate ?? "",
+        fxReferenceDate: primaryPlan?.fxReferenceDate ?? "2026-12-04",
+        isActive: t.isActive,
+        plans: t.plans.map((p) => ({
+          id: p.id,
+          slug: p.slug,
+          name: p.name,
+          totalNights: p.totalNights,
+          isActive: p.isActive,
+        })),
+        stages: t.stages.map((s) => ({
+          id: s.id,
+          countryCode: s.countryCode,
+          name: s.name,
+          nights: s.nights,
+        })),
+        stopsCount: t._count.stops,
+        daysCount: t._count.days,
+      };
     });
-    if (active) {
-      activePlanSlug = active.slug;
+
+    activeTripSummary =
+      serializedTrips.find((t) => t.id === activeTrip.id) ?? serializedTrips[0] ?? null;
+    const activePlan =
+      activeTripSummary?.plans.find((p) => p.isActive) ?? activeTripSummary?.plans[0];
+    if (activePlan) {
+      activePlanSlug = activePlan.slug;
     }
   } catch (error: unknown) {
-    console.error("RootLayout active plan lookup error:", error);
+    console.error("RootLayout active trip lookup error:", error);
   }
 
   return (
@@ -52,7 +90,13 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       className={`${plusJakartaSans.variable} ${fraunces.variable} ${jetbrainsMono.variable}`}
     >
       <body className="font-sans">
-        <AppShell activePlanSlug={activePlanSlug}>{children}</AppShell>
+        <AppShell
+          activeTrip={activeTripSummary}
+          allTrips={serializedTrips}
+          activePlanSlug={activePlanSlug}
+        >
+          {children}
+        </AppShell>
       </body>
     </html>
   );

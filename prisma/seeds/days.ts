@@ -1893,6 +1893,7 @@ const DAYS: DaySeed[] = [
  */
 export async function seedDays(
   prisma: PrismaClient,
+  tripId: string,
   stopIds: Record<string, string>,
 ): Promise<void> {
   for (const d of DAYS) {
@@ -1902,8 +1903,9 @@ export async function seedDays(
     }
 
     const dayRecord = await prisma.itineraryDay.upsert({
-      where: { date: d.date },
+      where: { tripId_date: { tripId, date: d.date } },
       create: {
+        tripId,
         slug: `day-${String(d.dayNumber).padStart(2, "0")}-${d.date}`,
         stopId,
         dayNumber: d.dayNumber,
@@ -1919,6 +1921,7 @@ export async function seedDays(
         sourceDoc: "Both",
       },
       update: {
+        tripId,
         stopId,
         dayNumber: d.dayNumber,
         dayOfWeek: d.dayOfWeek,

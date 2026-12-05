@@ -1,13 +1,16 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { createTodoSchema } from "@/lib/validations";
+import { getActiveTrip } from "@/server/services/trips";
 
 /**
- * Lists all TodoTasks ordered by phase/due date.
+ * Lists all TodoTasks for the active Trip ordered by phase/due date.
  */
 export async function GET(): Promise<NextResponse> {
   try {
+    const activeTrip = await getActiveTrip();
     const todos = await prisma.todoTask.findMany({
+      where: { tripId: activeTrip.id },
       orderBy: [{ orderIndex: "asc" }, { dueDate: "asc" }],
     });
     return NextResponse.json({ todos });
@@ -18,7 +21,7 @@ export async function GET(): Promise<NextResponse> {
 }
 
 /**
- * Creates a user-defined TodoTask.
+ * Creates a user-defined TodoTask on the active Trip.
  */
 export async function POST(request: Request): Promise<NextResponse> {
   try {
@@ -27,9 +30,14 @@ export async function POST(request: Request): Promise<NextResponse> {
     if (!parsed.success) {
       return NextResponse.json({ error: parsed.error.flatten() }, { status: 400 });
     }
-    const maxOrder = await prisma.todoTask.aggregate({ _max: { orderIndex: true } });
+    const activeTrip = await getActiveTrip();
+    const maxOrder = await prisma.todoTask.aggregate({
+      where: { tripId: activeTrip.id },
+      _max: { orderIndex: true },
+    });
     const todo = await prisma.todoTask.create({
       data: {
+        tripId: activeTrip.id,
         slug: `user-todo-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
         orderIndex: (maxOrder._max.orderIndex ?? 30) + 1,
         title: parsed.data.title,

@@ -14,22 +14,48 @@ import { seedNotes } from "./seeds/notes";
 const prisma = new PrismaClient();
 
 /**
- * Orchestrates idempotent seeding of all Southeast Asia 2027 trip models.
+ * Orchestrates idempotent seeding of the flagship Southeast Asia 2027 Solo Trip.
  */
 async function main(): Promise<void> {
   console.log("Seeding Southeast Asia 2027 Command Center...");
 
-  await seedPlans(prisma);
-  const stageIds = await seedStages(prisma);
-  const stopIds = await seedStops(prisma, stageIds);
-  const flightIds = await seedFlights(prisma);
-  await seedTransit(prisma);
-  await seedDays(prisma, stopIds);
-  await seedTodos(prisma, stopIds, flightIds);
-  await seedLinks(prisma, stageIds);
-  await seedRisks(prisma, stageIds);
-  await seedBudget(prisma, stopIds, flightIds);
-  await seedNotes(prisma);
+  const existingActive = await prisma.trip.findFirst({ where: { isActive: true } });
+
+  const seaTrip = await prisma.trip.upsert({
+    where: { slug: "sea-2027-solo" },
+    create: {
+      slug: "sea-2027-solo",
+      title: "Southeast Asia 2027 Solo",
+      subtitle: "Thailand · Malaysia · Singapore · Indonesia (Jul 5 – Sep 22, 2027)",
+      regionLabel: "Southeast Asia",
+      coverImage: "/images/destinations/komodo-rinjani.png",
+      homeCurrency: "EUR",
+      isActive: !existingActive,
+      isSeeded: true,
+      notes: "Flagship 77-night (80d) / 73-night (76d) feasibility-audited solo backpacking expedition.",
+    },
+    update: {
+      title: "Southeast Asia 2027 Solo",
+      subtitle: "Thailand · Malaysia · Singapore · Indonesia (Jul 5 – Sep 22, 2027)",
+      regionLabel: "Southeast Asia",
+      coverImage: "/images/destinations/komodo-rinjani.png",
+      isSeeded: true,
+    },
+  });
+
+  const tripId = seaTrip.id;
+
+  await seedPlans(prisma, tripId);
+  const stageIds = await seedStages(prisma, tripId);
+  const stopIds = await seedStops(prisma, tripId, stageIds);
+  const flightIds = await seedFlights(prisma, tripId);
+  await seedTransit(prisma, tripId);
+  await seedDays(prisma, tripId, stopIds);
+  await seedTodos(prisma, tripId, stopIds, flightIds);
+  await seedLinks(prisma, tripId, stageIds);
+  await seedRisks(prisma, tripId, stageIds);
+  await seedBudget(prisma, tripId, stopIds, flightIds);
+  await seedNotes(prisma, tripId);
 
   console.log("Seed complete.");
 }

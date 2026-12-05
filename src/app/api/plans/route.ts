@@ -2,13 +2,18 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { planSwitchSchema } from "@/lib/validations";
 import { setActiveTripPlan } from "@/server/services/dashboard";
+import { getActiveTrip } from "@/server/services/trips";
 
 /**
- * Lists all configured trip plans (`master-77n` and `alt-73n`).
+ * Lists all configured trip plans for the active Trip.
  */
 export async function GET(): Promise<NextResponse> {
   try {
-    const plans = await prisma.tripPlan.findMany({ orderBy: { totalNights: "desc" } });
+    const activeTrip = await getActiveTrip();
+    const plans = await prisma.tripPlan.findMany({
+      where: { tripId: activeTrip.id },
+      orderBy: { totalNights: "desc" },
+    });
     return NextResponse.json({ plans });
   } catch (error: unknown) {
     console.error("GET /api/plans error:", error);
@@ -17,7 +22,7 @@ export async function GET(): Promise<NextResponse> {
 }
 
 /**
- * Switches the active TripPlan (`master-77n` vs `alt-73n`).
+ * Switches the active TripPlan within the active Trip.
  */
 export async function PATCH(request: Request): Promise<NextResponse> {
   try {

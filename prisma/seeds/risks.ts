@@ -12,6 +12,7 @@ import {
  */
 export async function seedRisks(
   prisma: PrismaClient,
+  tripId: string,
   stageIds: Record<string, string>,
 ): Promise<void> {
   const risks = [
@@ -277,6 +278,7 @@ export async function seedRisks(
       await prisma.riskAndPlanB.update({
         where: { slug: r.slug },
         data: {
+          tripId,
           title: r.title,
           category: r.category,
           severity: r.severity,
@@ -296,6 +298,7 @@ export async function seedRisks(
     } else {
       await prisma.riskAndPlanB.create({
         data: {
+          tripId,
           slug: r.slug,
           title: r.title,
           category: r.category,

@@ -11,6 +11,7 @@ import {
  */
 export async function seedBudget(
   prisma: PrismaClient,
+  tripId: string,
   stopIds: Record<string, string>,
   flightIds: Record<string, string>,
 ): Promise<void> {
@@ -534,6 +535,7 @@ export async function seedBudget(
       await prisma.budgetItem.update({
         where: { slug: item.slug },
         data: {
+          tripId,
           orderIndex: item.orderIndex,
           pillar: item.pillar,
           title: item.title,
@@ -551,6 +553,7 @@ export async function seedBudget(
     } else {
       await prisma.budgetItem.create({
         data: {
+          tripId,
           slug: item.slug,
           orderIndex: item.orderIndex,
           pillar: item.pillar,
@@ -655,6 +658,7 @@ export async function seedBudget(
       await prisma.budgetScenarioToggle.update({
         where: { slug: t.slug },
         data: {
+          tripId,
           orderIndex: t.orderIndex,
           title: t.title,
           description: t.description,
@@ -667,6 +671,7 @@ export async function seedBudget(
     } else {
       await prisma.budgetScenarioToggle.create({
         data: {
+          tripId,
           slug: t.slug,
           orderIndex: t.orderIndex,
           title: t.title,

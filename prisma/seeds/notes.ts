@@ -3,7 +3,7 @@ import type { PrismaClient } from "@prisma/client";
 /**
  * Seeds pinned quick-reference operational notes (baggage rules, banking strategy, 40L packing specs).
  */
-export async function seedNotes(prisma: PrismaClient): Promise<void> {
+export async function seedNotes(prisma: PrismaClient, tripId: string): Promise<void> {
   const notes = [
     {
       slug: "note-airline-baggage-matrix",
@@ -48,7 +48,7 @@ export async function seedNotes(prisma: PrismaClient): Promise<void> {
   for (const n of notes) {
     const existing = await prisma.tripNote.findUnique({ where: { slug: n.slug } });
     if (!existing) {
-      await prisma.tripNote.create({ data: n });
+      await prisma.tripNote.create({ data: { ...n, tripId } });
     }
   }
 }

@@ -3,9 +3,10 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { convertToEur, formatLocalCurrency } from "@/lib/fx";
 import { createBudgetItemSchema } from "@/lib/validations";
+import { getActiveTrip } from "@/server/services/trips";
 
 /**
- * Creates a user-logged BudgetItem with automatic ECB Dec 4, 2026 currency conversion.
+ * Creates a user-logged BudgetItem on the active Trip with automatic currency conversion.
  */
 export async function POST(request: Request): Promise<NextResponse> {
   try {
@@ -15,11 +16,16 @@ export async function POST(request: Request): Promise<NextResponse> {
       return NextResponse.json({ error: parsed.error.flatten() }, { status: 400 });
     }
 
+    const activeTrip = await getActiveTrip();
     const eurConverted = convertToEur(parsed.data.localAmount, parsed.data.localCurrency);
-    const maxOrder = await prisma.budgetItem.aggregate({ _max: { orderIndex: true } });
+    const maxOrder = await prisma.budgetItem.aggregate({
+      where: { tripId: activeTrip.id },
+      _max: { orderIndex: true },
+    });
 
     const item = await prisma.budgetItem.create({
       data: {
+        tripId: activeTrip.id,
         slug: `user-budget-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
         orderIndex: (maxOrder._max.orderIndex ?? 39) + 1,
         pillar: parsed.data.pillar,

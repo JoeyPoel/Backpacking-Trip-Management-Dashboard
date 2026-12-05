@@ -16,12 +16,42 @@ import {
   Plus,
   Search,
   ShieldAlert,
+  Sparkles,
   Wallet,
   X,
 } from "lucide-react";
 import { CommandSearchModal } from "@/components/modals/CommandSearchModal";
 import { QuickAddModal } from "@/components/modals/QuickAddModal";
+import { formatHumanRange, getCountryTheme } from "@/lib/destination-media";
 import { cn } from "@/lib/utils";
+
+export interface SavedTourSummary {
+  id: string;
+  slug: string;
+  title: string;
+  subtitle: string;
+  regionLabel: string;
+  coverImage: string;
+  outboundDate: string;
+  returnDepartDate: string;
+  fxReferenceDate: string;
+  isActive: boolean;
+  plans: Array<{
+    id: string;
+    slug: string;
+    name: string;
+    totalNights: number;
+    isActive: boolean;
+  }>;
+  stages: Array<{
+    id: string;
+    countryCode: string;
+    name: string;
+    nights: number;
+  }>;
+  stopsCount: number;
+  daysCount: number;
+}
 
 const NAV_ITEMS = [
   { href: "/", label: "Command Center", icon: LayoutDashboard },
@@ -32,16 +62,21 @@ const NAV_ITEMS = [
   { href: "/risks", label: "Risks & Plan B", icon: ShieldAlert },
   { href: "/links", label: "Booking Links", icon: Link2 },
   { href: "/budget", label: "Budget & FX", icon: Wallet },
+  { href: "/ai-studio", label: "AI Trip Studio", icon: Sparkles },
 ] as const;
 
 /**
- * Persistent dark espresso sidebar (`bg-stone-950`) with photographic trip badge,
- * mobile drawer, bottom bar, and top command strip (`⌘K`, `+ Add`, Plan Switcher).
+ * Persistent dark espresso sidebar (`bg-stone-950`) with Saved Tour switcher,
+ * dynamic photographic trip header, country stage dots, mobile drawer, and top command strip.
  */
 export function AppShell({
+  activeTrip,
+  allTrips,
   activePlanSlug,
   children,
 }: {
+  activeTrip: SavedTourSummary | null;
+  allTrips: SavedTourSummary[];
   activePlanSlug: string;
   children: ReactNode;
 }) {
@@ -51,6 +86,7 @@ export function AppShell({
   const [searchOpen, setSearchOpen] = useState(false);
   const [quickAddOpen, setQuickAddOpen] = useState(false);
   const [isSwitchingPlan, setIsSwitchingPlan] = useState(false);
+  const [isSwitchingTrip, setIsSwitchingTrip] = useState(false);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent): void => {
@@ -63,7 +99,7 @@ export function AppShell({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  async function handlePlanSwitch(slug: "master-77n" | "alt-73n"): Promise<void> {
+  async function handlePlanSwitch(slug: string): Promise<void> {
     if (slug === activePlanSlug || isSwitchingPlan) return;
     setIsSwitchingPlan(true);
     try {
@@ -82,16 +118,75 @@ export function AppShell({
     }
   }
 
+  async function handleTripSwitch(tripId: string): Promise<void> {
+    if (!tripId || tripId === activeTrip?.id || isSwitchingTrip) return;
+    setIsSwitchingTrip(true);
+    try {
+      const res = await fetch(`/api/trips/${tripId}/activate`, {
+        method: "PATCH",
+      });
+      if (res.ok) {
+        router.refresh();
+      }
+    } catch (error: unknown) {
+      console.error("Failed to switch saved tour:", error);
+    } finally {
+      setIsSwitchingTrip(false);
+    }
+  }
+
+  const tripTitle = activeTrip?.title ?? "Trip Command Center";
+  const coverImage = activeTrip?.coverImage || "/images/destinations/komodo-rinjani.png";
+  const dateRange = activeTrip
+    ? formatHumanRange(activeTrip.outboundDate, activeTrip.returnDepartDate)
+    : "Plan & Execute";
+  const stages = activeTrip?.stages ?? [];
+  const plans = activeTrip?.plans ?? [];
+  const activePlan = plans.find((p) => p.slug === activePlanSlug) ?? plans[0] ?? null;
+  const isSeaMultiPlan = plans.length > 1;
+  const totalNights =
+    activePlan?.totalNights ?? stages.reduce((acc, s) => acc + s.nights, 0);
+
   return (
     <div className="min-h-screen bg-[#F7F6F2] text-stone-900">
       {/* Desktop Dark Espresso Sidebar */}
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-stone-800 bg-stone-950 text-stone-200 lg:flex">
+        {/* Saved Tour Switcher */}
+        <div className="border-b border-stone-800/80 px-3.5 pt-3 pb-2.5">
+          <div className="flex items-center justify-between">
+            <span className="font-mono text-[10px] font-medium uppercase tracking-wider text-stone-400">
+              Saved Tour ({allTrips.length})
+            </span>
+            <Link
+              href="/ai-studio"
+              className="inline-flex items-center gap-1 rounded-md bg-stone-800 px-1.5 py-0.5 font-mono text-[10px] text-amber-300 transition-colors hover:bg-stone-700"
+            >
+              <Plus className="h-2.5 w-2.5" /> Plan / Import
+            </Link>
+          </div>
+          {allTrips.length > 0 ? (
+            <select
+              aria-label="Select saved tour"
+              disabled={isSwitchingTrip}
+              value={activeTrip?.id ?? ""}
+              onChange={(e) => handleTripSwitch(e.target.value)}
+              className="mt-1.5 w-full rounded-lg border border-stone-800 bg-stone-900 px-2.5 py-1.5 text-xs font-medium text-stone-100 outline-none focus:border-amber-400/70"
+            >
+              {allTrips.map((t) => (
+                <option key={t.id} value={t.id}>
+                  {t.title} ({t.stopsCount} stops)
+                </option>
+              ))}
+            </select>
+          ) : null}
+        </div>
+
         {/* Photographic Trip Header Card */}
         <div className="p-3.5">
           <div className="relative overflow-hidden rounded-xl border border-stone-800 bg-stone-900">
             <Image
-              src="/images/destinations/komodo-rinjani.png"
-              alt="Komodo archipelago expedition"
+              src={coverImage}
+              alt={tripTitle}
               width={480}
               height={270}
               className="h-24 w-full object-cover opacity-80"
@@ -99,35 +194,35 @@ export function AppShell({
             <div className="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/55 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-3">
               <div className="flex items-center gap-1.5">
-                <Compass className="h-3.5 w-3.5 text-amber-400" />
-                <span className="font-serif text-sm font-medium tracking-tight text-white">
-                  SEA 2027 Solo
+                <Compass className="h-3.5 w-3.5 shrink-0 text-amber-400" />
+                <span className="truncate font-serif text-sm font-medium tracking-tight text-white">
+                  {tripTitle}
                 </span>
               </div>
-              <p className="mt-0.5 font-mono text-[10px] text-stone-300">
-                Jul 5 – Sep 22 · 4 Countries
+              <p className="mt-0.5 truncate font-mono text-[10px] text-stone-300">
+                {dateRange} · {stages.length} {stages.length === 1 ? "Country" : "Countries"}
               </p>
             </div>
           </div>
 
-          {/* 4-Country Route Dot Bar */}
-          <div className="mt-2.5 flex items-center justify-between rounded-lg border border-stone-800/80 bg-stone-900/70 px-2.5 py-1.5 text-[10px] font-mono text-stone-400">
-            <span className="inline-flex items-center gap-1 text-amber-300">
-              <span className="h-1.5 w-1.5 rounded-full bg-amber-400" /> TH
-            </span>
-            <span className="text-stone-600">→</span>
-            <span className="inline-flex items-center gap-1 text-emerald-300">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> MY
-            </span>
-            <span className="text-stone-600">→</span>
-            <span className="inline-flex items-center gap-1 text-indigo-300">
-              <span className="h-1.5 w-1.5 rounded-full bg-indigo-400" /> SG
-            </span>
-            <span className="text-stone-600">→</span>
-            <span className="inline-flex items-center gap-1 text-orange-300">
-              <span className="h-1.5 w-1.5 rounded-full bg-orange-400" /> ID
-            </span>
-          </div>
+          {/* Dynamic Country Route Dot Bar */}
+          {stages.length > 0 ? (
+            <div className="mt-2.5 flex flex-wrap items-center justify-between gap-1 rounded-lg border border-stone-800/80 bg-stone-900/70 px-2.5 py-1.5 font-mono text-[10px] text-stone-300">
+              {stages.slice(0, 5).map((st, idx) => {
+                const theme = getCountryTheme(st.countryCode, st.name);
+                return (
+                  <span key={st.id} className="inline-flex items-center gap-1">
+                    {idx > 0 ? <span className="mr-0.5 text-stone-600">→</span> : null}
+                    <span
+                      style={{ backgroundColor: theme.dotHex }}
+                      className="h-1.5 w-1.5 rounded-full"
+                    />
+                    <span>{st.countryCode}</span>
+                  </span>
+                );
+              })}
+            </div>
+          ) : null}
         </div>
 
         <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-1">
@@ -153,39 +248,46 @@ export function AppShell({
         </nav>
 
         <div className="border-t border-stone-800 p-3.5">
-          <p className="text-[10px] font-medium uppercase tracking-wider text-stone-400">
-            Active Trip Mode
-          </p>
-          <div className="mt-1.5 grid grid-cols-2 gap-1 rounded-lg bg-stone-900 p-1">
-            <button
-              type="button"
-              disabled={isSwitchingPlan}
-              onClick={() => handlePlanSwitch("master-77n")}
-              className={cn(
-                "rounded-md py-1.5 font-mono text-[11px] font-medium transition-colors",
-                activePlanSlug === "master-77n"
-                  ? "bg-white text-stone-950 shadow-sm"
-                  : "text-stone-400 hover:text-white",
-              )}
-            >
-              77n C1
-            </button>
-            <button
-              type="button"
-              disabled={isSwitchingPlan}
-              onClick={() => handlePlanSwitch("alt-73n")}
-              className={cn(
-                "rounded-md py-1.5 font-mono text-[11px] font-medium transition-colors",
-                activePlanSlug === "alt-73n"
-                  ? "bg-white text-stone-950 shadow-sm"
-                  : "text-stone-400 hover:text-white",
-              )}
-            >
-              73n e-VOA
-            </button>
-          </div>
+          {isSeaMultiPlan ? (
+            <>
+              <p className="text-[10px] font-medium uppercase tracking-wider text-stone-400">
+                Active Trip Mode
+              </p>
+              <div className="mt-1.5 grid grid-cols-2 gap-1 rounded-lg bg-stone-900 p-1">
+                {plans.slice(0, 2).map((pl) => (
+                  <button
+                    key={pl.id}
+                    type="button"
+                    disabled={isSwitchingPlan}
+                    onClick={() => handlePlanSwitch(pl.slug)}
+                    className={cn(
+                      "rounded-md py-1.5 font-mono text-[11px] font-medium transition-colors",
+                      activePlanSlug === pl.slug
+                        ? "bg-white text-stone-950 shadow-sm"
+                        : "text-stone-400 hover:text-white",
+                    )}
+                  >
+                    {pl.slug === "master-77n"
+                      ? "77n C1"
+                      : pl.slug === "alt-73n"
+                        ? "73n e-VOA"
+                        : `${pl.totalNights}n`}
+                  </button>
+                ))}
+              </div>
+            </>
+          ) : (
+            <div className="rounded-lg bg-stone-900 px-2.5 py-2">
+              <p className="text-[10px] font-medium uppercase tracking-wider text-stone-400">
+                Active Tour Summary
+              </p>
+              <p className="mt-0.5 truncate font-mono text-[11px] font-medium text-white">
+                {totalNights}n · {activeTrip?.regionLabel ?? "Multi-Stop"}
+              </p>
+            </div>
+          )}
           <p className="mt-2 font-mono text-[10px] text-stone-500">
-            ECB FX Spot: 4 Dec 2026
+            FX Ref: {activeTrip?.fxReferenceDate ?? "2026-12-04"}
           </p>
         </div>
       </aside>
@@ -197,13 +299,15 @@ export function AppShell({
           onClick={() => setMobileMenuOpen(false)}
         >
           <aside
-            className="flex h-full w-68 flex-col bg-stone-950 p-4 text-stone-200 shadow-2xl"
+            className="flex h-full w-72 flex-col bg-stone-950 p-4 text-stone-200 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-stone-800 pb-3">
               <div className="flex items-center gap-2">
                 <Compass className="h-4 w-4 text-amber-400" />
-                <span className="font-serif text-base font-medium text-white">SEA 2027</span>
+                <span className="truncate font-serif text-base font-medium text-white">
+                  {tripTitle}
+                </span>
               </div>
               <button
                 type="button"
@@ -213,7 +317,29 @@ export function AppShell({
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <nav className="mt-3 flex-1 space-y-1">
+
+            {allTrips.length > 0 ? (
+              <div className="mt-3">
+                <select
+                  aria-label="Select saved tour (mobile)"
+                  disabled={isSwitchingTrip}
+                  value={activeTrip?.id ?? ""}
+                  onChange={(e) => {
+                    handleTripSwitch(e.target.value);
+                    setMobileMenuOpen(false);
+                  }}
+                  className="w-full rounded-lg border border-stone-800 bg-stone-900 px-2.5 py-1.5 text-xs font-medium text-stone-100"
+                >
+                  {allTrips.map((t) => (
+                    <option key={t.id} value={t.id}>
+                      {t.title} ({t.stopsCount} stops)
+                    </option>
+                  ))}
+                </select>
+              </div>
+            ) : null}
+
+            <nav className="mt-3 flex-1 space-y-1 overflow-y-auto">
               {NAV_ITEMS.map((item) => {
                 const Icon = item.icon;
                 const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
@@ -233,30 +359,28 @@ export function AppShell({
                 );
               })}
             </nav>
-            <div className="border-t border-stone-800 pt-3">
-              <div className="grid grid-cols-2 gap-1 rounded-lg bg-stone-900 p-1">
-                <button
-                  type="button"
-                  onClick={() => handlePlanSwitch("master-77n")}
-                  className={cn(
-                    "rounded-md py-1.5 font-mono text-xs font-medium",
-                    activePlanSlug === "master-77n" ? "bg-white text-stone-950 shadow-sm" : "text-stone-400",
-                  )}
-                >
-                  77n C1
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handlePlanSwitch("alt-73n")}
-                  className={cn(
-                    "rounded-md py-1.5 font-mono text-xs font-medium",
-                    activePlanSlug === "alt-73n" ? "bg-white text-stone-950 shadow-sm" : "text-stone-400",
-                  )}
-                >
-                  73n e-VOA
-                </button>
+
+            {isSeaMultiPlan ? (
+              <div className="border-t border-stone-800 pt-3">
+                <div className="grid grid-cols-2 gap-1 rounded-lg bg-stone-900 p-1">
+                  {plans.slice(0, 2).map((pl) => (
+                    <button
+                      key={pl.id}
+                      type="button"
+                      onClick={() => handlePlanSwitch(pl.slug)}
+                      className={cn(
+                        "rounded-md py-1.5 font-mono text-xs font-medium",
+                        activePlanSlug === pl.slug
+                          ? "bg-white text-stone-950 shadow-sm"
+                          : "text-stone-400",
+                      )}
+                    >
+                      {pl.slug === "master-77n" ? "77n C1" : pl.slug === "alt-73n" ? "73n e-VOA" : `${pl.totalNights}n`}
+                    </button>
+                  ))}
+                </div>
               </div>
-            </div>
+            ) : null}
           </aside>
         </div>
       ) : null}
@@ -279,7 +403,7 @@ export function AppShell({
               className="flex items-center gap-2 rounded-xl border border-stone-200 bg-white px-3 py-1.5 text-xs text-stone-500 shadow-[0_1px_2px_rgba(28,25,23,0.03)] hover:border-stone-300 hover:text-stone-800 sm:w-80"
             >
               <Search className="h-3.5 w-3.5" />
-              <span className="truncate">Search stops, Jerantut ATM, visas...</span>
+              <span className="truncate">Search stops, transit, visas, tasks...</span>
               <kbd className="ml-auto hidden rounded border border-stone-200 bg-stone-50 px-1.5 py-0.5 font-mono text-[10px] text-stone-400 sm:inline">
                 ⌘K
               </kbd>
@@ -288,8 +412,19 @@ export function AppShell({
 
           <div className="flex items-center gap-2">
             <span className="hidden rounded-lg border border-stone-200 bg-white px-2.5 py-1 font-mono text-[11px] font-medium text-stone-700 sm:inline-flex">
-              {activePlanSlug === "alt-73n" ? "73n Plan B · B1 e-VOA" : "77n Master · C1 e-Visa"}
+              {isSeaMultiPlan
+                ? activePlanSlug === "alt-73n"
+                  ? "73n Plan B · B1 e-VOA"
+                  : "77n Master · C1 e-Visa"
+                : `${totalNights}n · ${activeTrip?.regionLabel ?? tripTitle}`}
             </span>
+            <Link
+              href="/ai-studio"
+              className="hidden items-center gap-1 rounded-xl border border-stone-200 bg-white px-2.5 py-1.5 text-xs font-medium text-stone-700 hover:bg-stone-50 md:inline-flex"
+            >
+              <Sparkles className="h-3.5 w-3.5 text-amber-600" />
+              <span>AI Studio</span>
+            </Link>
             <button
               type="button"
               onClick={() => setQuickAddOpen(true)}
@@ -301,9 +436,7 @@ export function AppShell({
           </div>
         </header>
 
-        <main className="mx-auto max-w-6xl px-4 py-6 pb-24 sm:px-6 lg:pb-12">
-          {children}
-        </main>
+        <main className="mx-auto max-w-6xl px-4 py-6 pb-24 sm:px-6 lg:pb-12">{children}</main>
       </div>
 
       {/* Mobile Bottom Nav Bar */}

@@ -1,52 +1,71 @@
 import { prisma } from "@/lib/prisma";
 import { calculateScenarioTotal } from "@/lib/fx";
+import { getActiveTrip } from "@/server/services/trips";
 
 /**
- * Fetches all tasks ordered chronologically & by phase.
+ * Fetches all tasks scoped to the active Trip ordered chronologically & by phase.
  */
 export async function getTodosData() {
+  const activeTrip = await getActiveTrip();
   return prisma.todoTask.findMany({
+    where: { tripId: activeTrip.id },
     orderBy: [{ orderIndex: "asc" }, { dueDate: "asc" }],
     include: { stop: { include: { stage: true } }, flight: true },
   });
 }
 
 /**
- * Fetches all risks, closures & Plan Bs plus country visa day-count guardrails.
+ * Fetches all risks, closures & Plan Bs plus country visa day-count guardrails for the active Trip.
  */
 export async function getRisksData() {
+  const activeTrip = await getActiveTrip();
+  const tripId = activeTrip.id;
+
   const [risks, stages] = await Promise.all([
     prisma.riskAndPlanB.findMany({
+      where: { tripId },
       orderBy: [{ severity: "asc" }, { category: "asc" }],
       include: { stage: true },
     }),
-    prisma.countryStage.findMany({ orderBy: { orderIndex: "asc" } }),
+    prisma.countryStage.findMany({
+      where: { tripId },
+      orderBy: { orderIndex: "asc" },
+    }),
   ]);
 
-  return { risks, stages };
+  return { activeTrip, risks, stages };
 }
 
 /**
- * Fetches all categorized booking & verification links.
+ * Fetches all categorized booking & verification links for the active Trip.
  */
 export async function getLinksData() {
+  const activeTrip = await getActiveTrip();
   return prisma.bookingLink.findMany({
+    where: { tripId: activeTrip.id },
     orderBy: [{ isOfficialGov: "desc" }, { category: "asc" }, { title: "asc" }],
     include: { stage: true },
   });
 }
 
 /**
- * Fetches full 4-pillar budget items, modular scenario toggles, active plan, and totals.
+ * Fetches full 4-pillar budget items, modular scenario toggles, active plan, and totals for the active Trip.
  */
 export async function getBudgetData() {
+  const activeTrip = await getActiveTrip();
+  const tripId = activeTrip.id;
+
   const [plans, items, toggles] = await Promise.all([
-    prisma.tripPlan.findMany({ orderBy: { totalNights: "desc" } }),
+    prisma.tripPlan.findMany({ where: { tripId }, orderBy: { totalNights: "desc" } }),
     prisma.budgetItem.findMany({
+      where: { tripId },
       orderBy: { orderIndex: "asc" },
       include: { stop: true, flight: true },
     }),
-    prisma.budgetScenarioToggle.findMany({ orderBy: { orderIndex: "asc" } }),
+    prisma.budgetScenarioToggle.findMany({
+      where: { tripId },
+      orderBy: { orderIndex: "asc" },
+    }),
   ]);
 
   const activePlan = plans.find((p) => p.isActive) ?? plans[0] ?? null;
@@ -61,11 +80,12 @@ export async function getBudgetData() {
     0,
   );
 
-  const is73 = activePlan?.slug === "alt-73n";
+  const is73 = activeTrip.slug === "sea-2027-solo" && activePlan?.slug === "alt-73n";
   const effectiveBaseEur = is73 ? 4781.26 + customPlannedEur : seededBaseEur + customPlannedEur;
   const scenarioTotalEur = calculateScenarioTotal(effectiveBaseEur, toggles);
 
   return {
+    activeTrip,
     plans,
     activePlan,
     is73,

@@ -4,7 +4,7 @@ import { TransitMode, VerificationStatus, type PrismaClient } from "@prisma/clie
  * Seeds every ground & marine TransitLeg across Thailand, Malaysia, Singapore, and Indonesia idempotently.
  * Preserves user-entered bookingStatus and pnrCode on reseed.
  */
-export async function seedTransit(prisma: PrismaClient): Promise<void> {
+export async function seedTransit(prisma: PrismaClient, tripId: string): Promise<void> {
   const legs = [
     {
       slug: "tr-bkk-arl",
@@ -382,6 +382,7 @@ export async function seedTransit(prisma: PrismaClient): Promise<void> {
       await prisma.transitLeg.update({
         where: { slug: leg.slug },
         data: {
+          tripId,
           orderIndex: leg.orderIndex,
           countryCode: leg.countryCode,
           mode: leg.mode,
@@ -402,7 +403,7 @@ export async function seedTransit(prisma: PrismaClient): Promise<void> {
         },
       });
     } else {
-      await prisma.transitLeg.create({ data: leg });
+      await prisma.transitLeg.create({ data: { ...leg, tripId } });
     }
   }
 }

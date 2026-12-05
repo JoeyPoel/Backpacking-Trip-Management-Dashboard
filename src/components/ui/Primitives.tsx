@@ -111,18 +111,20 @@ export function StatusPill({
 }
 
 /**
- * Renders a color-coded country badge (`TH`, `MY`, `SG`, `ID`) using COUNTRY_THEMES.
+ * Renders a color-coded country badge (`TH`, `MY`, `SG`, `ID`, or any ISO code) using COUNTRY_THEMES.
  */
 export function CountryBadge({
   countryCode,
+  countryName,
   showName = false,
   className,
 }: {
   countryCode: string | null | undefined;
+  countryName?: string;
   showName?: boolean;
   className?: string;
 }) {
-  const theme = getCountryTheme(countryCode);
+  const theme = getCountryTheme(countryCode, countryName);
   return (
     <span
       className={cn(

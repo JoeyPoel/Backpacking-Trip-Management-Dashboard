@@ -1,9 +1,10 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { createStopSchema } from "@/lib/validations";
+import { getActiveTrip } from "@/server/services/trips";
 
 /**
- * Creates a user-defined custom ItineraryStop.
+ * Creates a user-defined custom ItineraryStop on the active Trip.
  */
 export async function POST(request: Request): Promise<NextResponse> {
   try {
@@ -12,12 +13,17 @@ export async function POST(request: Request): Promise<NextResponse> {
     if (!parsed.success) {
       return NextResponse.json({ error: parsed.error.flatten() }, { status: 400 });
     }
-    const maxOrder = await prisma.itineraryStop.aggregate({ _max: { orderIndex: true } });
+    const activeTrip = await getActiveTrip();
+    const maxOrder = await prisma.itineraryStop.aggregate({
+      where: { tripId: activeTrip.id },
+      _max: { orderIndex: true },
+    });
     const nextOrder = (maxOrder._max.orderIndex ?? 29) + 1;
     const slug = `user-stop-${Date.now()}`;
 
     const stop = await prisma.itineraryStop.create({
       data: {
+        tripId: activeTrip.id,
         slug,
         stageId: parsed.data.stageId,
         orderIndex: nextOrder,

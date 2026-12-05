@@ -35,6 +35,7 @@ interface StopSeedInput {
  */
 export async function seedStops(
   prisma: PrismaClient,
+  tripId: string,
   stageIds: Record<string, string>,
 ): Promise<Record<string, string>> {
   const stops: StopSeedInput[] = [
@@ -697,6 +698,7 @@ export async function seedStops(
       const updated = await prisma.itineraryStop.update({
         where: { slug: s.slug },
         data: {
+          tripId,
           stageId,
           orderIndex: s.orderIndex,
           title: s.title,
@@ -720,6 +722,7 @@ export async function seedStops(
     } else {
       const created = await prisma.itineraryStop.create({
         data: {
+          tripId,
           slug: s.slug,
           stageId,
           orderIndex: s.orderIndex,

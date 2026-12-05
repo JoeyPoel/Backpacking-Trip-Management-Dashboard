@@ -2,6 +2,7 @@ import { FlightScope } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { parseStringArray } from "@/lib/utils";
 import type { CalendarEventItem } from "@/lib/ics";
+import { getActiveTrip } from "@/server/services/trips";
 
 export type CalendarExportScope = "full" | "deadlines" | "transit" | "stage";
 
@@ -13,7 +14,7 @@ function extractTimePair(text: string): { startTime?: string; endTime?: string }
 }
 
 /**
- * Builds normalized CalendarEventItems covering Dec 2026 pre-trip deadlines + all 80 days of the trip.
+ * Builds normalized CalendarEventItems for the active Trip (pre-trip deadlines + trip schedule).
  */
 export async function getCalendarEvents(options?: {
   scope?: CalendarExportScope;
@@ -21,20 +22,24 @@ export async function getCalendarEvents(options?: {
 }): Promise<CalendarEventItem[]> {
   const scope = options?.scope ?? "full";
   const countryFilter = options?.countryCode?.toUpperCase() || null;
+  const activeTrip = await getActiveTrip();
+  const tripId = activeTrip.id;
 
   const [stops, days, flights, transitLegs, todos] = await Promise.all([
     prisma.itineraryStop.findMany({
+      where: { tripId },
       orderBy: { orderIndex: "asc" },
       include: { stage: true },
     }),
     prisma.itineraryDay.findMany({
+      where: { tripId },
       orderBy: { dayNumber: "asc" },
       include: { activities: { orderBy: { orderIndex: "asc" } }, stop: true },
     }),
-    prisma.flight.findMany({ orderBy: { targetDate: "asc" } }),
-    prisma.transitLeg.findMany({ orderBy: { orderIndex: "asc" } }),
+    prisma.flight.findMany({ where: { tripId }, orderBy: { targetDate: "asc" } }),
+    prisma.transitLeg.findMany({ where: { tripId }, orderBy: { orderIndex: "asc" } }),
     prisma.todoTask.findMany({
-      where: { dueDate: { not: null } },
+      where: { tripId, dueDate: { not: null } },
       orderBy: { dueDate: "asc" },
       include: { stop: { include: { stage: true } } },
     }),

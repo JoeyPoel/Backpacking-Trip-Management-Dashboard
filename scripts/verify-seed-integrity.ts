@@ -9,7 +9,10 @@ const prisma = new PrismaClient();
  * Deterministic verification script validating database, seed accuracy, and RFC 5545 .ics export.
  */
 async function main(): Promise<void> {
-  const plans = await prisma.tripPlan.findMany();
+  const seaTrip = await prisma.trip.findUnique({ where: { slug: "sea-2027-solo" } });
+  assert.ok(seaTrip, "Missing sea-2027-solo Trip");
+
+  const plans = await prisma.tripPlan.findMany({ where: { tripId: seaTrip.id } });
   assert.equal(plans.length, 2, `Expected 2 TripPlans, got ${plans.length}`);
   const masterPlan = plans.find((p) => p.slug === "master-77n");
   const altPlan = plans.find((p) => p.slug === "alt-73n");
@@ -21,6 +24,7 @@ async function main(): Promise<void> {
   assert.equal(altPlan.baseBudgetEur, 4781.26);
 
   const stages = await prisma.countryStage.findMany({
+    where: { tripId: seaTrip.id },
     include: { stops: true },
     orderBy: { orderIndex: "asc" },
   });
@@ -51,12 +55,15 @@ async function main(): Promise<void> {
   assert.equal(stopNights77, 77);
   assert.equal(stopNights73, 73);
 
-  const days = await prisma.itineraryDay.findMany({ orderBy: { dayNumber: "asc" } });
+  const days = await prisma.itineraryDay.findMany({
+    where: { tripId: seaTrip.id },
+    orderBy: { dayNumber: "asc" },
+  });
   assert.equal(days.length, 80, `Expected 80 ItineraryDays, got ${days.length}`);
   assert.equal(days[0]?.date, "2027-07-05", "Day 1 must be 2027-07-05");
   assert.equal(days[79]?.date, "2027-09-22", "Day 80 must be 2027-09-22");
 
-  const flights = await prisma.flight.findMany();
+  const flights = await prisma.flight.findMany({ where: { tripId: seaTrip.id } });
   const icCount = flights.filter((f) => f.scope === FlightScope.INTERCONTINENTAL_OPTION).length;
   const regCount = flights.filter((f) => f.scope === FlightScope.REGIONAL_CORE).length;
   const bypassCount = flights.filter((f) => f.scope === FlightScope.BYPASS_OPTION).length;
@@ -64,15 +71,15 @@ async function main(): Promise<void> {
   assert.equal(regCount, 4, `Expected 4 regional core flights, got ${regCount}`);
   assert.equal(bypassCount, 2, `Expected 2 bypass options, got ${bypassCount}`);
 
-  const transitCount = await prisma.transitLeg.count();
+  const transitCount = await prisma.transitLeg.count({ where: { tripId: seaTrip.id } });
   assert.ok(transitCount >= 18, `Expected >=18 transit legs, got ${transitCount}`);
 
-  const todos = await prisma.todoTask.findMany();
+  const todos = await prisma.todoTask.findMany({ where: { tripId: seaTrip.id } });
   const auditTodos = todos.filter((t) => t.phase === TaskPhase.VERIFICATION_AUDIT);
   assert.equal(auditTodos.length, 6, `Expected 6 VERIFICATION_AUDIT tasks, got ${auditTodos.length}`);
   assert.ok(todos.some((t) => t.dueDate === "2026-12-31"), "Missing Dec 31, 2026 urgent deadline");
 
-  const links = await prisma.bookingLink.findMany();
+  const links = await prisma.bookingLink.findMany({ where: { tripId: seaTrip.id } });
   const govLinks = links.filter((l) => l.isOfficialGov);
   assert.ok(govLinks.length >= 15, `Expected >=15 official gov links, got ${govLinks.length}`);
   for (const requiredDomain of [
@@ -87,11 +94,11 @@ async function main(): Promise<void> {
     assert.ok(match.scamWarning, `Missing scam warning on ${requiredDomain}`);
   }
 
-  const risks = await prisma.riskAndPlanB.findMany();
+  const risks = await prisma.riskAndPlanB.findMany({ where: { tripId: seaTrip.id } });
   assert.ok(risks.length >= 14, `Expected >=14 risks/Plan Bs, got ${risks.length}`);
 
   const budgetItems = await prisma.budgetItem.findMany({
-    where: { isUserCreated: false },
+    where: { tripId: seaTrip.id, isUserCreated: false },
   });
   const totalBudgetEur = budgetItems.reduce((acc, item) => acc + item.plannedEur, 0);
   assert.ok(
@@ -99,7 +106,7 @@ async function main(): Promise<void> {
     `Expected seeded budget ~€4,933.05 (±0.05), got €${totalBudgetEur.toFixed(2)}`,
   );
 
-  const toggles = await prisma.budgetScenarioToggle.findMany();
+  const toggles = await prisma.budgetScenarioToggle.findMany({ where: { tripId: seaTrip.id } });
   assert.equal(toggles.length, 7, `Expected 7 modular scenario toggles, got ${toggles.length}`);
 
   // Validate RFC 5545 .ics export across all database events

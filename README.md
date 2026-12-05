@@ -33,6 +33,15 @@ npm run lint          # next lint
 npm run build         # Production Next.js build
 ```
 
+## Multi-Tour Support & AI Trip Studio
+
+Switch between saved tours anytime from the sidebar dropdown or build new trips with AI in **`/ai-studio`**:
+- **1-Prompt AI Planning**: Fill out your corridor, dates, budget, and pace in `/ai-studio` to copy an all-in-one Master Prompt that guides any AI through feasibility checks and outputs structured JSON.
+- **Direct Tour Import**: Post AI-generated JSON straight to `POST /api/trips/import` (or paste/upload in `/ai-studio`) to save it as a complete active tour without touching existing tours (or try the 1-click **10-Day Japan Autumn** demo).
+- **Non-Destructive AI Adjustments**: Export any saved tour (`GET /api/trips/[id]/export`) and apply targeted patches (`PATCH /api/trips/[id]/adjust`) without overwriting booked hostels, PNR codes, or paid expenses.
+
+See [docs/AI-TRIP-PLANNING-GUIDE.md](./docs/AI-TRIP-PLANNING-GUIDE.md) and `GET /api/trips/schema` for the complete prompt workflow and API examples.
+
 ## Switching SQLite → PostgreSQL / Supabase
 1. In `prisma/schema.prisma`, change `provider = "sqlite"` to `provider = "postgresql"`.
 2. Update `DATABASE_URL` in `.env`.

@@ -14,8 +14,8 @@ const ECB_FX_RATES_2026_12_04 = JSON.stringify({
  * Seeds the 77-Night Master Plan and 73-Night Zero-Extension Plan B idempotently.
  * Preserves active selection if plans already exist.
  */
-export async function seedPlans(prisma: PrismaClient): Promise<void> {
-  const existingPlans = await prisma.tripPlan.findMany();
+export async function seedPlans(prisma: PrismaClient, tripId: string): Promise<void> {
+  const existingPlans = await prisma.tripPlan.findMany({ where: { tripId } });
   const hasExistingActive = existingPlans.some((plan) => plan.isActive);
 
   const plans = [
@@ -70,8 +70,9 @@ export async function seedPlans(prisma: PrismaClient): Promise<void> {
   for (const plan of plans) {
     await prisma.tripPlan.upsert({
       where: { slug: plan.slug },
-      create: plan,
+      create: { ...plan, tripId },
       update: {
+        tripId,
         name: plan.name,
         description: plan.description,
         outboundDate: plan.outboundDate,

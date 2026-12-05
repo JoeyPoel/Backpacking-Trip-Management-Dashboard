@@ -6,6 +6,7 @@ import { LinkCategory, type PrismaClient } from "@prisma/client";
  */
 export async function seedLinks(
   prisma: PrismaClient,
+  tripId: string,
   stageIds: Record<string, string>,
 ): Promise<void> {
   const links = [
@@ -669,6 +670,7 @@ export async function seedLinks(
     await prisma.bookingLink.upsert({
       where: { slug: link.slug },
       create: {
+        tripId,
         slug: link.slug,
         title: link.title,
         url: link.url,
@@ -681,6 +683,7 @@ export async function seedLinks(
         sourceDoc: "Audit.docx",
       },
       update: {
+        tripId,
         title: link.title,
         url: link.url,
         category: link.category,

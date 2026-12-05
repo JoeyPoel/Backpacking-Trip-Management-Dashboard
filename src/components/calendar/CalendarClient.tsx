@@ -25,7 +25,7 @@ const CATEGORY_STYLE: Record<CalendarEventCategory, string> = {
   WARNING: "border-rose-200 bg-rose-50 text-rose-800",
 };
 
-const QUICK_MONTHS = [
+const SEA_QUICK_MONTHS = [
   { id: "2026-12", label: "Dec 2026", heading: "December 2026" },
   { id: "2027-01", label: "Jan 2027", heading: "January 2027" },
   { id: "2027-02", label: "Feb 2027", heading: "February 2027" },
@@ -36,7 +36,45 @@ const QUICK_MONTHS = [
   { id: "2027-07", label: "Jul 2027 (Trip)", heading: "July 2027 · Thailand & Penang" },
   { id: "2027-08", label: "Aug 2027 (Trip)", heading: "August 2027 · Malaysia, Singapore & Java" },
   { id: "2027-09", label: "Sep 2027 (Trip)", heading: "September 2027 · Bali, Rinjani & Komodo" },
-] as const;
+];
+
+function buildQuickMonths(
+  tripSlug: string,
+  outboundDate: string,
+  returnDepartDate: string,
+  events: CalendarEventItem[],
+): Array<{ id: string; label: string; heading: string }> {
+  if (tripSlug === "sea-2027-solo") {
+    return SEA_QUICK_MONTHS;
+  }
+
+  const ymSet = new Set<string>();
+  ymSet.add(outboundDate.slice(0, 7));
+  ymSet.add(returnDepartDate.slice(0, 7));
+  for (const ev of events) {
+    if (ev.startDate.length >= 7) {
+      ymSet.add(ev.startDate.slice(0, 7));
+    }
+  }
+
+  return Array.from(ymSet)
+    .sort()
+    .map((ym) => {
+      const [yStr, mStr] = ym.split("-");
+      const dt = new Date(Date.UTC(Number(yStr), Number(mStr) - 1, 1));
+      const short = dt.toLocaleDateString("en-US", {
+        month: "short",
+        year: "numeric",
+        timeZone: "UTC",
+      });
+      const full = dt.toLocaleDateString("en-US", {
+        month: "long",
+        year: "numeric",
+        timeZone: "UTC",
+      });
+      return { id: ym, label: short, heading: full };
+    });
+}
 
 function getDaysInMonthGrid(yearMonth: string): Array<{ iso: string; dayNum: number } | null> {
   const [yStr, mStr] = yearMonth.split("-");
@@ -56,16 +94,38 @@ function getDaysInMonthGrid(yearMonth: string): Array<{ iso: string; dayNum: num
 }
 
 /**
- * Interactive Calendar & Google Calendar Export (`/calendar`) featuring country color dots,
- * human-readable month headings, photographic event drawer, and RFC 5545 .ics export modal.
+ * Interactive Calendar & Google Calendar Export (`/calendar`) featuring dynamic tour months,
+ * country color dots, photographic event drawer, and RFC 5545 .ics export modal.
  */
-export function CalendarClient({ events }: { events: CalendarEventItem[] }) {
-  const [activeMonth, setActiveMonth] = useState("2027-07");
+export function CalendarClient({
+  trip,
+  stages,
+  events,
+}: {
+  trip: {
+    slug: string;
+    title: string;
+    outboundDate: string;
+    returnDepartDate: string;
+  };
+  stages: Array<{ countryCode: string; name: string; nights: number }>;
+  events: CalendarEventItem[];
+}) {
+  const quickMonths = buildQuickMonths(
+    trip.slug,
+    trip.outboundDate,
+    trip.returnDepartDate,
+    events,
+  );
+  const defaultMonth =
+    trip.slug === "sea-2027-solo" ? "2027-07" : (trip.outboundDate.slice(0, 7) || quickMonths[0]?.id || "2027-07");
+
+  const [activeMonth, setActiveMonth] = useState(defaultMonth);
   const [viewMode, setViewMode] = useState<"month" | "agenda">("month");
   const [categoryFilter, setCategoryFilter] = useState<string>("ALL");
   const [selectedEvent, setSelectedEvent] = useState<CalendarEventItem | null>(null);
   const [exportOpen, setExportOpen] = useState(false);
-  const [exportCountry, setExportCountry] = useState("TH");
+  const [exportCountry, setExportCountry] = useState(stages[0]?.countryCode ?? "");
 
   const filteredEvents = events.filter((ev) => {
     if (categoryFilter !== "ALL" && ev.category !== categoryFilter) return false;
@@ -74,13 +134,13 @@ export function CalendarClient({ events }: { events: CalendarEventItem[] }) {
 
   const monthCells = getDaysInMonthGrid(activeMonth);
   const monthAgenda = filteredEvents.filter((ev) => ev.startDate.startsWith(activeMonth));
-  const activeMonthMeta = QUICK_MONTHS.find((m) => m.id === activeMonth);
+  const activeMonthMeta = quickMonths.find((m) => m.id === activeMonth);
 
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Interactive Calendar & Google Calendar Export"
-        subtitle="Pre-trip booking windows (Dec 2026–Jul 2027) + 80-day schedule with IANA local timezones and RFC 5545 .ics export."
+        title={`${trip.title} — Calendar & .ics Export`}
+        subtitle="Pre-trip booking deadlines + full ground itinerary with IANA local timezones and RFC 5545 .ics export."
         actions={
           <div className="flex flex-wrap items-center gap-2">
             <div className="flex rounded-xl border border-stone-200 bg-white p-1">
@@ -118,7 +178,7 @@ export function CalendarClient({ events }: { events: CalendarEventItem[] }) {
       {/* Month Jump & Category Filters */}
       <div className="space-y-3">
         <div className="flex flex-wrap gap-1.5">
-          {QUICK_MONTHS.map((m) => (
+          {quickMonths.map((m) => (
             <button
               key={m.id}
               type="button"
@@ -465,7 +525,7 @@ export function CalendarClient({ events }: { events: CalendarEventItem[] }) {
                 href="/api/calendar/ics?scope=full"
                 className="flex items-center justify-between rounded-xl border border-stone-200 px-3.5 py-2.5 text-xs font-medium text-stone-900 hover:bg-stone-50"
               >
-                <span>(a) Full 80-Day Trip Itinerary + Deadlines</span>
+                <span>(a) Full {trip.title} Itinerary + Deadlines</span>
                 <Download className="h-4 w-4 text-stone-500" />
               </a>
               <a
@@ -490,10 +550,11 @@ export function CalendarClient({ events }: { events: CalendarEventItem[] }) {
                     onChange={(e) => setExportCountry(e.target.value)}
                     className="rounded-md border border-stone-200 px-2 py-1 text-xs"
                   >
-                    <option value="TH">Thailand (21n)</option>
-                    <option value="MY">Malaysia (21n)</option>
-                    <option value="SG">Singapore (3n)</option>
-                    <option value="ID">Indonesia (32n)</option>
+                    {stages.map((st) => (
+                      <option key={st.countryCode} value={st.countryCode}>
+                        {st.name} ({st.nights}n)
+                      </option>
+                    ))}
                   </select>
                 </div>
                 <a

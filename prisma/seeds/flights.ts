@@ -5,7 +5,10 @@ import { FlightScope, VerificationStatus, type PrismaClient } from "@prisma/clie
  * Preserves user-entered PNR codes, bookingStatus, and bookedPriceEur on reseed.
  * Returns a map from flight slug to Flight id.
  */
-export async function seedFlights(prisma: PrismaClient): Promise<Record<string, string>> {
+export async function seedFlights(
+  prisma: PrismaClient,
+  tripId: string,
+): Promise<Record<string, string>> {
   const flights = [
     // INTERCONTINENTAL OPTIONS (5)
     {
@@ -269,6 +272,7 @@ export async function seedFlights(prisma: PrismaClient): Promise<Record<string, 
       const updated = await prisma.flight.update({
         where: { slug: f.slug },
         data: {
+          tripId,
           scope: f.scope,
           title: f.title,
           originIata: f.originIata,
@@ -292,7 +296,7 @@ export async function seedFlights(prisma: PrismaClient): Promise<Record<string, 
       });
       flightIds[f.slug] = updated.id;
     } else {
-      const created = await prisma.flight.create({ data: f });
+      const created = await prisma.flight.create({ data: { ...f, tripId } });
       flightIds[f.slug] = created.id;
     }
   }

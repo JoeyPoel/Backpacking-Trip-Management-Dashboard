@@ -140,8 +140,40 @@ enum ScenarioKind {
   CASHBACK
 }
 
+model Trip {
+  id           String   @id @default(cuid())
+  slug         String   @unique
+  title        String
+  subtitle     String
+  regionLabel  String
+  coverImage   String   @default("/images/destinations/komodo-rinjani.png")
+  homeCurrency String   @default("EUR")
+  isActive     Boolean  @default(false)
+  isSeeded     Boolean  @default(false)
+  notes        String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  plans           TripPlan[]
+  stages          CountryStage[]
+  stops           ItineraryStop[]
+  days            ItineraryDay[]
+  flights         Flight[]
+  transitLegs     TransitLeg[]
+  todoTasks       TodoTask[]
+  bookingLinks    BookingLink[]
+  risks           RiskAndPlanB[]
+  budgetItems     BudgetItem[]
+  scenarioToggles BudgetScenarioToggle[]
+  tripNotes       TripNote[]
+
+  @@index([isActive])
+}
+
 model TripPlan {
   id                  String   @id @default(cuid())
+  tripId              String
+  trip                Trip     @relation(fields: [tripId], references: [id], onDelete: Cascade)
   slug                String   @unique
   name                String
   description         String
@@ -162,10 +194,14 @@ model TripPlan {
   isUserCreated       Boolean  @default(false)
   createdAt           DateTime @default(now())
   updatedAt           DateTime @updatedAt
+
+  @@index([tripId])
 }
 
 model CountryStage {
   id                      String             @id @default(cuid())
+  tripId                  String
+  trip                    Trip               @relation(fields: [tripId], references: [id], onDelete: Cascade)
   slug                    String             @unique
   countryCode             String
   name                    String
@@ -195,12 +231,14 @@ model CountryStage {
   bookingLinks BookingLink[]
   risks        RiskAndPlanB[]
 
+  @@index([tripId, orderIndex])
   @@index([countryCode])
-  @@index([orderIndex])
 }
 
 model ItineraryStop {
   id                      String             @id @default(cuid())
+  tripId                  String
+  trip                    Trip               @relation(fields: [tripId], references: [id], onDelete: Cascade)
   slug                    String             @unique
   stageId                 String
   stage                   CountryStage       @relation(fields: [stageId], references: [id], onDelete: Cascade)
@@ -215,6 +253,7 @@ model ItineraryStop {
   plan73Note              String?
   timezone                String
   isBundledNight          Boolean            @default(false)
+  imageUrl                String?
   recommendedHostelsJson  String
   priceRangeNote          String
   operationalWarningsJson String
@@ -234,17 +273,20 @@ model ItineraryStop {
   todoTasks   TodoTask[]
   budgetItems BudgetItem[]
 
+  @@index([tripId, orderIndex])
   @@index([stageId, orderIndex])
   @@index([startDate])
 }
 
 model ItineraryDay {
   id               String        @id @default(cuid())
+  tripId           String
+  trip             Trip          @relation(fields: [tripId], references: [id], onDelete: Cascade)
   slug             String        @unique
   stopId           String
   stop             ItineraryStop @relation(fields: [stopId], references: [id], onDelete: Cascade)
   dayNumber        Int
-  date             String        @unique
+  date             String
   dayOfWeek        String
   title            String
   summary          String
@@ -261,8 +303,10 @@ model ItineraryDay {
 
   activities DayActivity[]
 
+  @@unique([tripId, date])
+  @@unique([tripId, dayNumber])
+  @@index([tripId, dayNumber])
   @@index([stopId, dayNumber])
-  @@index([date])
 }
 
 model DayActivity {
@@ -280,6 +324,7 @@ model DayActivity {
   operationalWarning String?
   holidayClosureTag  String?
   bookingUrl         String?
+  imageUrl           String?
   isCompleted        Boolean            @default(false)
   verificationStatus VerificationStatus @default(VERIFIED_IN_DOC)
   sourceDoc          String             @default("Both")
@@ -294,6 +339,8 @@ model DayActivity {
 
 model Flight {
   id                 String              @id @default(cuid())
+  tripId             String
+  trip               Trip                @relation(fields: [tripId], references: [id], onDelete: Cascade)
   slug               String              @unique
   scope              FlightScope
   title              String
@@ -325,11 +372,13 @@ model Flight {
   todoTasks   TodoTask[]
   budgetItems BudgetItem[]
 
-  @@index([scope, targetDate])
+  @@index([tripId, scope, targetDate])
 }
 
 model TransitLeg {
   id                 String             @id @default(cuid())
+  tripId             String
+  trip               Trip               @relation(fields: [tripId], references: [id], onDelete: Cascade)
   slug               String             @unique
   orderIndex         Int
   countryCode        String
@@ -355,12 +404,14 @@ model TransitLeg {
   createdAt          DateTime           @default(now())
   updatedAt          DateTime           @updatedAt
 
-  @@index([orderIndex])
+  @@index([tripId, orderIndex])
   @@index([countryCode])
 }
 
 model TodoTask {
   id                 String             @id @default(cuid())
+  tripId             String
+  trip               Trip               @relation(fields: [tripId], references: [id], onDelete: Cascade)
   slug               String             @unique
   orderIndex         Int
   title              String
@@ -383,12 +434,14 @@ model TodoTask {
   createdAt          DateTime           @default(now())
   updatedAt          DateTime           @updatedAt
 
-  @@index([phase, status])
+  @@index([tripId, phase, status])
   @@index([dueDate])
 }
 
 model BookingLink {
   id             String        @id @default(cuid())
+  tripId         String
+  trip           Trip          @relation(fields: [tripId], references: [id], onDelete: Cascade)
   slug           String        @unique
   title          String
   url            String
@@ -405,12 +458,14 @@ model BookingLink {
   createdAt      DateTime      @default(now())
   updatedAt      DateTime      @updatedAt
 
-  @@index([category])
+  @@index([tripId, category])
   @@index([isOfficialGov])
 }
 
 model RiskAndPlanB {
   id                 String             @id @default(cuid())
+  tripId             String
+  trip               Trip               @relation(fields: [tripId], references: [id], onDelete: Cascade)
   slug               String             @unique
   title              String
   category           RiskCategory
@@ -433,12 +488,14 @@ model RiskAndPlanB {
   createdAt          DateTime           @default(now())
   updatedAt          DateTime           @updatedAt
 
-  @@index([category, severity])
+  @@index([tripId, category, severity])
   @@index([status])
 }
 
 model BudgetItem {
   id                  String             @id @default(cuid())
+  tripId              String
+  trip                Trip               @relation(fields: [tripId], references: [id], onDelete: Cascade)
   slug                String             @unique
   orderIndex          Int
   pillar              BudgetPillar
@@ -463,12 +520,14 @@ model BudgetItem {
   createdAt           DateTime           @default(now())
   updatedAt           DateTime           @updatedAt
 
-  @@index([pillar, orderIndex])
+  @@index([tripId, pillar, orderIndex])
   @@index([isPaid])
 }
 
 model BudgetScenarioToggle {
   id            String       @id @default(cuid())
+  tripId        String
+  trip          Trip         @relation(fields: [tripId], references: [id], onDelete: Cascade)
   slug          String       @unique
   orderIndex    Int
   title         String
@@ -484,11 +543,13 @@ model BudgetScenarioToggle {
   createdAt     DateTime     @default(now())
   updatedAt     DateTime     @updatedAt
 
-  @@index([orderIndex])
+  @@index([tripId, orderIndex])
 }
 
 model TripNote {
   id            String   @id @default(cuid())
+  tripId        String
+  trip          Trip     @relation(fields: [tripId], references: [id], onDelete: Cascade)
   slug          String   @unique
   title         String
   content       String
@@ -502,5 +563,5 @@ model TripNote {
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 
-  @@index([isPinned])
+  @@index([tripId, isPinned])
 }

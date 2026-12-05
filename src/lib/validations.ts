@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 export const planSwitchSchema = z.object({
-  slug: z.enum(["master-77n", "alt-73n"]),
+  slug: z.string().min(1),
 });
 
 export const stopUpdateSchema = z.object({
