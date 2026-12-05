@@ -310,7 +310,7 @@ export function DashboardClient({ data }: { data: DashboardData }) {
       </section>
 
       {/* Budget + Execution Snapshot Strip */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Card className="p-4">
           <div className="flex items-center justify-between">
             <p className="text-[11px] font-medium uppercase tracking-wider text-stone-500">
@@ -374,6 +374,25 @@ export function DashboardClient({ data }: { data: DashboardData }) {
           <p className="mt-1 text-xs text-stone-500">
             {data.todos.filter((t) => t.phase === "VERIFICATION_AUDIT" && t.status !== "DONE").length}{" "}
             live verification checks remaining
+          </p>
+        </Card>
+
+        <Card className="p-4">
+          <div className="flex items-center justify-between">
+            <p className="text-[11px] font-medium uppercase tracking-wider text-stone-500">
+              One-Bag Gear Readiness
+            </p>
+            <Link href="/gear" className="text-xs font-medium text-stone-800 hover:underline">
+              Open /gear →
+            </Link>
+          </div>
+          <p className="mt-1.5 font-mono text-2xl font-semibold tabular-nums text-stone-900">
+            {data.gearSummary.packedCount} / {data.gearSummary.totalCount} packed
+          </p>
+          <p className="mt-1 font-mono text-xs text-stone-500">
+            {data.gearSummary.inBagWeightKg.toFixed(2)} kg ·{" "}
+            {data.gearSummary.inBagVolumeLiters.toFixed(1)}/40 L ·{" "}
+            {formatEur(data.gearSummary.remainingSpendBudgetEur)} to buy
           </p>
         </Card>
       </div>

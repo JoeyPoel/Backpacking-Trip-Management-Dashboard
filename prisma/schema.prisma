@@ -140,6 +140,34 @@ enum ScenarioKind {
   CASHBACK
 }
 
+enum GearCategory {
+  BAG_SYSTEM
+  FOOTWEAR_CLOTHING
+  HOSTEL_EXPEDITION
+  ELECTRONICS
+  HEALTH_TOILETRIES
+  FINANCE_DOCS
+}
+
+enum GearStatus {
+  TO_BUY
+  ALREADY_OWNED
+  ORDERED
+  PACKED
+}
+
+enum GearTier {
+  BUDGET
+  MID_RANGE
+  CUSTOM
+}
+
+enum GearLinkStatus {
+  VERIFIED_PRODUCT_URL
+  RETAILER_SEARCH_LINK
+  USER_CUSTOM
+}
+
 model Trip {
   id           String   @id @default(cuid())
   slug         String   @unique
@@ -166,6 +194,8 @@ model Trip {
   budgetItems     BudgetItem[]
   scenarioToggles BudgetScenarioToggle[]
   tripNotes       TripNote[]
+  gearItems       GearItem[]
+  gearExclusions  GearExclusion[]
 
   @@index([isActive])
 }
@@ -564,4 +594,54 @@ model TripNote {
   updatedAt     DateTime @updatedAt
 
   @@index([tripId, isPinned])
+}
+
+model GearItem {
+  id                    String         @id @default(cuid())
+  tripId                String
+  trip                  Trip           @relation(fields: [tripId], references: [id], onDelete: Cascade)
+  slug                  String         @unique
+  orderIndex            Int
+  name                  String
+  category              GearCategory
+  status                GearStatus     @default(TO_BUY)
+  selectedTier          GearTier       @default(BUDGET)
+  quantity              Int            @default(1)
+  wornOnTransit         Boolean        @default(false)
+  estimatedVolumeLiters Float
+  estimatedWeightGrams  Int
+  budgetPriceEur        Float
+  midRangePriceEur      Float
+  actualPaidEur         Float?
+  includedInMainBudget  Boolean        @default(false)
+  isEssential           Boolean        @default(true)
+  retailerName          String?
+  purchaseUrl           String?
+  altPurchaseUrl        String?
+  linkStatus            GearLinkStatus @default(RETAILER_SEARCH_LINK)
+  imageUrl              String?
+  whyNeededNote         String
+  tripTags              String         @default("[]")
+  notes                 String?
+  isUserCreated         Boolean        @default(false)
+  createdAt             DateTime       @default(now())
+  updatedAt             DateTime       @updatedAt
+
+  @@index([tripId, category, orderIndex])
+  @@index([tripId, status])
+}
+
+model GearExclusion {
+  id         String   @id @default(cuid())
+  tripId     String
+  trip       Trip     @relation(fields: [tripId], references: [id], onDelete: Cascade)
+  slug       String   @unique
+  orderIndex Int
+  itemName   String
+  reason     String
+  insteadUse String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([tripId, orderIndex])
 }

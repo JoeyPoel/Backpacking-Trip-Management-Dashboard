@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
+  Backpack,
   CalendarDays,
   CheckSquare,
   Compass,
@@ -62,6 +63,7 @@ const NAV_ITEMS = [
   { href: "/risks", label: "Risks & Plan B", icon: ShieldAlert },
   { href: "/links", label: "Booking Links", icon: Link2 },
   { href: "/budget", label: "Budget & FX", icon: Wallet },
+  { href: "/gear", label: "One-Bag Gear", icon: Backpack },
   { href: "/ai-studio", label: "AI Trip Studio", icon: Sparkles },
 ] as const;
 

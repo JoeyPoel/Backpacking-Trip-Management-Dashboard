@@ -4,7 +4,7 @@ import { getActiveTrip } from "@/server/services/trips";
 
 interface SearchHit {
   id: string;
-  kind: "Stop" | "Day" | "Flight" | "Transit" | "Task" | "Link" | "Risk" | "Budget" | "Note";
+  kind: "Stop" | "Day" | "Flight" | "Transit" | "Task" | "Link" | "Risk" | "Budget" | "Note" | "Gear";
   title: string;
   subtitle: string;
   href: string;
@@ -24,7 +24,7 @@ export async function GET(request: Request): Promise<NextResponse> {
     const activeTrip = await getActiveTrip();
     const tripId = activeTrip.id;
 
-    const [stops, days, flights, transit, todos, links, risks, budget, notes] =
+    const [stops, days, flights, transit, todos, links, risks, budget, notes, gear] =
       await Promise.all([
         prisma.itineraryStop.findMany({ where: { tripId } }),
         prisma.itineraryDay.findMany({ where: { tripId } }),
@@ -35,6 +35,7 @@ export async function GET(request: Request): Promise<NextResponse> {
         prisma.riskAndPlanB.findMany({ where: { tripId } }),
         prisma.budgetItem.findMany({ where: { tripId } }),
         prisma.tripNote.findMany({ where: { tripId } }),
+        prisma.gearItem.findMany({ where: { tripId } }),
       ]);
 
     const hits: SearchHit[] = [];
@@ -143,6 +144,18 @@ export async function GET(request: Request): Promise<NextResponse> {
           title: n.title,
           subtitle: n.content.slice(0, 90),
           href: "/",
+        });
+      }
+    }
+
+    for (const g of gear) {
+      if (`${g.name} ${g.whyNeededNote} ${g.tripTags} ${g.retailerName ?? ""}`.toLowerCase().includes(query)) {
+        hits.push({
+          id: g.id,
+          kind: "Gear",
+          title: g.name,
+          subtitle: `${g.estimatedVolumeLiters} L · ${g.estimatedWeightGrams} g · €${g.budgetPriceEur}`,
+          href: "/gear",
         });
       }
     }

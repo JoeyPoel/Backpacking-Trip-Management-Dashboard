@@ -32,6 +32,8 @@ export function BudgetClient({ data }: { data: BudgetData }) {
   const [actualDrafts, setActualDrafts] = useState<
     Record<string, { amount: string; currency: SupportedCurrency }>
   >({});
+  const [includeGearSpend, setIncludeGearSpend] = useState(false);
+  const [gearTierForCombined, setGearTierForCombined] = useState<"BUDGET" | "MID_RANGE">("BUDGET");
 
   const [newTitle, setNewTitle] = useState("");
   const [newAmount, setNewAmount] = useState("");
@@ -197,6 +199,71 @@ export function BudgetClient({ data }: { data: BudgetData }) {
           </Card>
         )}
       </div>
+
+      {/* Optional Combined Trip + Pre-Trip Gear Total Toggle */}
+      <Card className="flex flex-col justify-between gap-3 border-stone-200 bg-stone-50/70 p-4 sm:flex-row sm:items-center">
+        <div className="space-y-1">
+          <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-stone-900">
+            <input
+              type="checkbox"
+              checked={includeGearSpend}
+              onChange={(e) => setIncludeGearSpend(e.target.checked)}
+              className="rounded border-stone-300"
+            />
+            <span>Include Pre-Trip One-Bag Gear Spend in Combined Grand Total</span>
+          </label>
+          <p className="text-[11px] text-stone-500">
+            Non-destructive overlay: keeps audited 4-pillar trip math unchanged and excludes Airalo
+            eSIM (€63.88) to prevent double-counting.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3">
+          {includeGearSpend ? (
+            <>
+              <div className="flex rounded-lg border border-stone-200 bg-white p-0.5 font-mono text-[10px]">
+                <button
+                  type="button"
+                  onClick={() => setGearTierForCombined("BUDGET")}
+                  className={`rounded-md px-2 py-0.5 font-medium ${
+                    gearTierForCombined === "BUDGET" ? "bg-stone-900 text-white" : "text-stone-600"
+                  }`}
+                >
+                  Budget ({formatEur(data.gearSummary.projectedSpendBudgetEur)})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setGearTierForCombined("MID_RANGE")}
+                  className={`rounded-md px-2 py-0.5 font-medium ${
+                    gearTierForCombined === "MID_RANGE"
+                      ? "bg-stone-900 text-white"
+                      : "text-stone-600"
+                  }`}
+                >
+                  Mid ({formatEur(data.gearSummary.projectedSpendMidEur)})
+                </button>
+              </div>
+              <div className="text-right">
+                <p className="text-[10px] uppercase tracking-wider text-stone-500">
+                  Combined Grand Total
+                </p>
+                <p className="font-mono text-lg font-semibold text-stone-900">
+                  {formatEur(
+                    data.totals.scenarioTotalEur +
+                      (gearTierForCombined === "MID_RANGE"
+                        ? data.gearSummary.projectedSpendMidEur
+                        : data.gearSummary.projectedSpendBudgetEur),
+                  )}
+                </p>
+              </div>
+            </>
+          ) : (
+            <span className="font-mono text-xs text-stone-500">
+              Pre-trip gear remaining: {formatEur(data.gearSummary.remainingSpendBudgetEur)}
+            </span>
+          )}
+        </div>
+      </Card>
 
       <Card className="p-5">
         <h2 className="font-serif text-base font-medium text-stone-900">

@@ -164,3 +164,68 @@ export const updateNoteSchema = z.object({
   content: z.string().min(1).max(5000).optional(),
   isPinned: z.boolean().optional(),
 });
+
+const gearCategoryEnum = z.enum([
+  "BAG_SYSTEM",
+  "FOOTWEAR_CLOTHING",
+  "HOSTEL_EXPEDITION",
+  "ELECTRONICS",
+  "HEALTH_TOILETRIES",
+  "FINANCE_DOCS",
+]);
+
+const gearStatusEnum = z.enum(["TO_BUY", "ALREADY_OWNED", "ORDERED", "PACKED"]);
+const gearTierEnum = z.enum(["BUDGET", "MID_RANGE", "CUSTOM"]);
+const gearLinkStatusEnum = z.enum([
+  "VERIFIED_PRODUCT_URL",
+  "RETAILER_SEARCH_LINK",
+  "USER_CUSTOM",
+]);
+
+export const createGearItemSchema = z.object({
+  name: z.string().min(2).max(180),
+  category: gearCategoryEnum,
+  status: gearStatusEnum.default("TO_BUY"),
+  selectedTier: gearTierEnum.default("BUDGET"),
+  quantity: z.number().int().min(1).max(20).default(1),
+  wornOnTransit: z.boolean().default(false),
+  estimatedVolumeLiters: z.number().min(0).max(50),
+  estimatedWeightGrams: z.number().int().min(0).max(20000),
+  budgetPriceEur: z.number().nonnegative(),
+  midRangePriceEur: z.number().nonnegative().optional(),
+  actualPaidEur: z.number().nonnegative().nullable().optional(),
+  includedInMainBudget: z.boolean().default(false),
+  isEssential: z.boolean().default(true),
+  retailerName: z.string().max(80).nullable().optional(),
+  purchaseUrl: z.string().url().nullable().optional().or(z.literal("")),
+  altPurchaseUrl: z.string().url().nullable().optional().or(z.literal("")),
+  linkStatus: gearLinkStatusEnum.default("USER_CUSTOM"),
+  imageUrl: z.string().max(500).nullable().optional().or(z.literal("")),
+  whyNeededNote: z.string().min(2).max(600),
+  tripTags: z.array(z.string().max(40)).default([]),
+  notes: z.string().max(1000).nullable().optional(),
+});
+
+export const updateGearItemSchema = z.object({
+  name: z.string().min(2).max(180).optional(),
+  category: gearCategoryEnum.optional(),
+  status: gearStatusEnum.optional(),
+  selectedTier: gearTierEnum.optional(),
+  quantity: z.number().int().min(1).max(20).optional(),
+  wornOnTransit: z.boolean().optional(),
+  estimatedVolumeLiters: z.number().min(0).max(50).optional(),
+  estimatedWeightGrams: z.number().int().min(0).max(20000).optional(),
+  budgetPriceEur: z.number().nonnegative().optional(),
+  midRangePriceEur: z.number().nonnegative().optional(),
+  actualPaidEur: z.number().nonnegative().nullable().optional(),
+  retailerName: z.string().max(80).nullable().optional(),
+  purchaseUrl: z.string().url().nullable().optional().or(z.literal("")),
+  altPurchaseUrl: z.string().url().nullable().optional().or(z.literal("")),
+  linkStatus: gearLinkStatusEnum.optional(),
+  imageUrl: z.string().max(500).nullable().optional().or(z.literal("")),
+  notes: z.string().max(1000).nullable().optional(),
+});
+
+export const fetchGearMetadataSchema = z.object({
+  url: z.string().url().max(600),
+});

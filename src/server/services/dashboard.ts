@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { calculateScenarioTotal } from "@/lib/fx";
+import { getGearSummaryForTrip } from "@/server/services/gear";
 import { getActiveTrip, listTripsWithCounts } from "@/server/services/trips";
 
 /**
@@ -10,7 +11,7 @@ export async function getDashboardData() {
   const [activeTrip, allTrips] = await Promise.all([getActiveTrip(), listTripsWithCounts()]);
   const tripId = activeTrip.id;
 
-  const [plans, stages, stops, todos, risks, budgetItems, toggles, notes, days] =
+  const [plans, stages, stops, todos, risks, budgetItems, toggles, notes, days, gearSummary] =
     await Promise.all([
       prisma.tripPlan.findMany({ where: { tripId }, orderBy: { totalNights: "desc" } }),
       prisma.countryStage.findMany({ where: { tripId }, orderBy: { orderIndex: "asc" } }),
@@ -38,6 +39,7 @@ export async function getDashboardData() {
         orderBy: { dayNumber: "asc" },
         include: { activities: { orderBy: { orderIndex: "asc" } }, stop: true },
       }),
+      getGearSummaryForTrip(tripId),
     ]);
 
   const activePlan = plans.find((p) => p.isActive) ?? plans[0] ?? null;
@@ -67,6 +69,7 @@ export async function getDashboardData() {
     risks,
     notes,
     days,
+    gearSummary,
     budgetSummary: {
       plannedBaseEur: Math.round(plannedTotalEur * 100) / 100,
       actualSpentEur: Math.round(actualSpentEur * 100) / 100,

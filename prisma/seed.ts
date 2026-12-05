@@ -10,6 +10,7 @@ import { seedLinks } from "./seeds/links";
 import { seedRisks } from "./seeds/risks";
 import { seedBudget } from "./seeds/budget";
 import { seedNotes } from "./seeds/notes";
+import { seedGear } from "./seeds/gear";
 
 const prisma = new PrismaClient();
 
@@ -56,6 +57,7 @@ async function main(): Promise<void> {
   await seedRisks(prisma, tripId, stageIds);
   await seedBudget(prisma, tripId, stopIds, flightIds);
   await seedNotes(prisma, tripId);
+  await seedGear(prisma, tripId);
 
   console.log("Seed complete.");
 }

@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { FlightScope, PrismaClient, TaskPhase } from "@prisma/client";
+import { computeGearTelemetry } from "../src/lib/gear";
 import { buildIcsCalendar } from "../src/lib/ics";
 import { getCalendarEvents } from "../src/server/services/calendar";
 
@@ -119,6 +120,46 @@ async function main(): Promise<void> {
   assert.ok(icsOutput.includes("DTSTART;VALUE=DATE:"), "ICS must include VALUE=DATE all-day events");
   assert.ok(icsOutput.endsWith("END:VCALENDAR\r\n"), "ICS must end with END:VCALENDAR");
 
+  // Validate One-Bag Gear & Packing Integrity
+  const gearItems = await prisma.gearItem.findMany({
+    where: { tripId: seaTrip.id },
+    orderBy: { orderIndex: "asc" },
+  });
+  const gearExclusions = await prisma.gearExclusion.findMany({
+    where: { tripId: seaTrip.id },
+  });
+  assert.equal(gearItems.length, 29, `Expected 29 GearItems, got ${gearItems.length}`);
+  assert.equal(gearExclusions.length, 6, `Expected 6 GearExclusions, got ${gearExclusions.length}`);
+
+  const telemetry = computeGearTelemetry(gearItems, { pricingTier: "BUDGET" });
+  assert.ok(
+    telemetry.inBagVolumeLiters >= 24 && telemetry.inBagVolumeLiters <= 35,
+    `Expected in-bag volume 24..35 L, got ${telemetry.inBagVolumeLiters} L`,
+  );
+  assert.ok(
+    telemetry.inBagWeightGrams >= 6000 && telemetry.inBagWeightGrams <= 8200,
+    `Expected in-bag weight 6000..8200 g, got ${telemetry.inBagWeightGrams} g`,
+  );
+
+  const airaloGear = gearItems.find((g) => g.slug === "gear-airalo-esim");
+  assert.ok(airaloGear, "Missing Airalo eSIM gear record");
+  assert.equal(airaloGear.includedInMainBudget, true, "Airalo eSIM must have includedInMainBudget: true");
+  const expectedNonMainBudgetSum = gearItems
+    .filter((g) => !g.includedInMainBudget && g.status === "TO_BUY")
+    .reduce((acc, g) => acc + g.budgetPriceEur * g.quantity, 0);
+  assert.ok(
+    Math.abs(telemetry.stillToBuyEur - expectedNonMainBudgetSum) <= 0.02,
+    `Gear spend must exclude includedInMainBudget items: got €${telemetry.stillToBuyEur}, expected €${expectedNonMainBudgetSum.toFixed(2)}`,
+  );
+
+  for (const g of gearItems) {
+    for (const candidateUrl of [g.purchaseUrl, g.altPurchaseUrl]) {
+      if (!candidateUrl) continue;
+      const parsed = new URL(candidateUrl);
+      assert.equal(parsed.protocol, "https:", `Gear URL must use https:// (${candidateUrl})`);
+    }
+  }
+
   console.log("Full Seed & .ics Integrity Verified:");
   console.log(`- Plans: ${plans.length} (77n €${masterPlan.baseBudgetEur} & 73n €${altPlan.baseBudgetEur})`);
   console.log(`- Stops: 77n (${stopNights77}) / 73n (${stopNights73})`);
@@ -130,6 +171,9 @@ async function main(): Promise<void> {
   console.log(`- Risks & Plan Bs: ${risks.length}`);
   console.log(`- Seeded 77n Budget Sum: €${totalBudgetEur.toFixed(2)} + ${toggles.length} toggles`);
   console.log(`- RFC 5545 .ics Events: ${calendarEvents.length}`);
+  console.log(
+    `- One-Bag Gear: ${gearItems.length} items (${telemetry.inBagVolumeLiters} L / 40 L, ${telemetry.inBagWeightKg} kg in-bag) + ${gearExclusions.length} exclusions`,
+  );
 }
 
 main()
