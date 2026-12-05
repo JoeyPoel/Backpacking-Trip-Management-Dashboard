@@ -3,9 +3,9 @@ generator client {
 }
 
 datasource db {
-  // Portable setup: switch "sqlite" -> "postgresql" and update DATABASE_URL to migrate to Postgres/Supabase.
-  provider = "sqlite"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
 enum VerificationStatus {

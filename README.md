@@ -42,7 +42,16 @@ Switch between saved tours anytime from the sidebar dropdown or build new trips 
 
 See [docs/AI-TRIP-PLANNING-GUIDE.md](./docs/AI-TRIP-PLANNING-GUIDE.md) and `GET /api/trips/schema` for the complete prompt workflow and API examples.
 
-## Switching SQLite → PostgreSQL / Supabase
-1. In `prisma/schema.prisma`, change `provider = "sqlite"` to `provider = "postgresql"`.
-2. Update `DATABASE_URL` in `.env`.
-3. Run `npx prisma db push && npx prisma db seed && npm run verify:seed`.
+## Supabase + Vercel Deployment (`trip-management-dashboard`)
+
+This repository is configured for **Supabase PostgreSQL** (`prisma/schema.prisma` using `postgresql`, `DATABASE_URL`, and `DIRECT_URL`) and public **Vercel** hosting without login gating.
+
+1. Set environment variables in Vercel Project Settings (`joeypoels-projects/trip-management-dashboard` or `https://vercel.com/joeypoels-projects`):
+   - `DATABASE_URL`: Supabase Supavisor Transaction Pooler URL (`:6543/postgres?pgbouncer=true&connection_limit=1`)
+   - `DIRECT_URL`: Supabase Supavisor Session Pooler URL (`:5432/postgres`)
+   - See [`.env.example`](./.env.example) for exact placeholder format.
+2. Vercel runs `npm run build` (`prisma generate && next build`) automatically on every push to `main`.
+3. To re-push schema or seed Supabase PostgreSQL from local CLI:
+   ```bash
+   npx prisma db push && npx prisma db seed && npm run verify:seed
+   ```

@@ -14,6 +14,16 @@ const MIME_TO_EXT: Record<string, string> = {
  * Handles local product photo/screenshot upload saved cleanly under `public/uploads/gear/`.
  */
 export async function POST(request: Request): Promise<NextResponse> {
+  if (process.env.VERCEL) {
+    return NextResponse.json(
+      {
+        error:
+          "Local file uploads are unavailable on Vercel serverless storage. Paste a direct image URL or use Fetch on a product link.",
+      },
+      { status: 422 },
+    );
+  }
+
   try {
     const formData = await request.formData();
     const file = formData.get("file");
@@ -54,6 +64,19 @@ export async function POST(request: Request): Promise<NextResponse> {
     );
   } catch (error: unknown) {
     console.error("POST /api/gear/upload error:", error);
+    const code =
+      error && typeof error === "object" && "code" in error
+        ? String((error as { code?: unknown }).code)
+        : "";
+    if (code === "EROFS" || code === "EACCES") {
+      return NextResponse.json(
+        {
+          error:
+            "Read-only serverless filesystem cannot store local uploads. Paste a direct image URL or use Fetch on a product link.",
+        },
+        { status: 422 },
+      );
+    }
     return NextResponse.json({ error: "Failed to upload image" }, { status: 500 });
   }
 }
