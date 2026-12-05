@@ -1,0 +1,166 @@
+import { z } from "zod";
+
+export const planSwitchSchema = z.object({
+  slug: z.enum(["master-77n", "alt-73n"]),
+});
+
+export const stopUpdateSchema = z.object({
+  bookingStatus: z.enum(["UNBOOKED", "TARGETED", "BOOKED", "COMPLETED", "SKIPPED"]).optional(),
+  bookedHostelName: z.string().max(180).nullable().optional(),
+  bookedAddress: z.string().max(260).nullable().optional(),
+  bookedConfirmation: z.string().max(120).nullable().optional(),
+  bookedPriceEur: z.number().nonnegative().nullable().optional(),
+  notes: z.string().max(2000).nullable().optional(),
+});
+
+export const createStopSchema = z.object({
+  stageId: z.string().min(1),
+  title: z.string().min(2).max(120),
+  location: z.string().min(2).max(160),
+  category: z.enum([
+    "CITY_CULTURE",
+    "ISLAND_BEACH",
+    "MOUNTAIN_TREK",
+    "JUNGLE_NATURE",
+    "TRANSIT_HUB",
+    "LIVEABOARD_SEA",
+  ]),
+  startDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  endDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  nights: z.number().int().min(0).max(60),
+  timezone: z.string().min(3).max(60),
+  priceRangeNote: z.string().max(160).default("Custom stop"),
+  notes: z.string().max(2000).optional(),
+});
+
+export const createActivitySchema = z.object({
+  dayId: z.string().min(1),
+  timeSlot: z.string().max(60).optional(),
+  title: z.string().min(2).max(200),
+  category: z.enum(["SIGHT", "HIKE", "PARTY", "TRANSIT", "ADMIN", "RECOVERY", "DIVE"]),
+  localCostAmount: z.number().nonnegative().optional(),
+  localCurrency: z.string().max(10).optional(),
+  eurCost: z.number().nonnegative().optional(),
+  operationalWarning: z.string().max(400).optional(),
+  bookingUrl: z.string().url().optional().or(z.literal("")),
+  notes: z.string().max(1000).optional(),
+});
+
+export const updateActivitySchema = z.object({
+  isCompleted: z.boolean().optional(),
+  title: z.string().min(2).max(200).optional(),
+  timeSlot: z.string().max(60).nullable().optional(),
+  notes: z.string().max(1000).nullable().optional(),
+});
+
+export const updateFlightSchema = z.object({
+  bookingStatus: z
+    .enum(["RESEARCHING", "ALERT_SET", "TARGET_LOCKED", "BOOKED", "COMPLETED", "SKIPPED"])
+    .optional(),
+  pnrCode: z.string().max(80).nullable().optional(),
+  bookedPriceEur: z.number().nonnegative().nullable().optional(),
+  notes: z.string().max(2000).nullable().optional(),
+});
+
+export const updateTransitSchema = z.object({
+  bookingStatus: z.enum(["UNBOOKED", "TARGETED", "BOOKED", "COMPLETED", "SKIPPED"]).optional(),
+  pnrCode: z.string().max(80).nullable().optional(),
+  notes: z.string().max(2000).nullable().optional(),
+});
+
+export const createTodoSchema = z.object({
+  title: z.string().min(2).max(200),
+  description: z.string().max(2000).default(""),
+  phase: z.enum([
+    "PRE_TRIP_URGENT",
+    "FLIGHT_LOCK",
+    "REGIONAL_AND_BEDS",
+    "RAIL_RELEASE",
+    "HEALTH_AND_INSURANCE",
+    "INDONESIA_QUOTAS",
+    "ON_THE_ROAD_T72H",
+    "VERIFICATION_AUDIT",
+    "PACKING_AND_FINANCE",
+  ]),
+  dueDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable().optional(),
+  windowLabel: z.string().max(80).default("Custom"),
+  priority: z.enum(["CRITICAL", "HIGH", "MEDIUM", "LOW"]).default("MEDIUM"),
+  linkedUrl: z.string().url().nullable().optional().or(z.literal("")),
+  notes: z.string().max(1000).nullable().optional(),
+});
+
+export const updateTodoSchema = z.object({
+  status: z.enum(["TODO", "IN_PROGRESS", "DONE", "SKIPPED"]).optional(),
+  bookingRef: z.string().max(120).nullable().optional(),
+  notes: z.string().max(1000).nullable().optional(),
+  priority: z.enum(["CRITICAL", "HIGH", "MEDIUM", "LOW"]).optional(),
+});
+
+export const createLinkSchema = z.object({
+  title: z.string().min(2).max(200),
+  url: z.string().url(),
+  category: z.enum([
+    "FLIGHTS",
+    "TRAINS_BUSES",
+    "FERRIES_BOATS",
+    "VISAS_ARRIVAL_CARDS",
+    "PARKS_TICKETS",
+    "HOSTELS",
+    "INSURANCE_HEALTH",
+    "ADVISORIES_SAFETY",
+    "MONEY_ESIM",
+  ]),
+  countryCode: z.string().max(4).nullable().optional(),
+  isOfficialGov: z.boolean().default(false),
+  scamWarning: z.string().max(300).nullable().optional(),
+  whenToUse: z.string().max(240).default("Reference"),
+  notes: z.string().max(1000).nullable().optional(),
+});
+
+export const updateRiskSchema = z.object({
+  status: z.enum(["OPEN", "MONITORING", "MITIGATED"]).optional(),
+  notes: z.string().max(2000).nullable().optional(),
+});
+
+export const createBudgetItemSchema = z.object({
+  pillar: z.enum([
+    "PRE_TRIP_FIXED",
+    "INTRA_ASIA_TRANSPORT",
+    "HEADLINE_ACTIVITIES",
+    "DAILY_LIVING_ATM",
+  ]),
+  title: z.string().min(2).max(220),
+  countryCode: z.string().max(4).nullable().optional(),
+  localAmount: z.number().nonnegative(),
+  localCurrency: z.enum(["EUR", "USD", "GBP", "THB", "MYR", "SGD", "IDR"]),
+  plannedEur: z.number().nonnegative().optional(),
+  actualPaidEur: z.number().nonnegative().optional(),
+  isPaid: z.boolean().default(true),
+  notes: z.string().max(1000).nullable().optional(),
+});
+
+export const updateBudgetItemSchema = z.object({
+  actualPaidEur: z.number().nonnegative().nullable().optional(),
+  actualLocalAmount: z.number().nonnegative().nullable().optional(),
+  actualLocalCurrency: z.enum(["EUR", "USD", "GBP", "THB", "MYR", "SGD", "IDR"]).nullable().optional(),
+  isPaid: z.boolean().optional(),
+  notes: z.string().max(1000).nullable().optional(),
+});
+
+export const updateScenarioToggleSchema = z.object({
+  isEnabled: z.boolean().optional(),
+  deltaEur: z.number().optional(),
+});
+
+export const createNoteSchema = z.object({
+  title: z.string().min(2).max(160),
+  content: z.string().min(1).max(5000),
+  tags: z.array(z.string().max(30)).default([]),
+  isPinned: z.boolean().default(false),
+});
+
+export const updateNoteSchema = z.object({
+  title: z.string().min(2).max(160).optional(),
+  content: z.string().min(1).max(5000).optional(),
+  isPinned: z.boolean().optional(),
+});

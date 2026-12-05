@@ -1,0 +1,506 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  // Portable setup: switch "sqlite" -> "postgresql" and update DATABASE_URL to migrate to Postgres/Supabase.
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum VerificationStatus {
+  VERIFIED_IN_DOC
+  NEEDS_LIVE_CHECK
+  CONDITIONAL_WEATHER_HAZARD
+  ESTIMATE_IN_DOC
+}
+
+enum StopCategory {
+  CITY_CULTURE
+  ISLAND_BEACH
+  MOUNTAIN_TREK
+  JUNGLE_NATURE
+  TRANSIT_HUB
+  LIVEABOARD_SEA
+}
+
+enum ActivityCategory {
+  SIGHT
+  HIKE
+  PARTY
+  TRANSIT
+  ADMIN
+  RECOVERY
+  DIVE
+}
+
+enum BookingStatus {
+  UNBOOKED
+  TARGETED
+  BOOKED
+  COMPLETED
+  SKIPPED
+}
+
+enum FlightScope {
+  INTERCONTINENTAL_OPTION
+  REGIONAL_CORE
+  BYPASS_OPTION
+}
+
+enum FlightBookingStatus {
+  RESEARCHING
+  ALERT_SET
+  TARGET_LOCKED
+  BOOKED
+  COMPLETED
+  SKIPPED
+}
+
+enum TransitMode {
+  TRAIN
+  FERRY_CATAMARAN
+  BUS_MINIVAN
+  SHUTTLE
+  LIVEABOARD
+  RAIL_BORDER
+}
+
+enum TaskPhase {
+  PRE_TRIP_URGENT
+  FLIGHT_LOCK
+  REGIONAL_AND_BEDS
+  RAIL_RELEASE
+  HEALTH_AND_INSURANCE
+  INDONESIA_QUOTAS
+  ON_THE_ROAD_T72H
+  VERIFICATION_AUDIT
+  PACKING_AND_FINANCE
+}
+
+enum TaskPriority {
+  CRITICAL
+  HIGH
+  MEDIUM
+  LOW
+}
+
+enum TaskStatus {
+  TODO
+  IN_PROGRESS
+  DONE
+  SKIPPED
+}
+
+enum LinkCategory {
+  FLIGHTS
+  TRAINS_BUSES
+  FERRIES_BOATS
+  VISAS_ARRIVAL_CARDS
+  PARKS_TICKETS
+  HOSTELS
+  INSURANCE_HEALTH
+  ADVISORIES_SAFETY
+  MONEY_ESIM
+}
+
+enum RiskCategory {
+  VISA_BORDER
+  SECURITY_ADVISORY
+  VOLCANO_WILDFIRE
+  WEATHER_SEASONAL
+  HOLIDAY_CLOSURE
+  INSURANCE_LEGAL
+  MONEY_LOGISTICS
+  HEALTH
+}
+
+enum RiskSeverity {
+  CRITICAL
+  HIGH
+  MEDIUM
+}
+
+enum RiskStatus {
+  OPEN
+  MONITORING
+  MITIGATED
+}
+
+enum BudgetPillar {
+  PRE_TRIP_FIXED
+  INTRA_ASIA_TRANSPORT
+  HEADLINE_ACTIVITIES
+  DAILY_LIVING_ATM
+}
+
+enum ScenarioKind {
+  ADD_ON
+  RESERVE
+  CASHBACK
+}
+
+model TripPlan {
+  id                  String   @id @default(cuid())
+  slug                String   @unique
+  name                String
+  description         String
+  outboundDate        String
+  arrivalGroundDate   String
+  returnDepartDate    String
+  returnLandNlDate    String
+  totalNights         Int
+  totalDaysDoorToDoor Int
+  baseBudgetEur       Float
+  reserveEur          Float
+  indonesiaVisaType   String
+  isActive            Boolean  @default(false)
+  fxRatesJson         String
+  fxReferenceDate     String
+  sourceDoc           String   @default("Both")
+  notes               String?
+  isUserCreated       Boolean  @default(false)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+}
+
+model CountryStage {
+  id                      String             @id @default(cuid())
+  slug                    String             @unique
+  countryCode             String
+  name                    String
+  orderIndex              Int
+  entryDate               String
+  exitDate                String
+  nights                  Int
+  inclusiveCalendarDays   Int
+  inclusiveCalendarDays73 Int
+  visaType                String
+  visaLimitDays           Int
+  visaLimitDays73         Int
+  arrivalCardName         String
+  arrivalCardUrl          String
+  arrivalCardWindow       String
+  dailyLivingRateEur      Float
+  atmRules                String
+  criticalCaveats         String
+  verificationStatus      VerificationStatus @default(VERIFIED_IN_DOC)
+  sourceDoc               String             @default("Both")
+  notes                   String?
+  isUserCreated           Boolean            @default(false)
+  createdAt               DateTime           @default(now())
+  updatedAt               DateTime           @updatedAt
+
+  stops        ItineraryStop[]
+  bookingLinks BookingLink[]
+  risks        RiskAndPlanB[]
+
+  @@index([countryCode])
+  @@index([orderIndex])
+}
+
+model ItineraryStop {
+  id                      String             @id @default(cuid())
+  slug                    String             @unique
+  stageId                 String
+  stage                   CountryStage       @relation(fields: [stageId], references: [id], onDelete: Cascade)
+  orderIndex              Int
+  title                   String
+  location                String
+  category                StopCategory
+  startDate               String
+  endDate                 String
+  nights                  Int
+  nights73                Int
+  plan73Note              String?
+  timezone                String
+  isBundledNight          Boolean            @default(false)
+  recommendedHostelsJson  String
+  priceRangeNote          String
+  operationalWarningsJson String
+  bookingStatus           BookingStatus      @default(UNBOOKED)
+  bookedHostelName        String?
+  bookedAddress           String?
+  bookedConfirmation      String?
+  bookedPriceEur          Float?
+  verificationStatus      VerificationStatus @default(VERIFIED_IN_DOC)
+  sourceDoc               String             @default("Both")
+  notes                   String?
+  isUserCreated           Boolean            @default(false)
+  createdAt               DateTime           @default(now())
+  updatedAt               DateTime           @updatedAt
+
+  days        ItineraryDay[]
+  todoTasks   TodoTask[]
+  budgetItems BudgetItem[]
+
+  @@index([stageId, orderIndex])
+  @@index([startDate])
+}
+
+model ItineraryDay {
+  id               String        @id @default(cuid())
+  slug             String        @unique
+  stopId           String
+  stop             ItineraryStop @relation(fields: [stopId], references: [id], onDelete: Cascade)
+  dayNumber        Int
+  date             String        @unique
+  dayOfWeek        String
+  title            String
+  summary          String
+  countryCode      String
+  timezone         String
+  holidayOrClosure String?
+  isTransitDay     Boolean       @default(false)
+  isBufferDay      Boolean       @default(false)
+  sourceDoc        String        @default("Both")
+  notes            String?
+  isUserCreated    Boolean       @default(false)
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  activities DayActivity[]
+
+  @@index([stopId, dayNumber])
+  @@index([date])
+}
+
+model DayActivity {
+  id                 String             @id @default(cuid())
+  slug               String             @unique
+  dayId              String
+  day                ItineraryDay       @relation(fields: [dayId], references: [id], onDelete: Cascade)
+  orderIndex         Int
+  timeSlot           String?
+  title              String
+  category           ActivityCategory
+  localCostAmount    Float?
+  localCurrency      String?
+  eurCost            Float?
+  operationalWarning String?
+  holidayClosureTag  String?
+  bookingUrl         String?
+  isCompleted        Boolean            @default(false)
+  verificationStatus VerificationStatus @default(VERIFIED_IN_DOC)
+  sourceDoc          String             @default("Both")
+  notes              String?
+  isUserCreated      Boolean            @default(false)
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  @@index([dayId, orderIndex])
+  @@index([category])
+}
+
+model Flight {
+  id                 String              @id @default(cuid())
+  slug               String              @unique
+  scope              FlightScope
+  title              String
+  originIata         String
+  destinationIata    String
+  airline            String
+  flightNumber       String?
+  targetDate         String
+  targetTimeWindow   String
+  timezone           String
+  benchmarkPriceNote String
+  targetBudgetEur    Float
+  baggageRule        String
+  baggageTrapWarning String?
+  bookingWindow      String
+  transitRiskNote    String?
+  bookingUrl         String?
+  bookingStatus      FlightBookingStatus @default(RESEARCHING)
+  pnrCode            String?
+  bookedPriceEur     Float?
+  isRecommended      Boolean             @default(false)
+  verificationStatus VerificationStatus  @default(VERIFIED_IN_DOC)
+  sourceDoc          String              @default("Audit.docx")
+  notes              String?
+  isUserCreated      Boolean             @default(false)
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+
+  todoTasks   TodoTask[]
+  budgetItems BudgetItem[]
+
+  @@index([scope, targetDate])
+}
+
+model TransitLeg {
+  id                 String             @id @default(cuid())
+  slug               String             @unique
+  orderIndex         Int
+  countryCode        String
+  mode               TransitMode
+  title              String
+  operator           String
+  departureHub       String
+  arrivalHub         String
+  targetDate         String
+  scheduleText       String
+  timezone           String
+  localCostText      String
+  eurCost            Float
+  bookingLeadTime    String
+  bookingUrl         String?
+  criticalWarning    String?
+  bookingStatus      BookingStatus      @default(UNBOOKED)
+  pnrCode            String?
+  verificationStatus VerificationStatus @default(VERIFIED_IN_DOC)
+  sourceDoc          String             @default("Both")
+  notes              String?
+  isUserCreated      Boolean            @default(false)
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  @@index([orderIndex])
+  @@index([countryCode])
+}
+
+model TodoTask {
+  id                 String             @id @default(cuid())
+  slug               String             @unique
+  orderIndex         Int
+  title              String
+  description        String
+  phase              TaskPhase
+  dueDate            String?
+  windowLabel        String
+  priority           TaskPriority       @default(MEDIUM)
+  status             TaskStatus         @default(TODO)
+  linkedUrl          String?
+  bookingRef         String?
+  stopId             String?
+  stop               ItineraryStop?     @relation(fields: [stopId], references: [id], onDelete: SetNull)
+  flightId           String?
+  flight             Flight?            @relation(fields: [flightId], references: [id], onDelete: SetNull)
+  verificationStatus VerificationStatus @default(VERIFIED_IN_DOC)
+  sourceDoc          String             @default("Both")
+  notes              String?
+  isUserCreated      Boolean            @default(false)
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  @@index([phase, status])
+  @@index([dueDate])
+}
+
+model BookingLink {
+  id             String        @id @default(cuid())
+  slug           String        @unique
+  title          String
+  url            String
+  category       LinkCategory
+  countryCode    String?
+  stageId        String?
+  stage          CountryStage? @relation(fields: [stageId], references: [id], onDelete: SetNull)
+  isOfficialGov  Boolean       @default(false)
+  scamWarning    String?
+  whenToUse      String
+  sourceDoc      String        @default("Audit.docx")
+  notes          String?
+  isUserCreated  Boolean       @default(false)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  @@index([category])
+  @@index([isOfficialGov])
+}
+
+model RiskAndPlanB {
+  id                 String             @id @default(cuid())
+  slug               String             @unique
+  title              String
+  category           RiskCategory
+  severity           RiskSeverity
+  status             RiskStatus         @default(MONITORING)
+  countryCode        String?
+  stageId            String?
+  stage              CountryStage?      @relation(fields: [stageId], references: [id], onDelete: SetNull)
+  affectedDates      String
+  affectedStops      String
+  verifiedRule       String
+  builtInMitigation  String
+  planBAction        String
+  planBDeltaEur      Float              @default(0)
+  liveCheckUrl       String?
+  verificationStatus VerificationStatus @default(VERIFIED_IN_DOC)
+  sourceDoc          String             @default("Audit.docx")
+  notes              String?
+  isUserCreated      Boolean            @default(false)
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  @@index([category, severity])
+  @@index([status])
+}
+
+model BudgetItem {
+  id                  String             @id @default(cuid())
+  slug                String             @unique
+  orderIndex          Int
+  pillar              BudgetPillar
+  title               String
+  countryCode         String?
+  localPriceText      String
+  localAmount         Float?
+  localCurrency       String?
+  plannedEur          Float
+  actualPaidEur       Float?
+  actualLocalAmount   Float?
+  actualLocalCurrency String?
+  isPaid              Boolean            @default(false)
+  stopId              String?
+  stop                ItineraryStop?     @relation(fields: [stopId], references: [id], onDelete: SetNull)
+  flightId            String?
+  flight              Flight?            @relation(fields: [flightId], references: [id], onDelete: SetNull)
+  verificationStatus  VerificationStatus @default(VERIFIED_IN_DOC)
+  sourceDoc           String             @default("Audit.docx")
+  notes               String?
+  isUserCreated       Boolean            @default(false)
+  createdAt           DateTime           @default(now())
+  updatedAt           DateTime           @updatedAt
+
+  @@index([pillar, orderIndex])
+  @@index([isPaid])
+}
+
+model BudgetScenarioToggle {
+  id            String       @id @default(cuid())
+  slug          String       @unique
+  orderIndex    Int
+  title         String
+  description   String
+  kind          ScenarioKind
+  deltaEur      Float
+  minDeltaEur   Float?
+  maxDeltaEur   Float?
+  isEnabled     Boolean      @default(false)
+  sourceDoc     String       @default("Audit.docx")
+  notes         String?
+  isUserCreated Boolean      @default(false)
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  @@index([orderIndex])
+}
+
+model TripNote {
+  id            String   @id @default(cuid())
+  slug          String   @unique
+  title         String
+  content       String
+  tagsJson      String   @default("[]")
+  entityType    String?
+  entityId      String?
+  isPinned      Boolean  @default(false)
+  sourceDoc     String   @default("Both")
+  notes         String?
+  isUserCreated Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([isPinned])
+}

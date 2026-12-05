@@ -1,0 +1,506 @@
+import { TaskPhase, TaskPriority, VerificationStatus, type PrismaClient } from "@prisma/client";
+
+/**
+ * Seeds pre-trip deadlines (Dec 2026–Jul 2027), T-72h road triggers, 6 verification checks, and Dutch prep tasks.
+ * Preserves user-updated status, bookingRef, and notes on reseed.
+ */
+export async function seedTodos(
+  prisma: PrismaClient,
+  stopIds: Record<string, string>,
+  flightIds: Record<string, string>,
+): Promise<void> {
+  const todos = [
+    // PRE_TRIP_URGENT (Dec 5 – Dec 31, 2026)
+    {
+      slug: "todo-zorgverzekering-cutoff",
+      orderIndex: 1,
+      title: "Audit 2027 Dutch aanvullende zorgverzekering for vaccine cashback",
+      description:
+        "URGENT before Dec 31, 2026: Check 2027 aanvullende policy (e.g., OHRA, Nationale-Nederlanden, De Friesland, Zilveren Kruis) for €100–€250/yr LCR travel vaccine reimbursement with zero eigen risico impact.",
+      phase: TaskPhase.PRE_TRIP_URGENT,
+      dueDate: "2026-12-31",
+      windowLabel: "By Dec 31, 2026",
+      priority: TaskPriority.CRITICAL,
+      linkedUrl: "https://stadskliniek-vaccinaties.nl/vergoeding-reisvaccinaties/",
+      verificationStatus: VerificationStatus.VERIFIED_IN_DOC,
+      sourceDoc: "Both",
+    },
+    {
+      slug: "todo-passport-expiry",
+      orderIndex: 2,
+      title: "Verify Dutch passport expires after March 2028",
+      description:
+        "All 4 countries strictly enforce 6-month minimum passport validity beyond departure (Sep 21/22, 2027 → must be valid past Mar 2028).",
+      phase: TaskPhase.PRE_TRIP_URGENT,
+      dueDate: "2026-12-31",
+      windowLabel: "By Dec 31, 2026",
+      priority: TaskPriority.CRITICAL,
+      linkedUrl: null,
+      verificationStatus: VerificationStatus.VERIFIED_IN_DOC,
+      sourceDoc: "Both",
+    },
+    {
+      slug: "todo-flight-alerts-baseline",
+      orderIndex: 3,
+      title: "Set Google Flights / Skyscanner alerts & log pre-Jan KLM baselines",
+      description:
+        "Track multi-city AMS/DUS→BKK (Mon Jul 5) + DPS→AMS/DUS (Tue Sep 21, plus Fri Sep 17 Plan B) and separate one-ways. Log pre-sale KLM prices to verify Real Deal Days savings.",
+      phase: TaskPhase.PRE_TRIP_URGENT,
+      dueDate: "2026-12-31",
+      windowLabel: "Dec 5, 2026 – Jan 10, 2027",
+      priority: TaskPriority.HIGH,
+      linkedUrl: "https://www.skyscanner.net/routes/ams/bkkt/amsterdam-schiphol-to-bangkok.html",
+      flightSlug: "ic-opt1-open-jaw",
+      verificationStatus: VerificationStatus.VERIFIED_IN_DOC,
+      sourceDoc: "Both",
+    },
+
+    // FLIGHT_LOCK (Jan 11 – Feb 28, 2027)
+    {
+      slug: "todo-klm-real-deal-days",
+      orderIndex: 4,
+      title: "Compare KLM Real Deal Days (~Jan 7–13 start) vs Qatar/Etihad/China Southern/EVA/SQ",
+      description:
+        "Check travel-period exclusions closely (Jan KLM campaigns sometimes cap Bali promo windows in spring). Compare door-to-door totals AFTER 20–23 kg luggage selection.",
+      phase: TaskPhase.FLIGHT_LOCK,
+      dueDate: "2027-01-25",
+      windowLabel: "Jan 11 – Jan 25, 2027",
+      priority: TaskPriority.HIGH,
+      linkedUrl: "https://www.vliegennaar.nl/nieuws/klm-real-deal-dagen",
+      flightSlug: "ic-opt1-open-jaw",
+      verificationStatus: VerificationStatus.VERIFIED_IN_DOC,
+      sourceDoc: "Audit.docx",
+    },
+    {
+      slug: "todo-book-intercontinental",
+      orderIndex: 5,
+      title: "Lock Intercontinental Open-Jaw or Paired One-Ways (≤€850 w/ bag)",
+      description:
+        "Target ≤€850 with checked bag (or ≤€750 carry-on). Avoid Saudia/Jeddah while NL Code Orange persists. Favor non-Gulf carriers if within €50–€80.",
+      phase: TaskPhase.FLIGHT_LOCK,
+      dueDate: "2027-02-28",
+      windowLabel: "Jan 11 – Feb 28, 2027",
+      priority: TaskPriority.CRITICAL,
+      linkedUrl: "https://www.skyscanner.net/routes/dps/ams/bali-denpasar-to-amsterdam-schiphol.html",
+      flightSlug: "ic-opt1-open-jaw",
+      verificationStatus: VerificationStatus.NEEDS_LIVE_CHECK,
+      sourceDoc: "Both",
+    },
+
+    // REGIONAL_AND_BEDS (Mar 1 – Apr 9, 2027)
+    {
+      slug: "todo-book-4-regional-flights",
+      orderIndex: 6,
+      title: "Book 4 Regional Flights (CNX→URT 08:10, PEN→KBR, SIN→YIA, LBJ→DPS)",
+      description:
+        "Confirm summer 2027 LCC timetables once settled (3–4 mos ahead). Ensure CNX→URT is the 08:10 morning flight for 2.5h buffer to 12:30 Lomprayah.",
+      phase: TaskPhase.REGIONAL_AND_BEDS,
+      dueDate: "2027-04-09",
+      windowLabel: "Mar 1 – Apr 9, 2027",
+      priority: TaskPriority.CRITICAL,
+      linkedUrl: "https://www.airasia.com/flights/from-chiang-mai-cnx-to-surat-thani-urt/",
+      flightSlug: "reg-cnx-urt",
+      verificationStatus: VerificationStatus.NEEDS_LIVE_CHECK,
+      sourceDoc: "Both",
+    },
+    {
+      slug: "todo-book-fmp-sg-beds",
+      orderIndex: 7,
+      title: "Book Koh Phangan Full Moon Hostel (Jul 18–22) & Singapore Midweek Pod (Aug 17–20)",
+      description:
+        "Lock Baan Tai/Thong Sala hostel (Wanderlust / Phangan Arena / Nomad House) before Full Moon inventory sells out, plus Singapore midweek pod (Wink @ Jalan Besar / Atelier / BEAT.).",
+      phase: TaskPhase.REGIONAL_AND_BEDS,
+      dueDate: "2027-04-09",
+      windowLabel: "Mar 1 – Apr 9, 2027",
+      priority: TaskPriority.HIGH,
+      stopSlug: "koh-phangan",
+      verificationStatus: VerificationStatus.VERIFIED_IN_DOC,
+      sourceDoc: "Both",
+    },
+
+    // RAIL_RELEASE (Apr 10, 2027)
+    {
+      slug: "todo-srt9-t90",
+      orderIndex: 8,
+      title: "ALARM: Book SRT Special Express #9 (BKK→CNX) at T-90 Days",
+      description:
+        "SRT shortened booking window to 90 days in Apr 2026. Book 2nd-class AC lower berth for Fri Jul 9, 2027 morning of April 10, 2027.",
+      phase: TaskPhase.RAIL_RELEASE,
+      dueDate: "2027-04-10",
+      windowLabel: "Apr 10, 2027 (T-90d)",
+      priority: TaskPriority.CRITICAL,
+      stopSlug: "srt-sleeper-9",
+      linkedUrl: "https://justlandedinthailand.com/find-your-transport/",
+      verificationStatus: VerificationStatus.VERIFIED_IN_DOC,
+      sourceDoc: "Both",
+    },
+
+    // HEALTH_AND_INSURANCE (May 2027)
+    {
+      slug: "todo-ggd-vaccines",
+      orderIndex: 9,
+      title: "Complete GGD/LCR Travel Vaccinations (6–8 weeks out)",
+      description:
+        "Core: DTP (€33–€37), Hep A (€68–€82), Typhoid (€45–€55) + consult (€30–€45) + Yellow Booklet (€4–€10) = ~€192. Discuss Rabies PrEP (2 doses, ~€190–€220). Note Qdenga restricted to prior dengue >1 yr ago.",
+      phase: TaskPhase.HEALTH_AND_INSURANCE,
+      dueDate: "2027-05-24",
+      windowLabel: "May 2027",
+      priority: TaskPriority.HIGH,
+      linkedUrl: "https://www.ggdflevoland.nl/reizigersadvies-en-vaccinatie/tarieven-reizigersvaccinaties-2026/",
+      verificationStatus: VerificationStatus.VERIFIED_IN_DOC,
+      sourceDoc: "Both",
+    },
+    {
+      slug: "todo-travel-insurance",
+      orderIndex: 10,
+      title: "Bind Allianz Globetrotter World (or 180-day ANWB) covering Jul 5 – Sep 25, 2027",
+      description:
+        "Standard 60-day Dutch doorlopende policies expire mid-trip (leaving Days 61–80 uninsured!). Allianz Globetrotter covers hiking ≤4,500m (Rinjani 3,726m), diving ≤40m & €50k rescue.",
+      phase: TaskPhase.HEALTH_AND_INSURANCE,
+      dueDate: "2027-05-31",
+      windowLabel: "May 2027",
+      priority: TaskPriority.CRITICAL,
+      linkedUrl: "https://www.reisverzekering-direct.nl/wat-is-allianz-globetrotter-reisverzekering/",
+      verificationStatus: VerificationStatus.VERIFIED_IN_DOC,
+      sourceDoc: "Both",
+    },
+
+    // INDONESIA_QUOTAS (Jun 20 – Jul 15, 2027)
+    {
+      slug: "todo-rinjani-wanua",
+      orderIndex: 11,
+      title: "Book Mount Rinjani 3D2N (240/d foreign cap) & Wanua Komodo 4D3N",
+      description:
+        "Reserve Rinjani 3D2N Sembalun→Senaru/Torean before foreign cap sells out; book Wanua Adventure Tue Sep 14 sailing & confirm 2027 tariff + Kuta pickup via WhatsApp +62 81-355-77-66-77.",
+      phase: TaskPhase.INDONESIA_QUOTAS,
+      dueDate: "2027-06-30",
+      windowLabel: "Late Jun 2027",
+      priority: TaskPriority.HIGH,
+      stopSlug: "mount-rinjani",
+      linkedUrl: "https://wanuaadventure.com/4days-3nights-lombok-to-flores/",
+      verificationStatus: VerificationStatus.NEEDS_LIVE_CHECK,
+      sourceDoc: "Both",
+    },
+    {
+      slug: "todo-kai-h45",
+      orderIndex: 12,
+      title: "Book Java KAI Trains on Traveloka at H-45 Days (Jul 9–10)",
+      description:
+        "Book Logawa #248C / Sri Tanjung #278 for Aug 23 (Yogya→Probolinggo) & Aug 24 (Probolinggo→Banyuwangi Kota) via Traveloka KAI Access.",
+      phase: TaskPhase.INDONESIA_QUOTAS,
+      dueDate: "2027-07-10",
+      windowLabel: "Jul 9–10, 2027 (H-45d)",
+      priority: TaskPriority.HIGH,
+      stopSlug: "cemoro-lawang-bromo",
+      linkedUrl: "https://www.traveloka.com/en-id/kereta-api/kai-access",
+      verificationStatus: VerificationStatus.VERIFIED_IN_DOC,
+      sourceDoc: "Both",
+    },
+    {
+      slug: "todo-apps-esim-predeparture",
+      orderIndex: 13,
+      title: "Install Grab, Gojek, 12Go, Traveloka, Hostelworld & Airalo Asialink 50GB eSIM",
+      description:
+        "Complete SMS verification while in the Netherlands before departing Jul 5. Airalo Asialink 50 GB / 90d ($69 / €64) covers TH/MY/SG/ID w/ hotspot.",
+      phase: TaskPhase.INDONESIA_QUOTAS,
+      dueDate: "2027-07-04",
+      windowLabel: "Before Jul 5, 2027",
+      priority: TaskPriority.HIGH,
+      linkedUrl: "https://simport.io/best-esim-long-stay-asia/",
+      verificationStatus: VerificationStatus.VERIFIED_IN_DOC,
+      sourceDoc: "Both",
+    },
+
+    // ON_THE_ROAD_T72H
+    {
+      slug: "todo-t72-tdac",
+      orderIndex: 14,
+      title: "Submit Free Thailand Digital Arrival Card (TDAC)",
+      description: "Submit ≤3 days prior (Jul 3–6) strictly on tdac.immigration.go.th (avoid paid lookalikes).",
+      phase: TaskPhase.ON_THE_ROAD_T72H,
+      dueDate: "2027-07-05",
+      windowLabel: "Jul 3–6, 2027 (T-72h)",
+      priority: TaskPriority.CRITICAL,
+      stopSlug: "bangkok",
+      linkedUrl: "https://tdac.immigration.go.th",
+      verificationStatus: VerificationStatus.VERIFIED_IN_DOC,
+      sourceDoc: "Both",
+    },
+    {
+      slug: "todo-t72-enp-2w",
+      orderIndex: 15,
+      title: "Book Elephant Nature Park Chiang Mai (2 weeks ahead)",
+      description: "Book half-day morning (2,500 THB) or full-day SkyWalk (3,500 THB) for Mon Jul 12.",
+      phase: TaskPhase.ON_THE_ROAD_T72H,
+      dueDate: "2027-06-28",
+      windowLabel: "Late Jun 2027 (2w ahead)",
+      priority: TaskPriority.MEDIUM,
+      stopSlug: "chiang-mai",
+      verificationStatus: VerificationStatus.VERIFIED_IN_DOC,
+      sourceDoc: "Both",
+    },
+    {
+      slug: "todo-t72-mdac",
+      orderIndex: 16,
+      title: "Submit Free Malaysia Digital Arrival Card (MDAC)",
+      description:
+        "Submit Jul 24–27 on imigresen-online.imi.gov.my/mdac/main. Cannot be edited after submission — double-check passport number!",
+      phase: TaskPhase.ON_THE_ROAD_T72H,
+      dueDate: "2027-07-26",
+      windowLabel: "Jul 24–27, 2027 (T-72h)",
+      priority: TaskPriority.CRITICAL,
+      stopSlug: "penang",
+      linkedUrl: "https://imigresen-online.imi.gov.my/mdac/main",
+      verificationStatus: VerificationStatus.VERIFIED_IN_DOC,
+      sourceDoc: "Both",
+    },
+    {
+      slug: "todo-t72-c1-evisa",
+      orderIndex: 17,
+      title: "Apply Online for Indonesia C1 60-Day Tourist e-Visa (or B1 e-VOA if 73n)",
+      description:
+        "Apply Jul 25 – Aug 1 on evisa.imigrasi.go.id (5 working days; enter within 90d). Requires 3-mo bank statement ≥$2,000 USD, photo, return flight.",
+      phase: TaskPhase.ON_THE_ROAD_T72H,
+      dueDate: "2027-08-01",
+      windowLabel: "Jul 25 – Aug 1, 2027",
+      priority: TaskPriority.CRITICAL,
+      stopSlug: "yogyakarta",
+      linkedUrl: "https://evisa.imigrasi.go.id",
+      verificationStatus: VerificationStatus.NEEDS_LIVE_CHECK,
+      sourceDoc: "Both",
+    },
+    {
+      slug: "todo-t72-sgac",
+      orderIndex: 18,
+      title: "Submit Free Singapore Arrival Card (SGAC) BEFORE Melaka Coach",
+      description:
+        "Submit Aug 14–17 on eservices.ica.gov.sg/sgarrivalcard/ (mandatory at Woodlands/Tuas land checkpoints too).",
+      phase: TaskPhase.ON_THE_ROAD_T72H,
+      dueDate: "2027-08-16",
+      windowLabel: "Aug 14–17, 2027 (T-72h)",
+      priority: TaskPriority.CRITICAL,
+      stopSlug: "singapore",
+      linkedUrl: "https://eservices.ica.gov.sg/sgarrivalcard/",
+      verificationStatus: VerificationStatus.VERIFIED_IN_DOC,
+      sourceDoc: "Both",
+    },
+    {
+      slug: "todo-t72-borobudur",
+      orderIndex: 19,
+      title: "Book Borobudur Structure Climb (7–14 days ahead)",
+      description: "Book Sat Aug 21 climb 7–14 days ahead (IDR 455k+ base w/ guide & Upanat sandals).",
+      phase: TaskPhase.ON_THE_ROAD_T72H,
+      dueDate: "2027-08-14",
+      windowLabel: "Aug 7–14, 2027",
+      priority: TaskPriority.HIGH,
+      stopSlug: "yogyakarta",
+      linkedUrl: "https://borobudurtempletour.org/guides/climbing-borobudur/",
+      verificationStatus: VerificationStatus.NEEDS_LIVE_CHECK,
+      sourceDoc: "Both",
+    },
+    {
+      slug: "todo-t72-all-indonesia",
+      orderIndex: 20,
+      title: "Submit Free All Indonesia Arrival Card",
+      description: "Submit Aug 17–20 (≤3 days prior to YIA landing).",
+      phase: TaskPhase.ON_THE_ROAD_T72H,
+      dueDate: "2027-08-19",
+      windowLabel: "Aug 17–20, 2027 (T-72h)",
+      priority: TaskPriority.CRITICAL,
+      stopSlug: "yogyakarta",
+      linkedUrl: "https://evisa.imigrasi.go.id",
+      verificationStatus: VerificationStatus.VERIFIED_IN_DOC,
+      sourceDoc: "Both",
+    },
+    {
+      slug: "todo-t72-bromo-ijen-checks",
+      orderIndex: 21,
+      title: "Book Bromo e-Ticket + Check PVMBG Volcano & Wildfire Alerts (T-72h)",
+      description:
+        "Book bromotenggersemeru.id (IDR 255k online-only; 5× fine without), check Bromo 1 km Level II & wildfire alerts, and book 24h-free-cancel Ijen tour.",
+      phase: TaskPhase.ON_THE_ROAD_T72H,
+      dueDate: "2027-08-20",
+      windowLabel: "Aug 10–21, 2027",
+      priority: TaskPriority.HIGH,
+      stopSlug: "cemoro-lawang-bromo",
+      linkedUrl: "https://bromotenggersemeru.id",
+      verificationStatus: VerificationStatus.CONDITIONAL_WEATHER_HAZARD,
+      sourceDoc: "Both",
+    },
+    {
+      slug: "todo-t72-bali-levy",
+      orderIndex: 22,
+      title: "Pay Bali Tourism Levy (IDR 150,000) Before Entering Bali Aug 26",
+      description:
+        "Pay on official lovebali.baliprov.go.id — per ANWB, applies even when entering Bali domestically from Java.",
+      phase: TaskPhase.ON_THE_ROAD_T72H,
+      dueDate: "2027-08-25",
+      windowLabel: "Before Aug 26, 2027",
+      priority: TaskPriority.HIGH,
+      stopSlug: "bali-canggu-uluwatu",
+      linkedUrl: "https://lovebali.baliprov.go.id/",
+      verificationStatus: VerificationStatus.VERIFIED_IN_DOC,
+      sourceDoc: "Both",
+    },
+
+    // VERIFICATION_AUDIT (The 6 concrete pre-booking live checks)
+    {
+      slug: "todo-verify-c1-portal",
+      orderIndex: 23,
+      title: "Verify live Indonesia C1 60d e-Visa fee (IDR 1.0M vs 1.5M) & sponsor rule",
+      description:
+        "evisa.imigrasi.go.id pages show both IDR 1,000,000 and IDR 1,500,000; check live checkout portal before choosing 77n C1 vs 73n B1 e-VOA.",
+      phase: TaskPhase.VERIFICATION_AUDIT,
+      dueDate: "2027-01-15",
+      windowLabel: "Pre-Flight Lock Check",
+      priority: TaskPriority.HIGH,
+      linkedUrl: "https://imigrasi.go.id/wna/daftar-visa-indonesia/C1?lang=en-US",
+      verificationStatus: VerificationStatus.NEEDS_LIVE_CHECK,
+      sourceDoc: "Audit.docx",
+    },
+    {
+      slug: "todo-verify-open-jaw-pnr",
+      orderIndex: 24,
+      title: "Verify live single-PNR multi-city AMS/DUS→BKK / DPS→AMS/DUS fare w/ 20–23 kg bag",
+      description:
+        "Audit modeled €820–€920 from single-leg Dec 2026 quotes; pull live multi-city quote & check NL/DUS rail delta before buying.",
+      phase: TaskPhase.VERIFICATION_AUDIT,
+      dueDate: "2027-01-20",
+      windowLabel: "Pre-Flight Lock Check",
+      priority: TaskPriority.HIGH,
+      linkedUrl: "https://www.skyscanner.net/routes/ams/bkkt/amsterdam-schiphol-to-bangkok.html",
+      verificationStatus: VerificationStatus.NEEDS_LIVE_CHECK,
+      sourceDoc: "Audit.docx",
+    },
+    {
+      slug: "todo-verify-nederlandwereldwijd",
+      orderIndex: 25,
+      title: "Re-check NederlandWereldwijd Middle East & Southern Thailand color codes",
+      description:
+        "Confirm Saudi Arabia (Code Orange Oct 9, 2026), UAE/Qatar/Oman (Code Yellow), and Hat Yai / Sadao rail corridor (Code Yellow vs UK FCDO warning).",
+      phase: TaskPhase.VERIFICATION_AUDIT,
+      dueDate: "2027-02-01",
+      windowLabel: "Before Booking + Pre-Border",
+      priority: TaskPriority.HIGH,
+      linkedUrl: "https://www.nederlandwereldwijd.nl/reisadvies/thailand",
+      verificationStatus: VerificationStatus.NEEDS_LIVE_CHECK,
+      sourceDoc: "Audit.docx",
+    },
+    {
+      slug: "todo-verify-lcc-summer-2027",
+      orderIndex: 26,
+      title: "Reconfirm Summer 2027 LCC times (CNX→URT 08:10, FY2446, TR248, LBJ→DPS)",
+      description:
+        "LCCs routinely adjust Jul–Aug schedules 2–3 months ahead (Scoot shifted May 2026) — verify timings in Mar–Apr 2027.",
+      phase: TaskPhase.VERIFICATION_AUDIT,
+      dueDate: "2027-03-15",
+      windowLabel: "Mar–Apr 2027",
+      priority: TaskPriority.HIGH,
+      linkedUrl: "https://www.flightconnections.com/flights-from-sin-to-yia",
+      verificationStatus: VerificationStatus.NEEDS_LIVE_CHECK,
+      sourceDoc: "Audit.docx",
+    },
+    {
+      slug: "todo-verify-wanua-2027",
+      orderIndex: 27,
+      title: "Confirm Wanua Adventure 2027 tariff, Tue Sep 14 sailing & Kuta pickup",
+      description:
+        "2027 rates unpublished as of Dec 2026 (2026 Deck IDR 3.5M / Cabin 4.0M). Message WhatsApp +62 81-355-77-66-77 in June 2027.",
+      phase: TaskPhase.VERIFICATION_AUDIT,
+      dueDate: "2027-06-25",
+      windowLabel: "Late Jun 2027",
+      priority: TaskPriority.MEDIUM,
+      linkedUrl: "https://wanuaadventure.com/4days-3nights-lombok-to-flores/",
+      verificationStatus: VerificationStatus.NEEDS_LIVE_CHECK,
+      sourceDoc: "Audit.docx",
+    },
+    {
+      slug: "todo-verify-rinjani-bromo-ijen-live",
+      orderIndex: 28,
+      title: "Check Rinjani Senaru/Torean, Bromo PVMBG Level II & Ijen wildfire status 1w prior",
+      description:
+        "Late-2026 eruptions/wildfires temporarily closed craters and trails; verify official park/PVMBG status 7 days & 72 hours prior.",
+      phase: TaskPhase.VERIFICATION_AUDIT,
+      dueDate: "2027-08-18",
+      windowLabel: "1 Week Prior (Java/Lombok)",
+      priority: TaskPriority.HIGH,
+      linkedUrl: "https://safarimatetour.com/guides/east-java-closures-calendar/",
+      verificationStatus: VerificationStatus.CONDITIONAL_WEATHER_HAZARD,
+      sourceDoc: "Audit.docx",
+    },
+
+    // PACKING_AND_FINANCE
+    {
+      slug: "todo-banking-cards",
+      orderIndex: 29,
+      title: "Set up Trade Republic Visa / Wise Visa + Revolut Mastercard backup",
+      description:
+        "Dual-network redundancy. Use Visa in Thailand (250 THB vs 350 THB Mastercard; AEON 150 THB), decline DCC, and wiggle ATM card slots inside Indonesian bank branches.",
+      phase: TaskPhase.PACKING_AND_FINANCE,
+      dueDate: "2027-04-09",
+      windowLabel: "Mar–Apr 2027",
+      priority: TaskPriority.HIGH,
+      linkedUrl: "https://wise.com/gb/blog/atms-in-thailand",
+      verificationStatus: VerificationStatus.VERIFIED_IN_DOC,
+      sourceDoc: "Both",
+    },
+    {
+      slug: "todo-packing-40l",
+      orderIndex: 30,
+      title: "Pack 40L Carry-On Backpack ≤8.5–9.5 kg (+ mandatory gear checklist)",
+      description:
+        "Include: closed-toe sneakers (Full Moon Party + Rinjani/Bromo/Ijen), 30–50% DEET (dengue), compact dry bag (Sanur→Penida + 4D3N Komodo), light warm layer (Cameron 16–23°C + Bromo/Rinjani), Dutch SIM kept active for banking SMS.",
+      phase: TaskPhase.PACKING_AND_FINANCE,
+      dueDate: "2027-07-04",
+      windowLabel: "Before Jul 5, 2027",
+      priority: TaskPriority.MEDIUM,
+      linkedUrl: null,
+      verificationStatus: VerificationStatus.VERIFIED_IN_DOC,
+      sourceDoc: "Both",
+    },
+  ];
+
+  for (const t of todos) {
+    const stopId = t.stopSlug ? (stopIds[t.stopSlug] ?? null) : null;
+    const flightId = t.flightSlug ? (flightIds[t.flightSlug] ?? null) : null;
+
+    const existing = await prisma.todoTask.findUnique({ where: { slug: t.slug } });
+    if (existing) {
+      await prisma.todoTask.update({
+        where: { slug: t.slug },
+        data: {
+          orderIndex: t.orderIndex,
+          title: t.title,
+          description: t.description,
+          phase: t.phase,
+          dueDate: t.dueDate,
+          windowLabel: t.windowLabel,
+          priority: t.priority,
+          linkedUrl: t.linkedUrl ?? null,
+          stopId,
+          flightId,
+          verificationStatus: t.verificationStatus,
+          sourceDoc: t.sourceDoc,
+        },
+      });
+    } else {
+      await prisma.todoTask.create({
+        data: {
+          slug: t.slug,
+          orderIndex: t.orderIndex,
+          title: t.title,
+          description: t.description,
+          phase: t.phase,
+          dueDate: t.dueDate,
+          windowLabel: t.windowLabel,
+          priority: t.priority,
+          linkedUrl: t.linkedUrl ?? null,
+          stopId,
+          flightId,
+          verificationStatus: t.verificationStatus,
+          sourceDoc: t.sourceDoc,
+        },
+      });
+    }
+  }
+}
