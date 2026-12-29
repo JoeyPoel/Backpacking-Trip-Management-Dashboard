@@ -85,7 +85,7 @@ describe("apiRequest", () => {
     const consoleSpy = vi.spyOn(console, "error").mockImplementation(() => {});
     vi.spyOn(globalThis, "fetch").mockRejectedValue(new Error("Offline"));
 
-    const res = await apiRequest("/api/plans", { method: "PATCH", body: { slug: "core-94n" } });
+    const res = await apiRequest("/api/plans", { method: "PATCH", body: { slug: "master-100n" } });
 
     expect(res).toEqual({
       ok: false,

@@ -163,7 +163,7 @@ export function WeatherClient({ data }: { data: WeatherDataProp }) {
           <p className="mt-1.5 font-mono text-2xl font-semibold text-stone-950">
             {data.summary.totalSegments}
           </p>
-          <p className="mt-1 text-xs text-stone-600">Jul 6 – Oct 8, 2027</p>
+          <p className="mt-1 text-xs text-stone-600">Jul 6 – Oct 14, 2027</p>
         </Card>
         <Card className="p-5">
           <p className="text-xs font-semibold uppercase tracking-wider text-stone-600">

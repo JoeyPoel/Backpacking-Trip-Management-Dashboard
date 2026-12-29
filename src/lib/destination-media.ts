@@ -513,19 +513,19 @@ const STOP_MEDIA_MAP: Record<string, StopMediaMeta> = {
     image: "/images/destinations/java-bromo.webp",
     alt: "Golden autumn mountain passes above deep canyons",
     tagline: "4D3N Motorbike / Easy Rider: Ma Pi Leng Pass & Tu San Canyon",
-    transitToNext: "Return bus to HAN airport → Wed Sep 29 Flight #5 HAN→LPQ",
+    transitToNext: "Return bus to HAN airport → Mon Sep 27 Flight #5 HAN→LPQ",
   },
   "luang-prabang": {
     image: "/images/destinations/chiang-mai.webp",
     alt: "Golden Lao temples and waterfall pools",
     tagline: "Kuang Si Falls, Tak Bat alms, Pak Ou Caves & Night Market",
-    transitToNext: "Sun Oct 3 2-Day Mekong Slow Boat → Pakbeng",
+    transitToNext: "Fri Oct 1 2-Day Mekong Slow Boat → Pakbeng",
   },
   "nong-khiaw": {
     image: "/images/destinations/taman-negara.webp",
     alt: "High-walled limestone river canyon in northern Laos",
     tagline: "Nam Ou River canyon, roadless Muang Ngoi & Pha Daeng sunrise",
-    transitToNext: "Return minivan → Luang Prabang (Oct 2 pm)",
+    transitToNext: "Return minivan → Luang Prabang (Sep 30 pm)",
   },
   "pakbeng-slow-boat": {
     image: "/images/activities/sleeper-train.webp",
@@ -539,11 +539,41 @@ const STOP_MEDIA_MAP: Record<string, StopMediaMeta> = {
     tagline: "White Temple, Blue Temple, Black House & Khun Korn Falls",
     transitToNext: "GreenBus → Chiang Mai + Prempracha minivan up 762 curves → Pai",
   },
+  "phang-nga-khao-lak": {
+    image: "/images/destinations/taman-negara.webp",
+    alt: "Towering limestone karsts overlooking Phang Nga Bay",
+    tagline: "Samet Nangshe Viewpoint, Tham Phung Chang & opt. Hong by Starlight",
+    transitToNext: "Van via Ao Luk / Bor Thor cave paintings → Krabi Mainland (~2h)",
+  },
+  "krabi-mainland": {
+    image: "/images/destinations/chiang-mai.webp",
+    alt: "Jungle peaks and karst ridges in Krabi",
+    tagline: "Dragon's Crest (07:30!), Tiger Cave Temple, Emerald Pool & Hot Springs",
+    transitToNext: "15m longtail boat from Ao Nang / Ao Nam Mao → Tonsai & Railay",
+  },
+  "tonsai-railay": {
+    image: "/images/destinations/perhentian.webp",
+    alt: "Dramatic boat-only limestone sea cliffs at Railay and Tonsai",
+    tagline: "Tonsai climber beach, opt. Deep Water Soloing & sunset cliffs",
+    transitToNext: "Large passenger ferry Railay → Phi Phi Tonsai Pier (1.5–2h)",
+  },
+  "phi-phi-islands": {
+    image: "/images/destinations/thai-islands.webp",
+    alt: "Turquoise lagoon waters surrounded by karst cliffs at Maya Bay",
+    tagline: "Timed before Maya Bay Aug 1 closure + Phi Phi Viewpoint",
+    transitToNext: "1h passenger ferry → Ko Lanta",
+  },
+  "ko-lanta-kbv": {
+    image: "/images/destinations/perhentian.webp",
+    alt: "Calm island coast and teak stilt-house village in Ko Lanta",
+    tagline: "Quiet beaches & Ko Lanta Old Town before Flight #2 KBV→SIN",
+    transitToNext: "2–2.5h sheltered car-ferry + minivan → Krabi Airport (KBV) → Flight #2",
+  },
   "ayutthaya-bangkok": {
     image: "/images/destinations/bangkok.webp",
     alt: "Ancient Siam temple ruins and Chao Phraya skyline",
     tagline: "06:00 Ayutthaya ruins stop → 1h train → Bangkok Finale & Flight #6",
-    transitToNext: "Fri Oct 8 Flight #6 BKK → AMS/DUS",
+    transitToNext: "Thu Oct 14 Flight #6 BKK → AMS/DUS",
   },
 };
 

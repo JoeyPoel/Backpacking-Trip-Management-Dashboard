@@ -42,19 +42,20 @@ export interface RibbonDayInput {
   stopSlug: string;
 }
 
-const SEA_MILESTONES_94: JourneyMilestone[] = [
+const SEA_MILESTONES_100: JourneyMilestone[] = [
   { dayNumber: 1, dateLabel: "Jul 5", title: "Depart NL", stopSlug: "bangkok", countryCode: "TH", image: "/images/destinations/bangkok.webp" },
   { dayNumber: 7, dateLabel: "Jul 11", title: "Khao Sok", stopSlug: "khao-sok", countryCode: "TH", image: "/images/destinations/taman-negara.webp" },
   { dayNumber: 16, dateLabel: "Jul 20", title: "Full Moon", stopSlug: "koh-phangan", countryCode: "TH", image: "/images/destinations/thai-islands.webp" },
-  { dayNumber: 18, dateLabel: "Jul 22", title: "Singapore", stopSlug: "singapore", countryCode: "SG", image: "/images/destinations/singapore.webp" },
-  { dayNumber: 23, dateLabel: "Jul 27", title: "Borobudur", stopSlug: "yogyakarta", countryCode: "ID", image: "/images/activities/grand-palace.webp" },
-  { dayNumber: 25, dateLabel: "Jul 29", title: "Mt. Bromo", stopSlug: "mount-bromo", countryCode: "ID", image: "/images/destinations/java-bromo.webp" },
-  { dayNumber: 46, dateLabel: "Aug 19", title: "Rinjani 3D2N", stopSlug: "mount-rinjani", countryCode: "ID", image: "/images/destinations/komodo-rinjani.webp" },
-  { dayNumber: 51, dateLabel: "Aug 24", title: "Komodo 4D3N", stopSlug: "komodo-liveaboard", countryCode: "ID", image: "/images/destinations/perhentian.webp" },
-  { dayNumber: 56, dateLabel: "Aug 29", title: "Angkor Wat", stopSlug: "siem-reap", countryCode: "KH", image: "/images/destinations/bangkok.webp" },
-  { dayNumber: 77, dateLabel: "Sep 19", title: "Ha Giang", stopSlug: "ha-giang-loop", countryCode: "VN", image: "/images/destinations/chiang-mai.webp" },
-  { dayNumber: 81, dateLabel: "Sep 23", title: "Luang Prabang", stopSlug: "luang-prabang", countryCode: "LA", image: "/images/destinations/taman-negara.webp" },
-  { dayNumber: 96, dateLabel: "Oct 8", title: "Fly Home", stopSlug: "ayutthaya-bangkok", countryCode: "TH", image: "/images/destinations/bangkok.webp" },
+  { dayNumber: 20, dateLabel: "Jul 24", title: "Railay & Phi Phi", stopSlug: "tonsai-railay", countryCode: "TH", image: "/images/destinations/perhentian.webp" },
+  { dayNumber: 23, dateLabel: "Jul 27", title: "Singapore", stopSlug: "singapore", countryCode: "SG", image: "/images/destinations/singapore.webp" },
+  { dayNumber: 27, dateLabel: "Jul 31", title: "Borobudur", stopSlug: "yogyakarta", countryCode: "ID", image: "/images/activities/grand-palace.webp" },
+  { dayNumber: 31, dateLabel: "Aug 4", title: "Mt. Bromo", stopSlug: "mount-bromo", countryCode: "ID", image: "/images/destinations/java-bromo.webp" },
+  { dayNumber: 51, dateLabel: "Aug 24", title: "Rinjani 3D2N", stopSlug: "mount-rinjani", countryCode: "ID", image: "/images/destinations/komodo-rinjani.webp" },
+  { dayNumber: 55, dateLabel: "Aug 28", title: "Komodo 4D3N", stopSlug: "komodo-liveaboard", countryCode: "ID", image: "/images/destinations/perhentian.webp" },
+  { dayNumber: 60, dateLabel: "Sep 2", title: "Angkor Wat", stopSlug: "siem-reap", countryCode: "KH", image: "/images/destinations/bangkok.webp" },
+  { dayNumber: 81, dateLabel: "Sep 23", title: "Ha Giang", stopSlug: "ha-giang-loop", countryCode: "VN", image: "/images/destinations/chiang-mai.webp" },
+  { dayNumber: 85, dateLabel: "Sep 27", title: "Luang Prabang", stopSlug: "luang-prabang", countryCode: "LA", image: "/images/destinations/taman-negara.webp" },
+  { dayNumber: 102, dateLabel: "Oct 14", title: "Fly Home", stopSlug: "ayutthaya-bangkok", countryCode: "TH", image: "/images/destinations/bangkok.webp" },
 ];
 
 function buildDynamicMilestones(
@@ -93,7 +94,7 @@ function buildDynamicMilestones(
 }
 
 /**
- * Dynamic visual journey ribbon supporting the SEA 2027 94n 6-country plan AND any AI-imported tour.
+ * Dynamic visual journey ribbon supporting the SEA 2027 100n 6-country Andaman plan AND any AI-imported tour.
  */
 export function JourneyTimelineRibbon({
   tripSlug = "sea-2027-solo",
@@ -141,18 +142,18 @@ export function JourneyTimelineRibbon({
     customStages && customStages.length > 0
       ? customStages
       : [
-          { countryCode: "TH", name: "Thailand South", nights: 16, entryDate: "2027-07-06", exitDate: "2027-07-22" },
-          { countryCode: "SG", name: "Singapore", nights: 3, entryDate: "2027-07-22", exitDate: "2027-07-25" },
-          { countryCode: "ID", name: "Indonesia", nights: 35, entryDate: "2027-07-25", exitDate: "2027-08-29" },
-          { countryCode: "KH", name: "Cambodia", nights: 5, entryDate: "2027-08-29", exitDate: "2027-09-03" },
-          { countryCode: "VN", name: "Vietnam", nights: 20, entryDate: "2027-09-03", exitDate: "2027-09-23" },
-          { countryCode: "LA", name: "Laos", nights: 5, entryDate: "2027-09-23", exitDate: "2027-09-28" },
-          { countryCode: "TH", name: "Thailand North", nights: 10, entryDate: "2027-09-28", exitDate: "2027-10-08" },
+          { countryCode: "TH", name: "Thailand South", nights: 21, entryDate: "2027-07-06", exitDate: "2027-07-27" },
+          { countryCode: "SG", name: "Singapore", nights: 3, entryDate: "2027-07-27", exitDate: "2027-07-30" },
+          { countryCode: "ID", name: "Indonesia", nights: 34, entryDate: "2027-07-30", exitDate: "2027-09-02" },
+          { countryCode: "KH", name: "Cambodia", nights: 5, entryDate: "2027-09-02", exitDate: "2027-09-07" },
+          { countryCode: "VN", name: "Vietnam", nights: 20, entryDate: "2027-09-07", exitDate: "2027-09-27" },
+          { countryCode: "LA", name: "Laos", nights: 5, entryDate: "2027-09-27", exitDate: "2027-10-02" },
+          { countryCode: "TH", name: "Thailand North", nights: 12, entryDate: "2027-10-02", exitDate: "2027-10-14" },
         ];
 
   const totalNights = stages.reduce((acc, s) => acc + s.nights, 0) || 1;
   const milestones = isSea
-    ? SEA_MILESTONES_94
+    ? SEA_MILESTONES_100
     : buildDynamicMilestones(customStops ?? [], customDays ?? []);
 
   const firstEntry = stages[0]?.entryDate;
@@ -175,7 +176,7 @@ export function JourneyTimelineRibbon({
         </div>
         <div className="flex items-center gap-2">
           <span className="rounded-lg border border-stone-200 bg-stone-50 px-2.5 py-1 font-mono text-xs font-medium text-stone-700">
-            {dateWindowLabel ?? (isSea ? "Jul 5 – Oct 8 (94n)" : fallbackWindow)}
+            {dateWindowLabel ?? (isSea ? "Jul 5 – Oct 14 (100n)" : fallbackWindow)}
           </span>
           <div className="flex items-center gap-1">
             <button

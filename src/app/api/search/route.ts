@@ -16,7 +16,8 @@ interface SearchHit {
     | "Budget"
     | "Note"
     | "Gear"
-    | "Wishlist";
+    | "Wishlist"
+    | "Vaccination";
   title: string;
   subtitle: string;
   href: string;
@@ -36,7 +37,7 @@ export async function GET(request: Request): Promise<NextResponse> {
     const activeTrip = await getActiveTrip();
     const tripId = activeTrip.id;
 
-    const [stops, days, flights, transit, todos, links, risks, budget, notes, gear, pins, wishlist] =
+    const [stops, days, flights, transit, todos, links, risks, budget, notes, gear, pins, wishlist, vaccinations] =
       await Promise.all([
         prisma.itineraryStop.findMany({ where: { tripId } }),
         prisma.itineraryDay.findMany({ where: { tripId } }),
@@ -50,6 +51,7 @@ export async function GET(request: Request): Promise<NextResponse> {
         prisma.gearItem.findMany({ where: { tripId } }),
         prisma.mapPin.findMany({ where: { tripId } }),
         prisma.wishlistItem.findMany({ where: { tripId } }),
+        prisma.vaccinationRecord.findMany({ where: { tripId } }),
       ]);
 
     const hits: SearchHit[] = [];
@@ -194,6 +196,18 @@ export async function GET(request: Request): Promise<NextResponse> {
           title: w.title,
           subtitle: `${w.priceLabel} · ${w.retailers}`,
           href: "/wishlist",
+        });
+      }
+    }
+
+    for (const v of vaccinations) {
+      if (`${v.name} ${v.guidanceNote} ${v.clinicName ?? ""} ${v.targetWindow}`.toLowerCase().includes(query)) {
+        hits.push({
+          id: v.id,
+          kind: "Vaccination",
+          title: v.name,
+          subtitle: `${v.priority} · ${v.status} · €${v.estimatedEur}`,
+          href: "/vaccinations",
         });
       }
     }

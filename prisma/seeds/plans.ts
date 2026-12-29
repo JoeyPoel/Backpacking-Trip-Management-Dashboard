@@ -1,8 +1,9 @@
 import type { PrismaClient } from "@prisma/client";
 
 /**
- * Seeds the authoritative SEA 2027 solo master plan (94 nights on the ground,
- * Mon Jul 5 – Fri Oct 8, 2027, Overland Flores removed, €7,500 Sweet Spot / €6,870 cash needed).
+ * Seeds the authoritative SEA 2027 solo master plan (100 nights on the ground,
+ * Mon Jul 5 – Thu Oct 14, 2027, Gulf + Andaman Coast, Overland Flores removed,
+ * €7,700 Sweet Spot / €7,070 cash needed).
  */
 export async function seedPlans(prisma: PrismaClient, tripId: string): Promise<void> {
   const fxRatesJson = JSON.stringify({
@@ -17,17 +18,17 @@ export async function seedPlans(prisma: PrismaClient, tripId: string): Promise<v
 
   const plan = {
     tripId,
-    slug: "core-94n",
-    name: "94-Night Solo Master Plan",
+    slug: "master-100n",
+    name: "100-Night Solo Master Plan",
     description:
-      "Mon Jul 5 – Fri Oct 8, 2027 · 6 countries (TH, SG, ID, KH, VN, LA) · 38 bases · 6 flights · 40L one-bag.",
+      "Mon Jul 5 – Thu Oct 14, 2027 · 6 countries (TH, SG, ID, KH, VN, LA) · 43 bases · 6 flights · 40L one-bag.",
     outboundDate: "2027-07-05",
     arrivalGroundDate: "2027-07-06",
-    returnDepartDate: "2027-10-08",
-    returnLandNlDate: "2027-10-08",
-    totalNights: 94,
-    totalDaysDoorToDoor: 96,
-    baseBudgetEur: 7500,
+    returnDepartDate: "2027-10-14",
+    returnLandNlDate: "2027-10-14",
+    totalNights: 100,
+    totalDaysDoorToDoor: 102,
+    baseBudgetEur: 7700,
     reserveEur: 400,
     indonesiaVisaType: "30d e-VOA + 1 ext in Bali (60d) or 60d C1 Visit Visa",
     isActive: true,
@@ -35,7 +36,7 @@ export async function seedPlans(prisma: PrismaClient, tripId: string): Promise<v
     fxReferenceDate: "2026-12-04",
     sourceDoc: "SEA-2027-Bible",
     notes:
-      "94 nights on the ground (Jul 6 – Oct 8, 2027). All-in Sweet Spot €7,500 (€6,870 cash still needed — €630 outbound flight already paid). Lean €6,160 / Upgraded €9,185.",
+      "100 nights on the ground (Jul 6 – Oct 14, 2027). Swapped 6n Overland Flores (+€300) for 6n Andaman Coast while saving ~€100–€150 on Flight #2 (KBV→SIN). All-in Sweet Spot €7,700 (€7,070 cash still needed — €630 outbound flight already paid).",
   };
 
   await prisma.tripPlan.upsert({

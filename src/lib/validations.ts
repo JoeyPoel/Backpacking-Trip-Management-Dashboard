@@ -330,3 +330,54 @@ export const updateFlexDaySchema = z.object({
   isSelected: z.boolean().optional(),
   notes: z.string().max(1000).nullable().optional(),
 });
+
+const vaccinationCategoryEnum = z.enum(["VACCINE", "CONSULT_ADMIN", "PREVENTION"]);
+const vaccinationPriorityEnum = z.enum(["CORE", "OPTIONAL", "RESTRICTED_INFO"]);
+const vaccinationStatusEnum = z.enum([
+  "NEEDED",
+  "BOOKED",
+  "DOSE_1_DONE",
+  "COMPLETED",
+  "SKIPPED",
+  "NOT_ELIGIBLE",
+]);
+
+export const createVaccinationSchema = z.object({
+  name: z.string().min(2).max(200),
+  category: vaccinationCategoryEnum.default("VACCINE"),
+  priority: vaccinationPriorityEnum.default("OPTIONAL"),
+  status: vaccinationStatusEnum.default("NEEDED"),
+  dosesRequired: z.number().int().min(0).max(10).default(1),
+  dosesCompleted: z.number().int().min(0).max(10).default(0),
+  estimatedEur: z.number().nonnegative().default(0),
+  actualPaidEur: z.number().nonnegative().nullable().optional(),
+  reimbursedEur: z.number().nonnegative().nullable().optional(),
+  targetWindow: z.string().min(1).max(120).default("May – Early Jun 2027"),
+  scheduledDate: z.string().max(40).nullable().optional(),
+  completedDate: z.string().max(40).nullable().optional(),
+  clinicName: z.string().max(160).nullable().optional(),
+  appliesToCountries: z.string().max(80).default("TH,SG,ID,KH,VN,LA"),
+  guidanceNote: z.string().min(2).max(1000),
+  officialUrl: z.string().url().nullable().optional().or(z.literal("")),
+  notes: z.string().max(1500).nullable().optional(),
+});
+
+export const updateVaccinationSchema = z.object({
+  name: z.string().min(2).max(200).optional(),
+  category: vaccinationCategoryEnum.optional(),
+  priority: vaccinationPriorityEnum.optional(),
+  status: vaccinationStatusEnum.optional(),
+  dosesRequired: z.number().int().min(0).max(10).optional(),
+  dosesCompleted: z.number().int().min(0).max(10).optional(),
+  estimatedEur: z.number().nonnegative().optional(),
+  actualPaidEur: z.number().nonnegative().nullable().optional(),
+  reimbursedEur: z.number().nonnegative().nullable().optional(),
+  targetWindow: z.string().min(1).max(120).optional(),
+  scheduledDate: z.string().max(40).nullable().optional(),
+  completedDate: z.string().max(40).nullable().optional(),
+  clinicName: z.string().max(160).nullable().optional(),
+  appliesToCountries: z.string().max(80).optional(),
+  guidanceNote: z.string().min(2).max(1000).optional(),
+  officialUrl: z.string().url().nullable().optional().or(z.literal("")),
+  notes: z.string().max(1500).nullable().optional(),
+});

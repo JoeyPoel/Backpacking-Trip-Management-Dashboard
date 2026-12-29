@@ -22,6 +22,7 @@ import {
   Search,
   ShieldAlert,
   Sparkles,
+  Syringe,
   Wallet,
   X,
 } from "lucide-react";
@@ -84,6 +85,7 @@ const NAV_GROUPS = [
       { href: "/flights", label: "Flights & Transit", icon: Plane },
       { href: "/calendar", label: "Calendar & .ics", icon: CalendarDays },
       { href: "/todos", label: "To-Do & Audit", icon: CheckSquare },
+      { href: "/vaccinations", label: "Vaccinations", icon: Syringe },
       { href: "/risks", label: "Risks & Plan B", icon: ShieldAlert },
       { href: "/links", label: "Booking Links", icon: Link2 },
     ],
@@ -312,7 +314,7 @@ export function AppShell({
                         : "text-stone-300 hover:text-white",
                     )}
                   >
-                      {pl.slug === "core-94n" ? "94n Core" : `${pl.totalNights}n`}
+                      {pl.slug === "master-100n" ? "100n Master" : `${pl.totalNights}n`}
                   </button>
                 ))}
               </div>
@@ -429,7 +431,7 @@ export function AppShell({
                           : "text-stone-400",
                       )}
                     >
-                        {pl.slug === "core-94n" ? "94n Core" : `${pl.totalNights}n`}
+                        {pl.slug === "master-100n" ? "100n Master" : `${pl.totalNights}n`}
                     </button>
                   ))}
                 </div>

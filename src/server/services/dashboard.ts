@@ -61,7 +61,7 @@ export async function getDashboardData() {
   ]);
 
   const activePlan = plans.find((p) => p.isActive) ?? plans[0] ?? null;
-  const isCore94 = activeTrip.slug === "sea-2027-solo" && activePlan?.slug === "core-94n";
+  const isCore94 = activeTrip.slug === "sea-2027-solo" && activePlan?.slug === "master-100n";
 
   const stopSlugById = new Map(stops.map((s) => [s.id, s.slug]));
 

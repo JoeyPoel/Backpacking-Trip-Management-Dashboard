@@ -370,6 +370,26 @@ function inferCountryCode(name: string, description: string, lat: number, lng: n
     text.includes("koh phangan") ||
     text.includes("samui") ||
     text.includes("krabi") ||
+    text.includes("phang nga") ||
+    text.includes("khao lak") ||
+    text.includes("samet nangshe") ||
+    text.includes("tham phung chang") ||
+    text.includes("hong by starlight") ||
+    text.includes("memories beach") ||
+    text.includes("ao luk") ||
+    text.includes("bor thor") ||
+    text.includes("ao nang") ||
+    text.includes("nong thale") ||
+    text.includes("ngon nak") ||
+    text.includes("dragon's crest") ||
+    text.includes("emerald pool") ||
+    text.includes("khlong thom") ||
+    text.includes("tonsai") ||
+    text.includes("phi phi") ||
+    text.includes("maya bay") ||
+    text.includes("ko lanta") ||
+    text.includes("koh lanta") ||
+    text.includes("kbv") ||
     text.includes("chiang rai") ||
     text.includes("chiang mai") ||
     text.includes("pai") ||

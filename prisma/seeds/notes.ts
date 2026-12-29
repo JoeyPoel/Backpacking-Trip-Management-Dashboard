@@ -1,7 +1,7 @@
 import type { PrismaClient } from "@prisma/client";
 
 /**
- * Seeds pinned operational & strategy notes from the SEA 2027 Solo Master Trip Plan.
+ * Seeds pinned operational & strategy notes from the 100N Gulf + Andaman SEA 2027 Master Trip Plan.
  */
 export async function seedNotes(prisma: PrismaClient, tripId: string): Promise<void> {
   const notes = [
@@ -14,20 +14,28 @@ export async function seedNotes(prisma: PrismaClient, tripId: string): Promise<v
       isPinned: true,
     },
     {
+      slug: "note-andaman-swap",
+      title: "6-Night Andaman Swap (Flores Removed → Back to 100n)",
+      content:
+        "Swapped the 6n Overland Flores loop (+€300) for the 6n Andaman Coast adventure (Jul 21–27: Phang Nga Bay, Krabi Mainland, Tonsai/Railay, Phi Phi pre-Maya Bay closure, Ko Lanta → KBV) while saving ~€100–€150 switching Flight #2 from Koh Samui (USM) to Krabi (KBV→SIN, Scoot 10 kg FREE). Keeps realistic all-in total around €7,700 (€7,070 cash still needed).",
+      tags: ["route", "thailand", "budget"],
+      isPinned: true,
+    },
+    {
       slug: "note-carryon-liquids",
       title: "6-Flight Carry-On Rule (40L, ≤7–10 kg, ≤100 ml)",
       content:
-        "Every liquid/gel/cream/paste/aerosol must be in a container marked ≤100 ml inside one clear 1L ziplock bag. Wear trail runners & long pants on flight days to keep in-bag weight around 6.8–7.8 kg. Scoot TR248 allows 10 kg cabin FREE; AirAsia is 7 kg.",
+        "Every liquid/gel/cream/paste/aerosol must be in a container marked ≤100 ml inside one clear 1L ziplock bag. Wear trail runners & long pants on flight days to keep in-bag weight around 6.8–7.8 kg. Scoot KBV→SIN & TR248 SIN→YIA allow 10 kg cabin FREE; AirAsia is 7 kg.",
       tags: ["packing", "flights"],
       isPinned: true,
     },
     {
       slug: "note-labuan-bajo-buffer",
-      title: "Labuan Bajo Sea-Delay Buffer (Aug 27–29)",
+      title: "Labuan Bajo Sea-Delay Buffer (Aug 31–Sep 2)",
       content:
-        "Labuan Bajo (2n) stays as the Komodo liveaboard sea-delay buffer + Rangko Cave & Batu Cermin before Flight #4 (LBJ → SIN/KUL → SAI) on Sun Aug 29. All onward dates shifted 6 days earlier (returning Fri Oct 8, 2027).",
+        "Labuan Bajo (2n) stays as the Komodo liveaboard sea-delay buffer + Rangko Cave & Batu Cermin before Flight #4 (LBJ → KUL/SIN → SAI) on Thu Sep 2 (direct AirAsia AK311 day via KUL, or Scoot via SIN). Return flight is Thu Oct 14, 2027.",
       tags: ["buffer", "indonesia"],
-      isPinned: true,
+      isPinned: false,
     },
     {
       slug: "note-learn-guitar",

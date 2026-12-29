@@ -221,6 +221,27 @@ enum WishlistStatus {
   RECEIVED
 }
 
+enum VaccinationCategory {
+  VACCINE
+  CONSULT_ADMIN
+  PREVENTION
+}
+
+enum VaccinationPriority {
+  CORE
+  OPTIONAL
+  RESTRICTED_INFO
+}
+
+enum VaccinationStatus {
+  NEEDED
+  BOOKED
+  DOSE_1_DONE
+  COMPLETED
+  SKIPPED
+  NOT_ELIGIBLE
+}
+
 model Trip {
   id           String   @id @default(cuid())
   slug         String   @unique
@@ -254,6 +275,7 @@ model Trip {
   weatherSegments WeatherSegment[]
   wishlistItems   WishlistItem[]
   flexAllocations FlexDayAllocation[]
+  vaccinations    VaccinationRecord[]
 
   @@index([isActive])
 }
@@ -821,4 +843,37 @@ model FlexDayAllocation {
   updatedAt      DateTime @updatedAt
 
   @@index([tripId, orderIndex])
+}
+
+model VaccinationRecord {
+  id                 String              @id @default(cuid())
+  tripId             String
+  trip               Trip                @relation(fields: [tripId], references: [id], onDelete: Cascade)
+  slug               String              @unique
+  orderIndex         Int
+  name               String
+  category           VaccinationCategory
+  priority           VaccinationPriority
+  status             VaccinationStatus   @default(NEEDED)
+  dosesRequired      Int                 @default(1)
+  dosesCompleted     Int                 @default(0)
+  estimatedEur       Float               @default(0)
+  actualPaidEur      Float?
+  reimbursedEur      Float?
+  targetWindow       String
+  scheduledDate      String?
+  completedDate      String?
+  clinicName         String?
+  appliesToCountries String              @default("TH,SG,ID,KH,VN,LA")
+  guidanceNote       String
+  officialUrl        String?
+  verificationStatus VerificationStatus  @default(VERIFIED_IN_DOC)
+  sourceDoc          String              @default("SEA-2027-Bible")
+  notes              String?
+  isUserCreated      Boolean             @default(false)
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+
+  @@index([tripId, orderIndex])
+  @@index([tripId, status])
 }

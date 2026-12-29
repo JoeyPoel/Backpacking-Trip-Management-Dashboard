@@ -252,7 +252,7 @@ export function DashboardClient({ data }: { data: DashboardData }) {
             </div>
             <p className="mt-1.5 font-serif text-lg font-semibold text-stone-950">
               {isSea
-                ? "94n · e-VOA + ext"
+                ? `${data.activePlan?.totalNights ?? 100}n · e-VOA + ext`
                 : (data.activePlan?.indonesiaVisaType ?? "Verified")}
             </p>
             <p className="mt-1 text-xs font-medium text-stone-700">

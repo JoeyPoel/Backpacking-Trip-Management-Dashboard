@@ -82,7 +82,7 @@ export async function getBudgetData() {
     0,
   );
 
-  const isCore94 = activeTrip.slug === "sea-2027-solo" && activePlan?.slug === "core-94n";
+  const isCore94 = activeTrip.slug === "sea-2027-solo" && activePlan?.slug === "master-100n";
   const effectiveBaseEur = seededBaseEur + customPlannedEur;
   const scenarioTotalEur = calculateScenarioTotal(effectiveBaseEur, toggles);
   const cashNeededBaseEur = Math.max(0, Math.round((effectiveBaseEur - actualSpentEur) * 100) / 100);

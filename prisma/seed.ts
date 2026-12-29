@@ -14,15 +14,16 @@ import { seedGear } from "./seeds/gear";
 import { seedWeather } from "./seeds/weather";
 import { seedMapFromKml } from "./seeds/map";
 import { seedWishlistAndFlex } from "./seeds/wishlist";
+import { seedVaccinations } from "./seeds/vaccinations";
 
 /**
  * Orchestrates idempotent seeding of the updated 6-country Southeast Asia 2027 Solo Master Trip
- * (94n, Mon Jul 5 – Fri Oct 8, 2027, 292 KML map features, no Overland Flores loop).
+ * (100n, Mon Jul 5 – Thu Oct 14, 2027, 43 bases, 318 KML map features, Gulf + Andaman Coast, no Flores loop).
  * Cleans obsolete seeded child rows on `sea-2027-solo` while preserving user-created records
  * and leaving all other saved tours untouched.
  */
 async function main(): Promise<void> {
-  console.log("Seeding Southeast Asia 2027 — 6-Country Solo Master Trip...");
+  console.log("Seeding Southeast Asia 2027 — 100-Night Gulf + Andaman Master Trip...");
 
   const existingActive = await prisma.trip.findFirst({ where: { isActive: true } });
 
@@ -31,29 +32,29 @@ async function main(): Promise<void> {
     create: {
       slug: "sea-2027-solo",
       title: "Southeast Asia 2027 Solo",
-      subtitle: "Thailand · Singapore · Indonesia · Cambodia · Vietnam · Laos (Jul 5 – Oct 8, 2027)",
+      subtitle: "Thailand · Singapore · Indonesia · Cambodia · Vietnam · Laos (Jul 5 – Oct 14, 2027)",
       regionLabel: "6 Countries · SEA",
       coverImage: "/images/destinations/komodo-rinjani.webp",
       homeCurrency: "EUR",
       isActive: !existingActive,
       isSeeded: true,
-      notes: "94n Solo Master Plan (€7,500 Sweet Spot / €6,870 cash needed — €630 outbound flight paid).",
+      notes: "100n Solo Master Plan — Gulf + Andaman Coast, No Flores (€7,700 Sweet Spot / €7,070 cash needed — €630 outbound flight paid).",
     },
     update: {
       title: "Southeast Asia 2027 Solo",
-      subtitle: "Thailand · Singapore · Indonesia · Cambodia · Vietnam · Laos (Jul 5 – Oct 8, 2027)",
+      subtitle: "Thailand · Singapore · Indonesia · Cambodia · Vietnam · Laos (Jul 5 – Oct 14, 2027)",
       regionLabel: "6 Countries · SEA",
       coverImage: "/images/destinations/komodo-rinjani.webp",
       isSeeded: true,
-      notes: "94n Solo Master Plan (€7,500 Sweet Spot / €6,870 cash needed — €630 outbound flight paid).",
+      notes: "100n Solo Master Plan — Gulf + Andaman Coast, No Flores (€7,700 Sweet Spot / €7,070 cash needed — €630 outbound flight paid).",
     },
   });
 
   const tripId = seaTrip.id;
 
-  // Clear obsolete seeded records from prior plans (`77n`/`73n`/`full-100n` w/ Flores) on `sea-2027-solo`
+  // Clear obsolete seeded records from prior plans (`77n`/`73n`/`full-100n`/`core-94n`) on `sea-2027-solo`
   await prisma.tripPlan.deleteMany({
-    where: { tripId, slug: { in: ["master-77n", "alt-73n", "full-100n"] } },
+    where: { tripId, slug: { in: ["master-77n", "alt-73n", "full-100n", "core-94n"] } },
   });
   await prisma.flexDayAllocation.deleteMany({ where: { tripId, isUserCreated: false } });
   await prisma.itineraryDay.deleteMany({ where: { tripId } });
@@ -65,6 +66,7 @@ async function main(): Promise<void> {
   await prisma.transitLeg.deleteMany({ where: { tripId, isUserCreated: false } });
   await prisma.flight.deleteMany({ where: { tripId, isUserCreated: false } });
   await prisma.tripNote.deleteMany({ where: { tripId, isUserCreated: false } });
+  await prisma.vaccinationRecord.deleteMany({ where: { tripId, isUserCreated: false } });
   await prisma.gearExclusion.deleteMany({ where: { tripId } });
   await prisma.weatherSegment.deleteMany({ where: { tripId } });
   await prisma.itineraryStop.deleteMany({ where: { tripId, isUserCreated: false } });
@@ -81,6 +83,7 @@ async function main(): Promise<void> {
   await seedRisks(prisma, tripId, stageIds);
   await seedBudget(prisma, tripId, stopIds, flightIds);
   await seedNotes(prisma, tripId);
+  await seedVaccinations(prisma, tripId);
   await seedGear(prisma, tripId);
   await seedWeather(prisma, tripId);
   const mapCounts = await seedMapFromKml(prisma, tripId);

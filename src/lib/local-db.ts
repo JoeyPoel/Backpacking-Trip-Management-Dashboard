@@ -26,7 +26,8 @@ type ModelName =
   | "mapRouteLeg"
   | "weatherSegment"
   | "wishlistItem"
-  | "flexDayAllocation";
+  | "flexDayAllocation"
+  | "vaccinationRecord";
 
 const MODEL_NAMES: readonly ModelName[] = [
   "trip",
@@ -50,6 +51,7 @@ const MODEL_NAMES: readonly ModelName[] = [
   "weatherSegment",
   "wishlistItem",
   "flexDayAllocation",
+  "vaccinationRecord",
 ] as const;
 
 type StoreData = Record<ModelName, RecordRow[]>;
@@ -82,6 +84,7 @@ const RELATIONS: Record<ModelName, Record<string, RelationDef>> = {
     weatherSegments: { target: "weatherSegment", type: "many", foreignKey: "tripId" },
     wishlistItems: { target: "wishlistItem", type: "many", foreignKey: "tripId" },
     flexAllocations: { target: "flexDayAllocation", type: "many", foreignKey: "tripId" },
+    vaccinations: { target: "vaccinationRecord", type: "many", foreignKey: "tripId" },
   },
   tripPlan: {
     trip: { target: "trip", type: "one", foreignKey: "tripId" },
@@ -158,6 +161,9 @@ const RELATIONS: Record<ModelName, Record<string, RelationDef>> = {
     trip: { target: "trip", type: "one", foreignKey: "tripId" },
   },
   flexDayAllocation: {
+    trip: { target: "trip", type: "one", foreignKey: "tripId" },
+  },
+  vaccinationRecord: {
     trip: { target: "trip", type: "one", foreignKey: "tripId" },
   },
 };
@@ -386,6 +392,23 @@ const MODEL_DEFAULTS: Record<ModelName, RecordRow> = {
   flexDayAllocation: {
     isSelected: false,
     mapPinSlug: null,
+    notes: null,
+    isUserCreated: false,
+  },
+  vaccinationRecord: {
+    status: "NEEDED",
+    dosesRequired: 1,
+    dosesCompleted: 0,
+    estimatedEur: 0,
+    actualPaidEur: null,
+    reimbursedEur: null,
+    scheduledDate: null,
+    completedDate: null,
+    clinicName: null,
+    appliesToCountries: "TH,SG,ID,KH,VN,LA",
+    officialUrl: null,
+    verificationStatus: "VERIFIED_IN_DOC",
+    sourceDoc: "SEA-2027-Bible",
     notes: null,
     isUserCreated: false,
   },

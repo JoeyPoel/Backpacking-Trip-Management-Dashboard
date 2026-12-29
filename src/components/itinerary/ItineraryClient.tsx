@@ -63,7 +63,7 @@ export function ItineraryClient({
   );
 
   const isSea = data.activeTrip.slug === "sea-2027-solo";
-  const isCore94 = isSea && data.activePlan?.slug === "core-94n";
+  const isCore94 = isSea && data.activePlan?.slug === "master-100n";
   const primaryPlan = data.plans[0] ?? null;
   const secondaryPlan = data.plans[1] ?? null;
 

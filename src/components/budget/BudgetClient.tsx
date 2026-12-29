@@ -136,14 +136,14 @@ export function BudgetClient({ data }: { data: BudgetData }) {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Card className="border-l-4 border-l-amber-600 p-5">
           <p className="text-xs font-semibold uppercase tracking-wider text-stone-600">
-            {isSea ? "94n Sweet Spot Base" : `${totalNights}n Tour Base Budget`}
+            {isSea ? `${totalNights}n Sweet Spot Base` : `${totalNights}n Tour Base Budget`}
           </p>
           <p className="mt-1.5 font-mono text-2xl font-bold tabular-nums text-stone-950">
             {formatEur(data.totals.effectiveBaseEur)}
           </p>
           <p className="mt-1 text-xs font-medium text-stone-700">
             {isSea
-              ? "Lean €6,160 · Sweet Spot €7,500 · Upgraded €9,185"
+              ? "100n Gulf + Andaman · KBV→SIN saves €100–€150"
               : `${formatEur(perNightEur)}/night across ${totalNights} nights`}
           </p>
         </Card>
