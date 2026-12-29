@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Download, ExternalLink, Layers, Plus, Search } from "lucide-react";
 import { PinDetailDrawer } from "@/components/map/PinDetailDrawer";
+import { RouteMapEmbed } from "@/components/map/RouteMapEmbed";
 import { PIN_LAYERS, type MapPinRecord } from "@/components/map/types";
 import { Card, PageHeader } from "@/components/ui/Primitives";
 import { apiRequest } from "@/lib/api-client";
@@ -15,6 +16,7 @@ import {
   type MapLayerKeyValue,
   type PinPriceTierValue,
 } from "@/lib/kml-parser";
+import { DEFAULT_MY_MAPS_MID, buildMyMapsViewerUrl } from "@/lib/map-links";
 import { cn } from "@/lib/utils";
 
 const AddPinModal = dynamic(
@@ -23,11 +25,6 @@ const AddPinModal = dynamic(
 );
 
 const PIN_PAGE_SIZE = 50;
-
-const GOOGLE_MY_MAPS_EMBED_URL =
-  "https://www.google.com/maps/d/u/0/embed?mid=10kQBTO8p5BMNVDwD-sgrP4FvNDDCJWE&ehbc=2E312F";
-const GOOGLE_MY_MAPS_VIEWER_URL =
-  "https://www.google.com/maps/d/u/0/viewer?mid=10kQBTO8p5BMNVDwD-sgrP4FvNDDCJWE";
 
 interface MapDataProp {
   activeTrip: { id: string; title: string; slug: string };
@@ -190,7 +187,7 @@ export function MapClient({ initialData }: { initialData: MapDataProp }) {
         actions={
           <>
             <a
-              href={GOOGLE_MY_MAPS_VIEWER_URL}
+              href={buildMyMapsViewerUrl(DEFAULT_MY_MAPS_MID)}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-white px-3 py-2 text-xs font-medium text-stone-800 hover:bg-stone-50"
@@ -218,17 +215,20 @@ export function MapClient({ initialData }: { initialData: MapDataProp }) {
         }
       />
 
-      {/* Always full-width Google My Maps Embed (independent of directory selection) */}
-      <div>
-        <iframe
-          src={GOOGLE_MY_MAPS_EMBED_URL}
-          title="Southeast Asia 2027 Solo Route Map"
-          loading="lazy"
-          allowFullScreen
-          referrerPolicy="no-referrer-when-downgrade"
-          className="h-[52vh] min-h-[340px] w-full rounded-2xl border border-stone-300 bg-stone-100 sm:h-[580px] lg:h-[680px]"
-        />
-      </div>
+      {/* Always full-width mobile-safe RouteMapEmbed (My Maps + Street Spot Map + custom link) */}
+      <RouteMapEmbed
+        focus={
+          selectedPin
+            ? {
+                title: selectedPin.name,
+                lat: selectedPin.lat,
+                lng: selectedPin.lng,
+              }
+            : null
+        }
+        defaultMode="route"
+        heightClass="h-[46vh] min-h-[320px] sm:h-[540px] lg:h-[620px]"
+      />
 
       {/* Standalone Single-Select Trip Spots Directory */}
       <Card className="space-y-3 p-4">

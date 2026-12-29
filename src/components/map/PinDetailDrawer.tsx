@@ -1,8 +1,9 @@
 "use client";
 
-import { ExternalLink, Trash2, X } from "lucide-react";
+import { ExternalLink, Navigation, Trash2, X } from "lucide-react";
 import { Card, CountryBadge } from "@/components/ui/Primitives";
 import { MAP_LAYER_META } from "@/lib/kml-parser";
+import { buildDirectionsUrl } from "@/lib/map-links";
 import { cn } from "@/lib/utils";
 import type { MapPinRecord } from "@/components/map/types";
 
@@ -123,16 +124,27 @@ export function PinDetailDrawer({
         </div>
       </div>
 
-      <div className="mt-4 flex items-center justify-between gap-2 border-t border-stone-100 pt-3">
-        <a
-          href={`https://www.google.com/maps/search/?api=1&query=${pin.lat},${pin.lng}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 rounded-lg border border-stone-200 bg-white px-2.5 py-1.5 text-xs font-medium text-stone-700 hover:bg-stone-50"
-        >
-          <ExternalLink className="h-3.5 w-3.5" />
-          Google Maps
-        </a>
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-stone-100 pt-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <a
+            href={buildDirectionsUrl({ lat: pin.lat, lng: pin.lng, label: pin.name })}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 rounded-lg bg-sky-700 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-sky-800"
+          >
+            <Navigation className="h-3.5 w-3.5" />
+            Directions
+          </a>
+          <a
+            href={`https://www.google.com/maps/search/?api=1&query=${pin.lat},${pin.lng}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 rounded-lg border border-stone-200 bg-white px-2.5 py-1.5 text-xs font-medium text-stone-700 hover:bg-stone-50"
+          >
+            <ExternalLink className="h-3.5 w-3.5" />
+            Google Maps
+          </a>
+        </div>
         {pin.isUserCreated ? (
           <button
             type="button"

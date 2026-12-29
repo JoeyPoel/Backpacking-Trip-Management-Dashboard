@@ -9,7 +9,7 @@ export async function getRoadModeData() {
   const activeTrip = await getActiveTrip();
   const tripId = activeTrip.id;
 
-  const [plans, stages, stops, days, flights, transitLegs, todos, risks, budgetItems] =
+  const [plans, stages, stops, days, flights, transitLegs, todos, risks, budgetItems, mapPins] =
     await Promise.all([
       prisma.tripPlan.findMany({
         where: { tripId },
@@ -187,6 +187,21 @@ export async function getRoadModeData() {
           isPaid: true,
         },
       }),
+      prisma.mapPin.findMany({
+        where: { tripId },
+        select: {
+          id: true,
+          slug: true,
+          layer: true,
+          name: true,
+          lat: true,
+          lng: true,
+          countryCode: true,
+          priceLabel: true,
+          isOffRoute: true,
+          status: true,
+        },
+      }),
     ]);
 
   const activePlan = plans.find((p) => p.isActive) ?? plans[0] ?? null;
@@ -253,6 +268,7 @@ export async function getRoadModeData() {
     transitLegs,
     todos: urgentRoadTodos,
     risks: sortedRisks,
+    mapPins,
     budgetSnapshot: {
       plannedTotalEur,
       actualSpentEur,
