@@ -13,6 +13,12 @@ export const stopUpdateSchema = z.object({
   notes: z.string().max(2000).nullable().optional(),
 });
 
+export const shiftStopSchema = z.object({
+  action: z.enum(["EXTEND_CASCADE", "EXTEND_ABSORB", "SHORTEN", "SKIP"]),
+  days: z.number().int().min(1).max(7).default(1),
+  reason: z.string().max(400).optional(),
+});
+
 export const createStopSchema = z.object({
   stageId: z.string().min(1),
   title: z.string().min(2).max(120),
@@ -132,7 +138,7 @@ export const createBudgetItemSchema = z.object({
   title: z.string().min(2).max(220),
   countryCode: z.string().max(4).nullable().optional(),
   localAmount: z.number().nonnegative(),
-  localCurrency: z.enum(["EUR", "USD", "GBP", "THB", "MYR", "SGD", "IDR"]),
+  localCurrency: z.enum(["EUR", "USD", "GBP", "THB", "MYR", "SGD", "IDR", "VND", "LAK"]),
   plannedEur: z.number().nonnegative().optional(),
   actualPaidEur: z.number().nonnegative().optional(),
   isPaid: z.boolean().default(true),
@@ -142,7 +148,10 @@ export const createBudgetItemSchema = z.object({
 export const updateBudgetItemSchema = z.object({
   actualPaidEur: z.number().nonnegative().nullable().optional(),
   actualLocalAmount: z.number().nonnegative().nullable().optional(),
-  actualLocalCurrency: z.enum(["EUR", "USD", "GBP", "THB", "MYR", "SGD", "IDR"]).nullable().optional(),
+  actualLocalCurrency: z
+    .enum(["EUR", "USD", "GBP", "THB", "MYR", "SGD", "IDR", "VND", "LAK"])
+    .nullable()
+    .optional(),
   isPaid: z.boolean().optional(),
   notes: z.string().max(1000).nullable().optional(),
 });

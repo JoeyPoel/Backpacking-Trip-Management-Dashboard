@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Fraunces, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import type { ReactNode } from "react";
 import { AppShell, type SavedTourSummary } from "@/components/layout/AppShell";
@@ -25,10 +25,22 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const dynamic = "force-dynamic";
 
+export const viewport: Viewport = {
+  themeColor: "#1c1917",
+  viewportFit: "cover",
+  width: "device-width",
+  initialScale: 1,
+};
+
 export const metadata: Metadata = {
   title: "Trip Command Center — Solo & AI Multi-Tour Planner",
   description:
     "Feasibility-audited multi-tour personal trip command center with AI tour planning, live JSON import/adjustment, itinerary timeline, and RFC 5545 calendar export.",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "SEA 2027",
+  },
 };
 
 /**

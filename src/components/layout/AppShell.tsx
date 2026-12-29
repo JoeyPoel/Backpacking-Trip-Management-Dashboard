@@ -17,6 +17,7 @@ import {
   Map as MapIcon,
   MapPin,
   Menu,
+  Navigation,
   Plane,
   Plus,
   Search,
@@ -28,6 +29,7 @@ import {
 } from "lucide-react";
 import { apiRequest } from "@/lib/api-client";
 import { withBasePath } from "@/lib/base-path";
+import { ServiceWorkerRegistrar } from "./ServiceWorkerRegistrar";
 import { formatHumanRange, getCountryTheme } from "@/lib/destination-media";
 import { cn } from "@/lib/utils";
 
@@ -72,6 +74,7 @@ const NAV_GROUPS = [
   {
     label: "Explore & Route",
     items: [
+      { href: "/today", label: "On the Road", icon: Navigation },
       { href: "/", label: "Command Center", icon: LayoutDashboard },
       { href: "/map", label: "Route Map", icon: MapIcon },
       { href: "/itinerary", label: "Master Itinerary", icon: MapPin },
@@ -102,10 +105,10 @@ const NAV_GROUPS = [
 ] as const;
 
 const MOBILE_BOTTOM_NAV = [
+  { href: "/today", label: "Road", icon: Navigation },
   { href: "/", label: "Home", icon: LayoutDashboard },
   { href: "/map", label: "Map", icon: MapIcon },
   { href: "/itinerary", label: "Route", icon: MapPin },
-  { href: "/budget", label: "Budget", icon: Wallet },
 ] as const;
 
 /**
@@ -500,8 +503,9 @@ export function AppShell({
             <Link
               key={item.href}
               href={item.href}
+              prefetch={true}
               className={cn(
-                "flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1 text-[11px] font-semibold transition-colors",
+                "flex min-h-[48px] touch-manipulation flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1 text-[11px] font-semibold transition-colors",
                 active ? "bg-stone-900 text-white" : "text-stone-700 hover:bg-stone-100",
               )}
             >
@@ -527,6 +531,7 @@ export function AppShell({
       {quickAddOpen ? (
         <QuickAddModal isOpen={quickAddOpen} onClose={() => setQuickAddOpen(false)} />
       ) : null}
+      <ServiceWorkerRegistrar />
     </div>
   );
 }

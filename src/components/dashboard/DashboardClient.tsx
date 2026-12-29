@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -14,6 +14,7 @@ import {
   Compass,
   ExternalLink,
   MapPin,
+  Navigation,
   Pin,
   ShieldCheck,
 } from "lucide-react";
@@ -54,7 +55,10 @@ export function DashboardClient({ data }: { data: DashboardData }) {
   const [showAllCountries, setShowAllCountries] = useState(false);
   const [updatingTodoId, setUpdatingTodoId] = useState<string | null>(null);
 
-  const referenceToday = "2026-12-05";
+  const [referenceToday, setReferenceToday] = useState("2026-12-29");
+  useEffect(() => {
+    setReferenceToday(new Date().toISOString().slice(0, 10));
+  }, []);
   const outboundDate = data.activePlan?.outboundDate ?? data.stages[0]?.entryDate ?? "2027-07-05";
   const returnDate =
     data.activePlan?.returnDepartDate ?? data.stages[data.stages.length - 1]?.exitDate ?? outboundDate;
@@ -183,12 +187,21 @@ export function DashboardClient({ data }: { data: DashboardData }) {
                 </p>
               </div>
 
-              <Link
-                href={focusStop ? `/itinerary?stop=${focusStop.slug}` : "/itinerary"}
-                className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-xl bg-white px-4 py-2 text-sm font-semibold text-stone-950 shadow-sm hover:bg-stone-100 sm:self-auto"
-              >
-                Open Itinerary <ArrowRight className="h-4 w-4" />
-              </Link>
+              <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+                <Link
+                  href="/today"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-amber-400 px-4 py-2 text-sm font-bold text-stone-950 shadow-sm hover:bg-amber-300"
+                >
+                  <Navigation className="h-4 w-4" />
+                  On-the-Road Mode
+                </Link>
+                <Link
+                  href={focusStop ? `/itinerary?stop=${focusStop.slug}` : "/itinerary"}
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-white px-4 py-2 text-sm font-semibold text-stone-950 shadow-sm hover:bg-stone-100"
+                >
+                  Open Itinerary <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
             </div>
 
             {roadSimDay !== null ? (

@@ -244,6 +244,7 @@ export function QuickAddModal({
                   <input
                     required
                     type="number"
+                    inputMode="decimal"
                     step="0.01"
                     min="0"
                     value={expAmount}
@@ -264,6 +265,8 @@ export function QuickAddModal({
                     <option value="MYR">MYR (RM)</option>
                     <option value="SGD">SGD (S$)</option>
                     <option value="IDR">IDR (Rp)</option>
+                    <option value="VND">VND (₫)</option>
+                    <option value="LAK">LAK (₭)</option>
                     <option value="USD">USD ($)</option>
                   </select>
                 </div>
