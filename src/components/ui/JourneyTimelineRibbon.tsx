@@ -1,7 +1,9 @@
 "use client";
 
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { withBasePath } from "@/lib/base-path";
 import { formatHumanDate, formatHumanRange, getCountryTheme, getStopMedia } from "@/lib/destination-media";
 import { cn } from "@/lib/utils";
@@ -112,6 +114,28 @@ export function JourneyTimelineRibbon({
   onSelectDay?: (dayNumber: number) => void;
 }) {
   const isSea = tripSlug === "sea-2027-solo";
+  const railRef = useRef<HTMLDivElement>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(false);
+
+  const updateScrollState = useCallback((): void => {
+    const el = railRef.current;
+    if (!el) return;
+    setCanScrollLeft(el.scrollLeft > 4);
+    setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+  }, []);
+
+  useEffect(() => {
+    updateScrollState();
+    window.addEventListener("resize", updateScrollState);
+    return () => window.removeEventListener("resize", updateScrollState);
+  }, [updateScrollState, tripSlug, customStops?.length]);
+
+  function scrollRail(direction: -1 | 1): void {
+    const el = railRef.current;
+    if (!el) return;
+    el.scrollBy({ left: direction * 320, behavior: "smooth" });
+  }
 
   const stages: RibbonStageInput[] =
     customStages && customStages.length > 0
@@ -149,9 +173,31 @@ export function JourneyTimelineRibbon({
             Click any country segment or milestone card to jump directly
           </p>
         </div>
-        <span className="rounded-lg border border-stone-200 bg-stone-50 px-2.5 py-1 font-mono text-xs font-medium text-stone-700">
-          {dateWindowLabel ?? (isSea ? "Jul 5 – Oct 8 (94n)" : fallbackWindow)}
-        </span>
+        <div className="flex items-center gap-2">
+          <span className="rounded-lg border border-stone-200 bg-stone-50 px-2.5 py-1 font-mono text-xs font-medium text-stone-700">
+            {dateWindowLabel ?? (isSea ? "Jul 5 – Oct 8 (94n)" : fallbackWindow)}
+          </span>
+          <div className="flex items-center gap-1">
+            <button
+              type="button"
+              onClick={() => scrollRail(-1)}
+              disabled={!canScrollLeft}
+              aria-label="Scroll milestones left"
+              className="flex h-8 w-8 items-center justify-center rounded-lg border border-stone-300 bg-white text-stone-800 transition-colors hover:bg-stone-100 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollRail(1)}
+              disabled={!canScrollRight}
+              aria-label="Scroll milestones right"
+              className="flex h-8 w-8 items-center justify-center rounded-lg border border-stone-300 bg-white text-stone-800 transition-colors hover:bg-stone-100 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
       </div>
 
       {/* Proportional Multi-Country Bar */}
@@ -168,10 +214,10 @@ export function JourneyTimelineRibbon({
               href={href}
               style={{
                 width: `${pct}%`,
-                minWidth: pct < 6 ? "48px" : undefined,
+                minWidth: pct < 6 ? "58px" : undefined,
                 backgroundColor: theme.barHex,
               }}
-              className="group relative flex items-center justify-center px-1.5 text-xs font-semibold text-white transition-opacity hover:opacity-90"
+              className="group relative flex items-center justify-center px-1 text-xs font-semibold text-white transition-opacity hover:opacity-90"
               title={`${theme.name}: ${s.nights} nights (${formatHumanRange(s.entryDate, s.exitDate)})`}
             >
               <span className="truncate drop-shadow-sm">
@@ -182,60 +228,72 @@ export function JourneyTimelineRibbon({
         })}
       </div>
 
-      {/* Signature Milestone Thumbnails */}
-      <div className="no-scrollbar mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1.5">
-        {milestones.map((m) => {
-          const theme = getCountryTheme(m.countryCode);
-          const isSelected = activeDayNumber === m.dayNumber;
+      {/* Signature Milestone Thumbnails — Visible Scrollbar + Arrow Controls */}
+      <div className="relative mt-4">
+        <div
+          ref={railRef}
+          onScroll={updateScrollState}
+          className="flex snap-x gap-3 overflow-x-auto pb-2.5"
+        >
+          {milestones.map((m) => {
+            const theme = getCountryTheme(m.countryCode);
+            const isSelected = activeDayNumber === m.dayNumber;
 
-          const cardInner = (
-            <div
-              className={cn(
-                "group flex w-32 shrink-0 snap-start flex-col overflow-hidden rounded-xl border bg-stone-50 text-left transition-all hover:-translate-y-0.5 hover:border-stone-400 hover:bg-white",
-                isSelected ? "border-amber-600 bg-white ring-2 ring-amber-500" : "border-stone-300",
-              )}
-            >
-              <div className="relative h-16 w-full overflow-hidden bg-stone-200">
-                <Image
-                  src={withBasePath(m.image)}
-                  alt={m.title}
-                  width={256}
-                  height={128}
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                />
-                <span
-                  style={{ backgroundColor: theme.dotHex }}
-                  className="absolute left-2 top-2 h-2.5 w-2.5 rounded-full ring-2 ring-white"
-                />
-                <span className="absolute bottom-1.5 right-1.5 rounded bg-stone-950/80 px-1.5 py-0.5 font-mono text-[11px] font-medium text-white">
-                  D{m.dayNumber}
-                </span>
-              </div>
-              <div className="p-2.5">
-                <p className="font-mono text-xs font-medium text-stone-600">{m.dateLabel}</p>
-                <p className="mt-0.5 truncate text-[13px] font-semibold text-stone-900">{m.title}</p>
-              </div>
-            </div>
-          );
-
-          if (onSelectDay) {
-            return (
-              <button
-                key={`${m.stopSlug}-${m.dayNumber}`}
-                type="button"
-                onClick={() => onSelectDay(m.dayNumber)}
+            const cardInner = (
+              <div
+                className={cn(
+                  "group flex w-32 shrink-0 snap-start flex-col overflow-hidden rounded-xl border bg-stone-50 text-left transition-all hover:-translate-y-0.5 hover:border-stone-400 hover:bg-white",
+                  isSelected ? "border-amber-600 bg-white ring-2 ring-amber-500" : "border-stone-300",
+                )}
               >
-                {cardInner}
-              </button>
+                <div className="relative h-16 w-full overflow-hidden bg-stone-200">
+                  <Image
+                    src={withBasePath(m.image)}
+                    alt={m.title}
+                    width={256}
+                    height={128}
+                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+                  <span
+                    style={{ backgroundColor: theme.dotHex }}
+                    className="absolute left-2 top-2 h-2.5 w-2.5 rounded-full ring-2 ring-white"
+                  />
+                  <span className="absolute bottom-1.5 right-1.5 rounded bg-stone-950/80 px-1.5 py-0.5 font-mono text-[11px] font-medium text-white">
+                    D{m.dayNumber}
+                  </span>
+                </div>
+                <div className="p-2.5">
+                  <p className="font-mono text-xs font-medium text-stone-600">{m.dateLabel}</p>
+                  <p className="mt-0.5 truncate text-[13px] font-semibold text-stone-900">{m.title}</p>
+                </div>
+              </div>
             );
-          }
 
-          return (
-            <Link key={`${m.stopSlug}-${m.dayNumber}`} href={`/itinerary?stop=${m.stopSlug}`}>
-              {cardInner}
-            </Link>
-          );
-        })}
+            if (onSelectDay) {
+              return (
+                <button
+                  key={`${m.stopSlug}-${m.dayNumber}`}
+                  type="button"
+                  onClick={() => onSelectDay(m.dayNumber)}
+                >
+                  {cardInner}
+                </button>
+              );
+            }
+
+            return (
+              <Link key={`${m.stopSlug}-${m.dayNumber}`} href={`/itinerary?stop=${m.stopSlug}`}>
+                {cardInner}
+              </Link>
+            );
+          })}
+        </div>
+        {canScrollLeft ? (
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-white to-transparent" />
+        ) : null}
+        {canScrollRight ? (
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-white to-transparent" />
+        ) : null}
       </div>
     </div>
   );
