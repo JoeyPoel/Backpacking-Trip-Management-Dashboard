@@ -8,9 +8,12 @@ import {
   Backpack,
   CalendarDays,
   CheckSquare,
+  CloudSun,
   Compass,
+  Gift,
   LayoutDashboard,
   Link2,
+  Map as MapIcon,
   MapPin,
   Menu,
   Plane,
@@ -57,7 +60,10 @@ export interface SavedTourSummary {
 
 const NAV_ITEMS = [
   { href: "/", label: "Command Center", icon: LayoutDashboard },
+  { href: "/map", label: "Route Map (10 Layers)", icon: MapIcon },
   { href: "/itinerary", label: "Master Itinerary", icon: MapPin },
+  { href: "/extras", label: "Extras & Flex Days", icon: Compass },
+  { href: "/weather", label: "Weather Forecast", icon: CloudSun },
   { href: "/flights", label: "Flights & Transit", icon: Plane },
   { href: "/calendar", label: "Calendar & .ics", icon: CalendarDays },
   { href: "/todos", label: "To-Do & Audit", icon: CheckSquare },
@@ -65,6 +71,7 @@ const NAV_ITEMS = [
   { href: "/links", label: "Booking Links", icon: Link2 },
   { href: "/budget", label: "Budget & FX", icon: Wallet },
   { href: "/gear", label: "One-Bag Gear", icon: Backpack },
+  { href: "/wishlist", label: "Wishlist (NL)", icon: Gift },
   { href: "/ai-studio", label: "AI Trip Studio", icon: Sparkles },
 ] as const;
 
@@ -210,11 +217,11 @@ export function AppShell({
 
           {/* Dynamic Country Route Dot Bar */}
           {stages.length > 0 ? (
-            <div className="mt-2.5 flex flex-wrap items-center justify-between gap-1 rounded-lg border border-stone-800/80 bg-stone-900/70 px-2.5 py-1.5 font-mono text-[10px] text-stone-300">
-              {stages.slice(0, 5).map((st, idx) => {
+            <div className="mt-2.5 flex flex-wrap items-center gap-x-1 gap-y-1 rounded-lg border border-stone-800/80 bg-stone-900/70 px-2 py-1.5 font-mono text-[9.5px] text-stone-300">
+              {stages.map((st, idx) => {
                 const theme = getCountryTheme(st.countryCode, st.name);
                 return (
-                  <span key={st.id} className="inline-flex items-center gap-1">
+                  <span key={st.id} className="inline-flex items-center gap-0.5">
                     {idx > 0 ? <span className="mr-0.5 text-stone-600">→</span> : null}
                     <span
                       style={{ backgroundColor: theme.dotHex }}
@@ -270,10 +277,10 @@ export function AppShell({
                         : "text-stone-400 hover:text-white",
                     )}
                   >
-                    {pl.slug === "master-77n"
-                      ? "77n C1"
-                      : pl.slug === "alt-73n"
-                        ? "73n e-VOA"
+                    {pl.slug === "full-100n"
+                      ? "100n + Flores"
+                      : pl.slug === "core-94n"
+                        ? "94n Core"
                         : `${pl.totalNights}n`}
                   </button>
                 ))}
@@ -378,7 +385,11 @@ export function AppShell({
                           : "text-stone-400",
                       )}
                     >
-                      {pl.slug === "master-77n" ? "77n C1" : pl.slug === "alt-73n" ? "73n e-VOA" : `${pl.totalNights}n`}
+                      {pl.slug === "full-100n"
+                        ? "100n + Flores"
+                        : pl.slug === "core-94n"
+                          ? "94n Core"
+                          : `${pl.totalNights}n`}
                     </button>
                   ))}
                 </div>
@@ -416,9 +427,9 @@ export function AppShell({
           <div className="flex items-center gap-2">
             <span className="hidden rounded-lg border border-stone-200 bg-white px-2.5 py-1 font-mono text-[11px] font-medium text-stone-700 sm:inline-flex">
               {isSeaMultiPlan
-                ? activePlanSlug === "alt-73n"
-                  ? "73n Plan B · B1 e-VOA"
-                  : "77n Master · C1 e-Visa"
+                ? activePlanSlug === "core-94n"
+                  ? "94n Core · 6 Countries"
+                  : "100n Full · +Flores"
                 : `${totalNights}n · ${activeTrip?.regionLabel ?? tripTitle}`}
             </span>
             <Link

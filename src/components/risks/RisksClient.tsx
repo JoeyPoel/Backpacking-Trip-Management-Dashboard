@@ -60,7 +60,7 @@ export function RisksClient({ data }: { data: RisksData }) {
           Visa &amp; Inclusive Calendar Day Guardrail (Arrival Day = Day 1)
         </h2>
         <p className="mt-0.5 text-xs text-stone-500">
-          All 4 countries enforce 6-month passport validity (expires &gt; Mar 2028) + free online arrival cards ≤72h prior.
+          All {new Set(data.stages.map((s) => s.countryCode)).size} countries enforce 6-month passport validity (expires &gt; Apr 2028) + online arrival cards/e-visas prior to entry.
         </p>
 
         <div className="mt-4 space-y-3">
@@ -92,15 +92,15 @@ export function RisksClient({ data }: { data: RisksData }) {
           <div className="space-y-1 border-t border-stone-100 pt-3">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
               <div>
-                <span className="font-semibold text-stone-900">Indonesia (73n Plan B Alternative)</span>{" "}
-                <span className="text-stone-500">(B1 30-Day e-VOA, IDR 500k)</span>
+                <span className="font-semibold text-stone-900">Indonesia (Max-Flexibility Bottleneck)</span>{" "}
+                <span className="text-stone-500">(30d e-VOA + 1 Bali extension = 60d · or 60d C1 Visit Visa)</span>
               </div>
               <span className="font-mono font-medium text-amber-700">
-                29 / 30d (+1d margin · IDR 1M/day overstay fine)
+                35n core / 41n w/ Flores (+19–25d margin after ext.)
               </span>
             </div>
             <div className="h-2.5 w-full overflow-hidden rounded-full bg-stone-100">
-              <div className="h-full bg-amber-500" style={{ width: "97%" }} />
+              <div className="h-full bg-amber-500" style={{ width: "68%" }} />
             </div>
           </div>
         </div>

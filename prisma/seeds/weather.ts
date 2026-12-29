@@ -1,0 +1,221 @@
+import type { PrismaClient, WeatherRainLevel } from "@prisma/client";
+
+const WEATHER_SEGMENTS: Array<{
+  slug: string;
+  orderIndex: number;
+  regionLabel: string;
+  dateRangeLabel: string;
+  countryCode: string;
+  tempLowC: number;
+  tempHighC: number;
+  dawnNote?: string;
+  sunHoursText: string;
+  rainLevel: WeatherRainLevel;
+  rainSummary: string;
+  isCheckpoint?: boolean;
+  checkpointAction?: string;
+}> = [
+  {
+    slug: "wx-bkk-kanchanaburi",
+    orderIndex: 1,
+    regionLabel: "Bangkok & Kanchanaburi",
+    dateRangeLabel: "Jul 6–11",
+    countryCode: "TH",
+    tempLowC: 25,
+    tempHighC: 33,
+    sunHoursText: "6–7 hrs/day",
+    rainLevel: "MEDIUM",
+    rainSummary: "Medium — brief afternoon bursts",
+  },
+  {
+    slug: "wx-khao-sok",
+    orderIndex: 2,
+    regionLabel: "Khao Sok",
+    dateRangeLabel: "Jul 11–14",
+    countryCode: "TH",
+    tempLowC: 24,
+    tempHighC: 31,
+    sunHoursText: "4–5 hrs/day",
+    rainLevel: "HIGH",
+    rainSummary: "High — lush jungle showers & mist",
+  },
+  {
+    slug: "wx-koh-tao-phangan",
+    orderIndex: 3,
+    regionLabel: "Koh Tao & Koh Phangan",
+    dateRangeLabel: "Jul 14–22",
+    countryCode: "TH",
+    tempLowC: 25,
+    tempHighC: 32,
+    sunHoursText: "6–8 hrs/day",
+    rainLevel: "LOW_MED",
+    rainSummary: "Low–Med — mostly sunny, calm sea",
+  },
+  {
+    slug: "wx-singapore",
+    orderIndex: 4,
+    regionLabel: "Singapore",
+    dateRangeLabel: "Jul 22–25",
+    countryCode: "SG",
+    tempLowC: 25,
+    tempHighC: 31,
+    sunHoursText: "6–8 hrs/day",
+    rainLevel: "MEDIUM",
+    rainSummary: "Medium — short tropical showers",
+  },
+  {
+    slug: "wx-java",
+    orderIndex: 5,
+    regionLabel: "Java: Yogya, Bromo & Ijen",
+    dateRangeLabel: "Jul 25–Aug 1",
+    countryCode: "ID",
+    tempLowC: 22,
+    tempHighC: 30,
+    dawnNote: "2–10°C dawn on Bromo/Ijen",
+    sunHoursText: "8–9 hrs/day",
+    rainLevel: "VERY_LOW",
+    rainSummary: "Very Low — peak dry season",
+  },
+  {
+    slug: "wx-bali-penida-gili",
+    orderIndex: 6,
+    regionLabel: "Bali, Penida & Gili T",
+    dateRangeLabel: "Aug 1–19",
+    countryCode: "ID",
+    tempLowC: 22,
+    tempHighC: 30,
+    sunHoursText: "8–10 hrs/day",
+    rainLevel: "VERY_LOW",
+    rainSummary: "Very Low — driest, sunniest month",
+  },
+  {
+    slug: "wx-lombok-komodo-flores",
+    orderIndex: 7,
+    regionLabel: "Lombok, Komodo & Flores",
+    dateRangeLabel: "Aug 19–Sep 4",
+    countryCode: "ID",
+    tempLowC: 23,
+    tempHighC: 30,
+    dawnNote: "0–8°C Rinjani summit",
+    sunHoursText: "~9 hrs/day",
+    rainLevel: "ALMOST_NONE",
+    rainSummary: "Almost None — bone dry, blue skies",
+  },
+  {
+    slug: "wx-cambodia-hcmc",
+    orderIndex: 8,
+    regionLabel: "Cambodia & Ho Chi Minh City",
+    dateRangeLabel: "Sep 4–11",
+    countryCode: "KH",
+    tempLowC: 24,
+    tempHighC: 32,
+    sunHoursText: "5–9 hrs/day",
+    rainLevel: "HIGH",
+    rainSummary: "High — sunny mornings, heavy PM burst",
+  },
+  {
+    slug: "wx-da-lat",
+    orderIndex: 9,
+    regionLabel: "Da Lat (Weather Checkpoint)",
+    dateRangeLabel: "Sep 11–13",
+    countryCode: "VN",
+    tempLowC: 17,
+    tempHighC: 24,
+    sunHoursText: "~5 hrs/day",
+    rainLevel: "HIGH",
+    rainSummary: "High — cool highlands, light PM rain",
+    isCheckpoint: true,
+    checkpointAction: "Check Central Vietnam typhoon radar here before boarding sleeper bus to Hoi An.",
+  },
+  {
+    slug: "wx-central-vietnam",
+    orderIndex: 10,
+    regionLabel: "Central Vietnam: Hoi An, Hue, Phong Nha",
+    dateRangeLabel: "Sep 13–18",
+    countryCode: "VN",
+    tempLowC: 24,
+    tempHighC: 32,
+    sunHoursText: "5–6 hrs/day",
+    rainLevel: "STORM_RISK",
+    rainSummary: "High — biggest storm risk of trip",
+    isCheckpoint: true,
+    checkpointAction: "If severe storms hit Hoi An/Hue, fly DLI → HAN straight to North Vietnam and skip the coastal bus.",
+  },
+  {
+    slug: "wx-north-vietnam-ha-giang",
+    orderIndex: 11,
+    regionLabel: "North Vietnam & Ha Giang",
+    dateRangeLabel: "Sep 18–29",
+    countryCode: "VN",
+    tempLowC: 18,
+    tempHighC: 30,
+    sunHoursText: "6–7 hrs/day",
+    rainLevel: "LOW_MED",
+    rainSummary: "Low–Med — clearing into golden autumn",
+  },
+  {
+    slug: "wx-north-laos-thailand",
+    orderIndex: 12,
+    regionLabel: "North Laos & North Thailand",
+    dateRangeLabel: "Sep 29–Oct 11",
+    countryCode: "LA",
+    tempLowC: 18,
+    tempHighC: 31,
+    sunHoursText: "7–9 hrs/day",
+    rainLevel: "LOW_MED",
+    rainSummary: "Low–Med — drying fast, pleasant evenings",
+  },
+  {
+    slug: "wx-ayutthaya-bangkok",
+    orderIndex: 13,
+    regionLabel: "Ayutthaya & Bangkok",
+    dateRangeLabel: "Oct 12–14",
+    countryCode: "TH",
+    tempLowC: 24,
+    tempHighC: 32,
+    sunHoursText: "~6 hrs/day",
+    rainLevel: "MED_HIGH",
+    rainSummary: "Med–High — short afternoon showers",
+  },
+];
+
+/**
+ * Seeds all 13 historical monthly weather segments from Section 4 of the master trip bible.
+ */
+export async function seedWeather(prisma: PrismaClient, tripId: string): Promise<void> {
+  for (const w of WEATHER_SEGMENTS) {
+    await prisma.weatherSegment.upsert({
+      where: { slug: w.slug },
+      create: {
+        tripId,
+        slug: w.slug,
+        orderIndex: w.orderIndex,
+        regionLabel: w.regionLabel,
+        dateRangeLabel: w.dateRangeLabel,
+        countryCode: w.countryCode,
+        tempLowC: w.tempLowC,
+        tempHighC: w.tempHighC,
+        dawnNote: w.dawnNote ?? null,
+        sunHoursText: w.sunHoursText,
+        rainLevel: w.rainLevel,
+        rainSummary: w.rainSummary,
+        isCheckpoint: w.isCheckpoint ?? false,
+        checkpointAction: w.checkpointAction ?? null,
+      },
+      update: {
+        orderIndex: w.orderIndex,
+        regionLabel: w.regionLabel,
+        dateRangeLabel: w.dateRangeLabel,
+        countryCode: w.countryCode,
+        tempLowC: w.tempLowC,
+        tempHighC: w.tempHighC,
+        dawnNote: w.dawnNote ?? null,
+        sunHoursText: w.sunHoursText,
+        rainLevel: w.rainLevel,
+        rainSummary: w.rainSummary,
+        isCheckpoint: w.isCheckpoint ?? false,
+        checkpointAction: w.checkpointAction ?? null,
+      },
+    });
+  }
+}

@@ -82,15 +82,20 @@ export async function getBudgetData() {
     0,
   );
 
-  const is73 = activeTrip.slug === "sea-2027-solo" && activePlan?.slug === "alt-73n";
-  const effectiveBaseEur = is73 ? 4781.26 + customPlannedEur : seededBaseEur + customPlannedEur;
+  const isCore94 = activeTrip.slug === "sea-2027-solo" && activePlan?.slug === "core-94n";
+  const effectiveBaseEur = seededBaseEur + customPlannedEur;
   const scenarioTotalEur = calculateScenarioTotal(effectiveBaseEur, toggles);
+  const cashNeededBaseEur = Math.max(0, Math.round((effectiveBaseEur - actualSpentEur) * 100) / 100);
+  const cashNeededScenarioEur = Math.max(
+    0,
+    Math.round((scenarioTotalEur - actualSpentEur) * 100) / 100,
+  );
 
   return {
     activeTrip,
     plans,
     activePlan,
-    is73,
+    isCore94,
     items,
     toggles,
     gearSummary,
@@ -100,6 +105,8 @@ export async function getBudgetData() {
       effectiveBaseEur: Math.round(effectiveBaseEur * 100) / 100,
       scenarioTotalEur,
       actualSpentEur: Math.round(actualSpentEur * 100) / 100,
+      cashNeededBaseEur,
+      cashNeededScenarioEur,
     },
   };
 }

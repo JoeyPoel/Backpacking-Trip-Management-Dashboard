@@ -65,8 +65,8 @@ describe("Destination & activity media, hex country themes, and human date forma
     }
   });
 
-  it("exposes valid hex bar/dot/border colors for all 4 countries including SG and ID", () => {
-    for (const code of ["TH", "MY", "SG", "ID"] as const) {
+  it("exposes valid hex bar/dot/border colors for all 7 countries including KH, VN, LA", () => {
+    for (const code of ["TH", "MY", "SG", "ID", "KH", "VN", "LA"] as const) {
       const theme = COUNTRY_THEMES[code];
       expect(theme.barHex).toMatch(/^#[0-9A-Fa-f]{6}$/);
       expect(theme.dotHex).toMatch(/^#[0-9A-Fa-f]{6}$/);

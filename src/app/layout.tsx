@@ -37,7 +37,7 @@ export const metadata: Metadata = {
 export default async function RootLayout({ children }: { children: ReactNode }) {
   let serializedTrips: SavedTourSummary[] = [];
   let activeTripSummary: SavedTourSummary | null = null;
-  let activePlanSlug = "master-77n";
+  let activePlanSlug = "full-100n";
 
   try {
     const [activeTrip, allTrips] = await Promise.all([getActiveTrip(), listTripsWithCounts()]);

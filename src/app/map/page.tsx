@@ -1,0 +1,17 @@
+import { Suspense } from "react";
+import { MapClient } from "@/components/map/MapClient";
+import { getMapData } from "@/server/services/map";
+
+export const dynamic = "force-dynamic";
+
+/**
+ * Interactive 10-layer Leaflet Map page rendering all KML pins, routes, off-route detours, and extras.
+ */
+export default async function MapPage() {
+  const data = await getMapData();
+  return (
+    <Suspense fallback={<div className="py-12 text-center text-sm text-stone-500">Loading map...</div>}>
+      <MapClient initialData={data} />
+    </Suspense>
+  );
+}

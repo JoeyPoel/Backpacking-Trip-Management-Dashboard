@@ -1,94 +1,71 @@
 import type { PrismaClient } from "@prisma/client";
 
-const ECB_FX_RATES_2026_12_04 = JSON.stringify({
-  EUR: 1,
-  USD: 1.0801,
-  GBP: 0.83413,
-  THB: 36.783,
-  MYR: 4.5235,
-  SGD: 1.4002,
-  IDR: 19880.54,
-});
-
 /**
- * Seeds the 77-Night Master Plan and 73-Night Zero-Extension Plan B idempotently.
- * Preserves active selection if plans already exist.
+ * Seeds the two authoritative SEA 2027 plans:
+ * - `full-100n` (active default): 100 nights on the ground (incl. 6n Overland Flores), €7,800 base (€7,170 cash needed w/ €630 paid)
+ * - `core-94n`: 94 nights on the ground (skip Overland Flores or reassign 6 flex days), €7,500 base (€6,870 cash needed w/ €630 paid)
  */
 export async function seedPlans(prisma: PrismaClient, tripId: string): Promise<void> {
-  const existingPlans = await prisma.tripPlan.findMany({ where: { tripId } });
-  const hasExistingActive = existingPlans.some((plan) => plan.isActive);
+  const fxRatesJson = JSON.stringify({
+    EUR: 1,
+    USD: 1.0801,
+    GBP: 0.83413,
+    THB: 36.783,
+    MYR: 4.5235,
+    SGD: 1.4002,
+    IDR: 19880.54,
+  });
 
   const plans = [
     {
-      slug: "master-77n",
-      name: "77-Night Master Plan (C1 60-Day e-Visa)",
+      tripId,
+      slug: "full-100n",
+      name: "100-Night Full Loop (incl. Overland Flores)",
       description:
-        "Mon Jul 5, 2027 (AMS/DUS) → Tue Sep 21, 2027 (DPS) → land NL Wed Sep 22. 77 nights on the ground / 80 days door-to-door across Thailand (21n), Malaysia (21n), Singapore (3n), and Indonesia (32n).",
+        "Mon Jul 5 – Thu Oct 14, 2027 · 6 countries (TH, SG, ID, KH, VN, LA) · 6 flights · includes 6n Overland Flores loop (+€300).",
       outboundDate: "2027-07-05",
       arrivalGroundDate: "2027-07-06",
-      returnDepartDate: "2027-09-21",
-      returnLandNlDate: "2027-09-22",
-      totalNights: 77,
-      totalDaysDoorToDoor: 80,
-      baseBudgetEur: 4933.05,
-      reserveEur: 400.0,
-      indonesiaVisaType: "C1 60-Day Single-Entry Tourist e-Visa (IDR 1,000,000–1,500,000)",
-      isActive: hasExistingActive
-        ? existingPlans.find((p) => p.slug === "master-77n")?.isActive ?? true
-        : true,
-      fxRatesJson: ECB_FX_RATES_2026_12_04,
+      returnDepartDate: "2027-10-14",
+      returnLandNlDate: "2027-10-14",
+      totalNights: 100,
+      totalDaysDoorToDoor: 102,
+      baseBudgetEur: 7800,
+      reserveEur: 400,
+      indonesiaVisaType: "30d e-VOA + 1 ext in Bali (60d) or 60d C1 Visit Visa",
+      isActive: true,
+      fxRatesJson,
       fxReferenceDate: "2026-12-04",
-      sourceDoc: "Both",
-      notes:
-        "Clears NL Regio Noord (Jul 10) and NRW (Jul 19) school breaks; captures KAYAK lowest-demand Sep + cheapest Tue DPS departure; avoids in-person biometric Indonesia extension.",
+      sourceDoc: "SEA-2027-Bible",
+      notes: "100 nights on the ground (Jul 6 – Oct 14, 2027) including Optional 6n Overland Flores loop (+€300). €630 outbound flight already paid.",
     },
     {
-      slug: "alt-73n",
-      name: "73-Night Zero-Extension Plan B (30-Day B1 e-VOA)",
+      tripId,
+      slug: "core-94n",
+      name: "94-Night Core Plan (Skip Flores / +6 Flex Days)",
       description:
-        "Under-€5,000 alternative returning Fri Sep 17, 2027 (land NL Sat Sep 18). 73 nights / 76 days door-to-door; trims 4 Indonesian nights (1n Banyuwangi, 1n Canggu/Uluwatu, 1n Senggigi replacing 2n Kuta Lombok + Sat Sep 11 Wanua, 1n Labuan Bajo) for 29 inclusive calendar days inside 30d e-VOA (+1d margin).",
+        "Mon Jul 5 – Thu Oct 14, 2027 · skips 6n Overland Flores loop (shifts KH/VN/LA/North TH 6 days earlier or parks 6 flex nights in VN/LA/TH).",
       outboundDate: "2027-07-05",
       arrivalGroundDate: "2027-07-06",
-      returnDepartDate: "2027-09-17",
-      returnLandNlDate: "2027-09-18",
-      totalNights: 73,
-      totalDaysDoorToDoor: 76,
-      baseBudgetEur: 4781.26,
-      reserveEur: 400.0,
-      indonesiaVisaType: "B1 30-Day e-VOA (IDR 500,000; no extension needed, +1d margin)",
-      isActive: hasExistingActive
-        ? existingPlans.find((p) => p.slug === "alt-73n")?.isActive ?? false
-        : false,
-      fxRatesJson: ECB_FX_RATES_2026_12_04,
+      returnDepartDate: "2027-10-14",
+      returnLandNlDate: "2027-10-14",
+      totalNights: 94,
+      totalDaysDoorToDoor: 96,
+      baseBudgetEur: 7500,
+      reserveEur: 400,
+      indonesiaVisaType: "30d e-VOA + 1 ext in Bali (60d) or 60d C1 Visit Visa",
+      isActive: false,
+      fxRatesJson,
       fxReferenceDate: "2026-12-04",
-      sourceDoc: "Both",
-      notes:
-        "Stages 1–3 identical (Jul 6 – Aug 20). Immigration counts both arrival and departure dates as full days; overstay fine is IDR 1,000,000/day.",
+      sourceDoc: "SEA-2027-Bible",
+      notes: "All-in Sweet Spot €7,500 (€6,870 cash still needed — €630 outbound flight already paid). Lean €6,160 / Upgraded €9,185.",
     },
   ];
 
   for (const plan of plans) {
     await prisma.tripPlan.upsert({
       where: { slug: plan.slug },
-      create: { ...plan, tripId },
-      update: {
-        tripId,
-        name: plan.name,
-        description: plan.description,
-        outboundDate: plan.outboundDate,
-        arrivalGroundDate: plan.arrivalGroundDate,
-        returnDepartDate: plan.returnDepartDate,
-        returnLandNlDate: plan.returnLandNlDate,
-        totalNights: plan.totalNights,
-        totalDaysDoorToDoor: plan.totalDaysDoorToDoor,
-        baseBudgetEur: plan.baseBudgetEur,
-        reserveEur: plan.reserveEur,
-        indonesiaVisaType: plan.indonesiaVisaType,
-        fxRatesJson: plan.fxRatesJson,
-        fxReferenceDate: plan.fxReferenceDate,
-        sourceDoc: plan.sourceDoc,
-        notes: plan.notes,
-      },
+      create: plan,
+      update: plan,
     });
   }
 }

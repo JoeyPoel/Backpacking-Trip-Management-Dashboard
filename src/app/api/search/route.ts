@@ -4,7 +4,19 @@ import { getActiveTrip } from "@/server/services/trips";
 
 interface SearchHit {
   id: string;
-  kind: "Stop" | "Day" | "Flight" | "Transit" | "Task" | "Link" | "Risk" | "Budget" | "Note" | "Gear";
+  kind:
+    | "Stop"
+    | "Day"
+    | "Map Pin"
+    | "Flight"
+    | "Transit"
+    | "Task"
+    | "Link"
+    | "Risk"
+    | "Budget"
+    | "Note"
+    | "Gear"
+    | "Wishlist";
   title: string;
   subtitle: string;
   href: string;
@@ -24,7 +36,7 @@ export async function GET(request: Request): Promise<NextResponse> {
     const activeTrip = await getActiveTrip();
     const tripId = activeTrip.id;
 
-    const [stops, days, flights, transit, todos, links, risks, budget, notes, gear] =
+    const [stops, days, flights, transit, todos, links, risks, budget, notes, gear, pins, wishlist] =
       await Promise.all([
         prisma.itineraryStop.findMany({ where: { tripId } }),
         prisma.itineraryDay.findMany({ where: { tripId } }),
@@ -36,6 +48,8 @@ export async function GET(request: Request): Promise<NextResponse> {
         prisma.budgetItem.findMany({ where: { tripId } }),
         prisma.tripNote.findMany({ where: { tripId } }),
         prisma.gearItem.findMany({ where: { tripId } }),
+        prisma.mapPin.findMany({ where: { tripId } }),
+        prisma.wishlistItem.findMany({ where: { tripId } }),
       ]);
 
     const hits: SearchHit[] = [];
@@ -156,6 +170,30 @@ export async function GET(request: Request): Promise<NextResponse> {
           title: g.name,
           subtitle: `${g.estimatedVolumeLiters} L · ${g.estimatedWeightGrams} g · €${g.budgetPriceEur}`,
           href: "/gear",
+        });
+      }
+    }
+
+    for (const p of pins) {
+      if (`${p.name} ${p.description} ${p.countryCode ?? ""} ${p.priceLabel ?? ""}`.toLowerCase().includes(query)) {
+        hits.push({
+          id: p.id,
+          kind: "Map Pin",
+          title: p.name,
+          subtitle: `${p.countryCode ?? "Route"}${p.priceLabel ? ` · ${p.priceLabel}` : ""}${p.isOffRoute ? " · Off-route" : ""}`,
+          href: `/map?pin=${p.slug}`,
+        });
+      }
+    }
+
+    for (const w of wishlist) {
+      if (`${w.title} ${w.retailers} ${w.specNote ?? ""} ${w.priceLabel}`.toLowerCase().includes(query)) {
+        hits.push({
+          id: w.id,
+          kind: "Wishlist",
+          title: w.title,
+          subtitle: `${w.priceLabel} · ${w.retailers}`,
+          href: "/wishlist",
         });
       }
     }

@@ -113,11 +113,11 @@ function hashCountryCode(code: string): number {
  * Unmistakable visual identity tokens (Tailwind classes + guaranteed hex fallbacks)
  * for SEA 2027 countries, plus deterministic palettes for any world country code.
  */
-export const COUNTRY_THEMES: Record<"TH" | "MY" | "SG" | "ID", CountryTheme> = {
+export const COUNTRY_THEMES: Record<"TH" | "MY" | "SG" | "ID" | "KH" | "VN" | "LA", CountryTheme> = {
   TH: {
     code: "TH",
     name: "Thailand",
-    subtitle: "Temples, Northern Green Season & Gulf Full Moon",
+    subtitle: "Temples, Khao Sok, Gulf Full Moon & Northern Mountains",
     image: "/images/destinations/bangkok.png",
     barHex: "#D97706",
     dotHex: "#F59E0B",
@@ -132,7 +132,7 @@ export const COUNTRY_THEMES: Record<"TH" | "MY" | "SG" | "ID", CountryTheme> = {
   MY: {
     code: "MY",
     name: "Malaysia",
-    subtitle: "UNESCO Heritage, East Coast Reefs & Ancient Rainforest",
+    subtitle: "KL Transit Hub & Optional Stopover",
     image: "/images/destinations/taman-negara.png",
     barHex: "#059669",
     dotHex: "#10B981",
@@ -147,7 +147,7 @@ export const COUNTRY_THEMES: Record<"TH" | "MY" | "SG" | "ID", CountryTheme> = {
   SG: {
     code: "SG",
     name: "Singapore",
-    subtitle: "Midweek Post-National Day Urban Sprint",
+    subtitle: "3-Night City Sprint, Hawkers & Gardens by the Bay",
     image: "/images/destinations/singapore.png",
     barHex: "#4F46E5",
     dotHex: "#6366F1",
@@ -162,7 +162,7 @@ export const COUNTRY_THEMES: Record<"TH" | "MY" | "SG" | "ID", CountryTheme> = {
   ID: {
     code: "ID",
     name: "Indonesia",
-    subtitle: "Javanese Temples, Active Volcanoes, Bali, Rinjani & Komodo",
+    subtitle: "Java Volcanoes, Bali, Gilis, Rinjani, Komodo & Optional Flores",
     image: "/images/destinations/komodo-rinjani.png",
     barHex: "#EA580C",
     dotHex: "#F97316",
@@ -173,6 +173,51 @@ export const COUNTRY_THEMES: Record<"TH" | "MY" | "SG" | "ID", CountryTheme> = {
     borderClass: "border-l-orange-500",
     softBgClass: "bg-orange-50/70",
     textAccentClass: "text-orange-800",
+  },
+  KH: {
+    code: "KH",
+    name: "Cambodia",
+    subtitle: "Angkor Wat Sunrise, Jungle Ruins & Phnom Penh History",
+    image: "/images/activities/grand-palace.png",
+    barHex: "#BE123C",
+    dotHex: "#E11D48",
+    borderHex: "#E11D48",
+    badgeClass: "border-rose-200 bg-rose-50 text-rose-800",
+    dotClass: "bg-rose-500",
+    barClass: "bg-rose-700",
+    borderClass: "border-l-rose-600",
+    softBgClass: "bg-rose-50/70",
+    textAccentClass: "text-rose-800",
+  },
+  VN: {
+    code: "VN",
+    name: "Vietnam",
+    subtitle: "Highlands, Hai Van Pass, Phong Nha Caves, Lan Ha & Ha Giang",
+    image: "/images/destinations/taman-negara.png",
+    barHex: "#0F766E",
+    dotHex: "#14B8A6",
+    borderHex: "#14B8A6",
+    badgeClass: "border-teal-200 bg-teal-50 text-teal-800",
+    dotClass: "bg-teal-500",
+    barClass: "bg-teal-700",
+    borderClass: "border-l-teal-600",
+    softBgClass: "bg-teal-50/70",
+    textAccentClass: "text-teal-800",
+  },
+  LA: {
+    code: "LA",
+    name: "Laos",
+    subtitle: "Luang Prabang Waterfalls, Nong Khiaw Canyon & Mekong Slow Boat",
+    image: "/images/destinations/chiang-mai.png",
+    barHex: "#0284C7",
+    dotHex: "#0EA5E9",
+    borderHex: "#0EA5E9",
+    badgeClass: "border-sky-200 bg-sky-50 text-sky-800",
+    dotClass: "bg-sky-500",
+    barClass: "bg-sky-600",
+    borderClass: "border-l-sky-500",
+    softBgClass: "bg-sky-50/70",
+    textAccentClass: "text-sky-800",
   },
 };
 
@@ -347,8 +392,164 @@ const STOP_MEDIA_MAP: Record<string, StopMediaMeta> = {
   },
   "return-flight": {
     image: "/images/destinations/bali-ubud.png",
-    alt: "Evening departure from Bali home to the Netherlands",
-    tagline: "Tue Sep 21 cheapest return window → land NL Wed Sep 22",
+    alt: "Evening departure home to the Netherlands",
+    tagline: "Evening return flight → land Netherlands",
+  },
+  kanchanaburi: {
+    image: "/images/destinations/taman-negara.png",
+    alt: "Jungle river and emerald waterfalls in Kanchanaburi",
+    tagline: "Erawan 7-Tier Waterfalls, River Kwai & Death Railway",
+    transitToNext: "Transfer to Nakhon Pathom → SRT Overnight Sleeper South (~10h)",
+  },
+  "khao-sok": {
+    image: "/images/destinations/taman-negara.png",
+    alt: "Karst limestone cliffs rising from Cheow Lan Lake",
+    tagline: "2D1N Cheow Lan Lake floating bungalows & Coral Cave",
+    transitToNext: "Minivan → Donsak Pier + Lomprayah Catamaran → Koh Tao (~5–6h)",
+  },
+  "tumpak-sewu": {
+    image: "/images/destinations/java-bromo.png",
+    alt: "Dramatic waterfall canyon beneath Mount Semeru",
+    tagline: "120m horseshoe curtain of waterfalls under Mt. Semeru",
+    transitToNext: "3.5–4h mountain van → Cemoro Lawang (Mount Bromo)",
+  },
+  "mount-bromo": {
+    image: "/images/destinations/java-bromo.png",
+    alt: "Golden sunrise over Mount Bromo caldera",
+    tagline: "03:00 DIY walk to King Kong Hill sunrise",
+    transitToNext: "Van → Probolinggo + 15:40 KAI Sri Tanjung → Banyuwangi Kota",
+  },
+  "kawah-ijen": {
+    image: "/images/destinations/java-bromo.png",
+    alt: "East Java volcanic ridge at dawn",
+    tagline: "Sat Jul 31 00:30 midnight Blue Fire trek (clear of Aug 6 closure!)",
+    transitToNext: "Ketapang → Gilimanuk Ferry (+1h WITA) + 4h shuttle → Canggu",
+  },
+  "canggu-uluwatu": {
+    image: "/images/destinations/bali-ubud.png",
+    alt: "South Bali coast and cliffside temple views",
+    tagline: "Beginner surf, Tanah Lot, Bukit cliffs & Uluwatu Kecak",
+    transitToNext: "1.5h Grab/driver → Ubud",
+  },
+  ubud: {
+    image: "/images/destinations/bali-ubud.png",
+    alt: "Emerald rice terraces in Ubud Bali",
+    tagline: "Campuhan Ridge, Tirta Empul, Tukad Cepung & Monkey Forest",
+    transitToNext: "1.5h scenic drive → Sidemen Valley",
+  },
+  sidemen: {
+    image: "/images/destinations/bali-ubud.png",
+    alt: "Quiet rice valley beneath Mount Agung",
+    tagline: "Gembleng infinity pools, Tenganan Bali Aga & Galungan (Aug 11!)",
+    transitToNext: "1.5h drive via Tirta Gangga → Amed",
+  },
+  amed: {
+    image: "/images/destinations/perhentian.png",
+    alt: "East Bali volcanic bay and clear reef water",
+    tagline: "Lahangan Sweet sunrise & WWII USAT Liberty Shipwreck snorkel",
+    transitToNext: "1.5h drive → Padang Bai → 40m Eka Jaya fast boat → Nusa Penida",
+  },
+  "overland-flores": {
+    image: "/images/destinations/komodo-rinjani.png",
+    alt: "Misty Flores mountain villages and volcanic lakes",
+    tagline: "OPTIONAL 6n: Spiderweb rice fields, Wae Rebo, Bena & Kelimutu",
+    transitToNext: "Return to Labuan Bajo → Sat Sep 4 Flight #4 LBJ→KUL→SAI",
+  },
+  "siem-reap": {
+    image: "/images/activities/grand-palace.png",
+    alt: "Ancient temple spires rising above the jungle at sunrise",
+    tagline: "3-day Angkor Pass ($62): Angkor Wat, Bayon, Ta Prohm & Beng Mealea",
+    transitToNext: "5.5h Giant Ibis bus → Phnom Penh",
+  },
+  "phnom-penh": {
+    image: "/images/activities/grand-palace.png",
+    alt: "Royal palace roofs along the riverside",
+    tagline: "Royal Palace, Tuol Sleng (S-21) & Choeung Ek Killing Fields",
+    transitToNext: "6–7h cross-border Giant Ibis bus via Bavet/Moc Bai → HCMC",
+  },
+  "ho-chi-minh-city": {
+    image: "/images/activities/street-food-market.png",
+    alt: "Vibrant evening street food and city lights",
+    tagline: "War Remnants Museum, Cu Chi Tunnels & apartment cafés",
+    transitToNext: "6.5h limousine van → Da Lat",
+  },
+  "da-lat": {
+    image: "/images/destinations/chiang-mai.png",
+    alt: "Cool pine highlands and misty waterfalls",
+    tagline: "Datanla canyoning · Central Vietnam TYPHOON CHECKPOINT (or fly DLI→HAN)",
+    transitToNext: "12h overnight VIP cabin sleeper bus → Hoi An",
+  },
+  "hoi-an": {
+    image: "/images/activities/street-food-market.png",
+    alt: "Warm lantern-lit riverside ancient town",
+    tagline: "UNESCO silk-lantern Ancient Town, tailoring & My Son Sanctuary",
+    transitToNext: "Motorbike / Easy Rider over Hai Van Pass → Hue (bag by van)",
+  },
+  hue: {
+    image: "/images/activities/grand-palace.png",
+    alt: "Historic imperial citadel walls and gates",
+    tagline: "Imperial Citadel, royal tombs & abandoned dragon waterpark",
+    transitToNext: "4h morning bus → Phong Nha-Ke Bang",
+  },
+  "phong-nha": {
+    image: "/images/destinations/taman-negara.png",
+    alt: "Jungle rivers and massive limestone karst caverns",
+    tagline: "Paradise Cave, Dark Cave mud bath & Bong Lai Valley",
+    transitToNext: "8–9h overnight sleeper bus → Ninh Binh",
+  },
+  "ninh-binh": {
+    image: "/images/destinations/taman-negara.png",
+    alt: "Emerald river winding between steep limestone peaks",
+    tagline: "Trang An bamboo rowboat, Hang Mua ridge & Bich Dong cycling",
+    transitToNext: "4.5h bus+ferry → Cat Ba Island",
+  },
+  "cat-ba-lan-ha": {
+    image: "/images/destinations/komodo-rinjani.png",
+    alt: "Limestone islets across calm emerald bay waters",
+    tagline: "Lan Ha Bay kayaking & bioluminescent plankton night paddle",
+    transitToNext: "3.5h ferry+bus → Hanoi Old Quarter",
+  },
+  hanoi: {
+    image: "/images/activities/street-food-market.png",
+    alt: "Bustling Old Quarter evening streets and cafés",
+    tagline: "Old Quarter, Train Street, egg coffee & Bia Hoi corner",
+    transitToNext: "6.5h VIP cabin bus → Ha Giang City",
+  },
+  "ha-giang-loop": {
+    image: "/images/destinations/java-bromo.png",
+    alt: "Golden autumn mountain passes above deep canyons",
+    tagline: "4D3N Motorbike / Easy Rider: Ma Pi Leng Pass & Tu San Canyon",
+    transitToNext: "Return bus to HAN airport → Wed Sep 29 Flight #5 HAN→LPQ",
+  },
+  "luang-prabang": {
+    image: "/images/destinations/chiang-mai.png",
+    alt: "Golden Lao temples and waterfall pools",
+    tagline: "Kuang Si Falls, Tak Bat alms, Pak Ou Caves & Night Market",
+    transitToNext: "Sun Oct 3 2-Day Mekong Slow Boat → Pakbeng",
+  },
+  "nong-khiaw": {
+    image: "/images/destinations/taman-negara.png",
+    alt: "High-walled limestone river canyon in northern Laos",
+    tagline: "Nam Ou River canyon, roadless Muang Ngoi & Pha Daeng sunrise",
+    transitToNext: "Return minivan → Luang Prabang (Oct 2 pm)",
+  },
+  "pakbeng-slow-boat": {
+    image: "/images/activities/sleeper-train.png",
+    alt: "Scenic slow wooden riverboat journey down the Mekong",
+    tagline: "2-day Mekong Slow Boat (~$20–$30 at pier) → Huay Xai border",
+    transitToNext: "Friendship Bridge #4 → 2h bus → Chiang Rai",
+  },
+  "chiang-rai": {
+    image: "/images/activities/grand-palace.png",
+    alt: "Ornate northern Thai temple architecture",
+    tagline: "White Temple, Blue Temple, Black House & Khun Korn Falls",
+    transitToNext: "GreenBus → Chiang Mai + Prempracha minivan up 762 curves → Pai",
+  },
+  "ayutthaya-bangkok": {
+    image: "/images/destinations/bangkok.png",
+    alt: "Ancient Siam temple ruins and Chao Phraya skyline",
+    tagline: "06:00 Ayutthaya ruins stop → 1h train → Bangkok Finale & Flight #6",
+    transitToNext: "Thu Oct 14 Flight #6 BKK → AMS/DUS",
   },
 };
 
@@ -383,7 +584,15 @@ export function getCountryTheme(
   countryName?: string,
 ): CountryTheme {
   const upper = (countryCode ?? "TH").trim().toUpperCase();
-  if (upper === "TH" || upper === "MY" || upper === "SG" || upper === "ID") {
+  if (
+    upper === "TH" ||
+    upper === "MY" ||
+    upper === "SG" ||
+    upper === "ID" ||
+    upper === "KH" ||
+    upper === "VN" ||
+    upper === "LA"
+  ) {
     return COUNTRY_THEMES[upper];
   }
 

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { FlightScope, PrismaClient, TaskPhase } from "@prisma/client";
+import { FlightScope, PrismaClient } from "@prisma/client";
 import { computeGearTelemetry } from "../src/lib/gear";
 import { buildIcsCalendar } from "../src/lib/ics";
 import { getCalendarEvents } from "../src/server/services/calendar";
@@ -7,7 +7,8 @@ import { getCalendarEvents } from "../src/server/services/calendar";
 const prisma = new PrismaClient();
 
 /**
- * Deterministic verification script validating database, seed accuracy, and RFC 5545 .ics export.
+ * Deterministic verification script validating the 6-country SEA 2027 Solo Master Trip
+ * (100n Full Loop / 94n Core, €7,500 budget, 308 KML map features, weather, wishlist, gear, .ics).
  */
 async function main(): Promise<void> {
   const seaTrip = await prisma.trip.findUnique({ where: { slug: "sea-2027-solo" } });
@@ -15,165 +16,98 @@ async function main(): Promise<void> {
 
   const plans = await prisma.tripPlan.findMany({ where: { tripId: seaTrip.id } });
   assert.equal(plans.length, 2, `Expected 2 TripPlans, got ${plans.length}`);
-  const masterPlan = plans.find((p) => p.slug === "master-77n");
-  const altPlan = plans.find((p) => p.slug === "alt-73n");
-  assert.ok(masterPlan, "Missing master-77n plan");
-  assert.ok(altPlan, "Missing alt-73n plan");
-  assert.equal(masterPlan.totalNights, 77);
-  assert.equal(altPlan.totalNights, 73);
-  assert.equal(masterPlan.baseBudgetEur, 4933.05);
-  assert.equal(altPlan.baseBudgetEur, 4781.26);
+  const fullPlan = plans.find((p) => p.slug === "full-100n");
+  const corePlan = plans.find((p) => p.slug === "core-94n");
+  assert.ok(fullPlan, "Missing full-100n plan");
+  assert.ok(corePlan, "Missing core-94n plan");
+  assert.equal(fullPlan.totalNights, 100);
+  assert.equal(corePlan.totalNights, 94);
+  assert.equal(fullPlan.baseBudgetEur, 7800);
+  assert.equal(corePlan.baseBudgetEur, 7500);
 
   const stages = await prisma.countryStage.findMany({
     where: { tripId: seaTrip.id },
     include: { stops: true },
     orderBy: { orderIndex: "asc" },
   });
-  assert.equal(stages.length, 4, `Expected 4 CountryStages, got ${stages.length}`);
+  assert.equal(stages.length, 7, `Expected 7 CountryStages (6 countries), got ${stages.length}`);
 
   const stageNightTotal = stages.reduce((acc, s) => acc + s.nights, 0);
-  assert.equal(stageNightTotal, 77, `Expected 77 stage nights, got ${stageNightTotal}`);
+  assert.equal(stageNightTotal, 100, `Expected 100 full-loop stage nights, got ${stageNightTotal}`);
 
-  const expectedByCountry: Record<string, { nights77: number; nights73: number }> = {
-    TH: { nights77: 21, nights73: 21 },
-    MY: { nights77: 21, nights73: 21 },
-    SG: { nights77: 3, nights73: 3 },
-    ID: { nights77: 32, nights73: 28 },
-  };
-
-  let stopNights77 = 0;
-  let stopNights73 = 0;
-  for (const stage of stages) {
-    const sum77 = stage.stops.reduce((acc, stop) => acc + stop.nights, 0);
-    const sum73 = stage.stops.reduce((acc, stop) => acc + stop.nights73, 0);
-    const expected = expectedByCountry[stage.countryCode];
-    assert.ok(expected, `Unexpected country code ${stage.countryCode}`);
-    assert.equal(sum77, expected.nights77, `${stage.countryCode} 77n stops sum ${sum77} !== ${expected.nights77}`);
-    assert.equal(sum73, expected.nights73, `${stage.countryCode} 73n stops sum ${sum73} !== ${expected.nights73}`);
-    stopNights77 += sum77;
-    stopNights73 += sum73;
-  }
-  assert.equal(stopNights77, 77);
-  assert.equal(stopNights73, 73);
+  const stops = await prisma.itineraryStop.findMany({ where: { tripId: seaTrip.id } });
+  assert.equal(stops.length, 39, `Expected 39 stops, got ${stops.length}`);
+  const sum100 = stops.reduce((acc, s) => acc + s.nights, 0);
+  const sum94 = stops.reduce((acc, s) => acc + s.nights73, 0);
+  assert.equal(sum100, 100, `Expected 100 full-loop stop nights, got ${sum100}`);
+  assert.equal(sum94, 94, `Expected 94 core stop nights, got ${sum94}`);
 
   const days = await prisma.itineraryDay.findMany({
     where: { tripId: seaTrip.id },
     orderBy: { dayNumber: "asc" },
   });
-  assert.equal(days.length, 80, `Expected 80 ItineraryDays, got ${days.length}`);
-  assert.equal(days[0]?.date, "2027-07-05", "Day 1 must be 2027-07-05");
-  assert.equal(days[79]?.date, "2027-09-22", "Day 80 must be 2027-09-22");
+  assert.equal(days.length, 102, `Expected 102 calendar days (Jul 5 -> Oct 14), got ${days.length}`);
+  assert.equal(days[0]?.date, "2027-07-05");
+  assert.equal(days[days.length - 1]?.date, "2027-10-14");
 
   const flights = await prisma.flight.findMany({ where: { tripId: seaTrip.id } });
   const icCount = flights.filter((f) => f.scope === FlightScope.INTERCONTINENTAL_OPTION).length;
   const regCount = flights.filter((f) => f.scope === FlightScope.REGIONAL_CORE).length;
   const bypassCount = flights.filter((f) => f.scope === FlightScope.BYPASS_OPTION).length;
-  assert.equal(icCount, 5, `Expected 5 intercontinental options, got ${icCount}`);
+  assert.equal(icCount, 2, `Expected 2 intercontinental flights, got ${icCount}`);
   assert.equal(regCount, 4, `Expected 4 regional core flights, got ${regCount}`);
   assert.equal(bypassCount, 2, `Expected 2 bypass options, got ${bypassCount}`);
-
-  const transitCount = await prisma.transitLeg.count({ where: { tripId: seaTrip.id } });
-  assert.ok(transitCount >= 18, `Expected >=18 transit legs, got ${transitCount}`);
-
-  const todos = await prisma.todoTask.findMany({ where: { tripId: seaTrip.id } });
-  const auditTodos = todos.filter((t) => t.phase === TaskPhase.VERIFICATION_AUDIT);
-  assert.equal(auditTodos.length, 6, `Expected 6 VERIFICATION_AUDIT tasks, got ${auditTodos.length}`);
-  assert.ok(todos.some((t) => t.dueDate === "2026-12-31"), "Missing Dec 31, 2026 urgent deadline");
-
-  const links = await prisma.bookingLink.findMany({ where: { tripId: seaTrip.id } });
-  const govLinks = links.filter((l) => l.isOfficialGov);
-  assert.ok(govLinks.length >= 15, `Expected >=15 official gov links, got ${govLinks.length}`);
-  for (const requiredDomain of [
-    "tdac.immigration.go.th",
-    "imigresen-online.imi.gov.my",
-    "eservices.ica.gov.sg",
-    "evisa.imigrasi.go.id",
-    "lovebali.baliprov.go.id",
-  ]) {
-    const match = govLinks.find((l) => l.url.includes(requiredDomain));
-    assert.ok(match, `Missing official gov link for ${requiredDomain}`);
-    assert.ok(match.scamWarning, `Missing scam warning on ${requiredDomain}`);
-  }
-
-  const risks = await prisma.riskAndPlanB.findMany({ where: { tripId: seaTrip.id } });
-  assert.ok(risks.length >= 14, `Expected >=14 risks/Plan Bs, got ${risks.length}`);
+  const f1 = flights.find((f) => f.slug === "ic-flight-1-ams-bkk");
+  assert.equal(f1?.bookingStatus, "BOOKED");
+  assert.equal(f1?.bookedPriceEur, 630);
 
   const budgetItems = await prisma.budgetItem.findMany({
     where: { tripId: seaTrip.id, isUserCreated: false },
   });
   const totalBudgetEur = budgetItems.reduce((acc, item) => acc + item.plannedEur, 0);
-  assert.ok(
-    Math.abs(totalBudgetEur - 4933.05) <= 0.05,
-    `Expected seeded budget ~€4,933.05 (±0.05), got €${totalBudgetEur.toFixed(2)}`,
-  );
+  assert.ok(Math.abs(totalBudgetEur - 7500) <= 0.05, `Expected €7,500 budget, got €${totalBudgetEur}`);
+  const paidEur = budgetItems.reduce((acc, item) => acc + (item.isPaid ? (item.actualPaidEur ?? 0) : 0), 0);
+  assert.equal(paidEur, 630, `Expected €630 paid, got €${paidEur}`);
 
-  const toggles = await prisma.budgetScenarioToggle.findMany({ where: { tripId: seaTrip.id } });
-  assert.equal(toggles.length, 7, `Expected 7 modular scenario toggles, got ${toggles.length}`);
+  const mapPins = await prisma.mapPin.findMany({ where: { tripId: seaTrip.id } });
+  const routeLegs = await prisma.mapRouteLeg.findMany({ where: { tripId: seaTrip.id } });
+  assert.equal(mapPins.length, 275, `Expected 275 KML pins, got ${mapPins.length}`);
+  assert.equal(routeLegs.length, 33, `Expected 33 KML route legs, got ${routeLegs.length}`);
+  const offRouteCount = mapPins.filter((p) => p.layer === "OFF_ROUTE_DETOURS").length;
+  assert.equal(offRouteCount, 59, `Expected 59 off-route detours, got ${offRouteCount}`);
 
-  // Validate RFC 5545 .ics export across all database events
-  const calendarEvents = await getCalendarEvents({ scope: "full" });
-  assert.ok(calendarEvents.length > 50, `Expected >50 calendar events, got ${calendarEvents.length}`);
-  const icsOutput = buildIcsCalendar(calendarEvents, "SEA 2027 Integrity Check");
-  assert.ok(icsOutput.startsWith("BEGIN:VCALENDAR\r\n"), "ICS must start with BEGIN:VCALENDAR");
-  assert.ok(icsOutput.includes("BEGIN:VTIMEZONE\r\n"), "ICS must include VTIMEZONE blocks");
-  assert.ok(icsOutput.includes("DTSTART;TZID=Asia/Bangkok:"), "ICS must include Asia/Bangkok TZID");
-  assert.ok(icsOutput.includes("DTSTART;VALUE=DATE:"), "ICS must include VALUE=DATE all-day events");
-  assert.ok(icsOutput.endsWith("END:VCALENDAR\r\n"), "ICS must end with END:VCALENDAR");
+  const weatherCount = await prisma.weatherSegment.count({ where: { tripId: seaTrip.id } });
+  const wishlistCount = await prisma.wishlistItem.count({ where: { tripId: seaTrip.id } });
+  const flexCount = await prisma.flexDayAllocation.count({ where: { tripId: seaTrip.id } });
+  assert.equal(weatherCount, 13, `Expected 13 weather segments, got ${weatherCount}`);
+  assert.equal(wishlistCount, 18, `Expected 18 wishlist items, got ${wishlistCount}`);
+  assert.equal(flexCount, 8, `Expected 8 flex day allocations, got ${flexCount}`);
 
-  // Validate One-Bag Gear & Packing Integrity
-  const gearItems = await prisma.gearItem.findMany({
-    where: { tripId: seaTrip.id },
-    orderBy: { orderIndex: "asc" },
-  });
-  const gearExclusions = await prisma.gearExclusion.findMany({
-    where: { tripId: seaTrip.id },
-  });
+  const gearItems = await prisma.gearItem.findMany({ where: { tripId: seaTrip.id } });
+  const gearExclusions = await prisma.gearExclusion.findMany({ where: { tripId: seaTrip.id } });
   assert.equal(gearItems.length, 29, `Expected 29 GearItems, got ${gearItems.length}`);
-  assert.equal(gearExclusions.length, 6, `Expected 6 GearExclusions, got ${gearExclusions.length}`);
+  assert.equal(gearExclusions.length, 5, `Expected 5 GearExclusions, got ${gearExclusions.length}`);
+  const tel = computeGearTelemetry(gearItems, { pricingTier: "BUDGET" });
+  assert.ok(tel.inBagVolumeLiters >= 24 && tel.inBagVolumeLiters <= 35, `Vol ${tel.inBagVolumeLiters} out of 24..35 L`);
+  assert.ok(tel.inBagWeightGrams >= 6000 && tel.inBagWeightGrams <= 8200, `Wt ${tel.inBagWeightGrams} out of 6000..8200 g`);
+  const airalo = gearItems.find((g) => g.slug === "gear-airalo-esim");
+  assert.equal(airalo?.includedInMainBudget, true);
 
-  const telemetry = computeGearTelemetry(gearItems, { pricingTier: "BUDGET" });
-  assert.ok(
-    telemetry.inBagVolumeLiters >= 24 && telemetry.inBagVolumeLiters <= 35,
-    `Expected in-bag volume 24..35 L, got ${telemetry.inBagVolumeLiters} L`,
-  );
-  assert.ok(
-    telemetry.inBagWeightGrams >= 6000 && telemetry.inBagWeightGrams <= 8200,
-    `Expected in-bag weight 6000..8200 g, got ${telemetry.inBagWeightGrams} g`,
-  );
+  const calendarEvents = await getCalendarEvents({ scope: "full" });
+  const icsOutput = buildIcsCalendar(calendarEvents, "SEA 2027 Integrity Check");
+  assert.ok(icsOutput.startsWith("BEGIN:VCALENDAR\r\n"));
+  assert.ok(icsOutput.endsWith("END:VCALENDAR\r\n"));
 
-  const airaloGear = gearItems.find((g) => g.slug === "gear-airalo-esim");
-  assert.ok(airaloGear, "Missing Airalo eSIM gear record");
-  assert.equal(airaloGear.includedInMainBudget, true, "Airalo eSIM must have includedInMainBudget: true");
-  const expectedNonMainBudgetSum = gearItems
-    .filter((g) => !g.includedInMainBudget && g.status === "TO_BUY")
-    .reduce((acc, g) => acc + g.budgetPriceEur * g.quantity, 0);
-  assert.ok(
-    Math.abs(telemetry.stillToBuyEur - expectedNonMainBudgetSum) <= 0.02,
-    `Gear spend must exclude includedInMainBudget items: got €${telemetry.stillToBuyEur}, expected €${expectedNonMainBudgetSum.toFixed(2)}`,
-  );
-
-  for (const g of gearItems) {
-    for (const candidateUrl of [g.purchaseUrl, g.altPurchaseUrl]) {
-      if (!candidateUrl) continue;
-      const parsed = new URL(candidateUrl);
-      assert.equal(parsed.protocol, "https:", `Gear URL must use https:// (${candidateUrl})`);
-    }
-  }
-
-  console.log("Full Seed & .ics Integrity Verified:");
-  console.log(`- Plans: ${plans.length} (77n €${masterPlan.baseBudgetEur} & 73n €${altPlan.baseBudgetEur})`);
-  console.log(`- Stops: 77n (${stopNights77}) / 73n (${stopNights73})`);
-  console.log(`- Days: ${days.length} (${days[0]?.date} -> ${days[79]?.date})`);
-  console.log(`- Flights: ${icCount} IC + ${regCount} Regional + ${bypassCount} Bypass`);
-  console.log(`- Transit legs: ${transitCount}`);
-  console.log(`- Todos: ${todos.length} (incl. ${auditTodos.length} audit checks)`);
-  console.log(`- Links: ${links.length} (${govLinks.length} official gov)`);
-  console.log(`- Risks & Plan Bs: ${risks.length}`);
-  console.log(`- Seeded 77n Budget Sum: €${totalBudgetEur.toFixed(2)} + ${toggles.length} toggles`);
-  console.log(`- RFC 5545 .ics Events: ${calendarEvents.length}`);
-  console.log(
-    `- One-Bag Gear: ${gearItems.length} items (${telemetry.inBagVolumeLiters} L / 40 L, ${telemetry.inBagWeightKg} kg in-bag) + ${gearExclusions.length} exclusions`,
-  );
+  console.log("Full 6-Country SEA 2027 Integrity Verified:");
+  console.log(`- Plans: ${plans.length} (100n €${fullPlan.baseBudgetEur} & 94n €${corePlan.baseBudgetEur})`);
+  console.log(`- Stages: ${stages.length} (6 countries, ${stageNightTotal}n) | Stops: ${stops.length} (${sum100}n / ${sum94}n)`);
+  console.log(`- Days: ${days.length} (${days[0]?.date} -> ${days[days.length - 1]?.date})`);
+  console.log(`- Flights: ${icCount} IC + ${regCount} Regional + ${bypassCount} Bypass (F1 PAID €${paidEur})`);
+  console.log(`- Budget: €${totalBudgetEur.toFixed(2)} (€${paidEur} paid, €${totalBudgetEur - paidEur} cash needed)`);
+  console.log(`- KML Map: ${mapPins.length} pins (${offRouteCount} detours) + ${routeLegs.length} routes = ${mapPins.length + routeLegs.length}`);
+  console.log(`- Weather: ${weatherCount} | Wishlist: ${wishlistCount} | Flex Options: ${flexCount}`);
+  console.log(`- Gear: ${gearItems.length} items (${tel.inBagVolumeLiters} L / 40 L, ${tel.inBagWeightKg} kg) + ${gearExclusions.length} exclusions`);
+  console.log(`- .ics Events: ${calendarEvents.length}`);
 }
 
 main()

@@ -1,54 +1,62 @@
 import type { PrismaClient } from "@prisma/client";
 
 /**
- * Seeds pinned quick-reference operational notes (baggage rules, banking strategy, 40L packing specs).
+ * Seeds pinned operational & strategy notes from the SEA 2027 Solo Master Trip Plan.
  */
 export async function seedNotes(prisma: PrismaClient, tripId: string): Promise<void> {
   const notes = [
     {
-      slug: "note-airline-baggage-matrix",
-      title: "Airline 0 kg Checked-Bag Trap vs Included Allowances",
+      slug: "note-dutch-aanvullende",
+      title: "Dec 31, 2026 — Dutch Aanvullende Zorgverzekering Rule",
       content:
-        "0 kg Checked Bag: KLM (Basic/Light), Etihad (Basic), Oman Air (Super Saver), China Southern (Economy Light), China Eastern (Basic Europe–SEA).\n" +
-        "Included Checked Bag: Qatar Airways (Economy Lite = 20 kg), Singapore Airlines (Economy Lite = 25 kg), EVA Air (Discount = 1×23 kg; Basic/Standard = 2×23 kg), KLM / China Southern Standard (1×23 kg).\n" +
-        "Regional Freebies: Firefly FY2446 includes 10 kg checked + 7 kg cabin FREE; Scoot TR248 includes 10 kg cabin FREE across 2 pieces.",
-      tagsJson: JSON.stringify(["flights", "baggage", "traps"]),
+        "Only add a 2027 aanvullende package if your insurer offers €9–€12/mo with 100% vaccine coverage (e.g. Interpolis ZonderMeer €8.82/mo, VGZ Goed €11.70/mo, Zilveren Kruis 1 Ster €12.25/mo) without extra base-policy cost — or if adding Rabies (~€192). Otherwise €210 out-of-pocket is cheaper than 12 months of premiums.",
+      tags: ["urgent", "insurance", "vaccines"],
       isPinned: true,
-      sourceDoc: "Audit.docx",
     },
     {
-      slug: "note-dutch-banking-atm",
-      title: "Dutch Banking & Southeast Asia ATM Strategy",
+      slug: "note-carryon-liquids",
+      title: "6-Flight Carry-On Rule (40L, ≤7–10 kg, ≤100 ml)",
       content:
-        "Carry 2 separate networks: Trade Republic Visa (unlimited free withdrawals ≥€100) or Wise Visa + Revolut Mastercard backup.\n" +
-        "Thailand: 250 THB Visa vs 350 THB Mastercard (AEON mall/Big C = 150 THB). Withdraw 20k–30k THB on Visa; ALWAYS decline DCC.\n" +
-        "Malaysia: Conflicting RM 12 vs RM 0 reports — check screen! Withdraw RM 500+ at 16:00 Jerantut ATM stop (Kuala Tahan has NO ATMs).\n" +
-        "Indonesia: Mandiri charges IDR 50k; BNI, Maybank, Danamon reported fee-free at bank branches. Use branch ATMs & wiggle card slot.",
-      tagsJson: JSON.stringify(["money", "atm", "banking"]),
+        "Every liquid/gel/cream/paste/aerosol must be in a container marked ≤100 ml inside one clear 1L ziplock bag. Wear trail runners & long pants on flight days to keep in-bag weight around 6.8–7.8 kg. Scoot TR248 allows 10 kg cabin FREE; AirAsia is 7 kg.",
+      tags: ["packing", "flights"],
       isPinned: true,
-      sourceDoc: "Audit.docx",
     },
     {
-      slug: "note-40l-packing-list",
-      title: "40L Carry-On Pack (≤8.5–9.5 kg) & Mandatory Gear",
+      slug: "note-flores-decision",
+      title: "Labuan Bajo Decision Point (Aug 29): Flores Loop (+6n / +€300)",
       content:
-        "Keep 40L backpack ≤8.5–9.5 kg to fly Scoot (10 kg) & Firefly (10 kg + 7 kg) at €0 surcharge.\n" +
-        "Must-pack items:\n" +
-        "- Closed-toe sneakers (mandatory at Full Moon Party + Bromo/Ijen/Rinjani)\n" +
-        "- 30–50% DEET (dengue prevention; Qdenga restricted in NL)\n" +
-        "- Compact dry bag (Sanur→Penida open-deck boat + 4D3N Komodo liveaboard)\n" +
-        "- Light warm layer (Cameron Highlands 16–23°C, Bromo 03:00, Rinjani 3,726m)\n" +
-        "- Dutch SIM kept active for banking SMS + Airalo Asialink 50GB/90d eSIM ($69)",
-      tagsJson: JSON.stringify(["packing", "gear"]),
+        "Skipping the 6-night Overland Flores loop (Wae Rebo, Spiderweb fields, Bajawa, Kelimutu) shifts Cambodia, Vietnam, Laos & North Thailand 6 days earlier — or lets you park those 6 extra nights in Vietnam, Laos, or Thailand.",
+      tags: ["flex-days", "indonesia"],
       isPinned: true,
-      sourceDoc: "Both",
+    },
+    {
+      slug: "note-learn-guitar",
+      title: "Learn Guitar Along the Route Strategy",
+      content:
+        "Take 2–3 starter lessons in Bali (Canggu/Uluwatu Guitar Store ~€33/lesson; 4 for ~€110) for posture & first 5 chords, then practice FREE on hostel guitars in Pai (Jazz House, Mojo), Chiang Mai (Twinkle Studio / North Gate Jazz Co-Op ~€11–€19/hr), and Hanoi (Goku Music ~$10–$25/hr, 8-pack ~€45) — or carry a 500g €25 travel ukulele.",
+      tags: ["extras", "guitar"],
+      isPinned: false,
     },
   ];
 
   for (const n of notes) {
-    const existing = await prisma.tripNote.findUnique({ where: { slug: n.slug } });
-    if (!existing) {
-      await prisma.tripNote.create({ data: { ...n, tripId } });
-    }
+    await prisma.tripNote.upsert({
+      where: { slug: n.slug },
+      create: {
+        tripId,
+        slug: n.slug,
+        title: n.title,
+        content: n.content,
+        tagsJson: JSON.stringify(n.tags),
+        isPinned: n.isPinned,
+        sourceDoc: "SEA-2027-Bible",
+      },
+      update: {
+        title: n.title,
+        content: n.content,
+        tagsJson: JSON.stringify(n.tags),
+        isPinned: n.isPinned,
+      },
+    });
   }
 }

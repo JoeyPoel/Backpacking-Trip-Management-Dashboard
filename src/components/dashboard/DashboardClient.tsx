@@ -58,7 +58,7 @@ export function DashboardClient({ data }: { data: DashboardData }) {
   const daysUntilDeparture = daysBetween(referenceToday, outboundDate);
   const isSea = data.activeTrip.slug === "sea-2027-solo";
 
-  const visibleDays = data.is73 ? data.days.slice(0, 76) : data.days;
+  const visibleDays = data.days;
   const maxDayNumber = visibleDays[visibleDays.length - 1]?.dayNumber ?? 1;
 
   const activeDay =
@@ -234,7 +234,7 @@ export function DashboardClient({ data }: { data: DashboardData }) {
       {/* Interactive Journey Ribbon */}
       <JourneyTimelineRibbon
         tripSlug={data.activeTrip.slug}
-        is73={data.is73}
+        isCore94={data.isCore94}
         stages={data.stages}
         stops={data.stops.map((s) => ({
           slug: s.slug,
@@ -258,13 +258,13 @@ export function DashboardClient({ data }: { data: DashboardData }) {
       />
 
       {/* Country Stage Postcards */}
-      <section className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-4">
+      <section className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {data.stages.map((st) => {
           const theme = getCountryTheme(st.countryCode, st.name);
-          const used = data.is73 ? st.inclusiveCalendarDays73 : st.inclusiveCalendarDays;
-          const limit = data.is73 ? st.visaLimitDays73 : st.visaLimitDays;
+          const used = st.inclusiveCalendarDays;
+          const limit = st.visaLimitDays;
           const margin = limit - used;
-          const nights = data.is73 && st.countryCode === "ID" ? 28 : st.nights;
+          const nights = data.isCore94 && st.countryCode === "ID" ? 35 : st.nights;
 
           return (
             <Link
@@ -330,9 +330,10 @@ export function DashboardClient({ data }: { data: DashboardData }) {
             </span>
           </div>
           <p className="mt-1 text-xs text-stone-500">
-            Actual spent:{" "}
-            <strong className="font-mono text-emerald-700">
-              {formatEur(data.budgetSummary.actualSpentEur)}
+            Paid: <strong className="font-mono text-emerald-700">{formatEur(data.budgetSummary.actualSpentEur)}</strong>
+            {" · "}Cash needed:{" "}
+            <strong className="font-mono text-stone-900">
+              {formatEur(data.budgetSummary.cashNeededScenarioEur)}
             </strong>
           </p>
         </Card>
@@ -348,14 +349,14 @@ export function DashboardClient({ data }: { data: DashboardData }) {
           </div>
           <p className="mt-1.5 font-serif text-lg font-medium text-stone-900">
             {isSea
-              ? data.is73
-                ? "30d B1 e-VOA (+1d margin)"
-                : "C1 60d e-Visa (+27d margin)"
+              ? data.isCore94
+                ? "94n Core · 30d e-VOA + ext"
+                : "100n + Flores · e-VOA + ext / C1"
               : (data.activePlan?.indonesiaVisaType ?? data.stages[0]?.visaType ?? "Verified")}
           </p>
           <p className="mt-1 text-xs text-stone-500">
             {isSea
-              ? "Zero in-person biometric extension required."
+              ? "Only bottleneck: Indonesia 30d e-VOA + 1 Bali extension (or 60d C1)."
               : `${data.stages.map((s) => `${s.countryCode}: ${s.inclusiveCalendarDays}/${s.visaLimitDays}d`).join(" · ")}`}
           </p>
         </Card>
@@ -396,6 +397,70 @@ export function DashboardClient({ data }: { data: DashboardData }) {
             {formatEur(data.gearSummary.remainingSpendBudgetEur)} to buy
           </p>
         </Card>
+      </div>
+
+      {/* New Modules Strip: 10-Layer Map, Weather Checkpoint, Wishlist */}
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <Link href="/map" className="group">
+          <Card className="h-full p-4 transition-colors group-hover:border-stone-400">
+            <div className="flex items-center justify-between">
+              <p className="text-[11px] font-medium uppercase tracking-wider text-stone-500">
+                10-Layer Route Map
+              </p>
+              <span className="text-xs font-medium text-stone-800 group-hover:underline">
+                Open Map →
+              </span>
+            </div>
+            <p className="mt-1 font-mono text-xl font-semibold text-stone-900">
+              {data.mapSummary.totalPins} pins · {data.mapSummary.totalRouteLegs} routes
+            </p>
+            <p className="mt-1 text-xs text-stone-500">
+              {data.mapSummary.detourCount} off-route detours · {data.mapSummary.extraCount} extraordinary extras · {data.mapSummary.visitedCount} visited
+            </p>
+          </Card>
+        </Link>
+
+        <Link href="/weather" className="group">
+          <Card className="h-full border-rose-200/80 bg-rose-50/30 p-4 transition-colors group-hover:border-rose-300">
+            <div className="flex items-center justify-between">
+              <p className="text-[11px] font-medium uppercase tracking-wider text-rose-800">
+                Weather Checkpoint
+              </p>
+              <span className="text-xs font-medium text-rose-700 group-hover:underline">
+                Forecast →
+              </span>
+            </div>
+            <p className="mt-1 font-serif text-base font-medium text-stone-900">
+              {data.weatherSummary.checkpoint
+                ? data.weatherSummary.checkpoint.regionLabel
+                : `${data.weatherSummary.totalSegments} seasonal windows`}
+            </p>
+            <p className="mt-1 text-xs text-stone-600">
+              {data.weatherSummary.checkpoint
+                ? `${data.weatherSummary.checkpoint.dateRangeLabel} — check radar from Da Lat (alt: DLI → HAN)`
+                : `${data.weatherSummary.drySegments} peak dry windows mapped`}
+            </p>
+          </Card>
+        </Link>
+
+        <Link href="/wishlist" className="group">
+          <Card className="h-full p-4 transition-colors group-hover:border-stone-400">
+            <div className="flex items-center justify-between">
+              <p className="text-[11px] font-medium uppercase tracking-wider text-stone-500">
+                Shareable Wishlist (NL)
+              </p>
+              <span className="text-xs font-medium text-stone-800 group-hover:underline">
+                Verlanglijstje →
+              </span>
+            </div>
+            <p className="mt-1 font-mono text-xl font-semibold text-stone-900">
+              {data.wishlistSummary.totalItems} gift ideas
+            </p>
+            <p className="mt-1 text-xs text-stone-500">
+              {data.wishlistSummary.claimedCount} claimed · {data.wishlistSummary.receivedCount} received · 1-click NL share
+            </p>
+          </Card>
+        </Link>
       </div>
 
       {/* Main Two-Column Grid */}
@@ -506,7 +571,7 @@ export function DashboardClient({ data }: { data: DashboardData }) {
                   <div>
                     <p className="font-mono text-[10px] uppercase tracking-wider text-amber-300">
                       {formatHumanRange(focusStop.startDate, focusStop.endDate)} ·{" "}
-                      {data.is73 ? focusStop.nights73 : focusStop.nights} nights
+                      {focusStop.nights} nights
                     </p>
                     <h3 className="font-serif text-lg font-medium text-white">{focusStop.title}</h3>
                   </div>

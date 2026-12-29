@@ -120,8 +120,8 @@ export function ItineraryClient({
   >({});
 
   const isSea = data.activeTrip.slug === "sea-2027-solo";
-  const is73 = isSea && data.activePlan?.slug === "alt-73n";
-  const visibleDaysCount = is73 ? 76 : data.days.length;
+  const isCore94 = isSea && data.activePlan?.slug === "core-94n";
+  const visibleDaysCount = data.days.length;
 
   function stopMatchesTag(stopId: string): boolean {
     if (tagFilter === "ALL") return true;
@@ -139,7 +139,7 @@ export function ItineraryClient({
     (st) => countryFilter === "ALL" || st.countryCode === countryFilter,
   );
 
-  const filteredDays = (is73 ? data.days.slice(0, 76) : data.days).filter((day) => {
+  const filteredDays = data.days.filter((day) => {
     if (countryFilter !== "ALL" && day.countryCode !== countryFilter) return false;
     if (tagFilter === "TRANSIT" && !day.isTransitDay) return false;
     if (tagFilter === "RECOVERY" && !day.isBufferDay) return false;
@@ -264,7 +264,7 @@ export function ItineraryClient({
       {viewMode !== "compare" ? (
         <JourneyTimelineRibbon
           tripSlug={data.activeTrip.slug}
-          is73={is73}
+          isCore94={isCore94}
           stages={data.stages}
           stops={data.stops.map((s) => ({
             slug: s.slug,
@@ -296,7 +296,7 @@ export function ItineraryClient({
             {[
               { code: "ALL", label: `All ${data.stages.length} ${data.stages.length === 1 ? "Country" : "Countries"}` },
               ...data.stages.map((st) => {
-                const stNights = is73 && st.countryCode === "ID" ? 28 : st.nights;
+                const stNights = isCore94 && st.countryCode === "ID" ? 35 : st.nights;
                 return {
                   code: st.countryCode,
                   label: `${st.name} (${stNights}n)`,
@@ -354,9 +354,9 @@ export function ItineraryClient({
             );
             if (stageStops.length === 0) return null;
 
-            const used = is73 ? stage.inclusiveCalendarDays73 : stage.inclusiveCalendarDays;
-            const limit = is73 ? stage.visaLimitDays73 : stage.visaLimitDays;
-            const nights = is73 && stage.countryCode === "ID" ? 28 : stage.nights;
+            const used = stage.inclusiveCalendarDays;
+            const limit = stage.visaLimitDays;
+            const nights = isCore94 && stage.countryCode === "ID" ? 35 : stage.nights;
 
             return (
               <section key={stage.id} className="space-y-4">
@@ -410,7 +410,7 @@ export function ItineraryClient({
                     const hostels = parseHostelsJson(stop.recommendedHostelsJson);
                     const stopDays = data.days.filter((d) => d.stopId === stop.id);
                     const draft = getDraft(stop);
-                    const displayNights = is73 ? stop.nights73 : stop.nights;
+                    const displayNights = stop.nights;
                     const media = getStopMedia(stop.slug, stage.countryCode, stop.imageUrl);
 
                     return (
@@ -453,6 +453,11 @@ export function ItineraryClient({
                                   {stop.isBundledNight ? (
                                     <span className="rounded-md border border-sky-200 bg-sky-50 px-2 py-0.5 text-[10px] font-medium text-sky-700">
                                       Bundled Sleep
+                                    </span>
+                                  ) : null}
+                                  {stop.isOptional ? (
+                                    <span className="rounded-md border border-violet-200 bg-violet-50 px-2 py-0.5 text-[10px] font-semibold text-violet-800">
+                                      Optional Add-On
                                     </span>
                                   ) : null}
                                   <StatusPill value={stop.bookingStatus} />
@@ -503,9 +508,9 @@ export function ItineraryClient({
 
                           {expanded ? (
                             <div className="space-y-5 border-t border-stone-200 bg-[#FAF9F6] p-4 sm:p-5">
-                              {is73 && stop.plan73Note ? (
-                                <div className="rounded-xl border border-sky-200 bg-sky-50 px-3.5 py-2.5 text-xs text-sky-900">
-                                  <strong>73-Night Plan B Adjustment:</strong> {stop.plan73Note}
+                              {stop.isOptional ? (
+                                <div className="rounded-xl border border-violet-200 bg-violet-50 px-3.5 py-2.5 text-xs text-violet-900">
+                                  <strong>Optional Overland Flores Loop (+6n / +€300):</strong> Skip to shift Cambodia, Vietnam, Laos &amp; North Thailand 6 days earlier or park 6 extra nights in VN/LA/TH.
                                 </div>
                               ) : null}
 
@@ -1002,7 +1007,7 @@ export function ItineraryClient({
               77-Night Master Plan (C1 60-Day e-Visa) vs. 73-Night Zero-Extension Plan B (30-Day e-VOA)
             </h2>
             <p className="mt-0.5 text-xs text-stone-600">
-              Stages 1–3 (Thailand, Malaysia, Singapore: Jul 6 – Aug 20) are 100% identical. Only 4 Indonesian nights differ.
+              Stages 1–2 (South Thailand, Singapore, Java, Bali, Gilis, Lombok &amp; Komodo) are identical. Only the optional 6-night Overland Flores loop changes the timeline.
             </p>
           </div>
           <div className="overflow-x-auto">
@@ -1010,45 +1015,30 @@ export function ItineraryClient({
               <thead className="border-b border-stone-200 bg-stone-50/70 text-[11px] uppercase tracking-wider text-stone-500">
                 <tr>
                   <th className="px-4 py-3">Dimension</th>
-                  <th className="px-4 py-3">77-Night Master Plan (Active Default)</th>
-                  <th className="px-4 py-3">73-Night Plan B (Under-€5,000)</th>
+                  <th className="px-4 py-3">100-Night Full Loop (+Flores)</th>
+                  <th className="px-4 py-3">94-Night Core Plan (Skip Flores)</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-stone-100">
                 <tr>
-                  <td className="px-4 py-3 font-medium text-stone-900">Return Flight &amp; Door-to-Door</td>
-                  <td className="px-4 py-3 font-mono">Tue Sep 21 DPS → Wed Sep 22 NL (80 days)</td>
-                  <td className="px-4 py-3 font-mono">Fri Sep 17 DPS → Sat Sep 18 NL (76 days)</td>
+                  <td className="px-4 py-3 font-medium text-stone-900">Dates &amp; Total Nights</td>
+                  <td className="px-4 py-3 font-mono">Jul 5 – Oct 14, 2027 (100n on ground)</td>
+                  <td className="px-4 py-3 font-mono">Jul 5 – Oct 14, 2027 (94n core / +6 flex nights)</td>
                 </tr>
                 <tr>
-                  <td className="px-4 py-3 font-medium text-stone-900">Indonesia Visa &amp; Margin</td>
-                  <td className="px-4 py-3">C1 60d e-Visa (IDR 1.0M–1.5M) · 33/60d (+27d margin)</td>
-                  <td className="px-4 py-3">B1 30d e-VOA (IDR 500k) · 29/30d (+1d margin)</td>
+                  <td className="px-4 py-3 font-medium text-stone-900">Indonesia Stay &amp; Visa</td>
+                  <td className="px-4 py-3">41n (Jul 25 – Sep 4) · 30d e-VOA + Bali ext. or 60d C1</td>
+                  <td className="px-4 py-3">35n (Jul 25 – Aug 29) · 30d e-VOA + Bali ext. or 60d C1</td>
                 </tr>
                 <tr>
-                  <td className="px-4 py-3 font-medium text-stone-900">Banyuwangi (Ijen)</td>
-                  <td className="px-4 py-3">2 nights (Aug 24–26, afternoon sleep recovery)</td>
-                  <td className="px-4 py-3">1 night (Aug 24–25, cross to Canggu Wed afternoon)</td>
+                  <td className="px-4 py-3 font-medium text-stone-900">Overland Flores Loop</td>
+                  <td className="px-4 py-3">6n: Cancar → Wae Rebo → Bajawa → Kelimutu → LBJ</td>
+                  <td className="px-4 py-3">Skipped — fly Flight #4 LBJ → SAI ~Aug 29</td>
                 </tr>
                 <tr>
-                  <td className="px-4 py-3 font-medium text-stone-900">Canggu &amp; Uluwatu</td>
-                  <td className="px-4 py-3">6 nights (Aug 26 – Sep 1)</td>
-                  <td className="px-4 py-3">5 nights (Aug 25 – Aug 30)</td>
-                </tr>
-                <tr>
-                  <td className="px-4 py-3 font-medium text-stone-900">Post-Rinjani &amp; Komodo Sailing</td>
-                  <td className="px-4 py-3">2n Kuta Lombok (Pipes) + Tue Sep 14 Wanua sailing</td>
-                  <td className="px-4 py-3">1n Senggigi/North Lombok (-€23 pickup) + Sat Sep 11 Wanua</td>
-                </tr>
-                <tr>
-                  <td className="px-4 py-3 font-medium text-stone-900">Labuan Bajo Buffer</td>
-                  <td className="px-4 py-3">2 nights (Sep 17–19)</td>
-                  <td className="px-4 py-3">1 night (Tue Sep 14) → fly LBJ→DPS Wed Sep 15</td>
-                </tr>
-                <tr>
-                  <td className="px-4 py-3 font-medium text-stone-900">Base Budget (Carry-On)</td>
-                  <td className="px-4 py-3 font-mono font-semibold">{formatEur(4933.05)} (+€400 reserve = €5,333.05)</td>
-                  <td className="px-4 py-3 font-mono font-semibold text-emerald-700">{formatEur(4781.26)}</td>
+                  <td className="px-4 py-3 font-medium text-stone-900">Sweet Spot Budget</td>
+                  <td className="px-4 py-3 font-mono font-semibold">{formatEur(7800)} (€7,500 + €300 Flores)</td>
+                  <td className="px-4 py-3 font-mono font-semibold text-emerald-700">{formatEur(7500)} (€6,870 cash needed)</td>
                 </tr>
               </tbody>
             </table>

@@ -152,9 +152,19 @@ export async function getCalendarEvents(options?: {
 
       const countryMap: Record<string, string> = {
         CNX: "TH",
+        BKK: "TH",
+        USM: "TH",
+        KBV: "TH",
         PEN: "MY",
+        KUL: "MY",
         SIN: "SG",
+        YIA: "ID",
         LBJ: "ID",
+        DPS: "ID",
+        SAI: "KH",
+        HAN: "VN",
+        DLI: "VN",
+        LPQ: "LA",
         AMS: "TH",
         "AMS/DUS": "TH",
       };

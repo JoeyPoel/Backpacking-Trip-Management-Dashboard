@@ -137,9 +137,9 @@ export function BudgetClient({ data }: { data: BudgetData }) {
         <Card className="p-4">
           <p className="text-[11px] font-medium uppercase tracking-wider text-stone-500">
             {isSea
-              ? data.is73
-                ? "73n Plan B Base"
-                : "77n Carry-On Base"
+              ? data.isCore94
+                ? "94n Core Sweet Spot Base"
+                : "100n Full Sweet Spot Base"
               : `${totalNights}n Tour Base Budget`}
           </p>
           <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-stone-900">
@@ -147,7 +147,7 @@ export function BudgetClient({ data }: { data: BudgetData }) {
           </p>
           <p className="mt-1 text-xs text-stone-500">
             {isSea
-              ? "77n audit base: €4,933.05 (€64.07/night)"
+              ? "Lean €6,160 · Sweet Spot €7,500 · Upgraded €9,185"
               : `${formatEur(perNightEur)}/night across ${totalNights} nights`}
           </p>
         </Card>
@@ -176,29 +176,17 @@ export function BudgetClient({ data }: { data: BudgetData }) {
           </p>
         </Card>
 
-        {isSea ? (
-          <Card className="p-4">
-            <p className="text-[11px] font-medium uppercase tracking-wider text-stone-500">
-              73-Night Zero-Ext Alt
-            </p>
-            <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-stone-900">
-              {formatEur(4781.26)}
-            </p>
-            <p className="mt-1 text-xs text-stone-500">Saves €151.79 vs 77n base (29d e-VOA)</p>
-          </Card>
-        ) : (
-          <Card className="p-4">
-            <p className="text-[11px] font-medium uppercase tracking-wider text-stone-500">
-              Remaining Unpaid
-            </p>
-            <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-stone-900">
-              {formatEur(Math.max(0, data.totals.scenarioTotalEur - data.totals.actualSpentEur))}
-            </p>
-            <p className="mt-1 text-xs text-stone-500">
-              Planned reserve: {formatEur(data.activePlan?.reserveEur ?? 0)}
-            </p>
-          </Card>
-        )}
+        <Card className="border-amber-200 bg-amber-50/40 p-4">
+          <p className="text-[11px] font-medium uppercase tracking-wider text-amber-800">
+            Cash Still Needed
+          </p>
+          <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-stone-900">
+            {formatEur(data.totals.cashNeededScenarioEur)}
+          </p>
+          <p className="mt-1 text-xs text-stone-600">
+            Base cash needed: {formatEur(data.totals.cashNeededBaseEur)} (subtracts paid items)
+          </p>
+        </Card>
       </div>
 
       {/* Optional Combined Trip + Pre-Trip Gear Total Toggle */}

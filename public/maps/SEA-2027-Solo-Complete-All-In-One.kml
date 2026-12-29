@@ -1,0 +1,2660 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Southeast Asia 2027 Solo Complete Master Map (10 Layers + Priced Extraordinary Experiences)</name>
+    <description>Complete 100% solo 6-flight route (Jul 6 – Oct 14, 2027) with all 6 core map layers PLUS 4 dedicated priced Extraordinary Experience layers (Unforgettable Sleeps, Conquer Fears, Wild Ocean, Culture/Retreats/Guitar). Price tags: 🆓/💸 Free–€15 | 💵 €16–60 | ⚠️💰 €61–150 | ❗💰💰 €151–250 | ❗💰💰💰 €250+.</description>
+    <Style id="pin_yellow">
+      <IconStyle>
+        <scale>1.1</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/paddle/ylw-circle.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="pin_green">
+      <IconStyle>
+        <scale>1.1</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/paddle/grn-circle.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="pin_red">
+      <IconStyle>
+        <scale>1.1</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/paddle/red-circle.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="pin_blue">
+      <IconStyle>
+        <scale>1.1</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/paddle/blu-circle.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="hub">
+      <IconStyle>
+        <scale>1.1</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/paddle/wht-square.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="temple">
+      <IconStyle>
+        <scale>1.1</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/paddle/purple-stars.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="nature">
+      <IconStyle>
+        <scale>1.1</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/paddle/grn-diamond.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="detour">
+      <IconStyle>
+        <scale>1.1</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/paddle/orange-diamond.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="ex_sleep">
+      <IconStyle>
+        <scale>1.1</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/paddle/ylw-stars.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="ex_fear">
+      <IconStyle>
+        <scale>1.1</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/paddle/red-stars.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="ex_ocean">
+      <IconStyle>
+        <scale>1.1</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/paddle/ltblu-stars.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="ex_culture">
+      <IconStyle>
+        <scale>1.1</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/paddle/pink-stars.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="line_flight">
+      <LineStyle>
+        <color>ff2222e6</color>
+        <width>3.5</width>
+      </LineStyle>
+    </Style>
+    <Style id="line_boat">
+      <LineStyle>
+        <color>ffe8731a</color>
+        <width>3.5</width>
+      </LineStyle>
+    </Style>
+    <Style id="line_train">
+      <LineStyle>
+        <color>ffb0279c</color>
+        <width>4.0</width>
+      </LineStyle>
+    </Style>
+    <Style id="line_bus">
+      <LineStyle>
+        <color>ff008cf5</color>
+        <width>3.0</width>
+      </LineStyle>
+    </Style>
+    <Style id="line_moto">
+      <LineStyle>
+        <color>ff3c8e38</color>
+        <width>4.0</width>
+      </LineStyle>
+    </Style>
+    <Folder>
+      <name>01. Main Route Stops (39 Bases — Solo 6-Flight Route)</name>
+      <Placemark>
+        <name>01. Bangkok (Arrive Tue Jul 6)</name>
+        <description>Jul 6–9 (3n) | ARRIVE: Flight #1 AMS/DUS-&gt;BKK (Airport Rail Link 30m). NEXT: Bus/van from Southern Bus Terminal (Sai Tai Mai) to Kanchanaburi (~2.5h).</description>
+        <styleUrl>#pin_yellow</styleUrl>
+        <Point>
+          <coordinates>100.5018,13.7563,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>02. Kanchanaburi</name>
+        <description>Jul 9–11 (1n + 1n on overnight train) | HOW: Bus from Bangkok (~2.5h). NEXT: 1h transfer east to Nakhon Pathom Station -&gt; SRT Overnight Sleeper Train south to Surat Thani (~10h).</description>
+        <styleUrl>#pin_yellow</styleUrl>
+        <Point>
+          <coordinates>99.5328,14.0228,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>03. Khao Sok National Park</name>
+        <description>Jul 11–14 (3n: Village + 2D1N Cheow Lan Lake) | HOW: 1.5h minivan from Surat Thani Train Station. NEXT: Minivan to Donsak Pier + Lomprayah Catamaran to Koh Tao (~5–6h total).</description>
+        <styleUrl>#pin_yellow</styleUrl>
+        <Point>
+          <coordinates>98.8044,8.9767,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>04. Koh Tao</name>
+        <description>Jul 14–18 (4n) | HOW: Lomprayah Catamaran to Mae Haad Pier (~3h). NEXT: Lomprayah Catamaran Mae Haad -&gt; Thong Sala Pier, Koh Phangan (~1h).</description>
+        <styleUrl>#pin_yellow</styleUrl>
+        <Point>
+          <coordinates>99.8404,10.0956,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>05. Koh Phangan (Full Moon Tue Jul 20)</name>
+        <description>Jul 18–22 (4n) | HOW: 1h catamaran from Koh Tao. Asalha Bucha Jul 18, Full Moon Party Tue Jul 20, recovery Jul 21. NEXT: 30m ferry to Koh Samui -&gt; Flight #2 USM-&gt;SIN (2h direct) [or ferry+bus to Krabi KBV-&gt;SIN].</description>
+        <styleUrl>#pin_yellow</styleUrl>
+        <Point>
+          <coordinates>100.0291,9.7319,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>06. Singapore (3n Full City Stay)</name>
+        <description>Jul 22–25 (3n) | HOW: Flight #2 direct to Changi (SIN). Full 3-night stay for Gardens by the Bay, hawker centers, Haji Lane, MacRitchie TreeTop Walk &amp; Pulau Ubin. NEXT: Sun Jul 25 08:00 Scoot TR248 (Flight #3) direct SIN-&gt;Yogyakarta (YIA, 2h 30m, 10 kg cabin bag FREE!).</description>
+        <styleUrl>#pin_yellow</styleUrl>
+        <Point>
+          <coordinates>103.8636,1.2816,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>07. Yogyakarta (Central Java)</name>
+        <description>Jul 25–28 (3n, Sun–Wed) | HOW: Flight #3 Scoot SIN-&gt;YIA + 36m Airport Train to Tugu Station. Sun Jul 25 Keraton/Taman Sari (open Sun!), Mon Jul 26 Jomblang Cave, Tue Jul 27 Borobudur climb + Prambanan + Ramayana Ballet. NEXT: Wed Jul 28 morning KAI train to Malang (~6h) + 2h transfer to Tumpak Sewu.</description>
+        <styleUrl>#pin_green</styleUrl>
+        <Point>
+          <coordinates>110.3695,-7.7956,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>08. Tumpak Sewu Waterfall (East Java)</name>
+        <description>Jul 28–29 (1n) | HOW: KAI train to Malang + 2h shared driver. NEXT: 3.5–4h scenic van/driver north up to Cemoro Lawang, Mount Bromo.</description>
+        <styleUrl>#pin_green</styleUrl>
+        <Point>
+          <coordinates>112.918,-8.233,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>09. Mount Bromo (Cemoro Lawang)</name>
+        <description>Jul 29–30 (1n) | HOW: Van from Tumpak Sewu (~3.5h). NEXT: Fri Jul 30 morning van down to Probolinggo Station (1.5h) -&gt; 15:40 KAI Sri Tanjung train to Banyuwangi Kota (arr. 19:34).</description>
+        <styleUrl>#pin_green</styleUrl>
+        <Point>
+          <coordinates>112.953,-7.9425,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>10. Kawah Ijen (Banyuwangi)</name>
+        <description>Jul 30–Aug 1 (2n incl. recovery) | HOW: KAI train to Banyuwangi Kota. Midnight Blue Fire trek Sat Jul 31 morning (clear of Aug 6 first-Friday closure!). NEXT: Sun Aug 1 Ketapang-&gt;Gilimanuk Ferry (1h, +1h clock) + shuttle to Canggu (~4h).</description>
+        <styleUrl>#pin_green</styleUrl>
+        <Point>
+          <coordinates>114.2422,-8.0581,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>11. Canggu &amp; Uluwatu (South Bali)</name>
+        <description>Aug 1–5 (4n) | HOW: Ferry + shuttle from Java. Social surf hostels, Batu Bolong beginner waves, Bukit Peninsula cliff beaches, Uluwatu Temple &amp; Kecak sunset. NEXT: Grab/driver 1.5h inland to Ubud.</description>
+        <styleUrl>#pin_green</styleUrl>
+        <Point>
+          <coordinates>115.1385,-8.6478,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>12. Ubud (Central Bali)</name>
+        <description>Aug 5–8 (3n) | Rice terraces, Tirta Empul holy spring temple, Tukad Cepung canyon waterfall, Monkey Forest &amp; Balinese cooking class. NEXT: 1.5h scenic driver east into Sidemen Valley.</description>
+        <styleUrl>#pin_green</styleUrl>
+        <Point>
+          <coordinates>115.2625,-8.5069,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>13. Sidemen Valley (East Bali — Galungan Aug 11)</name>
+        <description>Aug 8–11 (3n) | Quiet emerald rice valleys under Mount Agung, Gembleng Waterfall jungle infinity pools, indigenous Tenganan Bali Aga village &amp; Galungan bamboo penjor arches (Wed Aug 11!). NEXT: 1.5h drive via Tirta Gangga to Amed.</description>
+        <styleUrl>#pin_green</styleUrl>
+        <Point>
+          <coordinates>115.4426,-8.4856,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>14. Amed &amp; Karangasem (East Bali)</name>
+        <description>Aug 11–14 (3n) | Lahangan Sweet Mount Agung sunrise, Tirta Gangga &amp; Taman Ujung Water Palaces, Tulamben WWII USAT Liberty Shipwreck shore snorkeling. NEXT: 1.5h drive south to Padang Bai Harbour -&gt; 40m Eka Jaya fast boat to Nusa Penida.</description>
+        <styleUrl>#pin_green</styleUrl>
+        <Point>
+          <coordinates>115.6642,-8.3399,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>15. Nusa Penida</name>
+        <description>Aug 14–16 (2n) | HOW: Fast boat Padang Bai-&gt;Banjar Nyuh Pier. Kelingking &amp; Diamond Beach cliffs + Manta Point snorkeling. NEXT: Bali Eka Jaya DIRECT fast boat Banjar Nyuh-&gt;Gili Trawangan (~2.5h).</description>
+        <styleUrl>#pin_green</styleUrl>
+        <Point>
+          <coordinates>115.5444,-8.7278,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>16. Gili Trawangan</name>
+        <description>Aug 16–19 (3n) | Car-free island cycling, social backpacker hostels, east-shore turtle snorkeling &amp; sunset beaches. NEXT: 20m boat to Bangsal Harbour (Lombok) -&gt; Rinjani operator pickup to Sembalun/Senaru (~2.5h).</description>
+        <styleUrl>#pin_green</styleUrl>
+        <Point>
+          <coordinates>116.0384,-8.3483,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>17. Mount Rinjani (Sembalun/Senaru)</name>
+        <description>Aug 19–22 (3n: 1n base + 2n mountain camp) | 3D2N summit trek (3,726 m) + Segara Anak Crater Lake &amp; volcanic hot springs. NEXT: Operator transfer to Kuta Lombok (~2.5h).</description>
+        <styleUrl>#pin_green</styleUrl>
+        <Point>
+          <coordinates>116.4573,-8.4113,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>18. Kuta Lombok</name>
+        <description>Aug 22–24 (2n) | Post-Rinjani recovery beaches, massages, Bukit Merese cliffs &amp; surf. NEXT: Tue Aug 24 morning Wanua Adventure pickup to Kayangan Port -&gt; board 4D3N Komodo Liveaboard!</description>
+        <styleUrl>#pin_green</styleUrl>
+        <Point>
+          <coordinates>116.2816,-8.8955,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>19. Komodo National Park (4D3N Liveaboard)</name>
+        <description>Aug 24–27 (3n at sea) | Wanua Adventure Tue Aug 24 sailing: Kenawa, Saleh Bay whale sharks, Komodo dragons, Long Pink Beach, Padar Island -&gt; Labuan Bajo Harbour.</description>
+        <styleUrl>#pin_green</styleUrl>
+        <Point>
+          <coordinates>119.4833,-8.55,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>20. Labuan Bajo (Flores)</name>
+        <description>Aug 27–29 (2n) | Sea buffer + glowing blue Rangko Cave. CHOICE: (A) Fly straight out Sun Aug 29 on Scoot LBJ-&gt;SIN (or Tue Aug 31 AirAsia LBJ-&gt;KUL) to Siem Reap, OR (B) Do the 6n Overland Flores loop below!</description>
+        <styleUrl>#pin_green</styleUrl>
+        <Point>
+          <coordinates>119.8877,-8.4964,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>21. Overland Flores: Wae Rebo, Bajawa &amp; Kelimutu (Optional 6n)</name>
+        <description>Aug 29–Sep 4 (6n overland loop — zero flights!) | Shared car/scooter east: Wae Rebo conical mountain village -&gt; Spiderweb Rice Fields -&gt; Bajawa/Bena village -&gt; Mount Kelimutu tri-colored crater lakes -&gt; return to Labuan Bajo. NEXT: Sat Sep 4 Flight #4 AirAsia AK311 LBJ-&gt;KUL (15:00) -&gt; Siem Reap!</description>
+        <styleUrl>#pin_green</styleUrl>
+        <Point>
+          <coordinates>120.2839,-8.7697,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>22. Siem Reap (Angkor Wat)</name>
+        <description>Sep 4–7 (3n) | HOW: Flight #4 LBJ-&gt;KUL/SIN-&gt;SAI (45m bus to town). Angkor Wat, Bayon, Ta Prohm, Beng Mealea. NEXT: Giant Ibis bus south to Phnom Penh (~5.5h).</description>
+        <styleUrl>#pin_red</styleUrl>
+        <Point>
+          <coordinates>103.8567,13.3633,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>23. Phnom Penh</name>
+        <description>Sep 7–9 (2n) | HOW: Bus from Siem Reap. Royal Palace, S-21 &amp; Killing Fields. NEXT: Cross-border Giant Ibis bus via Bavet/Moc Bai to Ho Chi Minh City (~6–7h).</description>
+        <styleUrl>#pin_red</styleUrl>
+        <Point>
+          <coordinates>104.9282,11.5564,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>24. Ho Chi Minh City (Saigon)</name>
+        <description>Sep 9–11 (2n) | HOW: Cross-border bus from Phnom Penh. War Remnants Museum, Cu Chi Tunnels, street food. NEXT: Limousine van/bus northeast to Da Lat (~6.5h).</description>
+        <styleUrl>#pin_red</styleUrl>
+        <Point>
+          <coordinates>106.6297,10.8231,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>25. Da Lat</name>
+        <description>Sep 11–13 (2n) | HOW: Bus from HCMC. Cool highlands, waterfall canyoning, coffee farms. WEATHER CHECKPOINT: If Central Vietnam has a typhoon, fly DLI-&gt;HAN! Otherwise overnight cabin sleeper bus to Hoi An (~12h).</description>
+        <styleUrl>#pin_red</styleUrl>
+        <Point>
+          <coordinates>108.4583,11.9404,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>26. Hoi An</name>
+        <description>Sep 13–15 (2n) | HOW: Overnight cabin bus from Da Lat. Lantern Ancient Town, tailoring, My Son Sanctuary. NEXT: Full-day Motorbike/Easy Rider over Hai Van Pass to Hue (40L bag sent ahead).</description>
+        <styleUrl>#pin_red</styleUrl>
+        <Point>
+          <coordinates>108.338,15.8801,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>27. Hue</name>
+        <description>Sep 15–16 (1n) | HOW: Hai Van Pass ride from Hoi An. Imperial Citadel &amp; abandoned dragon waterpark. NEXT: 4h morning bus north to Phong Nha.</description>
+        <styleUrl>#pin_red</styleUrl>
+        <Point>
+          <coordinates>107.5909,16.4637,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>28. Phong Nha-Ke Bang</name>
+        <description>Sep 16–18 (2n) | HOW: 4h bus from Hue. Paradise Cave, Dark Cave mud bath, Phong Nha River Cave, Bong Lai Valley. NEXT: Overnight sleeper bus north to Ninh Binh (~8–9h).</description>
+        <styleUrl>#pin_red</styleUrl>
+        <Point>
+          <coordinates>106.283,17.591,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>29. Ninh Binh (Tam Coc / Trang An)</name>
+        <description>Sep 18–21 (3n) | HOW: Overnight bus from Phong Nha. Trang An boat caves, Hang Mua ridge, Bich Dong cycling. NEXT: 4.5h bus+ferry east to Cat Ba Island.</description>
+        <styleUrl>#pin_red</styleUrl>
+        <Point>
+          <coordinates>105.914,20.2506,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>30. Cat Ba Island &amp; Lan Ha Bay</name>
+        <description>Sep 21–23 (2n) | HOW: Bus+ferry from Ninh Binh. Lan Ha Bay kayaking &amp; glowing bioluminescent plankton. NEXT: 3.5h ferry+express bus into Hanoi Old Quarter.</description>
+        <styleUrl>#pin_red</styleUrl>
+        <Point>
+          <coordinates>107.011,20.795,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>31. Hanoi</name>
+        <description>Sep 23–25 (2n) | HOW: Bus+ferry from Cat Ba. Old Quarter, Train Street, egg coffee, Bia Hoi. NEXT: 6.5h VIP cabin bus north to Ha Giang City.</description>
+        <styleUrl>#pin_red</styleUrl>
+        <Point>
+          <coordinates>105.8342,21.0278,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>32. Ha Giang Loop</name>
+        <description>Sep 25–29 (4n) | Peak dry golden autumn! 4D/3N motorbike/Easy Rider loop over Ma Pi Leng Pass &amp; Tu San Canyon. NEXT: Bus directly to Hanoi Airport (HAN) -&gt; Wed Sep 29 Flight #5 HAN-&gt;LPQ (1h 10m direct).</description>
+        <styleUrl>#pin_red</styleUrl>
+        <Point>
+          <coordinates>104.9784,22.8026,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>33. Luang Prabang</name>
+        <description>Sep 29–Oct 1 (2n) + Oct 2–3 (1n) | HOW: Flight #5 HAN-&gt;LPQ (1h 10m). Kuang Si Falls, dawn Tak Bat, Night Market. Side trip to Nong Khiaw (3.5h van). NEXT: Sun Oct 3 2-Day Mekong Slow Boat!</description>
+        <styleUrl>#pin_blue</styleUrl>
+        <Point>
+          <coordinates>102.1347,19.8833,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>34. Nong Khiaw &amp; Muang Ngoi</name>
+        <description>Oct 1–2 (1n) | HOW: 3.5h minivan from LPQ Northern Terminal + 1h boat up Nam Ou River canyon. Pha Daeng Peak sunrise. NEXT: Return van to Luang Prabang afternoon Oct 2.</description>
+        <styleUrl>#pin_blue</styleUrl>
+        <Point>
+          <coordinates>102.6116,20.571,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>35. Pakbeng (2-Day Mekong Slow Boat)</name>
+        <description>Oct 3–4 (1n) | HOW: Day 1 wooden riverboat from Luang Prabang Slow Boat Pier (6–7h). NEXT: Day 2 boat to Huay Xai -&gt; cross Friendship Bridge #4 into Thailand -&gt; 2h bus to Chiang Rai.</description>
+        <styleUrl>#pin_blue</styleUrl>
+        <Point>
+          <coordinates>101.1376,19.8938,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>36. Chiang Rai</name>
+        <description>Oct 4–5 (1n) | HOW: Slow boat + border + 2h bus. White Temple, Blue Temple, Black House. NEXT: GreenBus to Chiang Mai (~3.5h) + Prempracha minivan up 762 curves to Pai (~3h).</description>
+        <styleUrl>#pin_blue</styleUrl>
+        <Point>
+          <coordinates>99.8325,19.9105,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>37. Pai</name>
+        <description>Oct 5–8 (3n) | Crisp dry October air! Pai Canyon, Nam Lod Cave bamboo raft, Sai Ngam Hot Springs, Ban Jabo. NEXT: 3h minivan south to Chiang Mai (stop at Pa Pae Meditation Retreat right on this road!).</description>
+        <styleUrl>#pin_blue</styleUrl>
+        <Point>
+          <coordinates>98.4405,19.3582,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>38. Chiang Mai</name>
+        <description>Oct 8–11 (3n) | Old City temples, Monk's Trail to Wat Pha Lat, Elephant Nature Park, Doi Inthanon. NEXT: Mon Oct 11 eve SRT Overnight Sleeper Train #10 south (~12h).</description>
+        <styleUrl>#pin_blue</styleUrl>
+        <Point>
+          <coordinates>98.9853,18.7883,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>39. Ayutthaya Stop + Bangkok Finale (Fly Home Oct 14)</name>
+        <description>Oct 11–14 (1n train + 2n BKK) | Hop off overnight train at Ayutthaya Station Tue Oct 12 (~06:00) for ruined temples -&gt; 1h train into Bangkok -&gt; Flight #6 BKK-&gt;AMS/DUS Thu Oct 14!</description>
+        <styleUrl>#pin_blue</styleUrl>
+        <Point>
+          <coordinates>100.5586,14.3569,0</coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>02. Transport Lines by Mode (33 Legs)</name>
+      <Placemark>
+        <name>🚌 Bus/Van: Bangkok -&gt; Kanchanaburi</name>
+        <description>Jul 9 | ~2.5h | Sai Tai Mai Southern Bus Terminal or Thonburi local train.</description>
+        <styleUrl>#line_bus</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>100.5018,13.7563,0 99.5328,14.0228,0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>🚌 Transfer: Kanchanaburi -&gt; Nakhon Pathom Station</name>
+        <description>Jul 10 eve | ~1h | Bus/taxi east to Nakhon Pathom Station to board Southern Line overnight train.</description>
+        <styleUrl>#line_bus</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>99.5328,14.0228,0 100.06,13.824,0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>🚆 Overnight Sleeper Train: Nakhon Pathom -&gt; Surat Thani</name>
+        <description>Jul 10–11 | ~10h | SRT Southern Line Sleeper Train (book T-90d on dticket.railway.co.th).</description>
+        <styleUrl>#line_train</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>100.06,13.824,0 99.2286,9.1042,0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>🚌 Minivan: Surat Thani Station -&gt; Khao Sok</name>
+        <description>Jul 11 | ~1.5h | Direct shared van outside Surat Thani Railway Station to Khao Sok / Ratchaprapha Dam.</description>
+        <styleUrl>#line_bus</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>99.2286,9.1042,0 98.8044,8.9767,0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>🚌+⛵ Van + Lomprayah Catamaran: Khao Sok -&gt; Donsak -&gt; Koh Tao</name>
+        <description>Jul 14 | ~5–6h | Minivan to Donsak Pier + Lomprayah high-speed catamaran to Mae Haad Pier.</description>
+        <styleUrl>#line_boat</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>98.8044,8.9767,0 99.696,9.3175,0 99.8257,10.0835,0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>⛵ Lomprayah Catamaran: Koh Tao -&gt; Koh Phangan</name>
+        <description>Jul 18 | ~1h | Mae Haad Pier -&gt; Thong Sala Pier. Book early for Full Moon weekend!</description>
+        <styleUrl>#line_boat</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>99.8257,10.0835,0 99.9922,9.7082,0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>⛵ Ferry: Koh Phangan -&gt; Koh Samui Airport Pier</name>
+        <description>Jul 22 | ~30–45m | Thong Sala Pier -&gt; Bangrak/Pralarn Pier (10m taxi to USM Airport).</description>
+        <styleUrl>#line_boat</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>99.9922,9.7082,0 100.0623,9.5478,0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>✈️ FLIGHT #2: Koh Samui (USM) -&gt; Singapore (SIN)</name>
+        <description>Thu Jul 22 | ~2h direct | Scoot / Bangkok Airways (budget alt: ferry+bus to Krabi KBV-&gt;SIN). Also acts as Thailand 30-day exit proof!</description>
+        <styleUrl>#line_flight</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>100.0623,9.5478,0 103.9915,1.3644,0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>✈️ FLIGHT #3: Singapore (SIN) -&gt; Yogyakarta (YIA)</name>
+        <description>Sun Jul 25 | 2h 30m direct | Scoot TR248 daily 08:00-&gt;09:30 (10 kg cabin bag FREE!). 36m Airport Train into Yogyakarta Tugu.</description>
+        <styleUrl>#line_flight</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>103.9915,1.3644,0 110.0578,-7.9007,0 110.3636,-7.7892,0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>🚆 KAI Train + Driver: Yogyakarta -&gt; Malang -&gt; Tumpak Sewu</name>
+        <description>Wed Jul 28 | ~6h train + 2h van | KAI train from Yogyakarta Tugu to Malang, then local driver to Tumpak Sewu.</description>
+        <styleUrl>#line_train</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>110.3636,-7.7892,0 112.637,-7.9772,0 112.918,-8.233,0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>🚌 Van/Driver: Tumpak Sewu -&gt; Mount Bromo</name>
+        <description>Thu Jul 29 | ~3.5–4h | Mountain road transfer north to Cemoro Lawang village on the Bromo crater rim.</description>
+        <styleUrl>#line_bus</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>112.918,-8.233,0 112.953,-7.9425,0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>🚌+🚆 Van + KAI Sri Tanjung Train: Bromo -&gt; Probolinggo -&gt; Banyuwangi</name>
+        <description>Fri Jul 30 | 1.5h van + 4h train | Down to Probolinggo Station -&gt; 15:40 KAI train -&gt; Banyuwangi Kota (arr. 19:34).</description>
+        <styleUrl>#line_train</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>112.953,-7.9425,0 113.2156,-7.7453,0 114.3516,-8.2219,0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>⛵+🚌 Ferry + Shuttle: Ketapang (Java) -&gt; Gilimanuk -&gt; Canggu (Bali)</name>
+        <description>Sun Aug 1 | 1h ferry + 4h shuttle | Public ASDP ferry across Bali Strait (+1h clock jump to WITA) -&gt; shuttle south to Canggu.</description>
+        <styleUrl>#line_boat</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>114.3982,-8.1456,0 114.4368,-8.1636,0 115.1385,-8.6478,0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>🚌 Grab/Driver: Canggu -&gt; Ubud -&gt; Sidemen -&gt; Amed -&gt; Padang Bai</name>
+        <description>Aug 5–14 | Easy 1.5h scenic drives across South, Central &amp; East Bali.</description>
+        <styleUrl>#line_bus</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>115.1385,-8.6478,0 115.2625,-8.5069,0 115.4426,-8.4856,0 115.6642,-8.3399,0 115.5089,-8.5326,0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>⛵ Fast Boat: Padang Bai (Bali) -&gt; Nusa Penida</name>
+        <description>Sat Aug 14 | ~40m | Bali Eka Jaya fast boat from Padang Bai -&gt; Banjar Nyuh Pier.</description>
+        <styleUrl>#line_boat</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>115.5089,-8.5326,0 115.4876,-8.6788,0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>⛵ Direct Fast Ferry: Nusa Penida -&gt; Gili Trawangan</name>
+        <description>Mon Aug 16 | ~2h 30m | Bali Eka Jaya DIRECT sailing Banjar Nyuh -&gt; Gili Trawangan (zero Bali backtrack!).</description>
+        <styleUrl>#line_boat</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>115.4876,-8.6788,0 116.0427,-8.3506,0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>⛵+🚌 Boat + Transfer: Gili T -&gt; Bangsal -&gt; Mount Rinjani Base</name>
+        <description>Thu Aug 19 | 20m boat + 2.5h van | Morning boat to Bangsal Harbour (Lombok) -&gt; trek operator pickup to Sembalun/Senaru.</description>
+        <styleUrl>#line_boat</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>116.0427,-8.3506,0 116.1016,-8.3976,0 116.533,-8.366,0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>🚌 Transfer: Mount Rinjani -&gt; Kuta Lombok</name>
+        <description>Sun Aug 22 | ~2.5–3h | Operator drop-off down to Kuta Lombok for post-trek recovery.</description>
+        <styleUrl>#line_bus</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>116.533,-8.366,0 116.2816,-8.8955,0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>⛵ 4D3N Liveaboard: Lombok -&gt; Saleh Bay -&gt; Komodo -&gt; Labuan Bajo</name>
+        <description>Tue Aug 24 – Fri Aug 27 | Wanua Adventure 4D3N sailing east from Kayangan Port via Kenawa, Saleh Bay whale sharks, Komodo &amp; Padar to Labuan Bajo.</description>
+        <styleUrl>#line_boat</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>116.2816,-8.8955,0 116.666,-8.497,0 117.92,-8.65,0 119.4833,-8.55,0 119.8768,-8.4961,0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>🚌 Optional Overland Flores Loop: Labuan Bajo -&gt; Wae Rebo -&gt; Bajawa -&gt; Kelimutu</name>
+        <description>Aug 29 – Sep 4 (OPTIONAL 6n overland loop) | Trans-Flores Highway via Spiderweb Rice Fields, Wae Rebo village, Bena megalithic village &amp; Kelimutu crater lakes.</description>
+        <styleUrl>#line_bus</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>119.8877,-8.4964,0 120.2839,-8.7697,0 120.4644,-8.613,0 120.9711,-8.7867,0 121.819,-8.7689,0 119.8891,-8.4867,0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>✈️ FLIGHT #4: Labuan Bajo (LBJ) -&gt; KUL/SIN -&gt; Siem Reap (SAI)</name>
+        <description>Sun Aug 29 (Scoot LBJ-&gt;SIN) OR Tue Aug 31 / Sat Sep 4 (AirAsia AK311 LBJ-&gt;KUL 15:00-&gt;18:25) connecting directly onward to Siem Reap (SAI)! Zero Bali backtrack.</description>
+        <styleUrl>#line_flight</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>119.8891,-8.4867,0 101.7099,2.7456,0 104.2225,13.3688,0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>🚌 Bus: Siem Reap -&gt; Phnom Penh -&gt; Ho Chi Minh City</name>
+        <description>Sep 7 (5.5h bus) &amp; Sep 9 (6–7h cross-border Giant Ibis bus via Bavet/Moc Bai into HCMC).</description>
+        <styleUrl>#line_bus</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>103.8567,13.3633,0 104.9282,11.5564,0 106.6297,10.8231,0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>🚌 Bus &amp; Sleeper Bus: HCMC -&gt; Da Lat -&gt; Hoi An</name>
+        <description>Sep 11 (6.5h van to Da Lat) &amp; Sep 13 (12h overnight VIP cabin sleeper bus to Hoi An — or fly DLI-&gt;HAN if coastal typhoon!).</description>
+        <styleUrl>#line_bus</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>106.6297,10.8231,0 108.4583,11.9404,0 108.338,15.8801,0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>🏍️ Motorbike / Easy Rider: Hoi An -&gt; Hai Van Pass -&gt; Hue</name>
+        <description>Sep 15 | Full-day coastal mountain pass ride! 40L backpack goes ahead by van directly to your Hue hostel.</description>
+        <styleUrl>#line_moto</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>108.338,15.8801,0 108.1319,16.1886,0 107.5909,16.4637,0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>🚌 Bus &amp; Sleeper Bus: Hue -&gt; Phong Nha -&gt; Ninh Binh</name>
+        <description>Sep 16 (4h bus to Phong Nha) &amp; Sep 18 (8–9h overnight sleeper bus Phong Nha -&gt; Ninh Binh).</description>
+        <styleUrl>#line_bus</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>107.5909,16.4637,0 106.283,17.591,0 105.914,20.2506,0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>🚌+⛵ Bus + Ferry: Ninh Binh -&gt; Cat Ba Island -&gt; Hanoi</name>
+        <description>Sep 21 (4.5h bus+ferry to Cat Ba) &amp; Sep 23 (3.5h ferry+bus into Hanoi Old Quarter).</description>
+        <styleUrl>#line_bus</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>105.914,20.2506,0 107.011,20.795,0 105.8342,21.0278,0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>🚌 VIP Cabin Bus: Hanoi &lt;-&gt; Ha Giang City</name>
+        <description>Sep 25 &amp; Sep 29 | ~6.5h each way | Return bus drops off right near Hanoi Airport (HAN)!</description>
+        <styleUrl>#line_bus</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>105.8342,21.0278,0 104.9784,22.8026,0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>🏍️ Ha Giang Motorbike Loop (4D/3N)</name>
+        <description>Sep 25–29 | Ha Giang -&gt; Quan Ba -&gt; Yen Minh -&gt; Dong Van -&gt; Ma Pi Leng Pass &amp; Tu San Canyon -&gt; Meo Vac -&gt; Du Gia -&gt; Ha Giang.</description>
+        <styleUrl>#line_moto</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>104.9784,22.8026,0 105.002,23.067,0 105.143,23.118,0 105.362,23.277,0 105.405,23.2469,0 105.406,23.164,0 105.234,22.912,0 104.9784,22.8026,0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>✈️ FLIGHT #5: Hanoi (HAN) -&gt; Luang Prabang (LPQ)</name>
+        <description>Wed Sep 29 | 1h 10m direct | Vietnam Airlines / Lao Airlines (skips brutal 22h mountain sleeper bus).</description>
+        <styleUrl>#line_flight</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>105.8072,21.2212,0 102.1608,19.8978,0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>🚌+⛵ Minivan + Riverboat: Luang Prabang &lt;-&gt; Nong Khiaw -&gt; Muang Ngoi</name>
+        <description>Oct 1–2 | 3.5h minivan from LPQ Northern Terminal + 1h longtail boat up the Nam Ou River canyon.</description>
+        <styleUrl>#line_bus</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>102.1347,19.8833,0 102.6116,20.571,0 102.6746,20.7068,0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>⛵ 2-Day Mekong Slow Boat: Luang Prabang -&gt; Pakbeng -&gt; Huay Xai</name>
+        <description>Sun Oct 3 – Mon Oct 4 | Wooden riverboat (6–7h/day, 1n Pakbeng). Buy ticket at Luang Prabang Slow Boat Pier (~$20–30).</description>
+        <styleUrl>#line_boat</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>102.115,19.84,0 101.1376,19.8938,0 100.415,20.276,0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>🚌 Border Bus + Minivan: Huay Xai -&gt; Chiang Rai -&gt; Pai -&gt; Chiang Mai</name>
+        <description>Oct 4–8 | Friendship Bridge #4 border -&gt; 2h bus to Chiang Rai -&gt; bus/van via Chiang Mai up 762 curves to Pai -&gt; 3h van to Chiang Mai.</description>
+        <styleUrl>#line_bus</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>100.415,20.276,0 99.8325,19.9105,0 98.4405,19.3582,0 98.9853,18.7883,0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>🚆 SRT Overnight Sleeper Train #10: Chiang Mai -&gt; Ayutthaya -&gt; Bangkok</name>
+        <description>Mon Oct 11–12 | ~12h overnight train south. Hop off at Ayutthaya (~06:00) for ruined temples, then 1h local train into Bangkok!</description>
+        <styleUrl>#line_train</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>99.0172,18.7836,0 100.5831,14.3563,0 100.5422,13.8038,0</coordinates>
+        </LineString>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>03. Departure Hubs (30 Airports, Stations &amp; Piers)</name>
+      <Placemark>
+        <name>✈️ Suvarnabhumi Airport (BKK) — Arrive Jul 6 &amp; Fly Home Oct 14</name>
+        <description>Airport Rail Link connects directly to Phaya Thai (30 min).</description>
+        <styleUrl>#hub</styleUrl>
+        <Point>
+          <coordinates>100.7501,13.69,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🚌 Bangkok Southern Bus Terminal (Sai Tai Mai)</name>
+        <description>Buses &amp; minivans west to Kanchanaburi (~2.5h) every 30 min.</description>
+        <styleUrl>#hub</styleUrl>
+        <Point>
+          <coordinates>100.4227,13.7805,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🚆 Nakhon Pathom Railway Station</name>
+        <description>Board SRT Southern Line Overnight Sleeper Train to Surat Thani on Jul 10 eve (~1h east of Kanchanaburi).</description>
+        <styleUrl>#hub</styleUrl>
+        <Point>
+          <coordinates>100.06,13.824,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🚆 Surat Thani Railway Station (Phunphin)</name>
+        <description>Morning train arrival; shared minivans to Khao Sok depart right outside the station.</description>
+        <styleUrl>#hub</styleUrl>
+        <Point>
+          <coordinates>99.2286,9.1042,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>⛵ Ratchaprapha Dam Pier (Cheow Lan Lake, Khao Sok)</name>
+        <description>Longtail boat departure pier for 2D1N floating bungalows on Cheow Lan Lake.</description>
+        <styleUrl>#hub</styleUrl>
+        <Point>
+          <coordinates>98.8147,8.9722,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>⛵ Lomprayah Donsak Pier (Surat Thani)</name>
+        <description>High-speed catamaran departure pier to Koh Tao (~3h).</description>
+        <styleUrl>#hub</styleUrl>
+        <Point>
+          <coordinates>99.696,9.3175,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>⛵ Mae Haad Pier (Koh Tao)</name>
+        <description>Main ferry arrival/departure pier on Koh Tao (walk to Sairee Beach).</description>
+        <styleUrl>#hub</styleUrl>
+        <Point>
+          <coordinates>99.8257,10.0835,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>⛵ Thong Sala Pier (Koh Phangan)</name>
+        <description>Main ferry pier on Koh Phangan (arrivals from Koh Tao, departures to Koh Samui).</description>
+        <styleUrl>#hub</styleUrl>
+        <Point>
+          <coordinates>99.9922,9.7082,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>✈️ Samui International Airport (USM)</name>
+        <description>Direct Flight #2 to Singapore (SIN) on Thu Jul 22 (10m taxi from Bangrak Pier).</description>
+        <styleUrl>#hub</styleUrl>
+        <Point>
+          <coordinates>100.0623,9.5478,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>✈️ Singapore Changi Airport (SIN)</name>
+        <description>Arrive Jul 22; depart Sun Jul 25 08:00 Scoot TR248 direct to Yogyakarta (YIA) from Terminal 1! Visit Jewel Rain Vortex.</description>
+        <styleUrl>#hub</styleUrl>
+        <Point>
+          <coordinates>103.9915,1.3644,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>✈️ Yogyakarta International Airport (YIA)</name>
+        <description>Arrive Sun Jul 25 09:30; take the 36-min Airport Train right inside the terminal to Yogyakarta Tugu.</description>
+        <styleUrl>#hub</styleUrl>
+        <Point>
+          <coordinates>110.0578,-7.9007,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🚆 Yogyakarta Tugu Railway Station</name>
+        <description>Central rail hub for Airport Train arrival &amp; KAI trains east to Malang/Probolinggo.</description>
+        <styleUrl>#hub</styleUrl>
+        <Point>
+          <coordinates>110.3636,-7.7892,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🚆 Malang Railway Station (Kota Baru)</name>
+        <description>Alight here from Yogyakarta to take a 2h shared driver south to Tumpak Sewu Waterfall.</description>
+        <styleUrl>#hub</styleUrl>
+        <Point>
+          <coordinates>112.637,-7.9772,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🚆 Probolinggo Railway Station</name>
+        <description>Catch the 15:40 KAI Sri Tanjung train east to Banyuwangi Kota (arr. 19:34) after Mount Bromo.</description>
+        <styleUrl>#hub</styleUrl>
+        <Point>
+          <coordinates>113.2156,-7.7453,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🚆 Banyuwangi Kota Railway Station</name>
+        <description>Arrival hub for Kawah Ijen Blue Fire trek (Jul 30–Aug 1).</description>
+        <styleUrl>#hub</styleUrl>
+        <Point>
+          <coordinates>114.3516,-8.2219,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>⛵ Ketapang Ferry Port (East Java -&gt; Bali)</name>
+        <description>24/7 public car/passenger ferries to Gilimanuk, Bali (1h; clocks jump +1h to WITA).</description>
+        <styleUrl>#hub</styleUrl>
+        <Point>
+          <coordinates>114.3982,-8.1456,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>⛵ Padang Bai Harbour (East Bali)</name>
+        <description>Bali Eka Jaya fast boats to Nusa Penida (~40m). Right below Sidemen &amp; Amed!</description>
+        <styleUrl>#hub</styleUrl>
+        <Point>
+          <coordinates>115.5089,-8.5326,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>⛵ Banjar Nyuh Pier (Nusa Penida)</name>
+        <description>Fast-boat pier for arriving from Padang Bai &amp; boarding direct Eka Jaya boat to Gili Trawangan.</description>
+        <styleUrl>#hub</styleUrl>
+        <Point>
+          <coordinates>115.4876,-8.6788,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>⛵ Bangsal Harbour (North Lombok)</name>
+        <description>Arrival port from Gili Trawangan (20m boat); Mount Rinjani trek operators pick up here.</description>
+        <styleUrl>#hub</styleUrl>
+        <Point>
+          <coordinates>116.1016,-8.3976,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>⛵ Kayangan Port (East Lombok)</name>
+        <description>Departure harbour for Wanua Adventure 4D3N Komodo Liveaboard (Tue Aug 24 sailing).</description>
+        <styleUrl>#hub</styleUrl>
+        <Point>
+          <coordinates>116.666,-8.497,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>⛵ Labuan Bajo Harbour (Flores)</name>
+        <description>Disembark Komodo liveaboard here on Fri Aug 27.</description>
+        <styleUrl>#hub</styleUrl>
+        <Point>
+          <coordinates>119.8768,-8.4961,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>✈️ Komodo Airport, Labuan Bajo (LBJ)</name>
+        <description>Flight #4 exit straight out of Indonesia! Scoot direct to SIN (Sun/Thu) or AirAsia AK311 direct to KUL (Tue/Thu/Sat 15:00).</description>
+        <styleUrl>#hub</styleUrl>
+        <Point>
+          <coordinates>119.8891,-8.4867,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>✈️ Kuala Lumpur Intl Airport (KUL — T2 Transit)</name>
+        <description>Transit hub for AirAsia AK311 from Labuan Bajo onward to Siem Reap (SAI). Optional overnight stop for Batu Caves &amp; Jalan Alor.</description>
+        <styleUrl>#hub</styleUrl>
+        <Point>
+          <coordinates>101.7099,2.7456,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>✈️ Siem Reap Angkor International Airport (SAI)</name>
+        <description>Arrive from KUL/SIN (~45m airport bus into Siem Reap town).</description>
+        <styleUrl>#hub</styleUrl>
+        <Point>
+          <coordinates>104.2225,13.3688,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>✈️ Hanoi Noi Bai International Airport (HAN)</name>
+        <description>Wed Sep 29 Flight #5 direct to Luang Prabang (LPQ, 1h 10m). Ha Giang buses drop off near HAN!</description>
+        <styleUrl>#hub</styleUrl>
+        <Point>
+          <coordinates>105.8072,21.2212,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>✈️ Luang Prabang International Airport (LPQ)</name>
+        <description>Arrive Wed Sep 29 from Hanoi (15m tuk-tuk to Old Town).</description>
+        <styleUrl>#hub</styleUrl>
+        <Point>
+          <coordinates>102.1608,19.8978,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>⛵ Luang Prabang Slow Boat Pier (Ban Done Mai)</name>
+        <description>Arrive ~07:30 on Sun Oct 3 (~10 km south of town) to buy 2-day Mekong Slow Boat tickets directly at the booth!</description>
+        <styleUrl>#hub</styleUrl>
+        <Point>
+          <coordinates>102.115,19.84,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>⛵ Huay Xai Slow Boat Pier &amp; Friendship Bridge #4</name>
+        <description>Arrive Mon Oct 4 ~17:00; clear Laos exit &amp; Thai Entry #2 across Friendship Bridge #4, then bus to Chiang Rai.</description>
+        <styleUrl>#hub</styleUrl>
+        <Point>
+          <coordinates>100.415,20.276,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🚆 Chiang Mai Railway Station</name>
+        <description>Board SRT Overnight Sleeper Train #10 south on Mon Oct 11 evening (~18:00).</description>
+        <styleUrl>#hub</styleUrl>
+        <Point>
+          <coordinates>99.0172,18.7836,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🚆 Ayutthaya &amp; Krung Thep Aphiwat Rail Stations</name>
+        <description>Hop off sleeper train at Ayutthaya Tue Oct 12 morning (store bag at station), then 1h local train into Bangkok Krung Thep Aphiwat.</description>
+        <styleUrl>#hub</styleUrl>
+        <Point>
+          <coordinates>100.5831,14.3563,0</coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>04. Temples, Holy Sites &amp; Culture (56 Sites)</name>
+      <Placemark>
+        <name>⛩️ Grand Palace &amp; Wat Phra Kaew (Bangkok)</name>
+        <description>Thailand's holiest royal shrine housing the Emerald Buddha (500 THB / ~€13; strict dress code).</description>
+        <styleUrl>#temple</styleUrl>
+        <Point>
+          <coordinates>100.4913,13.75,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>⛩️ Wat Pho — Reclining Buddha (Bangkok)</name>
+        <description>46m gilded Reclining Buddha &amp; historic home of traditional Thai massage (300 THB / ~€8).</description>
+        <styleUrl>#temple</styleUrl>
+        <Point>
+          <coordinates>100.4933,13.7465,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>⛩️ Wat Arun — Temple of Dawn (Bangkok)</name>
+        <description>Iconic porcelain-mosaic riverfront Khmer prang across the Chao Phraya (200 THB / ~€5).</description>
+        <styleUrl>#temple</styleUrl>
+        <Point>
+          <coordinates>100.4888,13.7437,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>⛩️ Wat Saket — Golden Mount (Bangkok)</name>
+        <description>Hilltop golden chedi with 360° sunset panorama over Old Bangkok (100 THB / ~€3).</description>
+        <styleUrl>#temple</styleUrl>
+        <Point>
+          <coordinates>100.5066,13.7538,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🏮 Yaowarat Chinatown &amp; Song Wat Road (Bangkok)</name>
+        <description>Historic shophouse alleys by day, electric neon street-food maze by night.</description>
+        <styleUrl>#temple</styleUrl>
+        <Point>
+          <coordinates>100.5096,13.741,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🏛️ Bridge Over the River Kwai &amp; Death Railway (Kanchanaburi)</name>
+        <description>WWII historic railway bridge &amp; poignant JEATH / Thailand-Burma Railway Museum.</description>
+        <styleUrl>#temple</styleUrl>
+        <Point>
+          <coordinates>99.5037,14.041,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>⛩️ Wat Tham Suea — Tiger Cave Temple (Kanchanaburi)</name>
+        <description>Giant 18m golden Buddha &amp; hilltop pagoda overlooking endless emerald rice fields (25m from Kanchanaburi).</description>
+        <styleUrl>#temple</styleUrl>
+        <Point>
+          <coordinates>99.6042,13.9547,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>⛩️ Wat Mahathat (Ayutthaya)</name>
+        <description>14th-century ruined Siam capital temple famous for the Buddha head entwined in banyan roots.</description>
+        <styleUrl>#temple</styleUrl>
+        <Point>
+          <coordinates>100.5674,14.3569,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>⛩️ Wat Chaiwatthanaram (Ayutthaya)</name>
+        <description>Sweeping Khmer-style ruined riverside temple complex — magical late-afternoon light.</description>
+        <styleUrl>#temple</styleUrl>
+        <Point>
+          <coordinates>100.5419,14.3432,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>⛩️ Wat Phra Si Sanphet (Ayutthaya)</name>
+        <description>Iconic row of three bell-shaped royal chedis inside the old palace grounds.</description>
+        <styleUrl>#temple</styleUrl>
+        <Point>
+          <coordinates>100.5588,14.3559,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>⛩️ Wat Rong Khun — White Temple (Chiang Rai)</name>
+        <description>Surreal all-white mirrored contemporary Buddhist temple by Chalermchai Kositpipat.</description>
+        <styleUrl>#temple</styleUrl>
+        <Point>
+          <coordinates>99.7634,19.8242,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>⛩️ Wat Rong Suea Ten — Blue Temple (Chiang Rai)</name>
+        <description>Electric sapphire-blue and gold sanctuary with a glowing pearl-white Buddha.</description>
+        <styleUrl>#temple</styleUrl>
+        <Point>
+          <coordinates>99.8419,19.9234,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🏛️ Baan Dam — Black House Museum (Chiang Rai)</name>
+        <description>Eerie, artistic compound of 40 dark-teak Lanna buildings filled with folk art and sculptures.</description>
+        <styleUrl>#temple</styleUrl>
+        <Point>
+          <coordinates>99.8608,19.9924,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>⛩️ Wat Huay Pla Kang — Big White Guan Yin (Chiang Rai)</name>
+        <description>Colossal 9-story white statue you can take an elevator up inside the forehead for valley views.</description>
+        <styleUrl>#temple</styleUrl>
+        <Point>
+          <coordinates>99.7811,19.9496,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>⛩️ Wat Phra That Mae Yen — White Buddha on the Hill (Pai)</name>
+        <description>Hilltop giant white Buddha looking out over Pai valley at sunset.</description>
+        <styleUrl>#temple</styleUrl>
+        <Point>
+          <coordinates>98.4581,19.3578,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🏛️ Ban Jabo Lahu Hill-Tribe Village (Near Pai)</name>
+        <description>Wooden stilt noodle shop overhanging a morning sea of mountain clouds (1h west of Pai).</description>
+        <styleUrl>#temple</styleUrl>
+        <Point>
+          <coordinates>98.2036,19.5553,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>⛩️ Wat Pha Lat — Hidden Jungle Temple (Chiang Mai)</name>
+        <description>Moss-covered forest meditation temple beside a waterfall along the Monk's Trail hike.</description>
+        <styleUrl>#temple</styleUrl>
+        <Point>
+          <coordinates>98.9344,18.7995,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>⛩️ Wat Phra That Doi Suthep (Chiang Mai)</name>
+        <description>Sacred golden mountaintop temple overlooking the entire Chiang Mai basin.</description>
+        <styleUrl>#temple</styleUrl>
+        <Point>
+          <coordinates>98.9216,18.8049,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>⛩️ Wat Chedi Luang (Chiang Mai Old City)</name>
+        <description>Massive 15th-century ruined brick stupa right inside the moated Old City.</description>
+        <styleUrl>#temple</styleUrl>
+        <Point>
+          <coordinates>98.9866,18.787,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>⛩️ Wat Sri Suphan — Silver Temple (Chiang Mai)</name>
+        <description>Intricately hand-hammered sterling silver &amp; aluminum ubosot shining brightly at night.</description>
+        <styleUrl>#temple</styleUrl>
+        <Point>
+          <coordinates>98.9834,18.7807,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🏮 Chiang Mai Sunday Walking Street &amp; Chang Phuak Gate</name>
+        <description>Legendary night food market (try the Cowboy Hat Lady pork leg rice!) &amp; artisan stalls.</description>
+        <styleUrl>#temple</styleUrl>
+        <Point>
+          <coordinates>98.9892,18.7955,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>⛩️ Buddha Tooth Relic Temple &amp; Maxwell Hawker (Singapore)</name>
+        <description>Ornate Tang-style Buddhist temple right next to Michelin-bib hawker stalls.</description>
+        <styleUrl>#temple</styleUrl>
+        <Point>
+          <coordinates>103.8442,1.2815,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🕌 Sultan Mosque &amp; Haji Lane (Singapore)</name>
+        <description>Golden-domed historic mosque surrounded by colorful murals and indie cafés in Kampong Glam.</description>
+        <styleUrl>#temple</styleUrl>
+        <Point>
+          <coordinates>103.859,1.3023,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>⛩️ Sri Mariamman Temple &amp; Little India (Singapore)</name>
+        <description>Singapore's oldest Hindu temple (1827) with a richly sculpted colorful gopuram tower.</description>
+        <styleUrl>#temple</styleUrl>
+        <Point>
+          <coordinates>103.8452,1.2827,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>⛩️ Borobudur Temple (Central Java)</name>
+        <description>World's largest 9th-century Buddhist monument. Pre-book 'Temple Structure' ticket online to climb (visit Tue Jul 27)!</description>
+        <styleUrl>#temple</styleUrl>
+        <Point>
+          <coordinates>110.2038,-7.6079,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>⛩️ Prambanan Temple &amp; Ramayana Ballet (Java)</name>
+        <description>Towering 9th-century Hindu spires — catch the Tue Jul 27 evening open-air Ramayana Ballet!</description>
+        <styleUrl>#temple</styleUrl>
+        <Point>
+          <coordinates>110.4915,-7.752,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🏛️ Keraton &amp; Taman Sari Water Castle (Yogyakarta)</name>
+        <description>Living Sultan's Palace, 18th-century royal bathing pools &amp; underground mosque (visit Sun Jul 25 — closed Mon!).</description>
+        <styleUrl>#temple</styleUrl>
+        <Point>
+          <coordinates>110.359,-7.81,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>⛩️ Ratu Boko Sunset Palace Ruins (Java)</name>
+        <description>Hilltop archaeological palace gateway overlooking Prambanan and Mount Merapi at sunset.</description>
+        <styleUrl>#temple</styleUrl>
+        <Point>
+          <coordinates>110.4894,-7.7705,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>⛩️ Uluwatu Temple &amp; Kecak Fire Dance (Bali)</name>
+        <description>Dramatic cliff-edge sea temple 70m above crashing surf with sunset Kecak chanting.</description>
+        <styleUrl>#temple</styleUrl>
+        <Point>
+          <coordinates>115.0849,-8.8291,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>⛩️ Tanah Lot Sea Temple (Bali)</name>
+        <description>Iconic volcanic sea-rock shrine just north of Canggu — dramatic at sunset low tide.</description>
+        <styleUrl>#temple</styleUrl>
+        <Point>
+          <coordinates>115.0868,-8.6212,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>⛩️ Tirta Empul Holy Water Temple (Bali)</name>
+        <description>Sacred 10th-century mountain spring pools for Balinese Melukat water purification.</description>
+        <styleUrl>#temple</styleUrl>
+        <Point>
+          <coordinates>115.3153,-8.4157,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>⛩️ Gunung Kawi Rock-Cut Shrines (Ubud)</name>
+        <description>11th-century 7m-tall royal shrines carved straight into a jungle river cliff.</description>
+        <styleUrl>#temple</styleUrl>
+        <Point>
+          <coordinates>115.3125,-8.4232,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>⛩️ Goa Gajah — Elephant Cave Sanctuary (Ubud)</name>
+        <description>9th-century demon-mouth stone cave entrance &amp; ancient bathing pools.</description>
+        <styleUrl>#temple</styleUrl>
+        <Point>
+          <coordinates>115.2869,-8.5234,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>⛩️ Pura Besakih — Mother Temple of Bali (East Bali)</name>
+        <description>Bali's holiest and largest Hindu complex climbing the slopes of Mount Agung.</description>
+        <styleUrl>#temple</styleUrl>
+        <Point>
+          <coordinates>115.4509,-8.3743,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🏛️ Tenganan Pegringsingan — Bali Aga Village (East Bali)</name>
+        <description>Pre-Hindu indigenous walled village famed for rare double-ikat gringsing textiles &amp; lontar crafts.</description>
+        <styleUrl>#temple</styleUrl>
+        <Point>
+          <coordinates>115.5658,-8.4774,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>⛩️ Tirta Gangga Royal Water Palace (East Bali)</name>
+        <description>Spring-fed Karangasem royal pools, stepping stones &amp; giant koi beneath Mount Agung.</description>
+        <styleUrl>#temple</styleUrl>
+        <Point>
+          <coordinates>115.5873,-8.4123,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🏛️ Taman Ujung Floating Water Palace (East Bali)</name>
+        <description>Quiet coastal royal palace framed by mountain peaks and ocean breeze.</description>
+        <styleUrl>#temple</styleUrl>
+        <Point>
+          <coordinates>115.6307,-8.4631,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>⛩️ Pura Lempuyang — Gates of Heaven (East Bali)</name>
+        <description>Mountain temple complex facing Mount Agung (go at 05:30 or skip the photo queue at Lahangan Sweet).</description>
+        <styleUrl>#temple</styleUrl>
+        <Point>
+          <coordinates>115.6311,-8.3915,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🏛️ Sade &amp; Ende Traditional Sasak Villages (South Lombok)</name>
+        <description>Traditional woven-bamboo Sasak houses &amp; hand-loomed ikat near Kuta Lombok.</description>
+        <styleUrl>#temple</styleUrl>
+        <Point>
+          <coordinates>116.292,-8.8394,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>⛩️ Angkor Wat (Siem Reap)</name>
+        <description>12th-century architectural wonder — arrive 05:00 for sunrise reflection over the lotus pond (3-day pass $62 / ~€58).</description>
+        <styleUrl>#temple</styleUrl>
+        <Point>
+          <coordinates>103.867,13.4125,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>⛩️ Bayon Temple (Angkor Thom)</name>
+        <description>216 gigantic serene smiling stone faces rising from the ancient Khmer capital.</description>
+        <styleUrl>#temple</styleUrl>
+        <Point>
+          <coordinates>103.8589,13.4412,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>⛩️ Ta Prohm — Jungle Root Temple</name>
+        <description>Atmospheric monastery wrapped in towering silk-cotton and strangler fig roots.</description>
+        <styleUrl>#temple</styleUrl>
+        <Point>
+          <coordinates>103.889,13.4348,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>⛩️ Banteay Srei — Citadel of Women</name>
+        <description>Exquisitely detailed pink-sandstone carvings (~45m north of Angkor Wat).</description>
+        <styleUrl>#temple</styleUrl>
+        <Point>
+          <coordinates>103.963,13.5989,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>⛩️ Beng Mealea — Untouched Jungle Temple</name>
+        <description>Sprawling, unrestored 12th-century temple swallowed by forest vines (65 km east of Siem Reap).</description>
+        <styleUrl>#temple</styleUrl>
+        <Point>
+          <coordinates>104.2219,13.4767,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🏛️ Royal Palace, Tuol Sleng S-21 &amp; Killing Fields (Phnom Penh)</name>
+        <description>Gilded Silver Pagoda alongside essential Khmer Rouge historical memorials.</description>
+        <styleUrl>#temple</styleUrl>
+        <Point>
+          <coordinates>104.9312,11.5639,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🏛️ War Remnants Museum &amp; Cu Chi Tunnels (HCMC)</name>
+        <description>Powerful Vietnam War history museum + underground guerrilla tunnel network.</description>
+        <styleUrl>#temple</styleUrl>
+        <Point>
+          <coordinates>106.6922,10.7795,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🏛️ Crazy House — Hang Nga Guesthouse (Da Lat)</name>
+        <description>Surreal Gaudí-meets-fairytale treehouse architecture &amp; labyrinthine bridges.</description>
+        <styleUrl>#temple</styleUrl>
+        <Point>
+          <coordinates>108.4307,11.9347,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🏮 Hoi An Ancient Town &amp; Night Lanterns</name>
+        <description>UNESCO 15th-century riverside trading port glowing with silk lanterns &amp; custom tailors.</description>
+        <styleUrl>#temple</styleUrl>
+        <Point>
+          <coordinates>108.328,15.8771,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>⛩️ My Son Sanctuary (Central Vietnam)</name>
+        <description>4th–13th century Cham Hindu brick temple towers tucked in a jungle valley (~1h from Hoi An).</description>
+        <styleUrl>#temple</styleUrl>
+        <Point>
+          <coordinates>108.1244,15.764,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🏛️ Hue Imperial City &amp; Royal Tombs (Khai Dinh / Tu Duc)</name>
+        <description>19th-century Nguyen Dynasty citadel &amp; dramatic hillside dragon-mosaic royal tombs.</description>
+        <styleUrl>#temple</styleUrl>
+        <Point>
+          <coordinates>107.5778,16.4698,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>⛩️ Bich Dong Pagoda (Ninh Binh)</name>
+        <description>Three-tiered 15th-century Buddhist pagoda built directly into a limestone cliffside cave.</description>
+        <styleUrl>#temple</styleUrl>
+        <Point>
+          <coordinates>105.9154,20.2185,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>⛩️ Bai Dinh Pagoda Complex (Ninh Binh)</name>
+        <description>Monumental hillside temple complex with 500 carved Arhat statues &amp; giant bronze Buddhas.</description>
+        <styleUrl>#temple</styleUrl>
+        <Point>
+          <coordinates>105.864,20.2738,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>⛩️ Temple of Literature, Train Street &amp; Old Quarter (Hanoi)</name>
+        <description>1070 AD Confucian university, buzzing narrow train tracks, egg coffee &amp; Bia Hoi corner.</description>
+        <styleUrl>#temple</styleUrl>
+        <Point>
+          <coordinates>105.8355,21.0276,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🏛️ Dong Van Old Quarter &amp; Hmong King's Palace (Ha Giang)</name>
+        <description>Centuries-old stone-and-clay frontier town &amp; historic opium-era palace on the Ha Giang Loop.</description>
+        <styleUrl>#temple</styleUrl>
+        <Point>
+          <coordinates>105.362,23.277,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>⛩️ Wat Xieng Thong (Luang Prabang)</name>
+        <description>16th-century mosaic-inlaid royal monastery where the Mekong and Nam Khan rivers meet.</description>
+        <styleUrl>#temple</styleUrl>
+        <Point>
+          <coordinates>102.1426,19.8973,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>⛩️ Mount Phousi &amp; Dawn Tak Bat Alms Giving (Luang Prabang)</name>
+        <description>Sacred sunset hilltop stupa + solemn dawn procession of saffron-robed monks.</description>
+        <styleUrl>#temple</styleUrl>
+        <Point>
+          <coordinates>102.137,19.8891,0</coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>05. Caves, Canyon Rivers, Volcanoes &amp; Nature (64 Sites)</name>
+      <Placemark>
+        <name>🏞️ Cheow Lan Lake Limestone Cliffs (Khao Sok)</name>
+        <description>HIGH-WALLED KARST LAKE: Sheer emerald-framed limestone towers &amp; floating bungalows.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>98.765,9.045,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🏞️ Tu San Canyon &amp; Nho Que River (Ha Giang)</name>
+        <description>HIGH-WALLED CANYON RIVER: Southeast Asia's deepest gorge (~800m vertical cliffs!). Ride the riverboat right through the canyon floor.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>105.415,23.249,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🏞️ Ma Pi Leng Pass &amp; Sky Path (Ha Giang)</name>
+        <description>Iconic cliffside pass perched sheer above the turquoise Nho Que River gorge.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>105.405,23.2469,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🏞️ Trang An Karst River Caves (Ninh Binh)</name>
+        <description>HIGH-WALLED KARST RIVER: 3h bamboo rowboat gliding between sheer cliffs and through dark river cave tunnels.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>105.9158,20.2507,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🏞️ Tam Coc River Rice Valley (Ninh Binh)</name>
+        <description>Classic boat trip &amp; flat cycling paths winding past limestone peaks along the Ngo Dong River.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>105.9292,20.2165,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🏞️ Lan Ha Bay Limestone Karsts (Cat Ba)</name>
+        <description>300+ vertical sea karsts — quieter than Ha Long Bay, kayak hidden lagoons &amp; glowing bioluminescent plankton at night.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>107.075,20.73,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🏞️ Nam Ou River Canyon (Nong Khiaw -&gt; Muang Ngoi)</name>
+        <description>HIGH-WALLED RIVER: Longtail boat threading towering jungle-draped karst walls to roadless Muang Ngoi village.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>102.6746,20.7068,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🏞️ Pha Daeng Peak &amp; Nong Khiaw Viewpoints</name>
+        <description>Steep 1.5h sunrise hike above a sea of clouds overlooking the Nam Ou River canyon.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>102.625,20.5765,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🏞️ Hai Van Pass Coastal Mountain Road (Vietnam)</name>
+        <description>Dramatic coastal pass curving high above Lang Co Lagoon and the East Sea between Hoi An &amp; Hue.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>108.1319,16.1886,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🏞️ Pai Canyon (Kong Lan)</name>
+        <description>Narrow terracotta sandstone ridges dropping into green forested valleys — iconic sunset spot.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>98.4525,19.3046,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🏞️ Kelingking &amp; Broken/Angel's Billabong Cliffs (Nusa Penida)</name>
+        <description>Sheer 200m white limestone sea cliffs plunging into electric-blue Indian Ocean swells.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>115.4735,-8.7509,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🏞️ Diamond Beach &amp; Atuh Beach Cliffs (East Nusa Penida)</name>
+        <description>Carved cliff staircase descending to dazzling white sand and towering sea arches.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>115.6197,-8.776,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🏞️ Padar Island Tri-Color Bay Viewpoint (Komodo)</name>
+        <description>Famous volcanic ridge hike overlooking white, black, and pink sand crescent bays.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>119.5618,-8.6476,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🏞️ Bukit Merese Sunset Headland (Kuta Lombok)</name>
+        <description>Rolling green coastal cliffs overlooking turquoise bays and Tanjung Aan.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>116.3195,-8.9136,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🦇 Coral Cave / Pakarang Cave (Cheow Lan Lake)</name>
+        <description>Accessible by jungle trek + bamboo raft across a misty interior emerald lake inside Khao Sok.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>98.718,9.012,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🦇 Jomblang Cave (Yogyakarta, Java)</name>
+        <description>VERTICAL SINKHOLE CAVE: Rappel 60m into a subterranean forest for the midday 'Heaven's Light' sunbeam (great Mon Jul 26 activity!).</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>110.6381,-8.0285,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🦇 Rangko Cave (Labuan Bajo, Flores)</name>
+        <description>HIDDEN GEM CAVE: Underground saltwater limestone pool that glows electric neon blue around midday.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>119.9692,-8.3964,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🦇 Batu Cermin — Mirror Rock Cave (Labuan Bajo)</name>
+        <description>Limestone tunnel where shafts of sunlight reflect off crystalline fossilized coral walls.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>119.8935,-8.482,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🦇 Paradise Cave / Dong Thien Duong (Phong Nha)</name>
+        <description>CATHEDRAL CAVE: 31 km karst cavern with 60m ceilings &amp; colossal stalactites.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>106.223,17.5192,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🦇 Dark Cave / Hang Toi (Phong Nha)</name>
+        <description>ADVENTURE CAVE: Zipline across a turquoise river, swim into a pitch-black cave &amp; float in natural mud.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>106.2386,17.539,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🦇 Phong Nha River Cave (Phong Nha)</name>
+        <description>Wooden boat straight off the Son River into a massive illuminated subterranean river cavern.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>106.283,17.5815,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🦇 Hang Mua / Mua Cave &amp; Dragon Ridge (Ninh Binh)</name>
+        <description>500 stone steps up a jagged karst peak overlooking the entire Tam Coc valley.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>105.9372,20.2308,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🦇 Hospital Cave / Hang Quan Y (Cat Ba Island)</name>
+        <description>Secret 3-story Vietnam War bombproof hospital built completely inside a limestone mountain cave.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>107.0185,20.7712,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🦇 Pak Ou Buddha Caves (Mekong, Luang Prabang)</name>
+        <description>Cliffside limestone caverns above the Mekong packed with thousands of centuries-old Buddha statues.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>102.2045,20.0528,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🦇 Tham Pha Thok Cave (Nong Khiaw)</name>
+        <description>Historic Secret War shelter cave tucked inside sheer limestone cliffs (10m bike from Nong Khiaw).</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>102.633,20.5735,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🦇 Tham Nam Lod Cave (Near Pai)</name>
+        <description>MASSIVE RIVER CAVE: Drift on a bamboo lantern raft straight through an enormous cavern with swifts and giant stalactites.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>98.2797,19.5674,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🦇 Lawa Cave / Krasae Buddha Cave (Kanchanaburi)</name>
+        <description>Dramatic cliffside cave along the Death Railway wooden viaduct overlooking the Kwai Noi River.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>99.167,14.105,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🌋 Mount Bromo &amp; King Kong Hill (East Java)</name>
+        <description>Smoking volcanic caldera &amp; Sea of Sand at sunrise (03:00 DIY walk from Cemoro Lawang).</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>112.953,-7.9425,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🌋 Kawah Ijen Blue Fire Crater (East Java)</name>
+        <description>Midnight hike for electric-blue sulfur flames &amp; the world's largest turquoise acid crater lake.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>114.2422,-8.0581,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🌋 Lahangan Sweet Mount Agung Ridge (East Bali)</name>
+        <description>Panoramic sunrise/sunset ridge directly facing 3,031m Mount Agung (skips Lempuyang's queue).</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>115.6371,-8.372,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🌋 Mount Rinjani Summit (3,726m) &amp; Segara Anak Lake</name>
+        <description>3D2N volcanic expedition: crater rim camp, 02:00 summit push, turquoise crater lake &amp; hot springs.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>116.4573,-8.4113,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🌾 Tegalalang &amp; Sidemen Rice Terraces (Bali)</name>
+        <description>Sculpted emerald rice valleys — Tegalalang near Ubud at 07:00, and uncrowded Sidemen Valley in East Bali.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>115.2793,-8.4312,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🌾 Quan Ba Heaven Gate &amp; Twin Mountains (Ha Giang)</name>
+        <description>Dramatic mountain pass entrance to the Dong Van Karst Plateau Geopark.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>105.002,23.067,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>⛰️ Doi Inthanon &amp; Pha Dok Siew Trail (Chiang Mai)</name>
+        <description>Thailand's highest peak — cloud-forest trails, cascading falls &amp; Karen hill-tribe coffee.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>98.4867,18.5875,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>⛰️ Ngu Lam Peak &amp; Cat Ba National Park</name>
+        <description>Jungle hike to a jagged limestone summit overlooking endless green peaks on Cat Ba Island.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>106.9935,20.7995,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>💧 Erawan 7-Tier Waterfalls (Kanchanaburi)</name>
+        <description>Seven glowing emerald limestone waterfall tiers you can hike and swim straight up.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>99.1449,14.3688,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>💧 Than Sadet &amp; Phaeng Waterfalls (Koh Phangan)</name>
+        <description>Jungle granite cascades &amp; royal rock pools on quiet north/central Koh Phangan.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>100.0628,9.7495,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>💧 Tumpak Sewu Waterfall (East Java)</name>
+        <description>120m semicircular curtain of dozens of waterfalls beneath smoking Mount Semeru.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>112.918,-8.233,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>💧 Tukad Cepung Canyon Waterfall (Bali)</name>
+        <description>Hidden waterfall pouring through a narrow mossy cave canyon with morning light beams.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>115.3867,-8.4414,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>💧 Gembleng Waterfall (Sidemen, East Bali)</name>
+        <description>Natural terraced jungle infinity pools overlooking Sidemen's hills.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>115.4622,-8.481,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>💧 Leke-Leke &amp; Nungnung Waterfalls (Central Bali)</name>
+        <description>Tall jungle single-plunge cascades north of Ubud.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>115.193,-8.374,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>💧 Datanla &amp; Pongour Waterfalls (Da Lat)</name>
+        <description>Rappel down rushing waterfalls (canyoning at Datanla) + massive stepped cliff cascade at Pongour.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>108.4494,11.9044,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>💧 Du Gia Waterfall (Ha Giang Loop)</name>
+        <description>Remote mountain swimming hole &amp; rock-jump spot on Day 3 of the Ha Giang Loop.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>105.235,22.931,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>💧 Kuang Si Waterfalls (Luang Prabang)</name>
+        <description>Multi-tier turquoise travertine pools + rescued Asian moon bear sanctuary.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>101.9922,19.7494,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>💧 Tad Sae Waterfalls (Luang Prabang)</name>
+        <description>Flowing jungle limestone tiers right in peak green volume at the end of September!</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>102.2102,19.8398,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>💧 Sai Ngam Natural Hot Springs (Pai)</name>
+        <description>Crystal-clear warm mineral forest pools tucked in the hills north of Pai.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>98.431,19.461,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>💧 Boon Ko Ku So Bamboo Bridge &amp; Pam Bok Waterfall (Pai)</name>
+        <description>800m woven bamboo walkway hovering over glowing green rice paddies near Pai.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>98.387,19.327,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>💧 Bua Thong Sticky Waterfalls (Chiang Mai)</name>
+        <description>Grippy mineral-crusted limestone cascades you can literally walk straight up barefoot.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>99.0793,19.0706,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>💧 Khun Korn Waterfall (Chiang Rai)</name>
+        <description>Chiang Rai's tallest 70m misty jungle waterfall (30m bamboo-forest hike).</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>99.6215,19.878,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🐢 Koh Nang Yuan &amp; John-Suwan Viewpoint (Koh Tao)</name>
+        <description>Three islets connected by a white sandbar + panoramic twin-bay granite viewpoint.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>99.8128,10.1181,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🦈 Shark Bay &amp; Aow Leuk Snorkeling (Koh Tao)</name>
+        <description>Swim straight off the beach with blacktip reef sharks &amp; green sea turtles.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>99.84,10.068,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🏖️ Bottle Beach &amp; Haad Rin (Koh Phangan)</name>
+        <description>Secluded boat/hike cove in the north vs. legendary Tue Jul 20 Full Moon Party beach in the south.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>100.017,9.791,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🌿 Gardens by the Bay &amp; Cloud Forest (Singapore)</name>
+        <description>Indoor 35m cloud-forest waterfall dome, Flower Dome &amp; nightly Supertree light show.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>103.8636,1.2816,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🌿 MacRitchie Reservoir TreeTop Walk (Singapore)</name>
+        <description>Free 250m suspension bridge high above primary rainforest canopy (spot wild macaques).</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>103.8123,1.3604,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🏄 Batu Bolong (Canggu) &amp; Padang Padang / Bingin (Uluwatu)</name>
+        <description>Beginner surf waves in Canggu + dramatic turquoise reef coves tucked under Bukit cliffs.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>115.1038,-8.8112,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🤿 USAT Liberty Shipwreck (Tulamben, East Bali)</name>
+        <description>120m WWII cargo wreck encrusted in coral — snorkelable straight from the black-sand beach.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>115.5931,-8.2741,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🤿 Jemeluk Bay Coral Wall &amp; Underwater Temple (Amed)</name>
+        <description>Calm black-sand bay in Amed with coral drop-offs &amp; Mount Agung sunset views.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>115.6572,-8.3347,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🦈 Manta Point (Nusa Penida)</name>
+        <description>Dramatic cliff-side ocean cleaning station where giant reef manta rays glide below you.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>115.5276,-8.795,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🐢 Gili Trawangan Turtle Point &amp; Underwater Statues (Gili Meno)</name>
+        <description>East-shore green sea turtles + iconic Jason deCaires Taylor sunken sculpture circle.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>116.0507,-8.3522,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🦈 Saleh Bay Whale Sharks (Sumbawa, Komodo Boat)</name>
+        <description>Dawn swim alongside gentle giant whale sharks on Day 2 of the Wanua 4D3N liveaboard.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>117.92,-8.65,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🦎 Komodo Island Dragons &amp; Long Pink Beach</name>
+        <description>Guided walk alongside wild Komodo dragons + rosy-pink coral sand reef snorkeling.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>119.4833,-8.55,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🌿 Bong Lai Valley &amp; The Duck Stop (Phong Nha)</name>
+        <description>Quirky rural family farm &amp; sunset valley scooter loop among pepper farms and buffalo.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>106.3578,17.562,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🐘 Elephant Nature Park (Chiang Mai)</name>
+        <description>World-famous hands-off ethical elephant rescue and rehabilitation sanctuary (3,500 THB / ~€95; book 2–3w ahead).</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>98.8594,19.2144,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🌿 Campuhan Ridge Walk &amp; Monkey Forest (Ubud)</name>
+        <description>Sunrise paved ridge walk between two jungle river valleys right out of central Ubud.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>115.2546,-8.5005,0</coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>06. Slightly Off-Route Detours &amp; Bonus Gems (59 Detours)</name>
+      <Placemark>
+        <name>🔀 DETOUR [TH]: Ang Thong National Marine Park</name>
+        <description>1-day boat tour from Koh Phangan/Samui: 42 dramatic emerald limestone islands &amp; hidden saltwater Emerald Lake (Talay Nai).</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>99.675,9.619,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🔀 DETOUR [TH]: Railay Beach &amp; Krabi Cliffs</name>
+        <description>2h west of Khao Sok: sheer coastal limestone climbing cliffs &amp; Phra Nang Cave Beach (note: July is Andaman wet/swell season, check weather).</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>98.839,8.0119,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🔀 DETOUR [TH]: Sangkhlaburi &amp; Mon Wooden Bridge</name>
+        <description>3.5h northwest of Kanchanaburi: Thailand's longest handmade wooden bridge &amp; sunken underwater temple in Khao Laem Lake.</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>98.4519,15.146,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🔀 DETOUR [TH]: Sukhothai Historical Park</name>
+        <description>Right between Chiang Mai &amp; Ayutthaya! Rent a bicycle through peaceful 13th-century lotus-moat Siam capital ruins (far quieter than Ayutthaya).</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>99.7036,17.018,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🔀 DETOUR [TH]: Lopburi — Monkey Temple (Phra Prang Sam Yot)</name>
+        <description>Right on the Chiang Mai -&gt; Bangkok train line (45m north of Ayutthaya): ancient Khmer temple ruled by macaques.</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>100.614,14.8027,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🔀 DETOUR [TH]: Ban Rak Thai (Chinese Tea Village)</name>
+        <description>2.5h west of Pai on the Myanmar border: misty hillside Yunnanese tea village around a serene lake — surreal hidden gem.</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>97.9425,19.5869,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🔀 DETOUR [TH]: Chiang Dao Cave &amp; Doi Luang Mountain</name>
+        <description>1.5h north of Chiang Mai: towering 2,175m limestone peak, deep lantern-lit Buddhist cave &amp; quiet mountain homestays.</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>98.928,19.3935,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🔀 DETOUR [TH]: Phu Chi Fa Sunrise Sea-of-Clouds Cliff</name>
+        <description>2h east of Chiang Rai on the Laos border: dramatic cliff edge soaring over morning cloud valleys.</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>100.4535,19.8505,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🔀 DETOUR [TH]: Mae Salong Tea Hills (Chiang Rai)</name>
+        <description>1.5h northwest of Chiang Rai: misty oolong tea terraces settled by historic Yunnanese highland communities.</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>99.62,20.166,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🔀 DETOUR [TH]: Amphawa &amp; Maeklong Railway Market</name>
+        <description>1.5h southwest of Bangkok (en route to/from Kanchanaburi): famous market where a real train squeezes straight through vendors' awnings.</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>99.9985,13.4074,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🔀 DETOUR [TH]: Koh Samui — Secret Buddha Garden &amp; Hin Ta Hin Yai</name>
+        <description>If transiting Koh Samui for your Jul 22 Singapore flight, add 1 night for jungle hilltop statues &amp; Fisherman's Village.</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>100.002,9.52,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🔀 DETOUR [SG]: Pulau Ubin Rustic Cycling Island</name>
+        <description>Easy half-day with your 3rd night in Singapore! 15m bumboat from Changi Point: 1960s kampong village, Chek Jawa boardwalk &amp; wild hornbills.</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>103.963,1.4126,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🔀 DETOUR [SG]: Southern Ridges &amp; Henderson Waves</name>
+        <description>Free 10 km elevated canopy walk &amp; wave-shaped wooden bridge linking Mount Faber to Kent Ridge.</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>103.8153,1.2761,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🔀 DETOUR [SG]: Haw Par Villa (10 Courts of Hell)</name>
+        <description>Free, bizarre 1937 Chinese mythology theme park filled with 1,000+ vividly painted dioramas (MRT Haw Par Villa).</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>103.7822,1.2836,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🔀 DETOUR [KL Layover]: Batu Caves &amp; Jalan Alor</name>
+        <description>If taking the overnight layover in KL on Flight #4 (LBJ-&gt;KUL-&gt;SAI): 272 rainbow stairs into a giant sunlit cathedral cave at 07:30 + Jalan Alor street food!</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>101.684,3.2379,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🔀 DETOUR [ID-Java]: Madakaripura Waterfall (Near Bromo!)</name>
+        <description>ONLY 45m from Probolinggo/Bromo! Walk through a sheer vertical 200m canyon ring where waterfalls pour down every wall like a cathedral.</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>113.0186,-7.8489,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🔀 DETOUR [ID-Java]: Dieng Plateau (Colored Lakes &amp; Ancient Temples)</name>
+        <description>3h northwest of Yogyakarta: 2,000m highland plateau with Java's oldest 7th-century Hindu temples, bubbling mud craters &amp; turquoise Telaga Warna lake.</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>109.907,-7.2055,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🔀 DETOUR [ID-Java]: Goa Pindul Cave River Tubing</name>
+        <description>1h southeast of Yogyakarta (right near Jomblang Cave): float on inner tubes through a stalactite subterranean river.</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>110.6485,-7.9308,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🔀 DETOUR [ID-Java]: Baluran National Park ('Little Africa')</name>
+        <description>1h north of Banyuwangi/Ijen: dry savannah plains with wild banteng buffalo, deer &amp; peacocks framed by Mount Baluran.</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>114.387,-7.834,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🔀 DETOUR [ID-Java]: Jodipan Rainbow Village (Malang)</name>
+        <description>10m walk from Malang Railway Station (while transiting to Tumpak Sewu!): brightly painted riverside hillside neighborhood.</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>112.6375,-7.983,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🔀 DETOUR [ID-Java]: Karimunjawa Islands</name>
+        <description>Ferry from Jepara (~3.5h north of Yogya): laid-back marine national park of 27 untouched white-sand islands.</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>110.433,-5.85,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🔀 DETOUR [ID-Bali]: Munduk, Sekumpul &amp; Banyumala Waterfalls</name>
+        <description>2h north of Ubud: Bali's single grandest jungle waterfall cluster (Sekumpul), twin crater lakes (Buyan &amp; Tamblingan) &amp; misty coffee hills.</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>115.1852,-8.1717,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🔀 DETOUR [ID-Bali]: Jatiluwih UNESCO Rice Terraces</name>
+        <description>1.5h northwest of Ubud: sprawling, authentic subak-irrigated amphitheater of rice terraces — 10x larger &amp; far less touristy than Tegalalang.</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>115.1306,-8.3688,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🔀 DETOUR [ID-Bali]: Mount Batur Sunrise &amp; Kintamani Caldera</name>
+        <description>1h north of Ubud: easy 2h sunrise volcano hike (1,717m) + caldera coffee shops overlooking Lake Batur.</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>115.3773,-8.2421,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🔀 DETOUR [ID-Bali]: Nusa Lembongan &amp; Nusa Ceningan</name>
+        <description>15m boat from Nusa Penida: laid-back sister islands linked by the iconic Yellow Bridge, Devil's Tear blowhole &amp; Blue Lagoon.</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>115.448,-8.681,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🔀 DETOUR [ID-Bali]: Menjangan Island &amp; Pemuteran (NW Bali)</name>
+        <description>ONLY 20m from the Gilimanuk Java ferry! World-class wall snorkeling &amp; coral biorock reefs right as you enter Bali.</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>114.516,-8.098,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🔀 DETOUR [ID-Lombok]: Gili Air &amp; Gili Meno</name>
+        <description>10m island-hop from Gili T: Gili Air for chill barefoot cafés &amp; snorkeling, Gili Meno for quiet beaches &amp; turtle reefs.</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>116.082,-8.3575,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🔀 DETOUR [ID-Lombok]: Tiu Kelep &amp; Sendang Gile Waterfalls (Senaru)</name>
+        <description>Right at the Mount Rinjani Senaru trailhead! Wade through a jungle river into a dramatic mossy amphitheater waterfall.</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>116.4055,-8.301,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🔀 DETOUR [ID-Lombok]: Tetebatu Quiet Rice Hills (Central Lombok)</name>
+        <description>1.5h north of Kuta Lombok: lush 'Bali 30 years ago' rice paddies, black-monkey forest &amp; Rinjani foothill walks.</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>116.422,-8.523,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🔀 DETOUR [ID-Lombok]: Secret Gilis (Gili Nanggu, Sudak &amp; Kedis)</name>
+        <description>1h west of Kuta Lombok: tiny deserted sandbar islets with untouched coral reefs and zero crowds.</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>116.012,-8.716,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🔀 DETOUR [ID-Flores]: Wae Rebo Conical-Roof Mountain Village</name>
+        <description>3.5h drive + 3h cloud-forest hike from Labuan Bajo: sleep in centuries-old Mbaru Niang cone houses — rivals Tana Toraja with zero flights!</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>120.2839,-8.7697,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🔀 DETOUR [ID-Flores]: Cancar Spiderweb Rice Fields (Lingko)</name>
+        <description>Right on the road between Labuan Bajo &amp; Ruteng: rare circular spiderweb-patterned communal rice paddies.</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>120.3802,-8.5892,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🔀 DETOUR [ID-Flores]: Cunca Wulang Canyon Waterfall</name>
+        <description>1h inland from Labuan Bajo: narrow emerald tropical gorge you can swim and cliff-jump through.</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>119.9922,-8.5378,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🔀 DETOUR [ID-Flores]: Bena Megalithic Village &amp; Malanage Hot Springs (Bajawa)</name>
+        <description>Central Flores highlands: stone-age megalithic shrine village beneath Mount Inerie + steaming volcanic river-confluence hot springs.</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>120.9776,-8.878,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🔀 DETOUR [ID-Flores]: Riung 17 Islands Marine Park (North Flores)</name>
+        <description>2.5h north of Bajawa: sleepy northern coast with fruit-bat mangrove islands &amp; empty coral cays.</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>121.028,-8.419,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🔀 DETOUR [ID-Flores]: Mount Kelimutu Tri-Colored Crater Lakes (Moni)</name>
+        <description>Iconic sunrise over three surreal volcanic crater lakes that naturally shift color (turquoise, emerald, black/red).</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>121.819,-8.7689,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🔀 DETOUR [KH]: Koh Ker 7-Tier Jungle Pyramid (Prasat Thom)</name>
+        <description>2h northeast of Siem Reap (combine with Beng Mealea!): dramatic 36m Mayan-style step pyramid rising above the jungle.</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>104.537,13.783,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🔀 DETOUR [KH]: Phnom Kulen Waterfall &amp; River of 1000 Lingas</name>
+        <description>1.5h north of Siem Reap: sacred mountain riverbed carved with ancient Hindu reliefs + swimming waterfall.</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>104.108,13.568,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🔀 DETOUR [KH]: Battambang (Bamboo Train &amp; Bat Cave)</name>
+        <description>3h west of Siem Reap: colonial riverside town, quirky Bamboo Train &amp; millions of bats streaming out of Phnom Sampeau at dusk.</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>103.2022,13.0957,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🔀 DETOUR [KH]: Kampot &amp; Kep (Pepper Farms &amp; Bokor)</name>
+        <description>3h south of Phnom Penh: chilled riverside town, world-famous Kampot pepper plantations, crab market &amp; misty abandoned casino on Bokor Mountain.</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>104.1814,10.6104,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🔀 DETOUR [KH]: Koh Rong &amp; Koh Rong Samloem</name>
+        <description>Ferry from Sihanoukville: glowing bioluminescent plankton &amp; powdery white-sand island chill.</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>103.285,10.695,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🔀 DETOUR [VN]: Mekong Delta (Ben Tre / Can Tho Floating Markets)</name>
+        <description>2–3.5h southwest of HCMC: sampan boats gliding through palm canals &amp; dawn Cai Rang floating market.</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>105.7851,10.0452,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🔀 DETOUR [VN]: Mui Ne Red &amp; White Sand Dunes</name>
+        <description>3.5h east of HCMC / south of Da Lat: surreal Sahara-like coastal dunes &amp; barefoot Fairy Stream canyon walk.</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>108.2872,10.9332,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🔀 DETOUR [VN]: Quy Nhon &amp; Bai Xep Fishing Village</name>
+        <description>Midway between Da Lat &amp; Hoi An: chilled backpacker cove with empty beaches &amp; ancient Cham towers.</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>109.218,13.688,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🔀 DETOUR [VN]: Marble Mountains &amp; Lady Buddha (Da Nang)</name>
+        <description>Right between Hoi An &amp; Hai Van Pass! Five limestone hills honeycombed with dramatic sunlit Buddhist cave shrines.</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>108.263,16.0033,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🔀 DETOUR [VN]: Bach Ma National Park</name>
+        <description>Between Hoi An &amp; Hue: misty highland cloud-forest trek to the 300m Do Quyen Waterfall.</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>107.855,16.196,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🔀 DETOUR [VN]: Hang En / Tu Lan / Hang Va Expedition Caves (Phong Nha)</name>
+        <description>If you want an epic 2D1N overnight cave-camping expedition (Oxalis) inside the world's 3rd-largest cave!</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>106.292,17.448,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🔀 DETOUR [VN]: Pu Luong Nature Reserve</name>
+        <description>3h west of Ninh Binh: lush, uncrowded terraced rice valleys, bamboo waterwheels &amp; Thai stilt-house homestays.</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>105.195,20.46,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🔀 DETOUR [VN]: Mai Chau Valley</name>
+        <description>3.5h southwest of Hanoi: flat emerald cycling valley surrounded by karst peaks &amp; White Thai ethnic villages.</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>105.083,20.66,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🔀 DETOUR [VN]: Cao Bang — Ban Gioc Waterfall &amp; Nguom Ngao Cave</name>
+        <description>EPIC 2–3D EXTENSION EAST OF HA GIANG! Massive tiered border waterfall with China, Angel Eye Mountain &amp; cathedral tiger cave.</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>106.7235,22.8558,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🔀 DETOUR [VN]: Ba Be National Park (Karst Lake)</name>
+        <description>Between Hanoi &amp; Cao Bang/Ha Giang: boat through Puong Cave across Vietnam's largest natural mountain lake.</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>105.616,22.416,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🔀 DETOUR [VN]: Sapa &amp; Mount Fansipan (3,143m)</name>
+        <description>5.5h northwest of Hanoi (or overland from Ha Giang): famous stepped valley trekking &amp; 'Roof of Indochina' peak.</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>103.8438,22.3364,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🔀 DETOUR [VN]: Ta Xua Cloud-Hunting Spine (Son La)</name>
+        <description>5h northwest of Hanoi: razor-thin 'Dinosaur Spine' mountain ridge floating above morning clouds.</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>104.462,21.309,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🔀 DETOUR [LA]: Vang Vieng (Blue Lagoons &amp; Hot-Air Balloons)</name>
+        <description>ONLY 55 min south of Luang Prabang on the Laos-China High-Speed Train! Nam Xay motorbike peak, blue lagoons &amp; sunrise balloons.</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>102.4478,18.9235,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🔀 DETOUR [LA]: Kong Lor Cave (7.5 km Subterranean River Cave)</name>
+        <description>Central Laos (Thakhek Loop): LONGTAIL BOAT straight through a pitch-black 7.5 km mountain cavern with 90m ceilings — ultimate high-walled cave river!</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>104.7375,17.96,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🔀 DETOUR [LA]: Plain of Jars (Phonsavan)</name>
+        <description>6h southeast of Luang Prabang: mysterious Iron Age fields of giant carved stone megalithic jars.</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>103.153,19.43,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🔀 DETOUR [LA]: Luang Namtha (Nam Ha Eco-Trekking)</name>
+        <description>3.5h northeast of Huay Xai (right on the way to the Thai border!): untouched jungle treks &amp; river kayaking.</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>101.4025,21.004,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🔀 DETOUR [LA]: Gibbon Experience (Bokeo Nature Reserve)</name>
+        <description>Right near Huay Xai border! Sleep in the world's highest canopy treehouses and zipline across primary rainforest.</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>100.785,20.43,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🔀 DETOUR [LA]: 4,000 Islands (Si Phan Don) &amp; Bolaven Plateau</name>
+        <description>Far Southern Laos (if ever heading overland from Cambodia instead of flying Hanoi-&gt;LPQ): Mekong river dolphins &amp; twin Tad Fane jungle waterfalls.</description>
+        <styleUrl>#detour</styleUrl>
+        <Point>
+          <coordinates>105.92,13.98,0</coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>07. Extraordinary 1 — Unforgettable Sleeps (6 Sites + Prices)</name>
+      <Placemark>
+        <name>⛺⚠️💰 Deserted Island Camping — Ang Thong (Koh Wua Ta Lap) [~€103]</name>
+        <description>PRICE: ⚠️💰 ~€103 total (3,600 THB / ~€95 all-in Safari Boat camping tour from Koh Phangan + 300 THB / ~€8 park fee; park bungalow ~4,200 THB). WHAT: Stay overnight on Koh Wua Ta Lap after day-trippers leave at 15:00 — empty white sand beach, wild dusky langurs, pitch-black Milky Way sky &amp; sunrise climb over 42 islands.</description>
+        <styleUrl>#ex_sleep</styleUrl>
+        <Point>
+          <coordinates>99.675,9.6345,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🌋❗💰💰 Volcano Crater Rim Camping — Mount Rinjani 3D2N [~€210–€300]</name>
+        <description>PRICE: ❗💰💰 PRICEY ~€210–€300 (includes mandatory IDR 250k/day x 3 = IDR 750k park fees, porters, tent, sleeping bag &amp; meals; already in your core budget!). WHAT: Camp above the clouds on an active volcano crater rim, 02:00 headlamp summit push to 3,726m, and soak in hot springs by turquoise Segara Anak Crater Lake.</description>
+        <styleUrl>#ex_sleep</styleUrl>
+        <Point>
+          <coordinates>116.4573,-8.4113,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🦇❗💰💰💰 Underground Cave Camping — Hang En 2D1N (Oxalis, Phong Nha) [~€330]</name>
+        <description>PRICE: ❗💰💰💰 REALLY PRICEY — 9,500,000 VND (~$358 / ~€330) all-in with Oxalis Adventure! SEASON CHECK: Runs Dec to mid-Sep (check Sep 16–18 dates!). WHAT: Trek through jungle rivers to pitch tents on an underground sandy beach inside the world's 3rd-largest cave.</description>
+        <styleUrl>#ex_sleep</styleUrl>
+        <Point>
+          <coordinates>106.292,17.448,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🦇❗💰💰 Jungle River Cave Camping — Tu Lan 2D1N (Oxalis, Phong Nha) [~€235]</name>
+        <description>PRICE: ❗💰💰 PRICEY — 6,700,000 VND (~$253 / ~€235) for 2D1N Tu Lan Cave Encounter (or 1-day Tu Lan Experience 2,000,000 VND / ~€70, runs year-round!). WHAT: Swim through pitch-black subterranean river caves and camp in a hidden jungle valley beside waterfalls (Kong: Skull Island film location).</description>
+        <styleUrl>#ex_sleep</styleUrl>
+        <Point>
+          <coordinates>106.103,17.775,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🌳❗💰💰💰 Canopy Treehouse Ziplining — The Gibbon Experience (Huay Xai, Laos) [€228–€355]</name>
+        <description>PRICE: ❗💰💰💰 REALLY PRICEY — €228 (2D1N Giant Loop) to €355 (3D2N Classic, best chance of wild gibbons) for 2027 dates! Starts minutes from your Mekong Slow Boat pier in Huay Xai. WHAT: Sleep in the world's highest open-air canopy treehouses reached ONLY by zipline (cables up to 570m); meals arrive by zipline too!</description>
+        <styleUrl>#ex_sleep</styleUrl>
+        <Point>
+          <coordinates>100.785,20.43,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🛖💵 Ancestral Cloud-Forest Cone House — Wae Rebo Village (Flores) [~€23 village / €70–€100 w/ transport]</name>
+        <description>PRICE: 💵 AFFORDABLE — IDR 350,000 (~€20) overnight incl. simple dinner/breakfast &amp; local coffee + IDR 50k (~€3) welcome ceremony donation (total ~€70–€100 splitting car/guide from Labuan Bajo). WHAT: 3h rainforest hike to 1,200m to sleep inside centuries-old Mbaru Niang communal cone houses with Manggarai elders.</description>
+        <styleUrl>#ex_sleep</styleUrl>
+        <Point>
+          <coordinates>120.2839,-8.7697,0</coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>08. Extraordinary 2 — Conquer Fears: Cliff Jumps &amp; Bungee (5 Sites + Prices)</name>
+      <Placemark>
+        <name>💦💸 Level 1: 5m / 10m / 15m Waterfall Jumps &amp; Slide — Aling-Aling (North Bali) [~€7–€14]</name>
+        <description>PRICE: 💸 CHEAP — IDR 125,000 (~€7) for guided jump &amp; 12m rock-slide package (IDR 250k / ~€14 with Blue Lagoon). WHAT: Best fear-conquering warm-up! Mandatory village guide leads you progressively from a natural waterslide -&gt; 5m Kroya jump -&gt; 10m Kembar jump -&gt; 15m Pucuk plunge.</description>
+        <styleUrl>#ex_fear</styleUrl>
+        <Point>
+          <coordinates>115.1045,-8.1736,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🌊💸 Level 2: 5m &amp; 10m Ocean Cliff Platforms — Mahana Point (Nusa Ceningan) [~€1.50–€3]</name>
+        <description>PRICE: 💸 ULTRA-CHEAP — IDR 25,000 (~€1.50) for 5m platform / IDR 50,000 (~€3) for 10m platform (15m boat from Nusa Penida). WHAT: Supervised wooden cliff-jump platforms into deep electric-blue surf with staff watching swell and a proper climb-out ladder.</description>
+        <styleUrl>#ex_fear</styleUrl>
+        <Point>
+          <coordinates>115.4437,-8.7055,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🧗💵 Level 3: Waterfall Rappelling &amp; Cliff Plunge — Datanla Canyoning (Da Lat) [~€55–€68]</name>
+        <description>PRICE: 💵 MODERATE — 1,600,000 VND online (~€58) / 1,886,000 VND walk-in (~€68) incl. harness, guides, transfer &amp; lunch. WHAT: Full-day guided canyoning — rappel down rushing 25m waterfalls, shoot down mossy rock slides, and take a guided free-fall cliff jump.</description>
+        <styleUrl>#ex_fear</styleUrl>
+        <Point>
+          <coordinates>108.4494,11.9044,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🪂⚠️💰 Level 4A: 47m Beach Bungee or Giant Swing — Skypark Sentosa by AJ Hackett (Singapore) [~€55–€138]</name>
+        <description>PRICE: ⚠️💰 PRICEY WALK-IN / MID ONLINE — 47m Bungy Jump lists at S$199 (~€138) walk-in (online promo tickets often ~€55–€95); 40m Giant Swing lists at S$79 (~€55, online from ~€32). WHAT: World-famous AJ Hackett New Zealand safety standards over Siloso Beach; Giant Swing is a gentler harness step before head-first bungee!</description>
+        <styleUrl>#ex_fear</styleUrl>
+        <Point>
+          <coordinates>103.8126,1.2545,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🪂⚠️💰 Level 4B: 50m Jungle Bungee Jump — X-Centre Chiang Mai [~€60–€80]</name>
+        <description>PRICE: ⚠️💰 MID-HIGH — 2,200 THB (~€60) jump only / 2,700 THB (~€74) with photos &amp; shirt (~€80 booked with hotel pickup). WHAT: Classic 50m head-first bungee jump over a jungle pond right at the finale of your trip in Chiang Mai!</description>
+        <styleUrl>#ex_fear</styleUrl>
+        <Point>
+          <coordinates>98.9475,18.9265,0</coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>09. Extraordinary 3 — Wild Ocean Encounters (4 Sites + Prices)</name>
+      <Placemark>
+        <name>🦈🆓 Swim With Blacktip Reef Sharks — Shark Bay (Koh Tao) [FREE / ~€3 mask]</name>
+        <description>PRICE: 🆓 FREE right off the beach (~€3 to rent snorkel mask/fins). WHAT: Wade in at sunrise (07:00–09:00) to snorkel alongside harmless 1–1.5m blacktip reef sharks and green sea turtles cruising the shallows.</description>
+        <styleUrl>#ex_ocean</styleUrl>
+        <Point>
+          <coordinates>99.839,10.065,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🌊💵 Snorkel With Giant Reef Mantas — Manta Point (Nusa Penida) [~€14–€20]</name>
+        <description>PRICE: 💵 AFFORDABLE — ~IDR 250,000–350,000 (~€14–€20) for a shared half-day snorkel boat from Toyapakeh/Banjar Nyuh. WHAT: Float beneath towering sea cliffs as 3-to-5-meter reef manta rays loop effortlessly beneath you.</description>
+        <styleUrl>#ex_ocean</styleUrl>
+        <Point>
+          <coordinates>115.5276,-8.795,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🐋❗💰💰 Swim With Wild Whale Sharks — Saleh Bay (Komodo 4D3N Liveaboard) [~€210–€300 boat]</name>
+        <description>PRICE: ❗💰💰 INCLUDED IN 4D3N KOMODO BOAT (~€210–€300 total for 4 days/3 nights sailing, food &amp; stops — already in your core budget!). WHAT: Dawn stop on Day 2 of the Wanua Adventure boat to slide into calm water alongside gentle 6–8m whale sharks.</description>
+        <styleUrl>#ex_ocean</styleUrl>
+        <Point>
+          <coordinates>117.92,-8.65,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>✨💵 Bioluminescent Plankton Night Kayak — Lan Ha Bay (Cat Ba) [~€25–€35]</name>
+        <description>PRICE: 💵 AFFORDABLE — ~€25–€35 for a full-day Lan Ha Bay boat, kayaking, dinner &amp; night paddle. WHAT: Kayak into pitch-black limestone lagoons after dark and jump in as every hand stroke lights up glowing neon-blue plankton.</description>
+        <styleUrl>#ex_ocean</styleUrl>
+        <Point>
+          <coordinates>107.075,20.73,0</coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>10. Extraordinary 4 — Retreats, Culture, Cooking &amp; Guitar (12 Sites + Prices)</name>
+      <Placemark>
+        <name>🧘💵 Pa Pae Meditation Retreat (Between Pai &amp; Chiang Mai) [~€40 for 3 days]</name>
+        <description>PRICE: 💵 SUPER VALUE — 1,500 THB (~€40) for the full 3-day structured retreat (room, 2 meals/day, white clothes &amp; monk teachings; +500 THB/night to extend; 100 THB refundable key deposit; CASH/Wise only, no ATM in village!). Sits RIGHT on Highway 1095 between Pai &amp; Chiang Mai (180 THB Prempracha van).</description>
+        <styleUrl>#ex_culture</styleUrl>
+        <Point>
+          <coordinates>98.7135,19.1148,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🧘🆓 Wat Pa Tam Wua Forest Monastery (Near Pai) [FREE / Donation]</name>
+        <description>PRICE: 🆓 FREE / VOLUNTARY DONATION — walk-in friendly (no strict intake dates!). WHAT: Peaceful working Theravada forest monastery nestled in a lush valley 1h west of Pai; stay 1–7+ days for walking/sitting meditation and quiet vegetarian meals.</description>
+        <styleUrl>#ex_culture</styleUrl>
+        <Point>
+          <coordinates>98.187,19.5389,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🧘🆓 Wat Suan Dok Monk Chat &amp; 1-2D Retreat (Chiang Mai) [FREE / ~€13–€27]</name>
+        <description>PRICE: 🆓 MONK CHAT IS FREE (Mon/Wed/Fri afternoons) | 1-2 day monk-led meditation retreat ~500–1,000 THB (~€13–€27). WHAT: Sit face-to-face with young Buddhist monks to talk openly about monastic life, meditation &amp; Thai culture.</description>
+        <styleUrl>#ex_culture</styleUrl>
+        <Point>
+          <coordinates>98.9678,18.7885,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🎨💸 Traditional Javanese Batik Wax Workshop (Yogyakarta) [~€12–€25]</name>
+        <description>PRICE: 💸 CHEAP — ~€12–€25 (2–5 hr workshop in the Kraton / Taman Sari artisan quarter). WHAT: Draw hot wax (canting) and indigo-dye your own batik cloth with Javanese masters — packs completely flat in your 40L backpack!</description>
+        <styleUrl>#ex_culture</styleUrl>
+        <Point>
+          <coordinates>110.359,-7.81,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🙏💸 Balinese Melukat Sacred Water Purification (Tirta Empul) [~€4–€8]</name>
+        <description>PRICE: 💸 CHEAP — IDR 75,000 (~€4) temple entry + small sarong/locker/offering donation (~€2–€4). WHAT: Take part respectfully in a traditional Balinese Hindu mountain-spring purification ritual right around Galungan (Aug 11).</description>
+        <styleUrl>#ex_culture</styleUrl>
+        <Point>
+          <coordinates>115.3153,-8.4157,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>💍💵 Silver-Smithing Ring Workshop (Ubud / Sidemen, Bali) [~€28–€35]</name>
+        <description>PRICE: 💵 AFFORDABLE — IDR 500,000 (~€28–€30) for a 2h shared class including 5g of pure silver (extra silver IDR 100k/gram). WHAT: Melt, hammer, solder &amp; polish your own sterling silver ring from scratch with Balinese silversmiths.</description>
+        <styleUrl>#ex_culture</styleUrl>
+        <Point>
+          <coordinates>115.261,-8.516,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🍲💵 Organic Farm Thai Cooking Class (Chiang Mai) [~€25–€38]</name>
+        <description>PRICE: 💵 AFFORDABLE — 900–1,400 THB (~€25–€38) incl. wet-market tour, herb garden, 4–6 dishes &amp; hotel pickup. WHAT: Pound fresh curry paste from scratch and eat everything you cook — top solo-traveler social activity.</description>
+        <styleUrl>#ex_culture</styleUrl>
+        <Point>
+          <coordinates>98.989,18.788,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🍲💵 Market &amp; Basket-Boat Cooking Class (Hoi An) [~€25–€38]</name>
+        <description>PRICE: 💵 AFFORDABLE — $27–$42 (~€25–€38) incl. morning wet market, coconut bamboo basket boat &amp; 4 Vietnamese dishes (bánh xèo, pho/spring rolls). WHAT: Hands-on culinary immersion in Central Vietnam.</description>
+        <styleUrl>#ex_culture</styleUrl>
+        <Point>
+          <coordinates>108.348,15.878,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🥊💸 Drop-In Muay Thai Training (Chiang Mai — Hongthong / Dang) [~€8–€14]</name>
+        <description>PRICE: 💸 CHEAP — 300–500 THB (~€8–€14) per 2-hour group session (private 1-on-1 ~750–1,200 THB / ~€20–€33). WHAT: Real local Thai boxing workout with champion trainers — beginner-friendly, glove rental ~50 THB.</description>
+        <styleUrl>#ex_culture</styleUrl>
+        <Point>
+          <coordinates>98.9935,18.7895,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🎸💵 LEARN GUITAR #1: Canggu &amp; Uluwatu Guitar Store (Bali) [~€33/lesson]</name>
+        <description>PRICE: 💵 IDR 600,000 (~€33) for 1 private drop-in lesson (or 4 lessons for IDR 2M / ~€110; guitar rentals available!). WHAT: Best early-trip spot (Aug 1–5) to learn your first 4–6 basic open chords &amp; strumming with a pro teacher — then practice FREE on hostel guitars for the rest of your trip!</description>
+        <styleUrl>#ex_culture</styleUrl>
+        <Point>
+          <coordinates>115.134,-8.652,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🎸💸 LEARN GUITAR #2: Pai Acoustic Music Scene &amp; Tutors (North Thailand) [FREE jams / €8–€14/hr]</name>
+        <description>PRICE: 💸 FREE hostel guitars &amp; nightly open mics (Jazz House, Mojo, Boom Bar) | Local private tutors ~300–500 THB (~€8–€14/hr). WHAT: Southeast Asia's most famous acoustic-guitar backpacker valley — unbeatable vibe for practicing chords &amp; jamming with travelers.</description>
+        <styleUrl>#ex_culture</styleUrl>
+        <Point>
+          <coordinates>98.442,19.3595,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🎸💸 LEARN GUITAR #3: Chiang Mai &amp; Hanoi Drop-In Lessons [~€11–€22/hr]</name>
+        <description>PRICE: 💸 Chiang Mai (Twinkle Studio / local tutors): ~400–700 THB (~€11–€19/hr) | Hanoi (Goku Music / local tutors): ~$10–$25/hr (or 8-session starter pack 1.2M VND / ~€45). WHAT: Easy 1-on-1 beginner drop-in sessions + acoustic open-mic nights (North Gate Jazz Co-Op in Chiang Mai).</description>
+        <styleUrl>#ex_culture</styleUrl>
+        <Point>
+          <coordinates>98.9895,18.7958,0</coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+  </Document>
+</kml>

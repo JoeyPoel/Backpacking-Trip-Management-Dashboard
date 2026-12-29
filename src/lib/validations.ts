@@ -229,3 +229,104 @@ export const updateGearItemSchema = z.object({
 export const fetchGearMetadataSchema = z.object({
   url: z.string().url().max(600),
 });
+
+const mapLayerKeyEnum = z.enum([
+  "MAIN_STOPS",
+  "TRANSPORT_LINES",
+  "DEPARTURE_HUBS",
+  "TEMPLES_CULTURE",
+  "CAVES_NATURE",
+  "OFF_ROUTE_DETOURS",
+  "EXTRA_SLEEPS",
+  "EXTRA_FEARS",
+  "EXTRA_OCEAN",
+  "EXTRA_CULTURE",
+]);
+
+const mapPinStatusEnum = z.enum(["PLANNED", "WISHLIST", "VISITED", "SKIPPED"]);
+
+const pinPriceTierEnum = z.enum([
+  "NONE",
+  "FREE_CHEAP",
+  "MODERATE",
+  "MID_HIGH",
+  "PRICEY",
+  "SPLURGE",
+]);
+
+export const createMapPinSchema = z.object({
+  name: z.string().min(2).max(160),
+  layer: mapLayerKeyEnum.default("OFF_ROUTE_DETOURS"),
+  description: z.string().max(2000).default(""),
+  lat: z.number().min(-90).max(90),
+  lng: z.number().min(-180).max(180),
+  countryCode: z.string().max(4).nullable().optional(),
+  priceTier: pinPriceTierEnum.default("NONE"),
+  priceLabel: z.string().max(80).nullable().optional(),
+  estimatedEur: z.number().nonnegative().nullable().optional(),
+  isOffRoute: z.boolean().default(false),
+  isOptional: z.boolean().default(false),
+  status: mapPinStatusEnum.default("WISHLIST"),
+  notes: z.string().max(2000).nullable().optional(),
+});
+
+export const updateMapPinSchema = z.object({
+  name: z.string().min(2).max(160).optional(),
+  layer: mapLayerKeyEnum.optional(),
+  description: z.string().max(2000).optional(),
+  status: mapPinStatusEnum.optional(),
+  priceTier: pinPriceTierEnum.optional(),
+  priceLabel: z.string().max(80).nullable().optional(),
+  estimatedEur: z.number().nonnegative().nullable().optional(),
+  isOffRoute: z.boolean().optional(),
+  isOptional: z.boolean().optional(),
+  notes: z.string().max(2000).nullable().optional(),
+});
+
+const wishlistStatusEnum = z.enum(["AVAILABLE", "CLAIMED", "RECEIVED"]);
+
+export const createWishlistItemSchema = z.object({
+  title: z.string().min(2).max(200),
+  priceLabel: z.string().min(1).max(80),
+  minEur: z.number().nonnegative().default(0),
+  maxEur: z.number().nonnegative().default(0),
+  retailers: z.string().max(200).default(""),
+  productUrl: z.string().url().nullable().optional().or(z.literal("")),
+  specNote: z.string().max(500).nullable().optional(),
+  status: wishlistStatusEnum.default("AVAILABLE"),
+  claimedBy: z.string().max(100).nullable().optional(),
+  notes: z.string().max(1000).nullable().optional(),
+});
+
+export const updateWishlistItemSchema = z.object({
+  title: z.string().min(2).max(200).optional(),
+  priceLabel: z.string().min(1).max(80).optional(),
+  minEur: z.number().nonnegative().optional(),
+  maxEur: z.number().nonnegative().optional(),
+  retailers: z.string().max(200).optional(),
+  productUrl: z.string().url().nullable().optional().or(z.literal("")),
+  specNote: z.string().max(500).nullable().optional(),
+  status: wishlistStatusEnum.optional(),
+  claimedBy: z.string().max(100).nullable().optional(),
+  notes: z.string().max(1000).nullable().optional(),
+});
+
+export const createFlexDaySchema = z.object({
+  title: z.string().min(2).max(180),
+  countryCode: z.string().min(2).max(4),
+  extraNights: z.number().int().min(1).max(30),
+  estimatedEur: z.number().nonnegative(),
+  windowNote: z.string().max(200).default("Flexible"),
+  whyWorthIt: z.string().min(2).max(600),
+  isSelected: z.boolean().default(false),
+  mapPinSlug: z.string().max(160).nullable().optional(),
+  notes: z.string().max(1000).nullable().optional(),
+});
+
+export const updateFlexDaySchema = z.object({
+  title: z.string().min(2).max(180).optional(),
+  extraNights: z.number().int().min(1).max(30).optional(),
+  estimatedEur: z.number().nonnegative().optional(),
+  isSelected: z.boolean().optional(),
+  notes: z.string().max(1000).nullable().optional(),
+});
