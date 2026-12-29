@@ -1,7 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
-import dynamic from "next/dynamic";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   Download,
@@ -22,31 +21,47 @@ import {
   type PinPriceTierValue,
 } from "@/lib/kml-parser";
 import { cn } from "@/lib/utils";
-import type { LeafletPinInput, LeafletRouteInput } from "./LeafletMapCanvas";
 
-const DynamicLeafletMap = dynamic(
-  () => import("./LeafletMapCanvas").then((mod) => mod.LeafletMapCanvas),
-  {
-    ssr: false,
-    loading: () => (
-      <div className="flex h-[580px] w-full items-center justify-center rounded-2xl border border-stone-200 bg-stone-100 text-sm text-stone-500 lg:h-[650px]">
-        Loading interactive map...
-      </div>
-    ),
-  },
-);
+const GOOGLE_MY_MAPS_EMBED_URL =
+  "https://www.google.com/maps/d/u/0/embed?mid=10kQBTO8p5BMNVDwD-sgrP4FvNDDCJWE&ehbc=2E312F";
+const GOOGLE_MY_MAPS_VIEWER_URL =
+  "https://www.google.com/maps/d/u/0/viewer?mid=10kQBTO8p5BMNVDwD-sgrP4FvNDDCJWE";
 
-export interface MapPinRecord extends LeafletPinInput {
+export interface MapPinRecord {
+  id: string;
+  slug: string;
   orderIndex: number;
+  layer: MapLayerKeyValue;
+  name: string;
+  description: string;
+  lat: number;
+  lng: number;
+  countryCode: string | null;
+  priceTier: PinPriceTierValue;
+  priceLabel: string | null;
   estimatedEur: number | null;
+  isOffRoute: boolean;
+  isOptional: boolean;
+  status: "PLANNED" | "WISHLIST" | "VISITED" | "SKIPPED";
   notes: string | null;
   isUserCreated: boolean;
+}
+
+export interface MapRouteLegRecord {
+  id: string;
+  slug: string;
+  name: string;
+  description: string;
+  mode: "FLIGHT" | "BOAT" | "TRAIN" | "BUS" | "MOTO";
+  colorHex: string;
+  width: number;
+  coordinates: Array<[number, number]>;
 }
 
 interface MapDataProp {
   activeTrip: { id: string; title: string; slug: string };
   pins: MapPinRecord[];
-  routeLegs: LeafletRouteInput[];
+  routeLegs: MapRouteLegRecord[];
   summary: {
     totalPins: number;
     totalRouteLegs: number;
@@ -59,9 +74,8 @@ interface MapDataProp {
   };
 }
 
-const ALL_LAYERS: MapLayerKeyValue[] = [
+const PIN_LAYERS: MapLayerKeyValue[] = [
   "MAIN_STOPS",
-  "TRANSPORT_LINES",
   "DEPARTURE_HUBS",
   "TEMPLES_CULTURE",
   "CAVES_NATURE",
@@ -72,24 +86,16 @@ const ALL_LAYERS: MapLayerKeyValue[] = [
   "EXTRA_CULTURE",
 ];
 
-const ROUTE_LEGEND: Array<{ mode: string; label: string; colorHex: string; dash: string }> = [
-  { mode: "FLIGHT", label: "Flight", colorHex: "#e62222", dash: "dashed" },
-  { mode: "BOAT", label: "Ferry / Boat", colorHex: "#1a73e8", dash: "dotted" },
-  { mode: "TRAIN", label: "Train", colorHex: "#9c27b0", dash: "solid" },
-  { mode: "BUS", label: "Bus / Van", colorHex: "#f58c00", dash: "solid" },
-  { mode: "MOTO", label: "Moto / Loop", colorHex: "#388e3c", dash: "solid" },
-];
-
 /**
- * Interactive 10-layer map client with layer toggles, country/price/status filters,
- * pin status/notes drawer, "+ Add Pin" modal, `.kml` download, and `?pin=<slug>` deep-links.
+ * Embedded Google My Maps view paired with the database-backed Synced Pin Tracker,
+ * status/notes side drawer, `.kml` download, `+ Add Pin` modal, and `?pin=<slug>` deep-links.
  */
 export function MapClient({ initialData }: { initialData: MapDataProp }) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [pins, setPins] = useState<MapPinRecord[]>(initialData.pins);
   const [enabledLayers, setEnabledLayers] = useState<Set<MapLayerKeyValue>>(
-    () => new Set(ALL_LAYERS),
+    () => new Set(PIN_LAYERS),
   );
   const [countryFilter, setCountryFilter] = useState<string>("ALL");
   const [priceFilter, setPriceFilter] = useState<string>("ALL");
@@ -135,20 +141,17 @@ export function MapClient({ initialData }: { initialData: MapDataProp }) {
       if (priceFilter !== "ALL" && p.priceTier !== priceFilter) return false;
       if (statusFilter !== "ALL" && p.status !== statusFilter) return false;
       if (offRouteOnly && !p.isOffRoute && p.layer !== "OFF_ROUTE_DETOURS") return false;
-      if (q && !`${p.name} ${p.description} ${p.countryCode ?? ""} ${p.priceLabel ?? ""}`.toLowerCase().includes(q)) {
+      if (
+        q &&
+        !`${p.name} ${p.description} ${p.countryCode ?? ""} ${p.priceLabel ?? ""}`
+          .toLowerCase()
+          .includes(q)
+      ) {
         return false;
       }
       return true;
     });
   }, [pins, enabledLayers, countryFilter, priceFilter, statusFilter, offRouteOnly, searchQuery]);
-
-  const handleSelectPin = useCallback((pin: LeafletPinInput) => {
-    const full = pins.find((p) => p.id === pin.id);
-    if (full) {
-      setSelectedPin(full);
-      setNoteDraft(full.notes ?? "");
-    }
-  }, [pins]);
 
   function toggleLayer(layer: MapLayerKeyValue): void {
     setEnabledLayers((prev) => {
@@ -157,6 +160,11 @@ export function MapClient({ initialData }: { initialData: MapDataProp }) {
       else next.add(layer);
       return next;
     });
+  }
+
+  function selectPin(pin: MapPinRecord): void {
+    setSelectedPin(pin);
+    setNoteDraft(pin.notes ?? "");
   }
 
   async function updateSelectedPin(patch: {
@@ -258,10 +266,19 @@ export function MapClient({ initialData }: { initialData: MapDataProp }) {
   return (
     <div className="space-y-4">
       <PageHeader
-        title="Interactive 10-Layer Route Map"
+        title="Route Map & Synced Pin Tracker"
         subtitle={`${pins.length} pins · ${initialData.routeLegs.length} transport lines · ${initialData.summary.detourCount} off-route detours · ${initialData.summary.extraCount} extraordinary extras`}
         actions={
           <>
+            <a
+              href={GOOGLE_MY_MAPS_VIEWER_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-white px-3 py-2 text-xs font-medium text-stone-800 hover:bg-stone-50"
+            >
+              <ExternalLink className="h-3.5 w-3.5" />
+              Open in Google Maps
+            </a>
             <a
               href={withBasePath("/maps/SEA-2027-Solo-Complete-All-In-One.kml")}
               download="SEA-2027-Solo-Complete-All-In-One.kml"
@@ -282,176 +299,17 @@ export function MapClient({ initialData }: { initialData: MapDataProp }) {
         }
       />
 
-      {/* Layer Toggles & Quick Filters */}
-      <Card className="space-y-3 p-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5 text-xs font-semibold text-stone-700">
-            <Layers className="h-3.5 w-3.5" />
-            10 KML Layers ({filteredPins.length} shown)
-          </div>
-          <div className="flex flex-wrap items-center gap-2 text-[11px] font-medium">
-            <span className="text-emerald-700">{visitedCount} visited</span>
-            <span className="text-stone-300">·</span>
-            <span className="text-violet-700">{wishlistCount} wishlist</span>
-            <button
-              type="button"
-              onClick={() => setEnabledLayers(new Set(ALL_LAYERS))}
-              className="rounded-md border border-stone-200 px-2 py-0.5 text-stone-600 hover:bg-stone-50"
-            >
-              All
-            </button>
-            <button
-              type="button"
-              onClick={() => setEnabledLayers(new Set(["MAIN_STOPS", "TRANSPORT_LINES"]))}
-              className="rounded-md border border-stone-200 px-2 py-0.5 text-stone-600 hover:bg-stone-50"
-            >
-              Spine Only
-            </button>
-            <button
-              type="button"
-              onClick={() =>
-                setEnabledLayers(
-                  new Set([
-                    "EXTRA_SLEEPS",
-                    "EXTRA_FEARS",
-                    "EXTRA_OCEAN",
-                    "EXTRA_CULTURE",
-                    "TRANSPORT_LINES",
-                  ]),
-                )
-              }
-              className="rounded-md border border-stone-200 px-2 py-0.5 text-stone-600 hover:bg-stone-50"
-            >
-              Extras Only
-            </button>
-          </div>
-        </div>
-
-        <div className="flex flex-wrap gap-1.5">
-          {ALL_LAYERS.map((layer) => {
-            const meta = MAP_LAYER_META[layer];
-            const active = enabledLayers.has(layer);
-            const count =
-              layer === "TRANSPORT_LINES"
-                ? initialData.routeLegs.length
-                : pins.filter((p) => p.layer === layer).length;
-            return (
-              <button
-                key={layer}
-                type="button"
-                onClick={() => toggleLayer(layer)}
-                className={cn(
-                  "inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-medium transition-colors",
-                  active
-                    ? "border-stone-900 bg-stone-900 text-white"
-                    : "border-stone-200 bg-stone-50 text-stone-500 hover:bg-stone-100",
-                )}
-              >
-                <span
-                  style={{ backgroundColor: active ? meta.colorHex : "#a8a29e" }}
-                  className="h-2 w-2 rounded-full"
-                />
-                <span>{meta.emoji}</span>
-                <span>{meta.shortLabel}</span>
-                <span className={cn("font-mono text-[10px]", active ? "text-stone-300" : "text-stone-400")}>
-                  {count}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="grid grid-cols-1 gap-2 pt-1 sm:grid-cols-2 lg:grid-cols-5">
-          <div className="relative lg:col-span-2">
-            <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-stone-400" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search caves, temples, detours, guitar..."
-              className="w-full rounded-xl border border-stone-200 bg-stone-50 py-1.5 pl-8 pr-3 text-xs outline-none focus:border-stone-400 focus:bg-white"
-            />
-          </div>
-          <select
-            aria-label="Filter by country"
-            value={countryFilter}
-            onChange={(e) => setCountryFilter(e.target.value)}
-            className="rounded-xl border border-stone-200 bg-white px-2.5 py-1.5 text-xs"
-          >
-            <option value="ALL">All Countries</option>
-            {initialData.summary.countries.map((c) => (
-              <option key={c} value={c}>
-                {c}
-              </option>
-            ))}
-          </select>
-          <select
-            aria-label="Filter by price tier"
-            value={priceFilter}
-            onChange={(e) => setPriceFilter(e.target.value)}
-            className="rounded-xl border border-stone-200 bg-white px-2.5 py-1.5 text-xs"
-          >
-            <option value="ALL">All Price Tiers</option>
-            {(Object.keys(PRICE_TIER_META) as PinPriceTierValue[]).map((tier) => (
-              <option key={tier} value={tier}>
-                {PRICE_TIER_META[tier].label}
-              </option>
-            ))}
-          </select>
-          <div className="flex items-center gap-1.5">
-            <select
-              aria-label="Filter by status"
-              value={statusFilter}
-              onChange={(e) => setStatusFilter(e.target.value)}
-              className="flex-1 rounded-xl border border-stone-200 bg-white px-2 py-1.5 text-xs"
-            >
-              <option value="ALL">All Status</option>
-              <option value="PLANNED">Planned</option>
-              <option value="WISHLIST">Wishlist</option>
-              <option value="VISITED">Visited</option>
-              <option value="SKIPPED">Skipped</option>
-            </select>
-            <button
-              type="button"
-              onClick={() => setOffRouteOnly((v) => !v)}
-              className={cn(
-                "rounded-xl border px-2.5 py-1.5 text-[11px] font-medium whitespace-nowrap",
-                offRouteOnly
-                  ? "border-violet-600 bg-violet-600 text-white"
-                  : "border-stone-200 bg-white text-stone-700 hover:bg-stone-50",
-              )}
-            >
-              Off-route
-            </button>
-          </div>
-        </div>
-      </Card>
-
-      {/* Map Canvas + Selected Pin Drawer */}
+      {/* Primary Google My Maps Embed + Optional Pin Detail Drawer */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
         <div className={cn(selectedPin ? "lg:col-span-8" : "lg:col-span-12")}>
-          <DynamicLeafletMap
-            pins={filteredPins}
-            routeLegs={initialData.routeLegs}
-            showRoutes={enabledLayers.has("TRANSPORT_LINES")}
-            selectedPinSlug={selectedPin?.slug ?? null}
-            onSelectPin={handleSelectPin}
+          <iframe
+            src={GOOGLE_MY_MAPS_EMBED_URL}
+            title="Southeast Asia 2027 Solo Route Map"
+            loading="lazy"
+            allowFullScreen
+            referrerPolicy="no-referrer-when-downgrade"
+            className="h-[580px] w-full rounded-2xl border border-stone-200 bg-stone-100 lg:h-[680px]"
           />
-          <div className="mt-2 flex flex-wrap items-center gap-3 px-1 text-[11px] text-stone-600">
-            <span className="font-semibold text-stone-700">Transport Legend:</span>
-            {ROUTE_LEGEND.map((item) => (
-              <span key={item.mode} className="inline-flex items-center gap-1.5">
-                <span
-                  style={{
-                    borderTopColor: item.colorHex,
-                    borderTopStyle: item.dash as "solid" | "dashed" | "dotted",
-                  }}
-                  className="inline-block w-5 border-t-[3px]"
-                />
-                {item.label}
-              </span>
-            ))}
-          </div>
         </div>
 
         {selectedPin ? (
@@ -579,16 +437,211 @@ export function MapClient({ initialData }: { initialData: MapDataProp }) {
         ) : null}
       </div>
 
+      {/* Synced Pin Tracker */}
+      <Card className="space-y-3 p-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5 text-xs font-semibold text-stone-800">
+            <Layers className="h-3.5 w-3.5" />
+            Synced Pin Tracker ({filteredPins.length} of {pins.length})
+          </div>
+          <div className="flex flex-wrap items-center gap-2 text-[11px] font-medium">
+            <span className="text-emerald-700">{visitedCount} visited</span>
+            <span className="text-stone-300">·</span>
+            <span className="text-violet-700">{wishlistCount} wishlist</span>
+            <button
+              type="button"
+              onClick={() => setEnabledLayers(new Set(PIN_LAYERS))}
+              className="rounded-md border border-stone-200 px-2 py-0.5 text-stone-600 hover:bg-stone-50"
+            >
+              All
+            </button>
+            <button
+              type="button"
+              onClick={() => setEnabledLayers(new Set(["MAIN_STOPS"]))}
+              className="rounded-md border border-stone-200 px-2 py-0.5 text-stone-600 hover:bg-stone-50"
+            >
+              Spine Only
+            </button>
+            <button
+              type="button"
+              onClick={() =>
+                setEnabledLayers(
+                  new Set(["EXTRA_SLEEPS", "EXTRA_FEARS", "EXTRA_OCEAN", "EXTRA_CULTURE"]),
+                )
+              }
+              className="rounded-md border border-stone-200 px-2 py-0.5 text-stone-600 hover:bg-stone-50"
+            >
+              Extras Only
+            </button>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap gap-1.5">
+          {PIN_LAYERS.map((layer) => {
+            const meta = MAP_LAYER_META[layer];
+            const active = enabledLayers.has(layer);
+            const count = pins.filter((p) => p.layer === layer).length;
+            return (
+              <button
+                key={layer}
+                type="button"
+                onClick={() => toggleLayer(layer)}
+                className={cn(
+                  "inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-medium transition-colors",
+                  active
+                    ? "border-stone-900 bg-stone-900 text-white"
+                    : "border-stone-200 bg-stone-50 text-stone-500 hover:bg-stone-100",
+                )}
+              >
+                <span
+                  style={{ backgroundColor: active ? meta.colorHex : "#a8a29e" }}
+                  className="h-2 w-2 rounded-full"
+                />
+                <span>{meta.emoji}</span>
+                <span>{meta.shortLabel}</span>
+                <span className={cn("font-mono text-[10px]", active ? "text-stone-300" : "text-stone-400")}>
+                  {count}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="grid grid-cols-1 gap-2 pt-1 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="relative lg:col-span-2">
+            <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-stone-400" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search caves, temples, detours, guitar..."
+              className="w-full rounded-xl border border-stone-200 bg-stone-50 py-1.5 pl-8 pr-3 text-xs outline-none focus:border-stone-400 focus:bg-white"
+            />
+          </div>
+          <select
+            aria-label="Filter by country"
+            value={countryFilter}
+            onChange={(e) => setCountryFilter(e.target.value)}
+            className="rounded-xl border border-stone-200 bg-white px-2.5 py-1.5 text-xs"
+          >
+            <option value="ALL">All Countries</option>
+            {initialData.summary.countries.map((c) => (
+              <option key={c} value={c}>
+                {c}
+              </option>
+            ))}
+          </select>
+          <select
+            aria-label="Filter by price tier"
+            value={priceFilter}
+            onChange={(e) => setPriceFilter(e.target.value)}
+            className="rounded-xl border border-stone-200 bg-white px-2.5 py-1.5 text-xs"
+          >
+            <option value="ALL">All Price Tiers</option>
+            {(Object.keys(PRICE_TIER_META) as PinPriceTierValue[]).map((tier) => (
+              <option key={tier} value={tier}>
+                {PRICE_TIER_META[tier].label}
+              </option>
+            ))}
+          </select>
+          <div className="flex items-center gap-1.5">
+            <select
+              aria-label="Filter by status"
+              value={statusFilter}
+              onChange={(e) => setStatusFilter(e.target.value)}
+              className="flex-1 rounded-xl border border-stone-200 bg-white px-2 py-1.5 text-xs"
+            >
+              <option value="ALL">All Status</option>
+              <option value="PLANNED">Planned</option>
+              <option value="WISHLIST">Wishlist</option>
+              <option value="VISITED">Visited</option>
+              <option value="SKIPPED">Skipped</option>
+            </select>
+            <button
+              type="button"
+              onClick={() => setOffRouteOnly((v) => !v)}
+              className={cn(
+                "rounded-xl border px-2.5 py-1.5 text-[11px] font-medium whitespace-nowrap",
+                offRouteOnly
+                  ? "border-violet-600 bg-violet-600 text-white"
+                  : "border-stone-200 bg-white text-stone-700 hover:bg-stone-50",
+              )}
+            >
+              Off-route
+            </button>
+          </div>
+        </div>
+
+        <div className="max-h-96 divide-y divide-stone-100 overflow-y-auto rounded-xl border border-stone-200 bg-white">
+          {filteredPins.length === 0 ? (
+            <div className="px-4 py-8 text-center text-xs text-stone-500">
+              No pins match your current filters.
+            </div>
+          ) : (
+            filteredPins.map((pin) => {
+              const meta = MAP_LAYER_META[pin.layer];
+              const isSelected = selectedPin?.id === pin.id;
+              return (
+                <button
+                  key={pin.id}
+                  type="button"
+                  onClick={() => selectPin(pin)}
+                  className={cn(
+                    "flex w-full items-center justify-between gap-3 px-3.5 py-2.5 text-left text-xs transition-colors hover:bg-stone-50",
+                    isSelected && "bg-amber-50/70",
+                  )}
+                >
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <span
+                      style={{ backgroundColor: meta.colorHex }}
+                      className="h-2.5 w-2.5 shrink-0 rounded-full"
+                    />
+                    <div className="min-w-0">
+                      <p className="truncate font-medium text-stone-900">
+                        {meta.emoji} {pin.name}
+                      </p>
+                      <p className="truncate text-[11px] text-stone-500">
+                        {meta.shortLabel}
+                        {pin.countryCode ? ` · ${pin.countryCode}` : ""}
+                        {pin.priceLabel ? ` · ${pin.priceLabel}` : ""}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-1.5">
+                    {pin.isOffRoute ? (
+                      <span className="rounded border border-violet-200 bg-violet-50 px-1.5 py-0.5 text-[10px] font-medium text-violet-800">
+                        Off-Route
+                      </span>
+                    ) : null}
+                    <span
+                      className={cn(
+                        "rounded border px-1.5 py-0.5 font-mono text-[10px] font-medium",
+                        pin.status === "VISITED"
+                          ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+                          : pin.status === "WISHLIST"
+                            ? "border-violet-200 bg-violet-50 text-violet-700"
+                            : pin.status === "SKIPPED"
+                              ? "border-stone-200 bg-stone-100 text-stone-500"
+                              : "border-stone-200 bg-white text-stone-600",
+                      )}
+                    >
+                      {pin.status}
+                    </span>
+                  </div>
+                </button>
+              );
+            })
+          )}
+        </div>
+      </Card>
+
       {/* Add Pin Modal */}
       {addModalOpen ? (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/50 p-4 backdrop-blur-[1px]"
           onClick={() => setAddModalOpen(false)}
         >
-          <Card
-            className="w-full max-w-md p-5 shadow-2xl"
-            style={{ backgroundColor: "#fff" }}
-          >
+          <Card className="w-full max-w-md p-5 shadow-2xl" style={{ backgroundColor: "#fff" }}>
             <div onClick={(e) => e.stopPropagation()}>
               <div className="flex items-center justify-between border-b border-stone-100 pb-3">
                 <div className="flex items-center gap-2">
@@ -628,7 +681,7 @@ export function MapClient({ initialData }: { initialData: MapDataProp }) {
                       }
                       className="mt-1 w-full rounded-xl border border-stone-200 bg-white px-2.5 py-2"
                     >
-                      {ALL_LAYERS.filter((l) => l !== "TRANSPORT_LINES").map((l) => (
+                      {PIN_LAYERS.map((l) => (
                         <option key={l} value={l}>
                           {MAP_LAYER_META[l].shortLabel}
                         </option>

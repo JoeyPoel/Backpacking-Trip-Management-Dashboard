@@ -5,7 +5,7 @@ import { getMapData } from "@/server/services/map";
 export const dynamic = "force-dynamic";
 
 /**
- * Interactive 10-layer Leaflet Map page rendering all KML pins, routes, off-route detours, and extras.
+ * Embedded Google My Maps & Synced Pin Tracker page rendering all KML pins, routes, off-route detours, and extras.
  */
 export default async function MapPage() {
   const data = await getMapData();
