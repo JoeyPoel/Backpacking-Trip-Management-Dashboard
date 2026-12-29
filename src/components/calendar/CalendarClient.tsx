@@ -185,7 +185,7 @@ export function CalendarClient({
               key={m.id}
               type="button"
               onClick={() => setActiveMonth(m.id)}
-              className={`rounded-xl border px-2.5 py-1 font-mono text-[11px] font-medium ${
+              className={`rounded-xl border px-2.5 py-1 font-mono text-xs font-medium ${
                 activeMonth === m.id
                   ? "border-stone-900 bg-stone-900 text-white"
                   : "border-stone-200 bg-white text-stone-700 hover:bg-stone-50"
@@ -204,7 +204,7 @@ export function CalendarClient({
                   key={cat}
                   type="button"
                   onClick={() => setCategoryFilter(cat)}
-                  className={`rounded-lg border px-2.5 py-1 text-[11px] font-medium ${
+                  className={`rounded-lg border px-2.5 py-1 text-xs font-medium ${
                     categoryFilter === cat
                       ? "border-stone-900 bg-stone-800 text-white"
                       : "border-stone-200 bg-white text-stone-600"
@@ -224,7 +224,7 @@ export function CalendarClient({
       {/* MONTH GRID VIEW */}
       {viewMode === "month" ? (
         <Card className="overflow-hidden">
-          <div className="grid grid-cols-7 border-b border-stone-200 bg-stone-50 text-center font-mono text-[11px] font-semibold text-stone-500">
+          <div className="grid grid-cols-7 border-b border-stone-200 bg-stone-50 text-center font-mono text-xs font-semibold text-stone-600">
             {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d) => (
               <div key={d} className="py-2">
                 {d}
@@ -245,7 +245,7 @@ export function CalendarClient({
 
               return (
                 <div key={cell.iso} className="min-h-24 bg-white p-1.5">
-                  <div className="font-mono text-[11px] font-semibold text-stone-500">
+                  <div className="font-mono text-xs font-semibold text-stone-600">
                     {cell.dayNum}
                   </div>
                   <div className="mt-1 space-y-1">
@@ -258,7 +258,7 @@ export function CalendarClient({
                           key={ev.id}
                           type="button"
                           onClick={() => setSelectedEvent(ev)}
-                          className={`flex w-full items-center gap-1 truncate rounded border px-1.5 py-0.5 text-left text-[10px] font-medium ${
+                          className={`flex w-full items-center gap-1 truncate rounded border px-1.5 py-0.5 text-left text-xs font-medium ${
                             CATEGORY_STYLE[ev.category]
                           }`}
                           title={ev.title}
@@ -278,7 +278,7 @@ export function CalendarClient({
                       <button
                         type="button"
                         onClick={() => setViewMode("agenda")}
-                        className="text-[10px] font-medium text-stone-500 hover:text-stone-900"
+                        className="text-xs font-medium text-stone-600 hover:text-stone-900"
                       >
                         +{dayEvents.length - 4} more
                       </button>
@@ -292,7 +292,7 @@ export function CalendarClient({
       ) : (
         <div className="space-y-2">
           {monthAgenda.length === 0 ? (
-            <Card className="p-6 text-center text-xs text-stone-500">
+            <Card className="p-6 text-center text-xs text-stone-600">
               No matching events in {activeMonth}. Switch months or category filters above.
             </Card>
           ) : (
@@ -323,14 +323,14 @@ export function CalendarClient({
                           {ev.startTime ? ` · ${ev.startTime}` : ""}
                         </span>
                         <span
-                          className={`rounded border px-1.5 py-0.5 text-[10px] font-medium ${
+                          className={`rounded border px-1.5 py-0.5 text-xs font-medium ${
                             CATEGORY_STYLE[ev.category]
                           }`}
                         >
                           {ev.category}
                         </span>
                         {ev.countryCode ? <CountryBadge countryCode={ev.countryCode} /> : null}
-                        <span className="font-mono text-[10px] text-stone-400">{ev.timezone}</span>
+                        <span className="font-mono text-xs text-stone-400">{ev.timezone}</span>
                       </div>
                       <p className="mt-1 truncate text-sm font-medium text-stone-900">{ev.title}</p>
                       {ev.warnings.length > 0 ? (
@@ -393,7 +393,7 @@ export function CalendarClient({
                 <div className="absolute inset-x-4 bottom-3">
                   <div className="flex items-center gap-2">
                     <span
-                      className={`inline-block rounded border px-2 py-0.5 text-[10px] font-semibold ${
+                      className={`inline-block rounded border px-2 py-0.5 text-xs font-semibold ${
                         CATEGORY_STYLE[selectedEvent.category]
                       }`}
                     >
@@ -411,7 +411,7 @@ export function CalendarClient({
                   <h3 className="font-serif text-lg font-medium text-stone-900">
                     {selectedEvent.title}
                   </h3>
-                  <p className="mt-0.5 font-mono text-xs text-stone-500">
+                  <p className="mt-0.5 font-mono text-xs text-stone-600">
                     {formatHumanDate(selectedEvent.startDate)}
                     {selectedEvent.endDate !== selectedEvent.startDate
                       ? ` → ${formatHumanDate(selectedEvent.endDate)}`
@@ -423,7 +423,7 @@ export function CalendarClient({
 
                 {selectedEvent.location ? (
                   <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-stone-400">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-stone-400">
                       Location / Hub
                     </p>
                     <p className="mt-0.5 text-xs text-stone-800">{selectedEvent.location}</p>
@@ -432,7 +432,7 @@ export function CalendarClient({
 
                 {selectedEvent.pnrCode ? (
                   <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-stone-400">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-stone-400">
                       Confirmation / PNR
                     </p>
                     <p className="mt-0.5 font-mono text-xs font-semibold text-emerald-700">
@@ -443,7 +443,7 @@ export function CalendarClient({
 
                 {selectedEvent.description ? (
                   <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-stone-400">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-stone-400">
                       Details
                     </p>
                     <p className="mt-0.5 whitespace-pre-line text-xs leading-relaxed text-stone-700">
@@ -454,7 +454,7 @@ export function CalendarClient({
 
                 {selectedEvent.warnings.length > 0 ? (
                   <div className="space-y-1.5">
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-amber-700">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-amber-700">
                       Operational Warnings
                     </p>
                     {selectedEvent.warnings.map((w) => (
@@ -518,7 +518,7 @@ export function CalendarClient({
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <p className="mt-2 text-xs text-stone-500">
+            <p className="mt-2 text-xs text-stone-600">
               Import directly via Google Calendar → Settings → Import &amp; export. All events
               preserve local IANA timezones, PNR codes, booking URLs, and ground warnings.
             </p>
@@ -528,21 +528,21 @@ export function CalendarClient({
                 className="flex items-center justify-between rounded-xl border border-stone-200 px-3.5 py-2.5 text-xs font-medium text-stone-900 hover:bg-stone-50"
               >
                 <span>(a) Full {trip.title} Itinerary + Deadlines</span>
-                <Download className="h-4 w-4 text-stone-500" />
+                <Download className="h-4 w-4 text-stone-600" />
               </a>
               <a
                 href={withBasePath("/api/calendar/ics?scope=deadlines")}
                 className="flex items-center justify-between rounded-xl border border-stone-200 px-3.5 py-2.5 text-xs font-medium text-stone-900 hover:bg-stone-50"
               >
                 <span>(b) Pre-Trip Booking Deadlines &amp; T-72h Visa Reminders</span>
-                <Download className="h-4 w-4 text-stone-500" />
+                <Download className="h-4 w-4 text-stone-600" />
               </a>
               <a
                 href={withBasePath("/api/calendar/ics?scope=transit")}
                 className="flex items-center justify-between rounded-xl border border-stone-200 px-3.5 py-2.5 text-xs font-medium text-stone-900 hover:bg-stone-50"
               >
                 <span>(c) Flights &amp; Transit Only</span>
-                <Download className="h-4 w-4 text-stone-500" />
+                <Download className="h-4 w-4 text-stone-600" />
               </a>
               <div className="flex items-center justify-between gap-2 rounded-xl border border-stone-200 px-3.5 py-2">
                 <div className="flex items-center gap-2">

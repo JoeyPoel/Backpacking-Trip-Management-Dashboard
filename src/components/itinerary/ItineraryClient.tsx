@@ -64,9 +64,9 @@ function ActivityCategoryIcon({ category }: { category: string }) {
 }
 
 /**
- * Story-driven Master Itinerary (`/itinerary`) grouped into 4 photographic Country Stage Chapters,
+ * Story-driven Master Itinerary (`/itinerary`) grouped into Country Stage Chapters,
  * connected vertical journey rail with destination photo cards & transit connectors,
- * 80-Day Storyline view, and 77n vs 73n comparison.
+ * dynamic day-by-day Storyline view, and dynamic plan comparison.
  */
 export function ItineraryClient({
   data,
@@ -122,6 +122,10 @@ export function ItineraryClient({
   const isSea = data.activeTrip.slug === "sea-2027-solo";
   const isCore94 = isSea && data.activePlan?.slug === "core-94n";
   const visibleDaysCount = data.days.length;
+  const primaryPlan = data.plans[0] ?? null;
+  const secondaryPlan = data.plans[1] ?? null;
+  const optionalStops = data.stops.filter((s) => s.isOptional);
+  const optionalNights = optionalStops.reduce((acc, s) => acc + s.nights, 0);
 
   function stopMatchesTag(stopId: string): boolean {
     if (tagFilter === "ALL") return true;
@@ -239,8 +243,13 @@ export function ItineraryClient({
               [
                 { id: "stages" as const, label: "Visual Journey" },
                 { id: "days" as const, label: `${visibleDaysCount}-Day Storyline` },
-                ...(data.plans.length > 1
-                  ? [{ id: "compare" as const, label: "77n vs 73n" }]
+                ...(primaryPlan && secondaryPlan
+                  ? [
+                      {
+                        id: "compare" as const,
+                        label: `${primaryPlan.totalNights}n vs ${secondaryPlan.totalNights}n`,
+                      },
+                    ]
                   : []),
               ]
             ).map((tab) => (
@@ -331,7 +340,7 @@ export function ItineraryClient({
                 key={tag.id}
                 type="button"
                 onClick={() => setTagFilter(tag.id)}
-                className={`rounded-lg border px-2.5 py-1 text-[11px] font-medium ${
+                className={`rounded-lg border px-2.5 py-1 text-xs font-medium ${
                   tagFilter === tag.id
                     ? "border-stone-900 bg-stone-800 text-white"
                     : "border-stone-200 bg-white text-stone-600 hover:bg-stone-50"
@@ -367,30 +376,30 @@ export function ItineraryClient({
                     alt={theme.name}
                     width={1280}
                     height={320}
-                    className="h-36 w-full object-cover opacity-70 sm:h-40"
+                    className="h-40 w-full object-cover opacity-70 sm:h-44"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-r from-stone-950/90 via-stone-950/65 to-stone-950/25" />
-                  <div className="absolute inset-0 flex flex-col justify-between p-4 sm:p-6">
+                  <div className="absolute inset-0 bg-gradient-to-r from-stone-950/95 via-stone-950/70 to-stone-950/30" />
+                  <div className="absolute inset-0 flex flex-col justify-between p-5 sm:p-6">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-2.5">
                         <CountryBadge
                           countryCode={stage.countryCode}
                           countryName={stage.name}
                         />
-                        <span className="font-mono text-xs text-stone-200">
+                        <span className="font-mono text-xs font-medium text-stone-100">
                           {formatHumanRange(stage.entryDate, stage.exitDate)} · {nights} nights
                         </span>
                       </div>
-                      <span className="rounded-md bg-white/15 px-2.5 py-1 font-mono text-[11px] font-medium text-white backdrop-blur-md">
+                      <span className="rounded-md bg-stone-950/70 px-3 py-1 font-mono text-xs font-medium text-white backdrop-blur-md">
                         Visa: {used}/{limit}d (+{limit - used}d) · €{stage.dailyLivingRateEur}/n
                       </span>
                     </div>
 
                     <div>
-                      <h2 className="font-serif text-xl font-medium tracking-tight text-white sm:text-2xl">
+                      <h2 className="font-serif text-2xl font-semibold tracking-tight text-white">
                         Stage {stage.orderIndex}: {stage.name}
                       </h2>
-                      <p className="mt-0.5 line-clamp-1 text-xs text-stone-200">
+                      <p className="mt-1 line-clamp-1 text-sm text-stone-100">
                         {theme.subtitle} · {stage.arrivalCardName} ({stage.arrivalCardWindow})
                       </p>
                     </div>
@@ -440,7 +449,7 @@ export function ItineraryClient({
                                   height={160}
                                   className="h-full w-full object-cover"
                                 />
-                                <span className="absolute bottom-1 left-1 rounded bg-stone-950/75 px-1.5 py-0.5 font-mono text-[10px] font-medium text-white">
+                                <span className="absolute bottom-1 left-1 rounded bg-stone-950/75 px-1.5 py-0.5 font-mono text-xs font-medium text-white">
                                   {displayNights}n
                                 </span>
                               </div>
@@ -451,12 +460,12 @@ export function ItineraryClient({
                                     {formatHumanRange(stop.startDate, stop.endDate)}
                                   </span>
                                   {stop.isBundledNight ? (
-                                    <span className="rounded-md border border-sky-200 bg-sky-50 px-2 py-0.5 text-[10px] font-medium text-sky-700">
+                                    <span className="rounded-md border border-sky-200 bg-sky-50 px-2 py-0.5 text-xs font-medium text-sky-700">
                                       Bundled Sleep
                                     </span>
                                   ) : null}
                                   {stop.isOptional ? (
-                                    <span className="rounded-md border border-violet-200 bg-violet-50 px-2 py-0.5 text-[10px] font-semibold text-violet-800">
+                                    <span className="rounded-md border border-violet-200 bg-violet-50 px-2 py-0.5 text-xs font-semibold text-violet-800">
                                       Optional Add-On
                                     </span>
                                   ) : null}
@@ -468,7 +477,7 @@ export function ItineraryClient({
                                   {stop.title}
                                 </h3>
                                 <p className="text-xs text-stone-600">{media.tagline}</p>
-                                <p className="mt-0.5 text-[11px] text-stone-500">
+                                <p className="mt-0.5 text-xs text-stone-600">
                                   {stop.bookedHostelName ? (
                                     <span className="inline-flex items-center gap-1 font-medium text-emerald-700">
                                       <BedDouble className="h-3 w-3" /> Booked: {stop.bookedHostelName}
@@ -483,7 +492,7 @@ export function ItineraryClient({
                                     {warnings.slice(0, 2).map((w) => (
                                       <span
                                         key={w}
-                                        className="inline-flex items-center gap-1 rounded-md border border-amber-200 bg-amber-50 px-2 py-0.5 text-[11px] text-amber-900"
+                                        className="inline-flex items-center gap-1 rounded-md border border-amber-200 bg-amber-50 px-2 py-0.5 text-xs text-amber-900"
                                       >
                                         <AlertTriangle className="h-3 w-3 shrink-0 text-amber-700" />
                                         <span className="line-clamp-1">{w}</span>
@@ -495,7 +504,7 @@ export function ItineraryClient({
                             </div>
 
                             <div className="flex shrink-0 items-center justify-end gap-2 text-stone-400">
-                              <span className="font-mono text-[11px] text-stone-500">
+                              <span className="font-mono text-xs text-stone-600">
                                 {stopDays.length}d
                               </span>
                               {expanded ? (
@@ -516,7 +525,7 @@ export function ItineraryClient({
 
                               {warnings.length > 0 ? (
                                 <div className="space-y-1.5">
-                                  <p className="text-[11px] font-semibold uppercase tracking-wider text-amber-800">
+                                  <p className="text-xs font-semibold uppercase tracking-wider text-amber-800">
                                     Operational Caveats &amp; Ground Rules
                                   </p>
                                   <ul className="space-y-1">
@@ -535,11 +544,11 @@ export function ItineraryClient({
                               <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
                                 {/* Verified Hostels */}
                                 <div className="space-y-2">
-                                  <p className="text-[11px] font-semibold uppercase tracking-wider text-stone-500">
+                                  <p className="text-xs font-semibold uppercase tracking-wider text-stone-600">
                                     Recommended Hostels ({stop.timezone})
                                   </p>
                                   {hostels.length === 0 ? (
-                                    <p className="text-xs text-stone-500">
+                                    <p className="text-xs text-stone-600">
                                       Transit / non-hostel leg.
                                     </p>
                                   ) : (
@@ -552,13 +561,13 @@ export function ItineraryClient({
                                           <div>
                                             <p className="font-medium text-stone-900">{h.name}</p>
                                             {h.note ? (
-                                              <p className="mt-0.5 text-[11px] text-rose-700">
+                                              <p className="mt-0.5 text-xs text-rose-700">
                                                 {h.note}
                                               </p>
                                             ) : null}
                                           </div>
                                           <div className="flex items-center gap-2">
-                                            <span className="font-mono text-[11px] text-stone-600">
+                                            <span className="font-mono text-xs text-stone-600">
                                               {h.priceRange}
                                             </span>
                                             {h.url ? (
@@ -580,12 +589,12 @@ export function ItineraryClient({
 
                                 {/* Editable Booked Accommodation */}
                                 <div className="space-y-2 rounded-xl border border-stone-200 bg-white p-3.5">
-                                  <p className="text-[11px] font-semibold uppercase tracking-wider text-stone-500">
+                                  <p className="text-xs font-semibold uppercase tracking-wider text-stone-600">
                                     My Booked Accommodation
                                   </p>
                                   <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                                     <div>
-                                      <label className="block text-[11px] text-stone-500">
+                                      <label className="block text-xs text-stone-600">
                                         Status
                                       </label>
                                       <select
@@ -606,7 +615,7 @@ export function ItineraryClient({
                                       </select>
                                     </div>
                                     <div>
-                                      <label className="block text-[11px] text-stone-500">
+                                      <label className="block text-xs text-stone-600">
                                         Booked Hostel / Property
                                       </label>
                                       <input
@@ -625,7 +634,7 @@ export function ItineraryClient({
                                       />
                                     </div>
                                     <div>
-                                      <label className="block text-[11px] text-stone-500">
+                                      <label className="block text-xs text-stone-600">
                                         Confirmation / PNR
                                       </label>
                                       <input
@@ -644,7 +653,7 @@ export function ItineraryClient({
                                       />
                                     </div>
                                     <div>
-                                      <label className="block text-[11px] text-stone-500">
+                                      <label className="block text-xs text-stone-600">
                                         Total Paid (EUR)
                                       </label>
                                       <input
@@ -666,7 +675,7 @@ export function ItineraryClient({
                                     </div>
                                   </div>
                                   <div>
-                                    <label className="block text-[11px] text-stone-500">
+                                    <label className="block text-xs text-stone-600">
                                       Personal Road Notes
                                     </label>
                                     <input
@@ -696,7 +705,7 @@ export function ItineraryClient({
 
                               {/* Day-by-Day Breakdown Inside Stop */}
                               <div className="space-y-2">
-                                <p className="text-[11px] font-semibold uppercase tracking-wider text-stone-500">
+                                <p className="text-xs font-semibold uppercase tracking-wider text-stone-600">
                                   Daily Execution ({stopDays.length} days)
                                 </p>
                                 <div className="space-y-2">
@@ -707,7 +716,7 @@ export function ItineraryClient({
                                     >
                                       <div className="flex flex-wrap items-center justify-between gap-2">
                                         <div>
-                                          <span className="font-mono text-[11px] font-semibold text-stone-500">
+                                          <span className="font-mono text-xs font-semibold text-stone-600">
                                             Day {day.dayNumber} · {day.dayOfWeek},{" "}
                                             {formatHumanDate(day.date)}
                                           </span>
@@ -717,7 +726,7 @@ export function ItineraryClient({
                                         </div>
                                         <div className="flex items-center gap-1.5">
                                           {day.holidayOrClosure ? (
-                                            <span className="rounded-md border border-rose-200 bg-rose-50 px-2 py-0.5 text-[10px] font-medium text-rose-700">
+                                            <span className="rounded-md border border-rose-200 bg-rose-50 px-2 py-0.5 text-xs font-medium text-rose-700">
                                               {day.holidayOrClosure}
                                             </span>
                                           ) : null}
@@ -726,7 +735,7 @@ export function ItineraryClient({
                                             onClick={() =>
                                               setAddingDayId(addingDayId === day.id ? null : day.id)
                                             }
-                                            className="inline-flex items-center gap-1 rounded-md border border-stone-200 px-2 py-0.5 text-[11px] text-stone-600 hover:bg-stone-50"
+                                            className="inline-flex items-center gap-1 rounded-md border border-stone-200 px-2 py-0.5 text-xs text-stone-600 hover:bg-stone-50"
                                           >
                                             <Plus className="h-3 w-3" /> Activity
                                           </button>
@@ -803,13 +812,13 @@ export function ItineraryClient({
                                                 <div>
                                                   <div className="flex flex-wrap items-center gap-1.5">
                                                     <span
-                                                      className={`inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-[10px] font-semibold ${actMedia.meta.badgeClass}`}
+                                                      className={`inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-xs font-semibold ${actMedia.meta.badgeClass}`}
                                                     >
                                                       <ActivityCategoryIcon category={act.category} />
                                                       {actMedia.meta.label}
                                                     </span>
                                                     {act.timeSlot ? (
-                                                      <span className="font-mono text-[10px] font-semibold text-stone-500">
+                                                      <span className="font-mono text-xs font-semibold text-stone-600">
                                                         {act.timeSlot}
                                                       </span>
                                                     ) : null}
@@ -827,13 +836,13 @@ export function ItineraryClient({
                                                     {act.title}
                                                   </p>
                                                   {act.operationalWarning ? (
-                                                    <p className="mt-0.5 text-[11px] text-amber-800">
+                                                    <p className="mt-0.5 text-xs text-amber-800">
                                                       Note: {act.operationalWarning}
                                                     </p>
                                                   ) : null}
                                                 </div>
                                               </div>
-                                              <div className="flex shrink-0 items-center gap-2 font-mono text-[11px] text-stone-600">
+                                              <div className="flex shrink-0 items-center gap-2 font-mono text-xs text-stone-600">
                                                 {act.localCostAmount && act.localCurrency
                                                   ? formatLocalCurrency(
                                                       act.localCostAmount,
@@ -867,7 +876,7 @@ export function ItineraryClient({
 
                         {/* Transit Connector Pill Between Stops */}
                         {media.transitToNext && idx < stageStops.length - 1 ? (
-                          <div className="my-2 ml-3 flex items-center gap-2 text-[11px] text-stone-500">
+                          <div className="my-2 ml-3 flex items-center gap-2 text-xs text-stone-600">
                             <span className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-white px-3 py-1 font-medium text-stone-700 shadow-[0_1px_1px_rgba(0,0,0,0.03)]">
                               {media.transitToNext.includes("Flight") ||
                               media.transitToNext.includes("AirAsia") ||
@@ -875,7 +884,7 @@ export function ItineraryClient({
                               media.transitToNext.includes("Scoot") ? (
                                 <Plane className="h-3 w-3 text-sky-600" />
                               ) : (
-                                <ArrowRight className="h-3 w-3 text-stone-500" />
+                                <ArrowRight className="h-3 w-3 text-stone-600" />
                               )}
                               <span>{media.transitToNext}</span>
                             </span>
@@ -915,7 +924,7 @@ export function ItineraryClient({
                     />
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="rounded-md bg-stone-900 px-2 py-0.5 font-mono text-[11px] font-semibold text-white">
+                        <span className="rounded-md bg-stone-900 px-2 py-0.5 font-mono text-xs font-semibold text-white">
                           Day {day.dayNumber}
                         </span>
                         <span className="font-mono text-xs font-medium text-stone-700">
@@ -964,13 +973,13 @@ export function ItineraryClient({
                           <div className="min-w-0 flex-1">
                             <div className="flex flex-wrap items-center gap-1.5">
                               <span
-                                className={`inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-[9px] font-semibold ${actMedia.meta.badgeClass}`}
+                                className={`inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-xs font-semibold ${actMedia.meta.badgeClass}`}
                               >
                                 <ActivityCategoryIcon category={act.category} />
                                 {actMedia.meta.label}
                               </span>
                               {act.timeSlot ? (
-                                <span className="font-mono text-[10px] text-stone-500">
+                                <span className="font-mono text-xs text-stone-600">
                                   {act.timeSlot}
                                 </span>
                               ) : null}
@@ -980,11 +989,11 @@ export function ItineraryClient({
                             </p>
                           </div>
                           {act.localCostAmount && act.localCurrency ? (
-                            <span className="shrink-0 font-mono text-[10px] font-semibold text-stone-600">
+                            <span className="shrink-0 font-mono text-xs font-semibold text-stone-600">
                               {formatLocalCurrency(act.localCostAmount, act.localCurrency)}
                             </span>
                           ) : act.eurCost ? (
-                            <span className="shrink-0 font-mono text-[10px] font-semibold text-stone-600">
+                            <span className="shrink-0 font-mono text-xs font-semibold text-stone-600">
                               {formatEur(act.eurCost)}
                             </span>
                           ) : null}
@@ -999,46 +1008,107 @@ export function ItineraryClient({
         </div>
       ) : null}
 
-      {/* VIEW 3: 77N VS 73N COMPARISON */}
-      {viewMode === "compare" ? (
+      {/* VIEW 3: DYNAMIC PLAN COMPARISON */}
+      {viewMode === "compare" && primaryPlan && secondaryPlan ? (
         <Card className="overflow-hidden">
           <div className="border-b border-stone-200 bg-stone-50 px-5 py-4">
-            <h2 className="font-serif text-lg font-medium text-stone-900">
-              77-Night Master Plan (C1 60-Day e-Visa) vs. 73-Night Zero-Extension Plan B (30-Day e-VOA)
+            <h2 className="font-serif text-lg font-semibold text-stone-950">
+              {primaryPlan.name} vs. {secondaryPlan.name}
             </h2>
-            <p className="mt-0.5 text-xs text-stone-600">
-              Stages 1–2 (South Thailand, Singapore, Java, Bali, Gilis, Lombok &amp; Komodo) are identical. Only the optional 6-night Overland Flores loop changes the timeline.
+            <p className="mt-1 text-sm text-stone-600">
+              {Math.abs(primaryPlan.totalNights - secondaryPlan.totalNights)}-night difference across
+              optional route modules (
+              {optionalStops.length > 0
+                ? optionalStops.map((s) => s.title).join(", ")
+                : "alternate duration"}
+              ).
             </p>
           </div>
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead className="border-b border-stone-200 bg-stone-50/70 text-[11px] uppercase tracking-wider text-stone-500">
+            <table className="w-full text-left text-sm">
+              <thead className="border-b border-stone-200 bg-stone-100/90 text-xs font-semibold uppercase tracking-wider text-stone-700">
                 <tr>
-                  <th className="px-4 py-3">Dimension</th>
-                  <th className="px-4 py-3">100-Night Full Loop (+Flores)</th>
-                  <th className="px-4 py-3">94-Night Core Plan (Skip Flores)</th>
+                  <th className="px-4 py-3.5">Dimension</th>
+                  <th className="px-4 py-3.5">
+                    <span className="inline-flex items-center gap-2">
+                      {primaryPlan.name}
+                      {primaryPlan.isActive ? (
+                        <span className="rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 font-mono text-[11px] font-semibold normal-case text-emerald-800">
+                          Active
+                        </span>
+                      ) : null}
+                    </span>
+                  </th>
+                  <th className="px-4 py-3.5">
+                    <span className="inline-flex items-center gap-2">
+                      {secondaryPlan.name}
+                      {secondaryPlan.isActive ? (
+                        <span className="rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 font-mono text-[11px] font-semibold normal-case text-emerald-800">
+                          Active
+                        </span>
+                      ) : null}
+                    </span>
+                  </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-stone-100">
+              <tbody className="divide-y divide-stone-200/80">
                 <tr>
-                  <td className="px-4 py-3 font-medium text-stone-900">Dates &amp; Total Nights</td>
-                  <td className="px-4 py-3 font-mono">Jul 5 – Oct 14, 2027 (100n on ground)</td>
-                  <td className="px-4 py-3 font-mono">Jul 5 – Oct 14, 2027 (94n core / +6 flex nights)</td>
+                  <td className="px-4 py-3.5 font-medium text-stone-900">Dates &amp; Total Nights</td>
+                  <td className="px-4 py-3.5 font-mono text-stone-800">
+                    {formatHumanRange(primaryPlan.outboundDate, primaryPlan.returnDepartDate)} (
+                    {primaryPlan.totalNights}n on ground · {primaryPlan.totalDaysDoorToDoor}d door-to-door)
+                  </td>
+                  <td className="px-4 py-3.5 font-mono text-stone-800">
+                    {formatHumanRange(secondaryPlan.outboundDate, secondaryPlan.returnDepartDate)} (
+                    {secondaryPlan.totalNights}n on ground · {secondaryPlan.totalDaysDoorToDoor}d door-to-door)
+                  </td>
                 </tr>
                 <tr>
-                  <td className="px-4 py-3 font-medium text-stone-900">Indonesia Stay &amp; Visa</td>
-                  <td className="px-4 py-3">41n (Jul 25 – Sep 4) · 30d e-VOA + Bali ext. or 60d C1</td>
-                  <td className="px-4 py-3">35n (Jul 25 – Aug 29) · 30d e-VOA + Bali ext. or 60d C1</td>
+                  <td className="px-4 py-3.5 font-medium text-stone-900">Visa &amp; Entry Strategy</td>
+                  <td className="px-4 py-3.5 text-stone-700">{primaryPlan.indonesiaVisaType}</td>
+                  <td className="px-4 py-3.5 text-stone-700">{secondaryPlan.indonesiaVisaType}</td>
                 </tr>
                 <tr>
-                  <td className="px-4 py-3 font-medium text-stone-900">Overland Flores Loop</td>
-                  <td className="px-4 py-3">6n: Cancar → Wae Rebo → Bajawa → Kelimutu → LBJ</td>
-                  <td className="px-4 py-3">Skipped — fly Flight #4 LBJ → SAI ~Aug 29</td>
+                  <td className="px-4 py-3.5 font-medium text-stone-900">
+                    {optionalStops.length > 0 ? "Optional Stops" : "Country Breakdown"}
+                  </td>
+                  <td className="px-4 py-3.5 text-stone-700">
+                    {optionalStops.length > 0
+                      ? `${optionalStops.map((s) => `${s.title} (${s.nights}n)`).join(", ")} — Included (+${optionalNights}n)`
+                      : data.stages.map((st) => `${st.name} (${st.nights}n)`).join(" · ")}
+                  </td>
+                  <td className="px-4 py-3.5 text-stone-700">
+                    {optionalStops.length > 0
+                      ? `Skipped (+${optionalNights} flex nights available)`
+                      : `${secondaryPlan.totalNights}n adjusted duration`}
+                  </td>
                 </tr>
                 <tr>
-                  <td className="px-4 py-3 font-medium text-stone-900">Sweet Spot Budget</td>
-                  <td className="px-4 py-3 font-mono font-semibold">{formatEur(7800)} (€7,500 + €300 Flores)</td>
-                  <td className="px-4 py-3 font-mono font-semibold text-emerald-700">{formatEur(7500)} (€6,870 cash needed)</td>
+                  <td className="px-4 py-3.5 font-medium text-stone-900">Base Budget &amp; Reserve</td>
+                  <td className="px-4 py-3.5 font-mono font-semibold text-stone-900">
+                    {formatEur(primaryPlan.baseBudgetEur)}
+                    {primaryPlan.reserveEur > 0
+                      ? ` (+${formatEur(primaryPlan.reserveEur)} reserve)`
+                      : ""}
+                  </td>
+                  <td className="px-4 py-3.5 font-mono font-semibold text-emerald-800">
+                    {formatEur(secondaryPlan.baseBudgetEur)}
+                    {secondaryPlan.reserveEur > 0
+                      ? ` (+${formatEur(secondaryPlan.reserveEur)} reserve)`
+                      : ""}
+                    {primaryPlan.baseBudgetEur !== secondaryPlan.baseBudgetEur
+                      ? ` · Δ ${formatEur(Math.abs(primaryPlan.baseBudgetEur - secondaryPlan.baseBudgetEur))}`
+                      : ""}
+                  </td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3.5 font-medium text-stone-900">Plan Notes</td>
+                  <td className="px-4 py-3.5 text-stone-700">
+                    {primaryPlan.notes ?? primaryPlan.description}
+                  </td>
+                  <td className="px-4 py-3.5 text-stone-700">
+                    {secondaryPlan.notes ?? secondaryPlan.description}
+                  </td>
                 </tr>
               </tbody>
             </table>

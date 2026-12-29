@@ -167,16 +167,16 @@ export function LinksClient({ links }: { links: LinksData }) {
               <div className="flex flex-wrap items-center gap-1.5">
                 {link.isOfficialGov ? <OfficialGovBadge /> : null}
                 {link.countryCode ? <CountryBadge countryCode={link.countryCode} /> : null}
-                <span className="rounded border border-stone-200 bg-stone-50 px-1.5 py-0.5 font-mono text-[10px] font-medium text-stone-600">
+                <span className="rounded border border-stone-200 bg-stone-50 px-1.5 py-0.5 font-mono text-xs font-medium text-stone-600">
                   {link.category.replace(/_/g, " ")}
                 </span>
               </div>
 
               <h3 className="font-serif text-base font-medium text-stone-900">{link.title}</h3>
-              <p className="text-xs text-stone-500">When: {link.whenToUse}</p>
+              <p className="text-xs text-stone-600">When: {link.whenToUse}</p>
 
               {link.scamWarning ? (
-                <div className="flex items-start gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-[11px] text-rose-800">
+                <div className="flex items-start gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-xs text-rose-800">
                   <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                   <span>{link.scamWarning}</span>
                 </div>
@@ -188,7 +188,7 @@ export function LinksClient({ links }: { links: LinksData }) {
                 href={link.url}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex min-w-0 items-center gap-1.5 truncate font-mono text-[11px] font-medium text-sky-700 hover:underline"
+                className="inline-flex min-w-0 items-center gap-1.5 truncate font-mono text-xs font-medium text-sky-700 hover:underline"
               >
                 <span className="truncate">{link.url}</span>
                 <ExternalLink className="h-3 w-3 shrink-0" />

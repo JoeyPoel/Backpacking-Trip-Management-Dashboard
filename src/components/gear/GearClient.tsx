@@ -440,11 +440,11 @@ export function GearClient({ data }: { data: GearPageData }) {
         {/* 1. Volume Gauge */}
         <Card className="p-4">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-medium uppercase tracking-wider text-stone-500">
+            <span className="text-xs font-medium uppercase tracking-wider text-stone-600">
               In-Bag Volume (40L Max)
             </span>
             <span
-              className={`rounded-md px-2 py-0.5 font-mono text-[11px] font-semibold ${
+              className={`rounded-md px-2 py-0.5 font-mono text-xs font-semibold ${
                 telemetry.volumeState === "OVER"
                   ? "bg-rose-100 text-rose-800"
                   : telemetry.volumeState === "WARN"
@@ -461,7 +461,7 @@ export function GearClient({ data }: { data: GearPageData }) {
             <span className="font-mono text-2xl font-semibold tabular-nums text-stone-900">
               {telemetry.inBagVolumeLiters.toFixed(1)}
             </span>
-            <span className="font-mono text-xs text-stone-500">/ 40.0 L</span>
+            <span className="font-mono text-xs text-stone-600">/ 40.0 L</span>
           </div>
           <div className="relative mt-2.5 h-2.5 w-full overflow-hidden rounded-full bg-stone-100">
             <div
@@ -480,7 +480,7 @@ export function GearClient({ data }: { data: GearPageData }) {
               className="absolute inset-y-0 w-px bg-stone-400"
             />
           </div>
-          <p className="mt-2 text-[11px] text-stone-500">
+          <p className="mt-2 text-xs text-stone-600">
             Excludes {telemetry.wornVolumeLiters.toFixed(1)} L worn on transit (trail runners + long
             pants).
           </p>
@@ -489,10 +489,10 @@ export function GearClient({ data }: { data: GearPageData }) {
         {/* 2. Weight Gauge + Airline Thresholds + Laptop Toggle */}
         <Card className="p-4">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[11px] font-medium uppercase tracking-wider text-stone-500">
+            <span className="text-xs font-medium uppercase tracking-wider text-stone-600">
               In-Bag Weight Gauge
             </span>
-            <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-stone-200 bg-stone-50 px-2 py-0.5 text-[11px] font-medium text-stone-700 hover:bg-stone-100">
+            <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-stone-200 bg-stone-50 px-2 py-0.5 text-xs font-medium text-stone-700 hover:bg-stone-100">
               <input
                 type="checkbox"
                 checked={includeLaptop}
@@ -507,7 +507,7 @@ export function GearClient({ data }: { data: GearPageData }) {
             <span className="font-mono text-2xl font-semibold tabular-nums text-stone-900">
               {telemetry.inBagWeightKg.toFixed(2)} kg
             </span>
-            <span className="font-mono text-xs text-stone-500">
+            <span className="font-mono text-xs text-stone-600">
               ({telemetry.inBagWeightGrams.toLocaleString()} g)
             </span>
           </div>
@@ -538,7 +538,7 @@ export function GearClient({ data }: { data: GearPageData }) {
             ))}
           </div>
 
-          <div className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[10px]">
+          <div className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs">
             <span className={telemetry.exceedsAirAsiaCabin ? "text-amber-800" : "text-emerald-700"}>
               7.0 kg AirAsia {telemetry.exceedsAirAsiaCabin ? "(over cabin)" : "(OK)"}
             </span>
@@ -555,10 +555,10 @@ export function GearClient({ data }: { data: GearPageData }) {
         {/* 3. Gear Cost Strip */}
         <Card className="p-4">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[11px] font-medium uppercase tracking-wider text-stone-500">
+            <span className="text-xs font-medium uppercase tracking-wider text-stone-600">
               Gear Shopping Cost
             </span>
-            <div className="flex rounded-lg border border-stone-200 bg-stone-50 p-0.5 font-mono text-[10px]">
+            <div className="flex rounded-lg border border-stone-200 bg-stone-50 p-0.5 font-mono text-xs">
               <button
                 type="button"
                 onClick={() => setPricingTier("BUDGET")}
@@ -582,26 +582,26 @@ export function GearClient({ data }: { data: GearPageData }) {
 
           <div className="mt-2 grid grid-cols-3 gap-2">
             <div>
-              <p className="text-[10px] text-stone-500">Still to Buy</p>
+              <p className="text-xs text-stone-600">Still to Buy</p>
               <p className="font-mono text-base font-semibold text-amber-800">
                 {formatEur(telemetry.stillToBuyEur)}
               </p>
             </div>
             <div>
-              <p className="text-[10px] text-stone-500">Owned Saved</p>
+              <p className="text-xs text-stone-600">Owned Saved</p>
               <p className="font-mono text-base font-semibold text-emerald-700">
                 {formatEur(telemetry.alreadyOwnedSavingsEur)}
               </p>
             </div>
             <div>
-              <p className="text-[10px] text-stone-500">Actual Paid</p>
+              <p className="text-xs text-stone-600">Actual Paid</p>
               <p className="font-mono text-base font-semibold text-stone-900">
                 {formatEur(telemetry.actualPaidEur)}
               </p>
             </div>
           </div>
 
-          <p className="mt-2 text-[11px] text-stone-500">
+          <p className="mt-2 text-xs text-stone-600">
             Packed {telemetry.packedCount}/{telemetry.totalCount} · Airalo eSIM (€63.88) excluded so
             it never double-counts against €4,933.05.
           </p>
@@ -615,7 +615,7 @@ export function GearClient({ data }: { data: GearPageData }) {
           <h2 className="mt-3 font-serif text-lg font-medium text-stone-900">
             No Gear Items on &ldquo;{data.activeTrip.title}&rdquo; Yet
           </h2>
-          <p className="mx-auto mt-1 max-w-md text-xs text-stone-500">
+          <p className="mx-auto mt-1 max-w-md text-xs text-stone-600">
             Clone the audited 29-item 40L One-Bag Starter Kit (30.1 L · 7.14 kg) or add custom gear
             items for this tour.
           </p>
@@ -677,7 +677,7 @@ export function GearClient({ data }: { data: GearPageData }) {
               <button
                 type="button"
                 onClick={() => setToBuyOnly((p) => !p)}
-                className={`rounded-lg border px-2.5 py-1 text-[11px] font-medium ${
+                className={`rounded-lg border px-2.5 py-1 text-xs font-medium ${
                   toBuyOnly
                     ? "border-amber-400 bg-amber-50 text-amber-900"
                     : "border-stone-200 bg-white text-stone-600"
@@ -688,7 +688,7 @@ export function GearClient({ data }: { data: GearPageData }) {
               <button
                 type="button"
                 onClick={() => setWornOnly((p) => !p)}
-                className={`rounded-lg border px-2.5 py-1 text-[11px] font-medium ${
+                className={`rounded-lg border px-2.5 py-1 text-xs font-medium ${
                   wornOnly
                     ? "border-sky-400 bg-sky-50 text-sky-900"
                     : "border-stone-200 bg-white text-stone-600"
@@ -699,7 +699,7 @@ export function GearClient({ data }: { data: GearPageData }) {
               <button
                 type="button"
                 onClick={() => setMissingMediaOnly((p) => !p)}
-                className={`rounded-lg border px-2.5 py-1 text-[11px] font-medium ${
+                className={`rounded-lg border px-2.5 py-1 text-xs font-medium ${
                   missingMediaOnly
                     ? "border-stone-900 bg-stone-800 text-white"
                     : "border-stone-200 bg-white text-stone-600"
@@ -707,7 +707,7 @@ export function GearClient({ data }: { data: GearPageData }) {
               >
                 Missing Photo / Unverified URL
               </button>
-              <span className="ml-auto font-mono text-[11px] text-stone-500">
+              <span className="ml-auto font-mono text-xs text-stone-600">
                 Showing {filteredItems.length} of {data.items.length} items
               </span>
             </div>
@@ -741,7 +741,7 @@ export function GearClient({ data }: { data: GearPageData }) {
                             category={item.category}
                             className="h-20 w-20"
                           />
-                          <span className="absolute inset-x-1 bottom-1 hidden items-center justify-center gap-0.5 rounded bg-stone-950/80 py-0.5 text-[9px] font-medium text-white group-hover:flex">
+                          <span className="absolute inset-x-1 bottom-1 hidden items-center justify-center gap-0.5 rounded bg-stone-950/80 py-0.5 text-xs font-medium text-white group-hover:flex">
                             <ImagePlus className="h-2.5 w-2.5" /> Photo
                           </span>
                         </button>
@@ -749,17 +749,17 @@ export function GearClient({ data }: { data: GearPageData }) {
                         <div className="min-w-0 flex-1 space-y-1.5">
                           <div className="flex flex-wrap items-center gap-1">
                             <span
-                              className={`rounded-md border px-1.5 py-0.5 text-[10px] font-medium ${catMeta.badgeClass}`}
+                              className={`rounded-md border px-1.5 py-0.5 text-xs font-medium ${catMeta.badgeClass}`}
                             >
                               {catMeta.shortLabel}
                             </span>
                             {item.includedInMainBudget ? (
-                              <span className="rounded-md border border-emerald-200 bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-700">
+                              <span className="rounded-md border border-emerald-200 bg-emerald-50 px-1.5 py-0.5 text-xs font-semibold text-emerald-700">
                                 In Main Budget
                               </span>
                             ) : null}
                             {item.wornOnTransit ? (
-                              <span className="rounded-md border border-sky-200 bg-sky-50 px-1.5 py-0.5 text-[10px] font-medium text-sky-800">
+                              <span className="rounded-md border border-sky-200 bg-sky-50 px-1.5 py-0.5 text-xs font-medium text-sky-800">
                                 Worn on Transit
                               </span>
                             ) : null}
@@ -769,7 +769,7 @@ export function GearClient({ data }: { data: GearPageData }) {
                             {item.name}
                           </h3>
 
-                          <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-stone-600">
+                          <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-stone-600">
                             <span>{item.estimatedVolumeLiters} L</span>
                             <span>·</span>
                             <span>{item.estimatedWeightGrams} g</span>
@@ -795,7 +795,7 @@ export function GearClient({ data }: { data: GearPageData }) {
                           {tags.map((tag) => (
                             <span
                               key={`${item.id}-${tag}`}
-                              className="rounded border border-stone-200 bg-stone-50 px-1.5 py-0.5 font-mono text-[10px] text-stone-600"
+                              className="rounded border border-stone-200 bg-stone-50 px-1.5 py-0.5 font-mono text-xs text-stone-600"
                             >
                               {tag}
                             </span>
@@ -804,7 +804,7 @@ export function GearClient({ data }: { data: GearPageData }) {
                       ) : null}
 
                       {item.notes ? (
-                        <p className="rounded-lg border border-amber-200 bg-amber-50/70 px-2.5 py-1.5 text-[11px] text-amber-900">
+                        <p className="rounded-lg border border-amber-200 bg-amber-50/70 px-2.5 py-1.5 text-xs text-amber-900">
                           {item.notes}
                         </p>
                       ) : null}
@@ -817,7 +817,7 @@ export function GearClient({ data }: { data: GearPageData }) {
                           disabled={busyId === item.id}
                           value={item.status}
                           onChange={(e) => patchGear(item.id, { status: e.target.value })}
-                          className={`rounded-lg border px-2 py-1 text-[11px] font-semibold ${statusMeta.badgeClass}`}
+                          className={`rounded-lg border px-2 py-1 text-xs font-semibold ${statusMeta.badgeClass}`}
                         >
                           <option value="TO_BUY">To Buy</option>
                           <option value="ALREADY_OWNED">Already Owned</option>
@@ -832,7 +832,7 @@ export function GearClient({ data }: { data: GearPageData }) {
                             onClick={() =>
                               patchGear(item.id, { wornOnTransit: !item.wornOnTransit })
                             }
-                            className={`rounded-lg border px-2 py-1 text-[11px] font-medium ${
+                            className={`rounded-lg border px-2 py-1 text-xs font-medium ${
                               item.wornOnTransit
                                 ? "border-sky-300 bg-sky-50 text-sky-900"
                                 : "border-stone-200 bg-white text-stone-600 hover:bg-stone-50"
@@ -861,7 +861,7 @@ export function GearClient({ data }: { data: GearPageData }) {
                         </div>
                       </div>
 
-                      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                         <div className="flex flex-wrap items-center gap-1.5">
                           {item.purchaseUrl ? (
                             <a
@@ -881,14 +881,14 @@ export function GearClient({ data }: { data: GearPageData }) {
                               href={item.altPurchaseUrl}
                               target="_blank"
                               rel="noreferrer"
-                              className="text-stone-500 hover:text-stone-900 hover:underline"
+                              className="text-stone-600 hover:text-stone-900 hover:underline"
                             >
                               · Alt
                             </a>
                           ) : null}
                         </div>
                         <span
-                          className={`rounded border px-1.5 py-0.5 font-mono text-[10px] ${linkMeta.badgeClass}`}
+                          className={`rounded border px-1.5 py-0.5 font-mono text-xs ${linkMeta.badgeClass}`}
                         >
                           {linkMeta.label}
                         </span>
@@ -897,7 +897,7 @@ export function GearClient({ data }: { data: GearPageData }) {
                       {isEditing ? (
                         <div className="space-y-2 rounded-xl border border-stone-200 bg-stone-50 p-3 text-xs">
                           <div className="grid grid-cols-2 gap-2">
-                            <label className="text-[10px] text-stone-600">
+                            <label className="text-xs text-stone-600">
                               Actual Paid (€)
                               <input
                                 type="number"
@@ -913,7 +913,7 @@ export function GearClient({ data }: { data: GearPageData }) {
                                 className="mt-0.5 w-full rounded border border-stone-200 bg-white px-2 py-1 font-mono text-xs"
                               />
                             </label>
-                            <label className="text-[10px] text-stone-600">
+                            <label className="text-xs text-stone-600">
                               Qty
                               <input
                                 type="number"
@@ -929,7 +929,7 @@ export function GearClient({ data }: { data: GearPageData }) {
                                 className="mt-0.5 w-full rounded border border-stone-200 bg-white px-2 py-1 font-mono text-xs"
                               />
                             </label>
-                            <label className="text-[10px] text-stone-600">
+                            <label className="text-xs text-stone-600">
                               Weight (g)
                               <input
                                 type="number"
@@ -944,7 +944,7 @@ export function GearClient({ data }: { data: GearPageData }) {
                                 className="mt-0.5 w-full rounded border border-stone-200 bg-white px-2 py-1 font-mono text-xs"
                               />
                             </label>
-                            <label className="text-[10px] text-stone-600">
+                            <label className="text-xs text-stone-600">
                               Volume (L)
                               <input
                                 type="number"
@@ -961,7 +961,7 @@ export function GearClient({ data }: { data: GearPageData }) {
                               />
                             </label>
                           </div>
-                          <label className="block text-[10px] text-stone-600">
+                          <label className="block text-xs text-stone-600">
                             Personal Note
                             <input
                               value={d.notes}
@@ -980,7 +980,7 @@ export function GearClient({ data }: { data: GearPageData }) {
                               <button
                                 type="button"
                                 onClick={() => handleDeleteItem(item)}
-                                className="inline-flex items-center gap-1 text-[11px] font-medium text-rose-700 hover:underline"
+                                className="inline-flex items-center gap-1 text-xs font-medium text-rose-700 hover:underline"
                               >
                                 <Trash2 className="h-3 w-3" /> Delete
                               </button>
@@ -990,7 +990,7 @@ export function GearClient({ data }: { data: GearPageData }) {
                             <button
                               type="button"
                               onClick={() => saveInlineDetails(item)}
-                              className="rounded-lg bg-stone-900 px-3 py-1 text-[11px] font-medium text-white hover:bg-stone-800"
+                              className="rounded-lg bg-stone-900 px-3 py-1 text-xs font-medium text-white hover:bg-stone-800"
                             >
                               Save Changes
                             </button>
@@ -1007,7 +1007,7 @@ export function GearClient({ data }: { data: GearPageData }) {
             <Card className="overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="border-b border-stone-200 bg-stone-50 text-[10px] uppercase tracking-wider text-stone-500">
+                  <thead className="border-b border-stone-200 bg-stone-50 text-xs uppercase tracking-wider text-stone-600">
                     <tr>
                       <th className="px-3 py-2.5">Cycle</th>
                       <th className="px-3 py-2.5">Gear Item</th>
@@ -1048,12 +1048,12 @@ export function GearClient({ data }: { data: GearPageData }) {
                             <div className="font-medium text-stone-900">
                               {item.name}
                               {item.includedInMainBudget ? (
-                                <span className="ml-1.5 rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-700">
+                                <span className="ml-1.5 rounded bg-emerald-50 px-1.5 py-0.5 text-xs font-semibold text-emerald-700">
                                   In Main Budget
                                 </span>
                               ) : null}
                             </div>
-                            <div className="line-clamp-1 text-[11px] text-stone-500">
+                            <div className="line-clamp-1 text-xs text-stone-600">
                               {item.whyNeededNote}
                             </div>
                           </td>
@@ -1062,7 +1062,7 @@ export function GearClient({ data }: { data: GearPageData }) {
                               aria-label={`Table status for ${item.name}`}
                               value={item.status}
                               onChange={(e) => patchGear(item.id, { status: e.target.value })}
-                              className="rounded border border-stone-200 bg-white px-2 py-1 text-[11px]"
+                              className="rounded border border-stone-200 bg-white px-2 py-1 text-xs"
                             >
                               <option value="TO_BUY">To Buy</option>
                               <option value="ALREADY_OWNED">Owned</option>
@@ -1076,19 +1076,19 @@ export function GearClient({ data }: { data: GearPageData }) {
                               onClick={() =>
                                 patchGear(item.id, { wornOnTransit: !item.wornOnTransit })
                               }
-                              className={`rounded border px-2 py-0.5 text-[10px] font-medium ${
+                              className={`rounded border px-2 py-0.5 text-xs font-medium ${
                                 item.wornOnTransit
                                   ? "border-sky-300 bg-sky-50 text-sky-900"
-                                  : "border-stone-200 bg-white text-stone-500"
+                                  : "border-stone-200 bg-white text-stone-600"
                               }`}
                             >
                               {item.wornOnTransit ? "Worn" : "Bag"}
                             </button>
                           </td>
-                          <td className="px-3 py-2.5 text-right font-mono text-[11px] text-stone-700">
+                          <td className="px-3 py-2.5 text-right font-mono text-xs text-stone-700">
                             {item.estimatedVolumeLiters} L · {item.estimatedWeightGrams} g
                           </td>
-                          <td className="px-3 py-2.5 text-right font-mono text-[11px] font-semibold text-stone-900">
+                          <td className="px-3 py-2.5 text-right font-mono text-xs font-semibold text-stone-900">
                             {formatEur(unitPrice * item.quantity)}
                           </td>
                           <td className="px-3 py-2.5 text-right">
@@ -1099,7 +1099,7 @@ export function GearClient({ data }: { data: GearPageData }) {
                                   target="_blank"
                                   rel="noreferrer"
                                   title={linkMeta.label}
-                                  className="inline-flex items-center gap-0.5 rounded border border-stone-200 bg-white px-2 py-0.5 text-[11px] font-medium text-stone-800 hover:bg-stone-50"
+                                  className="inline-flex items-center gap-0.5 rounded border border-stone-200 bg-white px-2 py-0.5 text-xs font-medium text-stone-800 hover:bg-stone-50"
                                 >
                                   {item.retailerName || "Link"}
                                   <ExternalLink className="h-2.5 w-2.5" />
@@ -1139,15 +1139,15 @@ export function GearClient({ data }: { data: GearPageData }) {
               <h2 className="font-serif text-base font-medium text-stone-900">
                 What NOT to Buy (Leave at Home) — {data.exclusions.length} Anti-Overpacking Rules
               </h2>
-              <p className="text-xs text-stone-500">
+              <p className="text-xs text-stone-600">
                 Guardrails protecting your 40L cabin fit and 7–9.5 kg low-cost-carrier targets.
               </p>
             </div>
           </div>
           {exclusionsOpen ? (
-            <ChevronDown className="h-4 w-4 text-stone-500" />
+            <ChevronDown className="h-4 w-4 text-stone-600" />
           ) : (
-            <ChevronRight className="h-4 w-4 text-stone-500" />
+            <ChevronRight className="h-4 w-4 text-stone-600" />
           )}
         </button>
 
@@ -1163,7 +1163,7 @@ export function GearClient({ data }: { data: GearPageData }) {
                   <span>{ex.itemName}</span>
                 </div>
                 <p className="mt-1.5 text-stone-600">{ex.reason}</p>
-                <p className="mt-2 rounded-lg border border-emerald-200 bg-emerald-50 px-2 py-1 text-[11px] font-medium text-emerald-900">
+                <p className="mt-2 rounded-lg border border-emerald-200 bg-emerald-50 px-2 py-1 text-xs font-medium text-emerald-900">
                   Instead: {ex.insteadUse}
                 </p>
               </div>
@@ -1187,7 +1187,7 @@ export function GearClient({ data }: { data: GearPageData }) {
                 <h3 className="font-serif text-base font-medium text-stone-900">
                   Attach Product Link &amp; Image
                 </h3>
-                <p className="text-xs text-stone-500">{mediaItem.name}</p>
+                <p className="text-xs text-stone-600">{mediaItem.name}</p>
               </div>
               <button
                 type="button"
@@ -1286,7 +1286,7 @@ export function GearClient({ data }: { data: GearPageData }) {
                   <label className="font-medium text-stone-700">
                     Image URL (or upload local screenshot)
                   </label>
-                  <label className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-stone-200 bg-stone-50 px-2 py-0.5 text-[11px] font-medium text-stone-700 hover:bg-stone-100">
+                  <label className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-stone-200 bg-stone-50 px-2 py-0.5 text-xs font-medium text-stone-700 hover:bg-stone-100">
                     <Upload className="h-3 w-3" />
                     {uploadingImage ? "Uploading..." : "Upload Photo"}
                     <input
@@ -1311,7 +1311,7 @@ export function GearClient({ data }: { data: GearPageData }) {
                   value={mediaImageInput}
                   onChange={(e) => setMediaImageInput(e.target.value)}
                   placeholder="https://... or /api/gear/uploads/..."
-                  className="mt-1 w-full rounded-xl border border-stone-200 px-3 py-1.5 font-mono text-[11px]"
+                  className="mt-1 w-full rounded-xl border border-stone-200 px-3 py-1.5 font-mono text-xs"
                 />
               </div>
 
@@ -1516,7 +1516,7 @@ export function GearClient({ data }: { data: GearPageData }) {
               <div>
                 <div className="flex items-center justify-between">
                   <label className="font-medium text-stone-700">Image URL / Upload</label>
-                  <label className="inline-flex cursor-pointer items-center gap-1 rounded border border-stone-200 bg-stone-50 px-2 py-0.5 text-[11px] font-medium text-stone-700">
+                  <label className="inline-flex cursor-pointer items-center gap-1 rounded border border-stone-200 bg-stone-50 px-2 py-0.5 text-xs font-medium text-stone-700">
                     <Upload className="h-3 w-3" />
                     {addUploading ? "Uploading..." : "Upload"}
                     <input
@@ -1541,7 +1541,7 @@ export function GearClient({ data }: { data: GearPageData }) {
                   value={newImageUrl}
                   onChange={(e) => setNewImageUrl(e.target.value)}
                   placeholder="https://... or uploaded path"
-                  className="mt-1 w-full rounded-xl border border-stone-200 px-3 py-1.5 font-mono text-[11px]"
+                  className="mt-1 w-full rounded-xl border border-stone-200 px-3 py-1.5 font-mono text-xs"
                 />
               </div>
 

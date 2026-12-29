@@ -15,19 +15,19 @@ const VERIFICATION_STYLES: Record<
 > = {
   VERIFIED_IN_DOC: {
     label: "Verified",
-    className: "bg-emerald-50 text-emerald-700 border-emerald-200",
+    className: "bg-emerald-50 text-emerald-800 border-emerald-200",
   },
   NEEDS_LIVE_CHECK: {
     label: "Needs Live Check",
-    className: "bg-amber-50 text-amber-800 border-amber-200",
+    className: "bg-amber-50 text-amber-900 border-amber-300/80",
   },
   CONDITIONAL_WEATHER_HAZARD: {
     label: "Weather / Hazard",
-    className: "bg-rose-50 text-rose-700 border-rose-200",
+    className: "bg-rose-50 text-rose-800 border-rose-200",
   },
   ESTIMATE_IN_DOC: {
     label: "Doc Estimate",
-    className: "bg-stone-100 text-stone-700 border-stone-200",
+    className: "bg-stone-100 text-stone-800 border-stone-300/80",
   },
 };
 
@@ -49,7 +49,7 @@ export function VerificationBadge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[11px] font-medium whitespace-nowrap",
+        "inline-flex items-center gap-1.5 rounded-md border px-2.5 py-0.5 text-xs font-medium whitespace-nowrap",
         config.className,
         className,
       )}
@@ -64,24 +64,24 @@ export function VerificationBadge({
 }
 
 const PILL_STYLES: Record<string, string> = {
-  BOOKED: "bg-emerald-50 text-emerald-700 border-emerald-200",
-  COMPLETED: "bg-emerald-50 text-emerald-700 border-emerald-200",
-  DONE: "bg-emerald-50 text-emerald-700 border-emerald-200",
-  MITIGATED: "bg-emerald-50 text-emerald-700 border-emerald-200",
-  TARGETED: "bg-sky-50 text-sky-700 border-sky-200",
-  TARGET_LOCKED: "bg-sky-50 text-sky-700 border-sky-200",
-  ALERT_SET: "bg-sky-50 text-sky-700 border-sky-200",
-  IN_PROGRESS: "bg-sky-50 text-sky-700 border-sky-200",
-  MONITORING: "bg-amber-50 text-amber-800 border-amber-200",
-  HIGH: "bg-amber-50 text-amber-800 border-amber-200",
-  CRITICAL: "bg-rose-50 text-rose-700 border-rose-200",
-  OPEN: "bg-rose-50 text-rose-700 border-rose-200",
-  UNBOOKED: "bg-stone-100 text-stone-700 border-stone-200",
-  RESEARCHING: "bg-stone-100 text-stone-700 border-stone-200",
-  TODO: "bg-stone-100 text-stone-700 border-stone-200",
-  MEDIUM: "bg-stone-100 text-stone-700 border-stone-200",
-  LOW: "bg-stone-50 text-stone-600 border-stone-200",
-  SKIPPED: "bg-stone-50 text-stone-500 border-stone-200",
+  BOOKED: "bg-emerald-50 text-emerald-800 border-emerald-200",
+  COMPLETED: "bg-emerald-50 text-emerald-800 border-emerald-200",
+  DONE: "bg-emerald-50 text-emerald-800 border-emerald-200",
+  MITIGATED: "bg-emerald-50 text-emerald-800 border-emerald-200",
+  TARGETED: "bg-sky-50 text-sky-800 border-sky-200",
+  TARGET_LOCKED: "bg-sky-50 text-sky-800 border-sky-200",
+  ALERT_SET: "bg-sky-50 text-sky-800 border-sky-200",
+  IN_PROGRESS: "bg-sky-50 text-sky-800 border-sky-200",
+  MONITORING: "bg-amber-50 text-amber-900 border-amber-300/80",
+  HIGH: "bg-amber-50 text-amber-900 border-amber-300/80",
+  CRITICAL: "bg-rose-50 text-rose-800 border-rose-200",
+  OPEN: "bg-rose-50 text-rose-800 border-rose-200",
+  UNBOOKED: "bg-stone-100 text-stone-800 border-stone-300/80",
+  RESEARCHING: "bg-stone-100 text-stone-800 border-stone-300/80",
+  TODO: "bg-stone-100 text-stone-800 border-stone-300/80",
+  MEDIUM: "bg-stone-100 text-stone-800 border-stone-300/80",
+  LOW: "bg-stone-100 text-stone-700 border-stone-200",
+  SKIPPED: "bg-stone-100 text-stone-600 border-stone-200",
 };
 
 /**
@@ -96,11 +96,11 @@ export function StatusPill({
   label?: string;
   className?: string;
 }) {
-  const style = PILL_STYLES[value] ?? "bg-stone-100 text-stone-700 border-stone-200";
+  const style = PILL_STYLES[value] ?? "bg-stone-100 text-stone-800 border-stone-300/80";
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-md border px-2 py-0.5 text-[11px] font-medium whitespace-nowrap",
+        "inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-medium whitespace-nowrap",
         style,
         className,
       )}
@@ -128,7 +128,7 @@ export function CountryBadge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap",
+        "inline-flex items-center gap-1.5 rounded-md border px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap",
         theme.badgeClass,
         className,
       )}
@@ -147,15 +147,15 @@ export function CountryBadge({
  */
 export function OfficialGovBadge() {
   return (
-    <span className="inline-flex items-center gap-1 rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 whitespace-nowrap">
-      <ShieldCheck className="h-3 w-3" />
+    <span className="inline-flex items-center gap-1.5 rounded-md border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-800 whitespace-nowrap">
+      <ShieldCheck className="h-3.5 w-3.5" />
       OFFICIAL GOV
     </span>
   );
 }
 
 /**
- * Warm elevated card container with subtle border and light shadow.
+ * Warm elevated card container with crisp border and gentle depth.
  */
 export function Card({
   children,
@@ -170,7 +170,7 @@ export function Card({
     <div
       style={style}
       className={cn(
-        "rounded-2xl border border-stone-200/90 bg-white shadow-[0_1px_2px_rgba(28,25,23,0.04)] transition-colors",
+        "rounded-2xl border border-stone-200 bg-white shadow-[0_1px_3px_rgba(28,25,23,0.06)] transition-colors",
         className,
       )}
     >
@@ -180,7 +180,7 @@ export function Card({
 }
 
 /**
- * Editorial page header using Fraunces display typography and crisp subtitle.
+ * Editorial page header using Fraunces display typography and high-contrast subtitle.
  */
 export function PageHeader({
   title,
@@ -192,12 +192,12 @@ export function PageHeader({
   actions?: ReactNode;
 }) {
   return (
-    <div className="flex flex-col gap-3 border-b border-stone-200/80 pb-4 sm:flex-row sm:items-end sm:justify-between">
+    <div className="flex flex-col gap-4 border-b border-stone-200 pb-5 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <h1 className="font-serif text-2xl font-medium tracking-tight text-stone-900 sm:text-3xl">
+        <h1 className="font-serif text-2xl font-semibold leading-tight tracking-tight text-stone-950 sm:text-[32px]">
           {title}
         </h1>
-        <p className="mt-1 text-sm text-stone-600">{subtitle}</p>
+        <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-stone-600">{subtitle}</p>
       </div>
       {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
     </div>

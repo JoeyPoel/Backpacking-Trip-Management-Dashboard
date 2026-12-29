@@ -25,8 +25,8 @@ const PILLAR_LABELS: Record<string, string> = {
 };
 
 /**
- * Budget & Scenario Tracker (`/budget`) displaying the exact 4-pillar €4,933.05 model,
- * interactive Modular Scenario Toggles, 73-night comparison (€4,781.26), and local-currency expense logger.
+ * Budget & Scenario Tracker (`/budget`) displaying dynamic plan totals,
+ * interactive Modular Scenario Toggles, Cash Still Needed, and local-currency expense logger.
  */
 export function BudgetClient({ data }: { data: BudgetData }) {
   const router = useRouter();
@@ -134,56 +134,56 @@ export function BudgetClient({ data }: { data: BudgetData }) {
       />
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Card className="p-4">
-          <p className="text-[11px] font-medium uppercase tracking-wider text-stone-500">
+        <Card className="p-5">
+          <p className="text-xs font-semibold uppercase tracking-wider text-stone-600">
             {isSea
               ? data.isCore94
                 ? "94n Core Sweet Spot Base"
                 : "100n Full Sweet Spot Base"
               : `${totalNights}n Tour Base Budget`}
           </p>
-          <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-stone-900">
+          <p className="mt-1.5 font-mono text-2xl font-semibold tabular-nums text-stone-950">
             {formatEur(data.totals.effectiveBaseEur)}
           </p>
-          <p className="mt-1 text-xs text-stone-500">
+          <p className="mt-1 text-xs text-stone-600">
             {isSea
               ? "Lean €6,160 · Sweet Spot €7,500 · Upgraded €9,185"
               : `${formatEur(perNightEur)}/night across ${totalNights} nights`}
           </p>
         </Card>
 
-        <Card className="border-stone-900 p-4">
-          <p className="text-[11px] font-medium uppercase tracking-wider text-stone-500">
+        <Card className="border-stone-900 p-5">
+          <p className="text-xs font-semibold uppercase tracking-wider text-stone-600">
             Scenario-Adjusted Total
           </p>
-          <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-stone-900">
+          <p className="mt-1.5 font-mono text-2xl font-semibold tabular-nums text-stone-950">
             {formatEur(data.totals.scenarioTotalEur)}
           </p>
-          <p className="mt-1 text-xs text-stone-500">
+          <p className="mt-1 text-xs text-stone-600">
             {data.toggles.filter((t) => t.isEnabled).length} active modular toggles
           </p>
         </Card>
 
-        <Card className="p-4">
-          <p className="text-[11px] font-medium uppercase tracking-wider text-stone-500">
+        <Card className="p-5">
+          <p className="text-xs font-semibold uppercase tracking-wider text-stone-600">
             Actual Logged Spend
           </p>
-          <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-emerald-700">
+          <p className="mt-1.5 font-mono text-2xl font-semibold tabular-nums text-emerald-800">
             {formatEur(data.totals.actualSpentEur)}
           </p>
-          <p className="mt-1 text-xs text-stone-500">
+          <p className="mt-1 text-xs text-stone-600">
             {data.items.filter((i) => i.isPaid).length} of {data.items.length} items paid
           </p>
         </Card>
 
-        <Card className="border-amber-200 bg-amber-50/40 p-4">
-          <p className="text-[11px] font-medium uppercase tracking-wider text-amber-800">
+        <Card className="border-amber-200 bg-amber-50/50 p-5">
+          <p className="text-xs font-semibold uppercase tracking-wider text-amber-900">
             Cash Still Needed
           </p>
-          <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-stone-900">
+          <p className="mt-1.5 font-mono text-2xl font-semibold tabular-nums text-stone-950">
             {formatEur(data.totals.cashNeededScenarioEur)}
           </p>
-          <p className="mt-1 text-xs text-stone-600">
+          <p className="mt-1 text-xs text-stone-700">
             Base cash needed: {formatEur(data.totals.cashNeededBaseEur)} (subtracts paid items)
           </p>
         </Card>
@@ -201,7 +201,7 @@ export function BudgetClient({ data }: { data: BudgetData }) {
             />
             <span>Include Pre-Trip One-Bag Gear Spend in Combined Grand Total</span>
           </label>
-          <p className="text-[11px] text-stone-500">
+          <p className="text-xs text-stone-600">
             Non-destructive overlay: keeps audited 4-pillar trip math unchanged and excludes Airalo
             eSIM (€63.88) to prevent double-counting.
           </p>
@@ -210,7 +210,7 @@ export function BudgetClient({ data }: { data: BudgetData }) {
         <div className="flex flex-wrap items-center gap-3">
           {includeGearSpend ? (
             <>
-              <div className="flex rounded-lg border border-stone-200 bg-white p-0.5 font-mono text-[10px]">
+              <div className="flex rounded-lg border border-stone-200 bg-white p-0.5 font-mono text-xs">
                 <button
                   type="button"
                   onClick={() => setGearTierForCombined("BUDGET")}
@@ -233,7 +233,7 @@ export function BudgetClient({ data }: { data: BudgetData }) {
                 </button>
               </div>
               <div className="text-right">
-                <p className="text-[10px] uppercase tracking-wider text-stone-500">
+                <p className="text-xs uppercase tracking-wider text-stone-600">
                   Combined Grand Total
                 </p>
                 <p className="font-mono text-lg font-semibold text-stone-900">
@@ -247,7 +247,7 @@ export function BudgetClient({ data }: { data: BudgetData }) {
               </div>
             </>
           ) : (
-            <span className="font-mono text-xs text-stone-500">
+            <span className="font-mono text-xs text-stone-600">
               Pre-trip gear remaining: {formatEur(data.gearSummary.remainingSpendBudgetEur)}
             </span>
           )}
@@ -275,7 +275,7 @@ export function BudgetClient({ data }: { data: BudgetData }) {
                 />
                 <div>
                   <p className="text-xs font-semibold text-stone-900">{t.title}</p>
-                  <p className="mt-0.5 text-[11px] text-stone-500">{t.description}</p>
+                  <p className="mt-0.5 text-xs text-stone-600">{t.description}</p>
                 </div>
               </label>
               <div className="shrink-0 text-right">
@@ -296,7 +296,7 @@ export function BudgetClient({ data }: { data: BudgetData }) {
                       onChange={(e) =>
                         toggleScenario(t.id, t.isEnabled, Number(e.target.value))
                       }
-                      className="w-20 rounded border border-stone-200 px-1.5 py-0.5 text-right font-mono text-[10px]"
+                      className="w-20 rounded border border-stone-200 px-1.5 py-0.5 text-right font-mono text-xs"
                     />
                   </div>
                 ) : null}
@@ -378,7 +378,7 @@ export function BudgetClient({ data }: { data: BudgetData }) {
 
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="border-b border-stone-100 text-[10px] uppercase tracking-wider text-stone-400">
+                  <thead className="border-b border-stone-100 text-xs uppercase tracking-wider text-stone-400">
                     <tr>
                       <th className="px-4 py-2">Paid</th>
                       <th className="px-4 py-2">Line Item</th>
@@ -451,7 +451,7 @@ export function BudgetClient({ data }: { data: BudgetData }) {
                               </div>
                             </div>
                           </td>
-                          <td className="px-4 py-2.5 font-mono text-[11px] text-stone-600 whitespace-nowrap">
+                          <td className="px-4 py-2.5 font-mono text-xs text-stone-600 whitespace-nowrap">
                             {item.localPriceText}
                           </td>
                           <td className="px-4 py-2.5 text-right font-mono font-semibold text-stone-900">
@@ -470,7 +470,7 @@ export function BudgetClient({ data }: { data: BudgetData }) {
                                   }))
                                 }
                                 placeholder={String(item.plannedEur)}
-                                className="w-20 rounded-md border border-stone-200 px-1.5 py-1 text-right font-mono text-[11px]"
+                                className="w-20 rounded-md border border-stone-200 px-1.5 py-1 text-right font-mono text-xs"
                               />
                               <select
                                 value={draft.currency}
@@ -483,7 +483,7 @@ export function BudgetClient({ data }: { data: BudgetData }) {
                                     },
                                   }))
                                 }
-                                className="rounded-md border border-stone-200 px-1 py-1 font-mono text-[10px]"
+                                className="rounded-md border border-stone-200 px-1 py-1 font-mono text-xs"
                               >
                                 {(Object.keys(ECB_RATES_2026_12_04) as SupportedCurrency[]).map(
                                   (cur) => (
@@ -502,7 +502,7 @@ export function BudgetClient({ data }: { data: BudgetData }) {
                                     actualLocalCurrency: draft.currency,
                                   })
                                 }
-                                className="rounded-md bg-stone-900 px-2 py-1 text-[10px] font-medium text-white"
+                                className="rounded-md bg-stone-900 px-2 py-1 text-xs font-medium text-white"
                               >
                                 Save
                               </button>

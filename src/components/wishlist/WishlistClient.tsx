@@ -184,30 +184,30 @@ export function WishlistClient({ data }: { data: WishlistDataProp }) {
       />
 
       {/* Intro Card */}
-      <Card className="border-amber-200 bg-amber-50/50 p-4 sm:p-5">
-        <div className="flex items-start gap-3">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-800">
-            <Gift className="h-4 w-4" />
+      <Card className="border-amber-200 bg-amber-50/60 p-5 sm:p-6">
+        <div className="flex items-start gap-3.5">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-800">
+            <Gift className="h-5 w-5" />
           </div>
-          <p className="whitespace-pre-line text-xs leading-relaxed text-stone-700 sm:text-sm">
+          <p className="whitespace-pre-line text-sm leading-relaxed text-stone-800">
             {DUTCH_INTRO}
           </p>
         </div>
       </Card>
 
       {/* KPI Strip */}
-      <div className="grid grid-cols-3 gap-3">
-        <Card className="p-3.5">
-          <p className="text-[11px] font-medium uppercase tracking-wider text-stone-500">Available</p>
-          <p className="mt-0.5 font-mono text-xl font-semibold text-stone-900">{availableCount}</p>
+      <div className="grid grid-cols-3 gap-4">
+        <Card className="p-4">
+          <p className="text-xs font-semibold uppercase tracking-wider text-stone-600">Available</p>
+          <p className="mt-1 font-mono text-2xl font-semibold text-stone-950">{availableCount}</p>
         </Card>
-        <Card className="p-3.5">
-          <p className="text-[11px] font-medium uppercase tracking-wider text-stone-500">Claimed</p>
-          <p className="mt-0.5 font-mono text-xl font-semibold text-amber-700">{claimedCount}</p>
+        <Card className="p-4">
+          <p className="text-xs font-semibold uppercase tracking-wider text-stone-600">Claimed</p>
+          <p className="mt-1 font-mono text-2xl font-semibold text-amber-700">{claimedCount}</p>
         </Card>
-        <Card className="p-3.5">
-          <p className="text-[11px] font-medium uppercase tracking-wider text-stone-500">Received</p>
-          <p className="mt-0.5 font-mono text-xl font-semibold text-emerald-700">{receivedCount}</p>
+        <Card className="p-4">
+          <p className="text-xs font-semibold uppercase tracking-wider text-stone-600">Received</p>
+          <p className="mt-1 font-mono text-2xl font-semibold text-emerald-700">{receivedCount}</p>
         </Card>
       </div>
 
@@ -285,40 +285,40 @@ export function WishlistClient({ data }: { data: WishlistDataProp }) {
       </div>
 
       {/* Wishlist Grid */}
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {visibleItems.map((item) => (
           <Card
             key={item.id}
             className={cn(
-              "flex flex-col justify-between p-4",
-              item.status === "RECEIVED" && "border-emerald-200 bg-emerald-50/35",
-              item.status === "CLAIMED" && "border-amber-200 bg-amber-50/30",
+              "flex flex-col justify-between p-5",
+              item.status === "RECEIVED" && "border-emerald-200 bg-emerald-50/40",
+              item.status === "CLAIMED" && "border-amber-200 bg-amber-50/35",
             )}
           >
             <div>
               <div className="flex items-start justify-between gap-2">
-                <span className="rounded-md border border-stone-200 bg-stone-50 px-2 py-0.5 font-mono text-[11px] font-semibold text-stone-800">
+                <span className="rounded-md border border-stone-200 bg-stone-100 px-2.5 py-0.5 font-mono text-xs font-semibold text-stone-900">
                   {item.priceLabel}
                 </span>
                 <span
                   className={cn(
-                    "rounded-md border px-2 py-0.5 text-[10px] font-semibold",
+                    "rounded-md border px-2.5 py-0.5 text-xs font-semibold",
                     item.status === "RECEIVED"
                       ? "border-emerald-200 bg-emerald-100 text-emerald-800"
                       : item.status === "CLAIMED"
                         ? "border-amber-200 bg-amber-100 text-amber-900"
-                        : "border-stone-200 bg-white text-stone-600",
+                        : "border-stone-200 bg-white text-stone-700",
                   )}
                 >
                   {item.status}
                   {item.claimedBy ? ` · ${item.claimedBy}` : ""}
                 </span>
               </div>
-              <h3 className="mt-2 font-serif text-base font-medium text-stone-900">{item.title}</h3>
+              <h3 className="mt-2.5 font-serif text-lg font-semibold text-stone-950">{item.title}</h3>
               {item.specNote ? (
-                <p className="mt-1 text-xs text-stone-600">{item.specNote}</p>
+                <p className="mt-1.5 text-sm leading-relaxed text-stone-700">{item.specNote}</p>
               ) : null}
-              <p className="mt-1.5 text-[11px] text-stone-500">Retailers: {item.retailers}</p>
+              <p className="mt-2 text-xs text-stone-600">Retailers: {item.retailers}</p>
             </div>
 
             <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-stone-100 pt-2.5">
@@ -331,7 +331,7 @@ export function WishlistClient({ data }: { data: WishlistDataProp }) {
                       setClaimTarget(item);
                       setClaimerName("");
                     }}
-                    className="rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1 text-[11px] font-medium text-amber-900 hover:bg-amber-100"
+                    className="rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-900 hover:bg-amber-100"
                   >
                     Mark Claimed
                   </button>
@@ -341,7 +341,7 @@ export function WishlistClient({ data }: { data: WishlistDataProp }) {
                     type="button"
                     disabled={busyId === item.id}
                     onClick={() => updateItem(item.id, { status: "RECEIVED" })}
-                    className="rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-medium text-emerald-800 hover:bg-emerald-100"
+                    className="rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-800 hover:bg-emerald-100"
                   >
                     Received
                   </button>
@@ -351,7 +351,7 @@ export function WishlistClient({ data }: { data: WishlistDataProp }) {
                     type="button"
                     disabled={busyId === item.id}
                     onClick={() => updateItem(item.id, { status: "AVAILABLE", claimedBy: null })}
-                    className="rounded-lg border border-stone-200 bg-white px-2.5 py-1 text-[11px] font-medium text-stone-600 hover:bg-stone-50"
+                    className="rounded-lg border border-stone-200 bg-white px-2.5 py-1 text-xs font-medium text-stone-600 hover:bg-stone-50"
                   >
                     Reset
                   </button>

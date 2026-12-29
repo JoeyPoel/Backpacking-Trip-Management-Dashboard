@@ -18,9 +18,12 @@ import { formatEur } from "@/lib/fx";
 import type { getFlightsAndTransitData } from "@/server/services/flights";
 
 const REGIONAL_FLIGHT_PHOTOS: Record<string, string> = {
+  "reg-usm-sin": "/images/destinations/singapore.png",
+  "reg-sin-yia": "/images/destinations/java-bromo.png",
+  "reg-lbj-sai": "/images/destinations/bangkok.png",
+  "reg-han-lpq": "/images/destinations/taman-negara.png",
   "reg-cnx-urt": "/images/destinations/thai-islands.png",
   "reg-pen-kbr": "/images/destinations/perhentian.png",
-  "reg-sin-yia": "/images/destinations/java-bromo.png",
   "reg-lbj-dps": "/images/destinations/bali-ubud.png",
 };
 
@@ -110,24 +113,24 @@ export function FlightsClient({ data }: { data: FlightsData }) {
     <div className="space-y-8">
       <PageHeader
         title="Flights & Transit Hub"
-        subtitle="Dec 2026 intercontinental benchmarks, 4 boarding-pass regional hops, baggage traps, and all 18 ground & marine connections."
+        subtitle="6-flight spine (2 intercontinental + 4 regional hops), bypass flights, baggage rules, and overland & marine transit legs."
       />
 
       {/* Section A: Intercontinental Strategy Matrix */}
       <section className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="font-serif text-lg font-medium text-stone-900">
+          <h2 className="font-serif text-xl font-semibold text-stone-950">
             Section A — Intercontinental Strategy Matrix
           </h2>
-          <span className="font-mono text-[11px] text-stone-500">
-            Lock Jan 11 – Feb 28, 2027 · NL Regio Noord Jul 10 · NRW Jul 19
+          <span className="rounded-lg border border-stone-200 bg-white px-2.5 py-1 font-mono text-xs font-medium text-stone-700">
+            Flight #1 PAID (€630) · Return Flight #6 target €600 (Oct 14)
           </span>
         </div>
 
         <Card className="overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead className="border-b border-stone-200 bg-stone-50 text-[11px] uppercase tracking-wider text-stone-500">
+            <table className="w-full text-left text-sm">
+              <thead className="border-b border-stone-200 bg-stone-100/90 text-xs font-semibold uppercase tracking-wider text-stone-700">
                 <tr>
                   <th className="px-4 py-3">Architecture</th>
                   <th className="px-4 py-3">Routing &amp; Benchmark</th>
@@ -148,17 +151,17 @@ export function FlightsClient({ data }: { data: FlightsData }) {
                           ) : null}
                           <VerificationBadge status={opt.verificationStatus} />
                         </div>
-                        <p className="mt-1 text-[11px] text-stone-600">{opt.airline}</p>
+                        <p className="mt-1 text-xs text-stone-600">{opt.airline}</p>
                         {opt.transitRiskNote ? (
-                          <p className="mt-1 text-[11px] text-amber-800">{opt.transitRiskNote}</p>
+                          <p className="mt-1 text-xs text-amber-800">{opt.transitRiskNote}</p>
                         ) : null}
                       </td>
                       <td className="px-4 py-3 align-top">
-                        <p className="font-mono text-[11px] text-stone-800">
+                        <p className="font-mono text-xs text-stone-800">
                           {opt.targetTimeWindow}
                         </p>
-                        <p className="mt-1 text-[11px] text-stone-600">{opt.benchmarkPriceNote}</p>
-                        <p className="mt-1 text-[11px] text-stone-500">
+                        <p className="mt-1 text-xs text-stone-600">{opt.benchmarkPriceNote}</p>
+                        <p className="mt-1 text-xs text-stone-600">
                           Window: {opt.bookingWindow}
                         </p>
                       </td>
@@ -175,7 +178,7 @@ export function FlightsClient({ data }: { data: FlightsData }) {
                                 [opt.id]: { ...d, bookingStatus: e.target.value },
                               }))
                             }
-                            className="rounded-lg border border-stone-200 bg-white px-2 py-1 text-[11px]"
+                            className="rounded-lg border border-stone-200 bg-white px-2 py-1 text-xs"
                           >
                             <option value="RESEARCHING">RESEARCHING</option>
                             <option value="ALERT_SET">ALERT_SET</option>
@@ -193,13 +196,13 @@ export function FlightsClient({ data }: { data: FlightsData }) {
                                 }))
                               }
                               placeholder="PNR"
-                              className="w-20 rounded-md border border-stone-200 px-1.5 py-1 font-mono text-[11px]"
+                              className="w-20 rounded-md border border-stone-200 px-1.5 py-1 font-mono text-xs"
                             />
                             <button
                               type="button"
                               disabled={savingFlightId === opt.id}
                               onClick={() => saveFlight(opt)}
-                              className="rounded-md bg-stone-900 px-2 py-1 text-[11px] text-white"
+                              className="rounded-md bg-stone-900 px-2 py-1 text-xs text-white"
                             >
                               Save
                             </button>
@@ -208,7 +211,7 @@ export function FlightsClient({ data }: { data: FlightsData }) {
                                 href={opt.bookingUrl}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="rounded-md border border-stone-200 p-1 text-stone-500 hover:text-stone-900"
+                                className="rounded-md border border-stone-200 p-1 text-stone-600 hover:text-stone-900"
                               >
                                 <ExternalLink className="h-3 w-3" />
                               </a>
@@ -272,16 +275,16 @@ export function FlightsClient({ data }: { data: FlightsData }) {
                     </p>
                   </div>
 
-                  <p className="font-mono text-[11px] text-stone-800">{fl.targetTimeWindow}</p>
+                  <p className="font-mono text-xs text-stone-800">{fl.targetTimeWindow}</p>
                   <p className="text-stone-600">
                     <strong>Benchmark:</strong> {fl.benchmarkPriceNote} (budget{" "}
                     {formatEur(fl.targetBudgetEur)})
                   </p>
-                  <p className="rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-[11px] text-emerald-900">
+                  <p className="rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-xs text-emerald-900">
                     <strong>Baggage:</strong> {fl.baggageRule}
                   </p>
                   {fl.baggageTrapWarning ? (
-                    <p className="rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-[11px] text-amber-900">
+                    <p className="rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-xs text-amber-900">
                       {fl.baggageTrapWarning}
                     </p>
                   ) : null}
@@ -363,7 +366,7 @@ export function FlightsClient({ data }: { data: FlightsData }) {
               <p className="mt-1 text-xs text-stone-700">{bp.targetTimeWindow}</p>
               <p className="mt-1 text-xs text-stone-600">{bp.benchmarkPriceNote}</p>
               {bp.baggageTrapWarning ? (
-                <p className="mt-1.5 text-[11px] font-medium text-amber-900">
+                <p className="mt-1.5 text-xs font-medium text-amber-900">
                   {bp.baggageTrapWarning}
                 </p>
               ) : null}
@@ -436,7 +439,7 @@ export function FlightsClient({ data }: { data: FlightsData }) {
         <Card className="overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-stone-200 bg-stone-50 text-[11px] uppercase tracking-wider text-stone-500">
+              <thead className="border-b border-stone-200 bg-stone-50 text-xs uppercase tracking-wider text-stone-600">
                 <tr>
                   <th className="px-4 py-3">Date / Country</th>
                   <th className="px-4 py-3">Route &amp; Schedule</th>
@@ -474,10 +477,10 @@ export function FlightsClient({ data }: { data: FlightsData }) {
                               <span className="font-semibold text-stone-900">{tr.title}</span>
                               <VerificationBadge status={tr.verificationStatus} />
                             </div>
-                            <p className="mt-0.5 text-[11px] text-stone-600">
+                            <p className="mt-0.5 text-xs text-stone-600">
                               {tr.departureHub} → {tr.arrivalHub}
                             </p>
-                            <p className="mt-0.5 font-mono text-[11px] text-stone-700">
+                            <p className="mt-0.5 font-mono text-xs text-stone-700">
                               {tr.scheduleText}
                             </p>
                           </div>
@@ -487,11 +490,11 @@ export function FlightsClient({ data }: { data: FlightsData }) {
                         <div className="font-mono font-medium text-stone-900">
                           {tr.localCostText}
                         </div>
-                        <div className="mt-0.5 text-[11px] text-stone-500">{tr.bookingLeadTime}</div>
+                        <div className="mt-0.5 text-xs text-stone-600">{tr.bookingLeadTime}</div>
                       </td>
                       <td className="px-4 py-3 align-top max-w-xs">
                         {tr.criticalWarning ? (
-                          <span className="inline-block rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1 text-[11px] text-amber-950">
+                          <span className="inline-block rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1 text-xs text-amber-950">
                             {tr.criticalWarning}
                           </span>
                         ) : (
@@ -508,7 +511,7 @@ export function FlightsClient({ data }: { data: FlightsData }) {
                                 [tr.id]: { ...d, bookingStatus: e.target.value },
                               }))
                             }
-                            className="rounded-lg border border-stone-200 bg-white px-2 py-1 text-[11px]"
+                            className="rounded-lg border border-stone-200 bg-white px-2 py-1 text-xs"
                           >
                             <option value="UNBOOKED">UNBOOKED</option>
                             <option value="TARGETED">TARGETED</option>
@@ -526,13 +529,13 @@ export function FlightsClient({ data }: { data: FlightsData }) {
                                 }))
                               }
                               placeholder="Ref / Seat"
-                              className="w-24 rounded-md border border-stone-200 px-1.5 py-1 font-mono text-[11px]"
+                              className="w-24 rounded-md border border-stone-200 px-1.5 py-1 font-mono text-xs"
                             />
                             <button
                               type="button"
                               disabled={savingTransitId === tr.id}
                               onClick={() => saveTransit(tr)}
-                              className="rounded-md bg-stone-900 px-2 py-1 text-[11px] text-white"
+                              className="rounded-md bg-stone-900 px-2 py-1 text-xs text-white"
                             >
                               Save
                             </button>
@@ -541,7 +544,7 @@ export function FlightsClient({ data }: { data: FlightsData }) {
                                 href={tr.bookingUrl}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="rounded-md border border-stone-200 p-1 text-stone-500 hover:text-stone-900"
+                                className="rounded-md border border-stone-200 p-1 text-stone-600 hover:text-stone-900"
                               >
                                 <ExternalLink className="h-3 w-3" />
                               </a>

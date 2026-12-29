@@ -117,7 +117,7 @@ export function CommandSearchModal({
                       <p className="truncate text-sm font-medium text-zinc-900">{hit.title}</p>
                       <p className="mt-0.5 truncate text-xs text-zinc-500">{hit.subtitle}</p>
                     </div>
-                    <span className="shrink-0 rounded border border-zinc-200 bg-zinc-50 px-1.5 py-0.5 font-mono text-[10px] font-medium text-zinc-600">
+                    <span className="shrink-0 rounded border border-zinc-200 bg-zinc-50 px-1.5 py-0.5 font-mono text-xs font-medium text-zinc-600">
                       {hit.kind}
                     </span>
                   </Link>

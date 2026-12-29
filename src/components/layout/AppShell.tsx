@@ -58,22 +58,39 @@ export interface SavedTourSummary {
   daysCount: number;
 }
 
-const NAV_ITEMS = [
-  { href: "/", label: "Command Center", icon: LayoutDashboard },
-  { href: "/map", label: "Route Map (10 Layers)", icon: MapIcon },
-  { href: "/itinerary", label: "Master Itinerary", icon: MapPin },
-  { href: "/extras", label: "Extras & Flex Days", icon: Compass },
-  { href: "/weather", label: "Weather Forecast", icon: CloudSun },
-  { href: "/flights", label: "Flights & Transit", icon: Plane },
-  { href: "/calendar", label: "Calendar & .ics", icon: CalendarDays },
-  { href: "/todos", label: "To-Do & Audit", icon: CheckSquare },
-  { href: "/risks", label: "Risks & Plan B", icon: ShieldAlert },
-  { href: "/links", label: "Booking Links", icon: Link2 },
-  { href: "/budget", label: "Budget & FX", icon: Wallet },
-  { href: "/gear", label: "One-Bag Gear", icon: Backpack },
-  { href: "/wishlist", label: "Wishlist (NL)", icon: Gift },
-  { href: "/ai-studio", label: "AI Trip Studio", icon: Sparkles },
+const NAV_GROUPS = [
+  {
+    label: "Explore & Route",
+    items: [
+      { href: "/", label: "Command Center", icon: LayoutDashboard },
+      { href: "/map", label: "Route Map", icon: MapIcon },
+      { href: "/itinerary", label: "Master Itinerary", icon: MapPin },
+      { href: "/extras", label: "Extras & Flex Days", icon: Compass },
+      { href: "/weather", label: "Weather Forecast", icon: CloudSun },
+    ],
+  },
+  {
+    label: "Bookings & Safety",
+    items: [
+      { href: "/flights", label: "Flights & Transit", icon: Plane },
+      { href: "/calendar", label: "Calendar & .ics", icon: CalendarDays },
+      { href: "/todos", label: "To-Do & Audit", icon: CheckSquare },
+      { href: "/risks", label: "Risks & Plan B", icon: ShieldAlert },
+      { href: "/links", label: "Booking Links", icon: Link2 },
+    ],
+  },
+  {
+    label: "Budget, Kit & AI",
+    items: [
+      { href: "/budget", label: "Budget & FX", icon: Wallet },
+      { href: "/gear", label: "One-Bag Gear", icon: Backpack },
+      { href: "/wishlist", label: "Wishlist (NL)", icon: Gift },
+      { href: "/ai-studio", label: "AI Trip Studio", icon: Sparkles },
+    ],
+  },
 ] as const;
+
+const MOBILE_BOTTOM_NAV = NAV_GROUPS[0].items.slice(0, 5);
 
 /**
  * Persistent dark espresso sidebar (`bg-stone-950`) with Saved Tour switcher,
@@ -158,20 +175,20 @@ export function AppShell({
     activePlan?.totalNights ?? stages.reduce((acc, s) => acc + s.nights, 0);
 
   return (
-    <div className="min-h-screen bg-[#F7F6F2] text-stone-900">
+    <div className="min-h-screen bg-[#F4F2EC] text-stone-900">
       {/* Desktop Dark Espresso Sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-stone-800 bg-stone-950 text-stone-200 lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[272px] flex-col border-r border-stone-800 bg-stone-950 text-stone-200 lg:flex">
         {/* Saved Tour Switcher */}
-        <div className="border-b border-stone-800/80 px-3.5 pt-3 pb-2.5">
+        <div className="border-b border-stone-800/80 px-4 pt-3.5 pb-3">
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[10px] font-medium uppercase tracking-wider text-stone-400">
+            <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-stone-400">
               Saved Tour ({allTrips.length})
             </span>
             <Link
               href="/ai-studio"
-              className="inline-flex items-center gap-1 rounded-md bg-stone-800 px-1.5 py-0.5 font-mono text-[10px] text-amber-300 transition-colors hover:bg-stone-700"
+              className="inline-flex items-center gap-1 rounded-md bg-stone-800 px-2 py-0.5 font-mono text-[11px] text-amber-300 transition-colors hover:bg-stone-700"
             >
-              <Plus className="h-2.5 w-2.5" /> Plan / Import
+              <Plus className="h-3 w-3" /> Plan / Import
             </Link>
           </div>
           {allTrips.length > 0 ? (
@@ -180,7 +197,7 @@ export function AppShell({
               disabled={isSwitchingTrip}
               value={activeTrip?.id ?? ""}
               onChange={(e) => handleTripSwitch(e.target.value)}
-              className="mt-1.5 w-full rounded-lg border border-stone-800 bg-stone-900 px-2.5 py-1.5 text-xs font-medium text-stone-100 outline-none focus:border-amber-400/70"
+              className="mt-2 w-full rounded-lg border border-stone-700 bg-stone-900 px-2.5 py-2 text-xs font-medium text-stone-100 outline-none focus:border-amber-400/70"
             >
               {allTrips.map((t) => (
                 <option key={t.id} value={t.id}>
@@ -192,7 +209,7 @@ export function AppShell({
         </div>
 
         {/* Photographic Trip Header Card */}
-        <div className="p-3.5">
+        <div className="px-4 pt-3.5 pb-2.5">
           <div className="relative overflow-hidden rounded-xl border border-stone-800 bg-stone-900">
             <Image
               src={withBasePath(coverImage)}
@@ -201,15 +218,15 @@ export function AppShell({
               height={270}
               className="h-24 w-full object-cover opacity-80"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/55 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/60 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-3">
               <div className="flex items-center gap-1.5">
-                <Compass className="h-3.5 w-3.5 shrink-0 text-amber-400" />
-                <span className="truncate font-serif text-sm font-medium tracking-tight text-white">
+                <Compass className="h-4 w-4 shrink-0 text-amber-400" />
+                <span className="truncate font-serif text-[15px] font-medium tracking-tight text-white">
                   {tripTitle}
                 </span>
               </div>
-              <p className="mt-0.5 truncate font-mono text-[10px] text-stone-300">
+              <p className="mt-0.5 truncate font-mono text-[11px] text-stone-300">
                 {dateRange} · {stages.length} {stages.length === 1 ? "Country" : "Countries"}
               </p>
             </div>
@@ -217,12 +234,12 @@ export function AppShell({
 
           {/* Dynamic Country Route Dot Bar */}
           {stages.length > 0 ? (
-            <div className="mt-2.5 flex flex-wrap items-center gap-x-1 gap-y-1 rounded-lg border border-stone-800/80 bg-stone-900/70 px-2 py-1.5 font-mono text-[9.5px] text-stone-300">
+            <div className="mt-2.5 flex flex-wrap items-center gap-x-1.5 gap-y-1 rounded-lg border border-stone-800/80 bg-stone-900/80 px-2.5 py-1.5 font-mono text-[10.5px] text-stone-200">
               {stages.map((st, idx) => {
                 const theme = getCountryTheme(st.countryCode, st.name);
                 return (
-                  <span key={st.id} className="inline-flex items-center gap-0.5">
-                    {idx > 0 ? <span className="mr-0.5 text-stone-600">→</span> : null}
+                  <span key={st.id} className="inline-flex items-center gap-1">
+                    {idx > 0 ? <span className="mr-0.5 text-stone-500">→</span> : null}
                     <span
                       style={{ backgroundColor: theme.dotHex }}
                       className="h-1.5 w-1.5 rounded-full"
@@ -235,35 +252,44 @@ export function AppShell({
           ) : null}
         </div>
 
-        <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-1">
-          {NAV_ITEMS.map((item) => {
-            const Icon = item.icon;
-            const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={cn(
-                  "flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-xs font-medium transition-all",
-                  active
-                    ? "bg-white text-stone-950 shadow-sm"
-                    : "text-stone-300 hover:bg-stone-900 hover:text-white",
-                )}
-              >
-                <Icon className="h-4 w-4 shrink-0" />
-                {item.label}
-              </Link>
-            );
-          })}
+        <nav className="flex-1 space-y-4 overflow-y-auto px-3 py-2">
+          {NAV_GROUPS.map((group) => (
+            <div key={group.label}>
+              <p className="mb-1.5 px-3 font-mono text-[10.5px] font-semibold uppercase tracking-wider text-stone-400">
+                {group.label}
+              </p>
+              <div className="space-y-0.5">
+                {group.items.map((item) => {
+                  const Icon = item.icon;
+                  const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className={cn(
+                        "flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-[13.5px] transition-all",
+                        active
+                          ? "bg-white font-semibold text-stone-950 shadow-sm"
+                          : "font-medium text-stone-200 hover:bg-stone-800/80 hover:text-white",
+                      )}
+                    >
+                      <Icon className="h-4 w-4 shrink-0" />
+                      {item.label}
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
         </nav>
 
-        <div className="border-t border-stone-800 p-3.5">
+        <div className="border-t border-stone-800 p-4">
           {isSeaMultiPlan ? (
             <>
-              <p className="text-[10px] font-medium uppercase tracking-wider text-stone-400">
+              <p className="font-mono text-[11px] font-medium uppercase tracking-wider text-stone-400">
                 Active Trip Mode
               </p>
-              <div className="mt-1.5 grid grid-cols-2 gap-1 rounded-lg bg-stone-900 p-1">
+              <div className="mt-2 grid grid-cols-2 gap-1 rounded-lg bg-stone-900 p-1">
                 {plans.slice(0, 2).map((pl) => (
                   <button
                     key={pl.id}
@@ -271,10 +297,10 @@ export function AppShell({
                     disabled={isSwitchingPlan}
                     onClick={() => handlePlanSwitch(pl.slug)}
                     className={cn(
-                      "rounded-md py-1.5 font-mono text-[11px] font-medium transition-colors",
+                      "rounded-md py-1.5 font-mono text-xs font-medium transition-colors",
                       activePlanSlug === pl.slug
                         ? "bg-white text-stone-950 shadow-sm"
-                        : "text-stone-400 hover:text-white",
+                        : "text-stone-300 hover:text-white",
                     )}
                   >
                     {pl.slug === "full-100n"
@@ -287,16 +313,16 @@ export function AppShell({
               </div>
             </>
           ) : (
-            <div className="rounded-lg bg-stone-900 px-2.5 py-2">
-              <p className="text-[10px] font-medium uppercase tracking-wider text-stone-400">
+            <div className="rounded-lg bg-stone-900 px-3 py-2">
+              <p className="font-mono text-[11px] font-medium uppercase tracking-wider text-stone-400">
                 Active Tour Summary
               </p>
-              <p className="mt-0.5 truncate font-mono text-[11px] font-medium text-white">
+              <p className="mt-0.5 truncate font-mono text-xs font-medium text-white">
                 {totalNights}n · {activeTrip?.regionLabel ?? "Multi-Stop"}
               </p>
             </div>
           )}
-          <p className="mt-2 font-mono text-[10px] text-stone-500">
+          <p className="mt-2 font-mono text-[11px] text-stone-400">
             FX Ref: {activeTrip?.fxReferenceDate ?? "2026-12-04"}
           </p>
         </div>
@@ -349,25 +375,37 @@ export function AppShell({
               </div>
             ) : null}
 
-            <nav className="mt-3 flex-1 space-y-1 overflow-y-auto">
-              {NAV_ITEMS.map((item) => {
-                const Icon = item.icon;
-                const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className={cn(
-                      "flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-xs font-medium",
-                      active ? "bg-white text-stone-950" : "text-stone-300 hover:bg-stone-900",
-                    )}
-                  >
-                    <Icon className="h-4 w-4" />
-                    {item.label}
-                  </Link>
-                );
-              })}
+            <nav className="mt-4 flex-1 space-y-4 overflow-y-auto">
+              {NAV_GROUPS.map((group) => (
+                <div key={group.label}>
+                  <p className="mb-1.5 px-3 font-mono text-[10.5px] font-semibold uppercase tracking-wider text-stone-400">
+                    {group.label}
+                  </p>
+                  <div className="space-y-0.5">
+                    {group.items.map((item) => {
+                      const Icon = item.icon;
+                      const active =
+                        item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+                      return (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          onClick={() => setMobileMenuOpen(false)}
+                          className={cn(
+                            "flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-[13.5px]",
+                            active
+                              ? "bg-white font-semibold text-stone-950"
+                              : "font-medium text-stone-200 hover:bg-stone-800/80",
+                          )}
+                        >
+                          <Icon className="h-4 w-4" />
+                          {item.label}
+                        </Link>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
             </nav>
 
             {isSeaMultiPlan ? (
@@ -400,13 +438,13 @@ export function AppShell({
       ) : null}
 
       {/* Main Content Shell */}
-      <div className="lg:pl-64">
-        <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-3 border-b border-stone-200/80 bg-[#F7F6F2]/90 px-4 backdrop-blur sm:px-6">
-          <div className="flex items-center gap-2">
+      <div className="lg:pl-[272px]">
+        <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b border-stone-200 bg-[#F4F2EC]/95 px-4 backdrop-blur sm:px-8">
+          <div className="flex items-center gap-2.5">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
-              className="rounded-lg border border-stone-200 bg-white p-1.5 text-stone-700 hover:bg-stone-50 lg:hidden"
+              className="rounded-lg border border-stone-200 bg-white p-2 text-stone-800 hover:bg-stone-50 lg:hidden"
               aria-label="Open navigation menu"
             >
               <Menu className="h-4 w-4" />
@@ -414,18 +452,18 @@ export function AppShell({
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="flex items-center gap-2 rounded-xl border border-stone-200 bg-white px-3 py-1.5 text-xs text-stone-500 shadow-[0_1px_2px_rgba(28,25,23,0.03)] hover:border-stone-300 hover:text-stone-800 sm:w-80"
+              className="flex items-center gap-2.5 rounded-xl border border-stone-200 bg-white px-3.5 py-2 text-sm text-stone-600 shadow-[0_1px_2px_rgba(28,25,23,0.04)] hover:border-stone-300 hover:text-stone-900 sm:w-96"
             >
-              <Search className="h-3.5 w-3.5" />
+              <Search className="h-4 w-4 shrink-0 text-stone-500" />
               <span className="truncate">Search stops, transit, visas, tasks...</span>
-              <kbd className="ml-auto hidden rounded border border-stone-200 bg-stone-50 px-1.5 py-0.5 font-mono text-[10px] text-stone-400 sm:inline">
+              <kbd className="ml-auto hidden rounded border border-stone-200 bg-stone-100 px-1.5 py-0.5 font-mono text-[11px] text-stone-600 sm:inline">
                 ⌘K
               </kbd>
             </button>
           </div>
 
-          <div className="flex items-center gap-2">
-            <span className="hidden rounded-lg border border-stone-200 bg-white px-2.5 py-1 font-mono text-[11px] font-medium text-stone-700 sm:inline-flex">
+          <div className="flex items-center gap-2.5">
+            <span className="hidden rounded-lg border border-stone-200 bg-white px-3 py-1.5 font-mono text-xs font-medium text-stone-800 sm:inline-flex">
               {isSeaMultiPlan
                 ? activePlanSlug === "core-94n"
                   ? "94n Core · 6 Countries"
@@ -434,28 +472,28 @@ export function AppShell({
             </span>
             <Link
               href="/ai-studio"
-              className="hidden items-center gap-1 rounded-xl border border-stone-200 bg-white px-2.5 py-1.5 text-xs font-medium text-stone-700 hover:bg-stone-50 md:inline-flex"
+              className="hidden items-center gap-1.5 rounded-xl border border-stone-200 bg-white px-3.5 py-2 text-sm font-medium text-stone-800 hover:bg-stone-50 md:inline-flex"
             >
-              <Sparkles className="h-3.5 w-3.5 text-amber-600" />
+              <Sparkles className="h-4 w-4 text-amber-600" />
               <span>AI Studio</span>
             </Link>
             <button
               type="button"
               onClick={() => setQuickAddOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-stone-900 px-3.5 py-1.5 text-xs font-medium text-white shadow-sm hover:bg-stone-800"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-stone-900 px-3.5 py-2 text-sm font-medium text-white shadow-sm hover:bg-stone-800"
             >
-              <Plus className="h-3.5 w-3.5" />
+              <Plus className="h-4 w-4" />
               <span>Add</span>
             </button>
           </div>
         </header>
 
-        <main className="mx-auto max-w-6xl px-4 py-6 pb-24 sm:px-6 lg:pb-12">{children}</main>
+        <main className="mx-auto max-w-7xl px-4 py-7 pb-24 sm:px-8 lg:pb-14">{children}</main>
       </div>
 
       {/* Mobile Bottom Nav Bar */}
-      <nav className="fixed inset-x-0 bottom-0 z-20 flex items-center justify-around border-t border-stone-200 bg-white/95 py-1.5 backdrop-blur lg:hidden">
-        {NAV_ITEMS.slice(0, 5).map((item) => {
+      <nav className="fixed inset-x-0 bottom-0 z-20 flex items-center justify-around border-t border-stone-200 bg-white/95 py-2 backdrop-blur lg:hidden">
+        {MOBILE_BOTTOM_NAV.map((item) => {
           const Icon = item.icon;
           const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
           return (
@@ -463,8 +501,8 @@ export function AppShell({
               key={item.href}
               href={item.href}
               className={cn(
-                "flex flex-col items-center gap-0.5 px-2 py-1 text-[10px] font-medium",
-                active ? "text-stone-950" : "text-stone-400",
+                "flex flex-col items-center gap-0.5 px-2 py-1 text-[11px] font-medium",
+                active ? "text-stone-950 font-semibold" : "text-stone-600",
               )}
             >
               <Icon className="h-4 w-4" />

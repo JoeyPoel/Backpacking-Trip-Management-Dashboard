@@ -148,23 +148,23 @@ export function JourneyTimelineRibbon({
       : `${totalNights} nights`;
 
   return (
-    <div className="rounded-2xl border border-stone-200/90 bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.04)] sm:p-5">
+    <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-[0_1px_3px_rgba(28,25,23,0.06)]">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 className="font-serif text-base font-medium text-stone-900 sm:text-lg">
+          <h2 className="font-serif text-lg font-semibold text-stone-950">
             The {totalNights}-Night Arc at a Glance
           </h2>
-          <p className="text-xs text-stone-500">
+          <p className="mt-0.5 text-sm text-stone-600">
             Click any country segment or milestone card to jump directly
           </p>
         </div>
-        <span className="font-mono text-[11px] font-medium text-stone-500">
+        <span className="rounded-lg border border-stone-200 bg-stone-50 px-2.5 py-1 font-mono text-xs font-medium text-stone-700">
           {dateWindowLabel ?? (isSea ? (isCore94 ? "Jul 5 – Oct 14 (94n Core)" : "Jul 5 – Oct 14 (100n + Flores)") : fallbackWindow)}
         </span>
       </div>
 
       {/* Proportional Multi-Country Bar */}
-      <div className="mt-3 flex h-8 w-full overflow-hidden rounded-xl border border-stone-200 bg-stone-100">
+      <div className="mt-4 flex h-10 w-full overflow-hidden rounded-xl border border-stone-200 bg-stone-100">
         {stages.map((s) => {
           const theme = getCountryTheme(s.countryCode, s.name);
           const pct = (s.nights / totalNights) * 100;
@@ -173,10 +173,10 @@ export function JourneyTimelineRibbon({
               key={`${s.countryCode}-${s.entryDate}`}
               href={`/itinerary?country=${s.countryCode}`}
               style={{ width: `${pct}%`, backgroundColor: theme.barHex }}
-              className="group relative flex items-center justify-center px-1.5 text-[11px] font-semibold text-white transition-opacity hover:opacity-90"
+              className="group relative flex items-center justify-center px-2 text-xs font-semibold text-white transition-opacity hover:opacity-90"
               title={`${theme.name}: ${s.nights} nights (${formatHumanRange(s.entryDate, s.exitDate)})`}
             >
-              <span className="truncate">
+              <span className="truncate drop-shadow-sm">
                 {pct < 9 ? `${s.countryCode} ${s.nights}n` : `${theme.name} ${s.nights}n`}
               </span>
             </Link>
@@ -185,7 +185,7 @@ export function JourneyTimelineRibbon({
       </div>
 
       {/* Signature Milestone Thumbnails */}
-      <div className="mt-4 flex gap-2.5 overflow-x-auto pb-1">
+      <div className="mt-4 flex gap-3 overflow-x-auto pb-1.5">
         {milestones.map((m) => {
           const theme = getCountryTheme(m.countryCode);
           const isSelected = activeDayNumber === m.dayNumber;
@@ -193,29 +193,29 @@ export function JourneyTimelineRibbon({
           const cardInner = (
             <div
               className={cn(
-                "group flex w-28 shrink-0 flex-col overflow-hidden rounded-xl border bg-stone-50/70 text-left transition-all hover:-translate-y-0.5 hover:border-stone-400 hover:bg-white",
+                "group flex w-32 shrink-0 flex-col overflow-hidden rounded-xl border bg-stone-50 text-left transition-all hover:-translate-y-0.5 hover:border-stone-400 hover:bg-white",
                 isSelected ? "border-stone-900 bg-white ring-2 ring-stone-900/15" : "border-stone-200",
               )}
             >
-              <div className="relative h-14 w-full overflow-hidden bg-stone-200">
+              <div className="relative h-16 w-full overflow-hidden bg-stone-200">
                 <Image
                   src={withBasePath(m.image)}
                   alt={m.title}
-                  width={224}
-                  height={112}
+                  width={256}
+                  height={128}
                   className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                 />
                 <span
                   style={{ backgroundColor: theme.dotHex }}
-                  className="absolute left-1.5 top-1.5 h-2.5 w-2.5 rounded-full ring-2 ring-white"
+                  className="absolute left-2 top-2 h-2.5 w-2.5 rounded-full ring-2 ring-white"
                 />
-                <span className="absolute bottom-1 right-1 rounded bg-stone-950/75 px-1.5 py-0.5 font-mono text-[9px] font-medium text-white">
+                <span className="absolute bottom-1.5 right-1.5 rounded bg-stone-950/80 px-1.5 py-0.5 font-mono text-[11px] font-medium text-white">
                   D{m.dayNumber}
                 </span>
               </div>
-              <div className="p-2">
-                <p className="font-mono text-[10px] font-medium text-stone-500">{m.dateLabel}</p>
-                <p className="mt-0.5 truncate text-xs font-semibold text-stone-900">{m.title}</p>
+              <div className="p-2.5">
+                <p className="font-mono text-xs font-medium text-stone-600">{m.dateLabel}</p>
+                <p className="mt-0.5 truncate text-[13px] font-semibold text-stone-900">{m.title}</p>
               </div>
             </div>
           );

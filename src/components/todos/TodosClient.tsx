@@ -16,15 +16,15 @@ import type { getTodosData } from "@/server/services/domain";
 type TodosData = Awaited<ReturnType<typeof getTodosData>>;
 
 const PHASE_LABELS: Record<string, string> = {
-  PRE_TRIP_URGENT: "1. Urgent Cutoffs (Dec 5 – Dec 31, 2026)",
-  FLIGHT_LOCK: "2. Intercontinental Flight Lock (Jan 11 – Feb 28, 2027)",
-  REGIONAL_AND_BEDS: "3. Regional Flights & Peak Beds (Mar 1 – Apr 9, 2027)",
-  RAIL_RELEASE: "4. SRT Sleeper #9 Release (Apr 10, 2027 · T-90d)",
-  HEALTH_AND_INSURANCE: "5. Dutch Vaccines & Travel Insurance (May 2027)",
-  INDONESIA_QUOTAS: "6. Indonesia Quotas, KAI H-45 & eSIM (Jun 20 – Jul 15, 2027)",
-  ON_THE_ROAD_T72H: "7. On-the-Road T-72h Border & Park Triggers",
-  VERIFICATION_AUDIT: "8. 10-Minute Pre-Booking Verification Audit (6 Checks)",
-  PACKING_AND_FINANCE: "9. Banking Cards & 40L Carry-On Packing",
+  PRE_TRIP_URGENT: "1. Urgent Cutoffs (By Dec 31, 2026)",
+  FLIGHT_LOCK: "2. Core Flights & Alerts (Flight #1–#6)",
+  REGIONAL_AND_BEDS: "3. Peak Beds (Koh Phangan, Singapore, Bangkok)",
+  RAIL_RELEASE: "4. SRT Overnight Sleeper Train South (Apr 11, 2027 · T-90d)",
+  HEALTH_AND_INSURANCE: "5. Dutch Vaccines & 180-Day Insurance (May 2027)",
+  INDONESIA_QUOTAS: "6. Indonesia Quotas, Rinjani, Komodo & KAI (May–Jul 2027)",
+  ON_THE_ROAD_T72H: "7. On-the-Road T-72h Border & Weather Triggers",
+  VERIFICATION_AUDIT: "8. Pre-Booking Live Verification Checks",
+  PACKING_AND_FINANCE: "9. Banking Cards, Liquids Rule & 40L Packing",
 };
 
 /**
@@ -105,22 +105,22 @@ export function TodosClient({ todos }: { todos: TodosData }) {
     <div className="space-y-6">
       <PageHeader
         title="To-Do List & Verification Center"
-        subtitle={`${doneCount} of ${todos.length} tasks completed across Dec 2026–Sep 2027 pre-trip windows, T-72h border checks, and 6 live verification audits.`}
+        subtitle={`${doneCount} of ${todos.length} tasks completed across Dec 2026–Oct 2027 booking phases, T-72h arrival cards, and live checkpoints.`}
       />
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-        <Card className="p-4 lg:col-span-2">
-          <form onSubmit={handleAddTodo} className="flex flex-wrap items-center gap-2">
+        <Card className="p-5 lg:col-span-2">
+          <form onSubmit={handleAddTodo} className="flex flex-wrap items-center gap-2.5">
             <input
               value={newTitle}
               onChange={(e) => setNewTitle(e.target.value)}
               placeholder="Add custom task or reminder..."
-              className="min-w-52 flex-1 rounded-xl border border-stone-200 px-3 py-1.5 text-xs focus:border-stone-900 focus:outline-none"
+              className="min-w-52 flex-1 rounded-xl border border-stone-200 px-3.5 py-2 text-sm focus:border-stone-900 focus:outline-none"
             />
             <select
               value={newPhase}
               onChange={(e) => setNewPhase(e.target.value)}
-              className="rounded-xl border border-stone-200 px-2.5 py-1.5 text-xs"
+              className="rounded-xl border border-stone-200 px-3 py-2 text-sm"
             >
               {phases.map((p) => (
                 <option key={p} value={p}>
@@ -194,7 +194,7 @@ export function TodosClient({ todos }: { todos: TodosData }) {
                   <div className="h-1.5 w-24 overflow-hidden rounded-full bg-stone-200">
                     <div className="h-full bg-emerald-600" style={{ width: `${pct}%` }} />
                   </div>
-                  <span className="font-mono text-[11px] text-stone-600">
+                  <span className="font-mono text-xs text-stone-600">
                     {phaseDone}/{phaseTasks.length}
                   </span>
                 </div>
@@ -222,7 +222,7 @@ export function TodosClient({ todos }: { todos: TodosData }) {
 
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-mono text-[11px] font-medium text-stone-500">
+                          <span className="font-mono text-xs font-medium text-stone-600">
                             {task.windowLabel}
                           </span>
                           <StatusPill value={task.priority} />
@@ -251,12 +251,12 @@ export function TodosClient({ todos }: { todos: TodosData }) {
                             setRefDrafts((prev) => ({ ...prev, [task.id]: e.target.value }))
                           }
                           placeholder="Ref / PNR"
-                          className="w-24 rounded-lg border border-stone-200 px-2 py-1 font-mono text-[11px]"
+                          className="w-24 rounded-lg border border-stone-200 px-2 py-1 font-mono text-xs"
                         />
                         <button
                           type="button"
                           onClick={() => updateTodo(task.id, { bookingRef: refValue || null })}
-                          className="rounded-lg border border-stone-200 px-2 py-1 text-[11px] font-medium text-stone-700 hover:bg-stone-50"
+                          className="rounded-lg border border-stone-200 px-2 py-1 text-xs font-medium text-stone-700 hover:bg-stone-50"
                         >
                           Save Ref
                         </button>
@@ -265,7 +265,7 @@ export function TodosClient({ todos }: { todos: TodosData }) {
                             href={task.linkedUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className="rounded-lg border border-stone-200 p-1.5 text-stone-500 hover:text-stone-900"
+                            className="rounded-lg border border-stone-200 p-1.5 text-stone-600 hover:text-stone-900"
                           >
                             <ExternalLink className="h-3.5 w-3.5" />
                           </a>

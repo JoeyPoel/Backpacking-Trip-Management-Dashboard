@@ -5,12 +5,57 @@
 @layer base {
   html {
     color-scheme: light;
+    scroll-behavior: smooth;
   }
+
   body {
-    @apply bg-[#F7F6F2] text-stone-900 antialiased;
+    @apply bg-[#F4F2EC] text-stone-900 leading-relaxed antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid #292524;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* Subtle editorial scrollbars for horizontal tables and side lists */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #d6d3d1 transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: #d6d3d1;
+  border-radius: 9999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: #a8a29e;
 }

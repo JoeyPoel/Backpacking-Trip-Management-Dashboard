@@ -299,34 +299,34 @@ export function ExtrasClient({ data }: { data: ExtrasDataProp }) {
             ))}
           </div>
 
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             {visibleExtras.map((pin) => {
               const meta = MAP_LAYER_META[pin.layer];
               const priceMeta = PRICE_TIER_META[pin.priceTier];
               return (
-                <Card key={pin.id} className="flex flex-col justify-between p-4">
+                <Card key={pin.id} className="flex flex-col justify-between p-5">
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="rounded-md border border-stone-200 bg-stone-50 px-2 py-0.5 text-[11px] font-medium text-stone-700">
+                        <span className="rounded-md border border-stone-200 bg-stone-50 px-2.5 py-0.5 text-xs font-medium text-stone-800">
                           {meta.emoji} {meta.shortLabel}
                         </span>
                         {pin.countryCode ? <CountryBadge countryCode={pin.countryCode} /> : null}
                       </div>
                       <span
                         className={cn(
-                          "rounded-md border px-2 py-0.5 text-[10px] font-semibold",
+                          "rounded-md border px-2.5 py-0.5 text-xs font-semibold",
                           priceMeta.badgeClass,
                         )}
                       >
                         {pin.priceLabel ?? priceMeta.shortLabel}
                       </span>
                     </div>
-                    <h3 className="mt-2 font-serif text-base font-medium text-stone-900">
+                    <h3 className="mt-2.5 font-serif text-lg font-semibold text-stone-950">
                       {pin.name}
                     </h3>
                     {pin.description ? (
-                      <p className="mt-1.5 text-xs leading-relaxed text-stone-600">
+                      <p className="mt-1.5 text-sm leading-relaxed text-stone-700">
                         {pin.description}
                       </p>
                     ) : null}
@@ -337,13 +337,13 @@ export function ExtrasClient({ data }: { data: ExtrasDataProp }) {
                       disabled={busyId === pin.id}
                       onClick={() => cyclePinStatus(pin, false)}
                       className={cn(
-                        "rounded-lg border px-2.5 py-1 text-[11px] font-medium",
+                        "rounded-lg border px-2.5 py-1 text-xs font-medium",
                         pin.status === "VISITED"
                           ? "border-emerald-200 bg-emerald-50 text-emerald-800"
                           : pin.status === "WISHLIST"
                             ? "border-violet-200 bg-violet-50 text-violet-800"
                             : pin.status === "SKIPPED"
-                              ? "border-stone-200 bg-stone-100 text-stone-500"
+                              ? "border-stone-200 bg-stone-100 text-stone-600"
                               : "border-stone-200 bg-white text-stone-700 hover:bg-stone-50",
                       )}
                     >
@@ -397,21 +397,21 @@ export function ExtrasClient({ data }: { data: ExtrasDataProp }) {
             ))}
           </div>
 
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
             {visibleDetours.map((pin) => (
-              <Card key={pin.id} className="flex flex-col justify-between p-4">
+              <Card key={pin.id} className="flex flex-col justify-between p-5">
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     {pin.countryCode ? <CountryBadge countryCode={pin.countryCode} /> : <span />}
-                    <span className="rounded-md border border-violet-200 bg-violet-50 px-2 py-0.5 text-[10px] font-semibold text-violet-800">
+                    <span className="rounded-md border border-violet-200 bg-violet-50 px-2.5 py-0.5 text-xs font-semibold text-violet-800">
                       Off-Route
                     </span>
                   </div>
-                  <h3 className="mt-2 font-serif text-sm font-medium text-stone-900">
+                  <h3 className="mt-2.5 font-serif text-base font-semibold text-stone-950">
                     {pin.name}
                   </h3>
                   {pin.description ? (
-                    <p className="mt-1 line-clamp-4 text-xs leading-relaxed text-stone-600">
+                    <p className="mt-1.5 line-clamp-4 text-sm leading-relaxed text-stone-700">
                       {pin.description}
                     </p>
                   ) : null}
@@ -422,7 +422,7 @@ export function ExtrasClient({ data }: { data: ExtrasDataProp }) {
                     disabled={busyId === pin.id}
                     onClick={() => cyclePinStatus(pin, true)}
                     className={cn(
-                      "rounded-md border px-2 py-0.5 text-[10px] font-medium",
+                      "rounded-md border px-2 py-0.5 text-xs font-medium",
                       pin.status === "WISHLIST"
                         ? "border-violet-200 bg-violet-50 text-violet-800"
                         : pin.status === "VISITED"
@@ -434,7 +434,7 @@ export function ExtrasClient({ data }: { data: ExtrasDataProp }) {
                   </button>
                   <Link
                     href={`/map?pin=${pin.slug}`}
-                    className="text-[11px] font-medium text-stone-700 hover:underline"
+                    className="text-xs font-medium text-stone-700 hover:underline"
                   >
                     View on map →
                   </Link>
@@ -450,7 +450,7 @@ export function ExtrasClient({ data }: { data: ExtrasDataProp }) {
         <div className="space-y-4">
           <Card className="flex flex-wrap items-center justify-between gap-4 border-emerald-200 bg-emerald-50/60 p-4">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-emerald-800">
+              <p className="text-xs font-semibold uppercase tracking-wider text-emerald-800">
                 Live Flex-Day Simulator
               </p>
               <p className="mt-0.5 text-sm text-stone-800">
@@ -548,10 +548,10 @@ export function ExtrasClient({ data }: { data: ExtrasDataProp }) {
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-1.5">
                       <CountryBadge countryCode={item.countryCode} />
-                      <span className="rounded-md border border-stone-200 bg-white px-2 py-0.5 font-mono text-[11px] font-semibold text-stone-800">
+                      <span className="rounded-md border border-stone-200 bg-white px-2 py-0.5 font-mono text-xs font-semibold text-stone-800">
                         +{item.extraNights}n
                       </span>
-                      <span className="rounded-md border border-amber-200 bg-amber-50 px-2 py-0.5 font-mono text-[11px] font-semibold text-amber-900">
+                      <span className="rounded-md border border-amber-200 bg-amber-50 px-2 py-0.5 font-mono text-xs font-semibold text-amber-900">
                         ~{formatEur(item.estimatedEur)}
                       </span>
                     </div>
@@ -573,8 +573,8 @@ export function ExtrasClient({ data }: { data: ExtrasDataProp }) {
                     {item.isSelected ? "Added ✓" : "+ Include"}
                   </button>
                 </div>
-                <p className="mt-2 text-xs leading-relaxed text-stone-600">{item.whyWorthIt}</p>
-                <div className="mt-2.5 flex items-center justify-between border-t border-stone-100 pt-2 text-[11px] text-stone-500">
+                <p className="mt-2.5 text-sm leading-relaxed text-stone-700">{item.whyWorthIt}</p>
+                <div className="mt-3 flex items-center justify-between border-t border-stone-200/80 pt-2.5 text-xs text-stone-600">
                   <span>{item.windowNote}</span>
                   <div className="flex items-center gap-2">
                     {item.mapPinSlug ? (

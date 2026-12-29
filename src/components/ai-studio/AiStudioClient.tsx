@@ -421,11 +421,11 @@ export function AiStudioClient({
                 /api/trips/schema
               </Link>{" "}
               · Import endpoint:{" "}
-              <code className="rounded bg-stone-100 px-1 py-0.5 font-mono text-[11px]">
+              <code className="rounded bg-stone-100 px-1 py-0.5 font-mono text-xs">
                 POST /api/trips/import
               </code>{" "}
               · Non-destructive adjust:{" "}
-              <code className="rounded bg-stone-100 px-1 py-0.5 font-mono text-[11px]">
+              <code className="rounded bg-stone-100 px-1 py-0.5 font-mono text-xs">
                 PATCH /api/trips/[id]/adjust
               </code>
             </p>
@@ -457,7 +457,7 @@ export function AiStudioClient({
             <h2 className="font-serif text-base font-medium text-stone-900">
               Trip Brief Parameters
             </h2>
-            <p className="text-xs text-stone-500">
+            <p className="text-xs text-stone-600">
               Fill your constraints once. Copy the generated Master Prompt into Claude, ChatGPT, or
               Gemini—it forces seasonality checks, visa math, booking links, risk Plan Bs, and valid
               JSON ready for <code className="font-mono">POST /api/trips/import</code>.
@@ -516,19 +516,19 @@ export function AiStudioClient({
 
             <div className="rounded-xl border border-stone-200 bg-stone-50 p-3">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-[11px] font-semibold text-stone-700">
+                <span className="font-mono text-xs font-semibold text-stone-700">
                   Direct API POST Command (curl / PowerShell)
                 </span>
                 <button
                   type="button"
                   onClick={() => copyText(curlImportSnippet, setCopiedCurl)}
-                  className="inline-flex items-center gap-1 rounded-md border border-stone-200 bg-white px-2 py-0.5 text-[11px] font-medium text-stone-700 hover:bg-stone-100"
+                  className="inline-flex items-center gap-1 rounded-md border border-stone-200 bg-white px-2 py-0.5 text-xs font-medium text-stone-700 hover:bg-stone-100"
                 >
                   {copiedCurl ? <Check className="h-3 w-3 text-emerald-600" /> : <Copy className="h-3 w-3" />}
                   {copiedCurl ? "Copied" : "Copy curl"}
                 </button>
               </div>
-              <pre className="mt-2 overflow-x-auto font-mono text-[10px] text-stone-600">
+              <pre className="mt-2 overflow-x-auto font-mono text-xs text-stone-600">
                 {curlImportSnippet}
                 {"\n"}
                 {psImportSnippet}
@@ -542,7 +542,7 @@ export function AiStudioClient({
                 <h2 className="font-serif text-base font-medium text-stone-900">
                   All-in-One Master Prompt
                 </h2>
-                <p className="text-xs text-stone-500">
+                <p className="text-xs text-stone-600">
                   Paste the AI&apos;s JSON output into Tab 2 (&ldquo;Import JSON&rdquo;) or let an
                   AI agent curl/POST it directly.
                 </p>
@@ -564,7 +564,7 @@ export function AiStudioClient({
               readOnly
               value={masterPrompt}
               rows={24}
-              className="w-full flex-1 rounded-xl border border-stone-200 bg-stone-950 p-4 font-mono text-[11px] leading-relaxed text-stone-200"
+              className="w-full flex-1 rounded-xl border border-stone-200 bg-stone-950 p-4 font-mono text-xs leading-relaxed text-stone-200"
             />
           </Card>
         </div>
@@ -579,7 +579,7 @@ export function AiStudioClient({
                 <h2 className="font-serif text-base font-medium text-stone-900">
                   Paste AI Trip JSON or Upload `.json`
                 </h2>
-                <p className="text-xs text-stone-500">
+                <p className="text-xs text-stone-600">
                   Validated live against <code className="font-mono">tripImportSchema</code> before
                   saving.
                 </p>
@@ -610,10 +610,10 @@ export function AiStudioClient({
                 onChange={(e) => setImportJsonText(e.target.value)}
                 rows={18}
                 placeholder='{ "activate": true, "mode": "upsert", "trip": { ... }, "stages": [ ... ], "stops": [ ... ], "days": [ ... ] }'
-                className="w-full rounded-xl border border-stone-200 bg-stone-50 p-3 font-mono text-[11px] text-stone-800"
+                className="w-full rounded-xl border border-stone-200 bg-stone-50 p-3 font-mono text-xs text-stone-800"
               />
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs text-stone-500">
+                <span className="text-xs text-stone-600">
                   Slug collisions with <code className="font-mono">mode: &ldquo;upsert&rdquo;</code>{" "}
                   cleanly replace only that tour&apos;s slug, never affecting SEA 2027.
                 </span>
@@ -651,7 +651,7 @@ export function AiStudioClient({
               Live Schema Check &amp; Preview
             </h2>
             {!parsedImportPreview ? (
-              <p className="text-xs text-stone-500">
+              <p className="text-xs text-stone-600">
                 Paste JSON on the left to inspect country stages, stops, day count, and budget totals
                 before committing.
               </p>
@@ -664,14 +664,14 @@ export function AiStudioClient({
                   <p className="font-serif text-base font-medium text-stone-900">
                     {parsedImportPreview.payload.trip.title}
                   </p>
-                  <p className="text-stone-500">{parsedImportPreview.payload.trip.subtitle}</p>
-                  <p className="mt-1 font-mono text-[11px] text-stone-700">
+                  <p className="text-stone-600">{parsedImportPreview.payload.trip.subtitle}</p>
+                  <p className="mt-1 font-mono text-xs text-stone-700">
                     {parsedImportPreview.payload.trip.outboundDate} →{" "}
                     {parsedImportPreview.payload.trip.returnDepartDate} (
                     {parsedImportPreview.payload.trip.totalNights}n)
                   </p>
                 </div>
-                <div className="grid grid-cols-2 gap-2 rounded-xl border border-stone-200 bg-stone-50 p-3 font-mono text-[11px]">
+                <div className="grid grid-cols-2 gap-2 rounded-xl border border-stone-200 bg-stone-50 p-3 font-mono text-xs">
                   <div>Stages: {parsedImportPreview.payload.stages.length}</div>
                   <div>Stops: {parsedImportPreview.payload.stops.length}</div>
                   <div>Days: {parsedImportPreview.payload.days.length}</div>
@@ -683,7 +683,7 @@ export function AiStudioClient({
             ) : (
               <div className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-900">
                 <p className="font-semibold">Validation Error</p>
-                <p className="mt-1 font-mono text-[11px]">{parsedImportPreview.error}</p>
+                <p className="mt-1 font-mono text-xs">{parsedImportPreview.error}</p>
               </div>
             )}
           </Card>
@@ -697,7 +697,7 @@ export function AiStudioClient({
             <h2 className="font-serif text-base font-medium text-stone-900">
               Step A — Generate Adjustment Prompt
             </h2>
-            <p className="text-xs text-stone-500">
+            <p className="text-xs text-stone-600">
               Select a saved tour and describe what to change. This packages the live exported JSON
               and rules that preserve your booked hostels, PNR codes, and paid expenses.
             </p>
@@ -729,7 +729,7 @@ export function AiStudioClient({
             </div>
 
             <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-[11px] text-stone-500">
+              <span className="font-mono text-xs text-stone-600">
                 {loadingExport
                   ? "Refreshing live JSON..."
                   : `Live snapshot: ${(exportedJson.length / 1024).toFixed(1)} KB`}
@@ -752,7 +752,7 @@ export function AiStudioClient({
               readOnly
               value={adjustmentPrompt}
               rows={12}
-              className="w-full rounded-xl border border-stone-200 bg-stone-950 p-3 font-mono text-[10px] text-stone-200"
+              className="w-full rounded-xl border border-stone-200 bg-stone-950 p-3 font-mono text-xs text-stone-200"
             />
           </Card>
 
@@ -760,7 +760,7 @@ export function AiStudioClient({
             <h2 className="font-serif text-base font-medium text-stone-900">
               Step B — Paste &amp; Apply AI Patch (`PATCH /adjust`)
             </h2>
-            <p className="text-xs text-stone-500">
+            <p className="text-xs text-stone-600">
               Paste the JSON patch returned by your AI. Existing hostel confirmations, PNRs, and
               paid ledger rows are preserved automatically.
             </p>
@@ -771,7 +771,7 @@ export function AiStudioClient({
                 onChange={(e) => setPatchJsonText(e.target.value)}
                 rows={14}
                 placeholder='{ "summaryNote": "Shift day 3", "addActivities": [ ... ], "addNotes": [ ... ] }'
-                className="w-full rounded-xl border border-stone-200 bg-stone-50 p-3 font-mono text-[11px] text-stone-800"
+                className="w-full rounded-xl border border-stone-200 bg-stone-50 p-3 font-mono text-xs text-stone-800"
               />
 
               {parsedPatchPreview ? (
@@ -847,14 +847,14 @@ export function AiStudioClient({
                   <div className="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/40 to-transparent" />
                   <div className="absolute inset-x-4 bottom-3 flex items-end justify-between gap-2">
                     <div>
-                      <p className="font-mono text-[10px] uppercase tracking-wider text-amber-300">
+                      <p className="font-mono text-xs uppercase tracking-wider text-amber-300">
                         {formatHumanRange(tour.outboundDate, tour.returnDepartDate)} ·{" "}
                         {tour.regionLabel}
                       </p>
                       <h3 className="font-serif text-lg font-medium text-white">{tour.title}</h3>
                     </div>
                     {tour.isActive ? (
-                      <span className="rounded-full bg-emerald-500 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-white">
+                      <span className="rounded-full bg-emerald-500 px-2.5 py-0.5 font-mono text-xs font-semibold text-white">
                         ACTIVE
                       </span>
                     ) : null}
@@ -873,7 +873,7 @@ export function AiStudioClient({
                       />
                     ))}
                   </div>
-                  <div className="flex flex-wrap gap-3 font-mono text-[11px] text-stone-600">
+                  <div className="flex flex-wrap gap-3 font-mono text-xs text-stone-600">
                     <span>{tour.counts.stops} stops</span>
                     <span>{tour.counts.days} days</span>
                     <span>{tour.counts.todoTasks} tasks</span>

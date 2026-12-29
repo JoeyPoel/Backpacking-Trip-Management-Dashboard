@@ -59,7 +59,7 @@ export function RisksClient({ data }: { data: RisksData }) {
         <h2 className="font-serif text-lg font-medium text-stone-900">
           Visa &amp; Inclusive Calendar Day Guardrail (Arrival Day = Day 1)
         </h2>
-        <p className="mt-0.5 text-xs text-stone-500">
+        <p className="mt-0.5 text-xs text-stone-600">
           All {new Set(data.stages.map((s) => s.countryCode)).size} countries enforce 6-month passport validity (expires &gt; Apr 2028) + online arrival cards/e-visas prior to entry.
         </p>
 
@@ -73,7 +73,7 @@ export function RisksClient({ data }: { data: RisksData }) {
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                   <div className="flex items-center gap-2">
                     <CountryBadge countryCode={st.countryCode} showName />
-                    <span className="text-stone-500">({st.visaType})</span>
+                    <span className="text-stone-600">({st.visaType})</span>
                   </div>
                   <span className="font-mono font-medium text-emerald-700">
                     {st.inclusiveCalendarDays} / {st.visaLimitDays}d (+{margin77}d margin)
@@ -93,7 +93,7 @@ export function RisksClient({ data }: { data: RisksData }) {
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
               <div>
                 <span className="font-semibold text-stone-900">Indonesia (Max-Flexibility Bottleneck)</span>{" "}
-                <span className="text-stone-500">(30d e-VOA + 1 Bali extension = 60d · or 60d C1 Visit Visa)</span>
+                <span className="text-stone-600">(30d e-VOA + 1 Bali extension = 60d · or 60d C1 Visit Visa)</span>
               </div>
               <span className="font-mono font-medium text-amber-700">
                 35n core / 41n w/ Flores (+19–25d margin after ext.)
@@ -160,7 +160,7 @@ export function RisksClient({ data }: { data: RisksData }) {
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <ShieldAlert className="h-4 w-4 text-stone-700" />
-                      <span className="font-mono text-[11px] font-medium text-stone-500">
+                      <span className="font-mono text-xs font-medium text-stone-600">
                         {risk.category.replace(/_/g, " ")}
                       </span>
                       {risk.countryCode ? <CountryBadge countryCode={risk.countryCode} /> : null}
@@ -169,7 +169,7 @@ export function RisksClient({ data }: { data: RisksData }) {
                       <VerificationBadge status={risk.verificationStatus} />
                     </div>
                     <h3 className="font-serif text-base font-medium text-stone-900">{risk.title}</h3>
-                    <p className="font-mono text-[11px] text-stone-500">
+                    <p className="font-mono text-xs text-stone-600">
                       {risk.affectedDates} · {risk.affectedStops}
                     </p>
                   </div>
@@ -177,7 +177,7 @@ export function RisksClient({ data }: { data: RisksData }) {
 
                 <div className="flex items-center gap-2">
                   {risk.planBDeltaEur !== 0 ? (
-                    <span className="rounded-md border border-amber-200 bg-amber-50 px-2 py-0.5 font-mono text-[11px] font-semibold text-amber-800">
+                    <span className="rounded-md border border-amber-200 bg-amber-50 px-2 py-0.5 font-mono text-xs font-semibold text-amber-800">
                       Plan B: +{formatEur(risk.planBDeltaEur)}
                     </span>
                   ) : null}
@@ -195,19 +195,19 @@ export function RisksClient({ data }: { data: RisksData }) {
 
               <div className="mt-3 grid grid-cols-1 gap-3 text-xs lg:grid-cols-3">
                 <div className="rounded-xl border border-stone-200 bg-stone-50 p-3">
-                  <p className="text-[10px] font-semibold uppercase tracking-wider text-stone-500">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-stone-600">
                     Verified Rule / Hazard
                   </p>
                   <p className="mt-1 leading-relaxed text-stone-700">{risk.verifiedRule}</p>
                 </div>
                 <div className="rounded-xl border border-emerald-200 bg-emerald-50/50 p-3">
-                  <p className="text-[10px] font-semibold uppercase tracking-wider text-emerald-800">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-emerald-800">
                     Built-In Mitigation
                   </p>
                   <p className="mt-1 leading-relaxed text-stone-800">{risk.builtInMitigation}</p>
                 </div>
                 <div className="rounded-xl border border-sky-200 bg-sky-50/50 p-3">
-                  <p className="text-[10px] font-semibold uppercase tracking-wider text-sky-800">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-sky-800">
                     Executable Plan B
                   </p>
                   <p className="mt-1 leading-relaxed text-stone-800">{risk.planBAction}</p>
