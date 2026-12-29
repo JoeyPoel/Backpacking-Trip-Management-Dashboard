@@ -92,7 +92,7 @@ export async function GET(): Promise<NextResponse> {
           title: "string (2..140)",
           subtitle: "string (2..240)",
           regionLabel: "string (2..80)",
-          coverImage: "string (default /images/destinations/komodo-rinjani.png)",
+          coverImage: "string (default /images/destinations/komodo-rinjani.webp)",
           homeCurrency: "EUR (default)",
           outboundDate: "YYYY-MM-DD",
           arrivalGroundDate: "YYYY-MM-DD (optional)",

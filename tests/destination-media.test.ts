@@ -44,10 +44,10 @@ const ALL_29_STOP_SLUGS = [
 ] as const;
 
 const ALL_4_ACTIVITY_IMAGES = [
-  "/images/activities/grand-palace.png",
-  "/images/activities/street-food-market.png",
-  "/images/activities/sleeper-train.png",
-  "/images/activities/scuba-diving.png",
+  "/images/activities/grand-palace.webp",
+  "/images/activities/street-food-market.webp",
+  "/images/activities/sleeper-train.webp",
+  "/images/activities/scuba-diving.webp",
 ] as const;
 
 describe("Destination & activity media, hex country themes, and human date formatters", () => {
@@ -76,12 +76,12 @@ describe("Destination & activity media, hex country themes, and human date forma
 
   it("maps iconic activities and transit legs to matching existing local PNGs", () => {
     const cases = [
-      { title: "Grand Palace (last entry 15:30)", category: "SIGHT", cc: "TH", expected: "/images/activities/grand-palace.png" },
-      { title: "Chinatown street food stalls", category: "SIGHT", cc: "TH", expected: "/images/activities/street-food-market.png" },
-      { title: "SRT Special Express #9", category: "TRANSIT", cc: "TH", expected: "/images/activities/sleeper-train.png" },
-      { title: "PADI Open Water Diver Course", category: "DIVE", cc: "MY", expected: "/images/activities/scuba-diving.png" },
-      { title: "Gardens by the Bay Flower Dome", category: "SIGHT", cc: "SG", expected: "/images/destinations/singapore.png" },
-      { title: "Komodo dragon walk & Padar Island", category: "HIKE", cc: "ID", expected: "/images/destinations/komodo-rinjani.png" },
+      { title: "Grand Palace (last entry 15:30)", category: "SIGHT", cc: "TH", expected: "/images/activities/grand-palace.webp" },
+      { title: "Chinatown street food stalls", category: "SIGHT", cc: "TH", expected: "/images/activities/street-food-market.webp" },
+      { title: "SRT Special Express #9", category: "TRANSIT", cc: "TH", expected: "/images/activities/sleeper-train.webp" },
+      { title: "PADI Open Water Diver Course", category: "DIVE", cc: "MY", expected: "/images/activities/scuba-diving.webp" },
+      { title: "Gardens by the Bay Flower Dome", category: "SIGHT", cc: "SG", expected: "/images/destinations/singapore.webp" },
+      { title: "Komodo dragon walk & Padar Island", category: "HIKE", cc: "ID", expected: "/images/destinations/komodo-rinjani.webp" },
     ];
     for (const c of cases) {
       const res = getActivityMedia({ title: c.title, category: c.category, countryCode: c.cc });
@@ -89,7 +89,7 @@ describe("Destination & activity media, hex country themes, and human date forma
       expect(fs.existsSync(path.join(process.cwd(), "public", res.image))).toBe(true);
     }
     const transitImg = getTransitMedia("KAI Logawa #248C", "TRAIN", "ID");
-    expect(transitImg).toBe("/images/activities/sleeper-train.png");
+    expect(transitImg).toBe("/images/activities/sleeper-train.webp");
   });
 
   it("formats ISO dates into readable human labels and resolves country themes", () => {

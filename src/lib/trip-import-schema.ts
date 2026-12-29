@@ -285,7 +285,7 @@ export const tripImportSchema = z.object({
     title: z.string().min(2).max(140),
     subtitle: z.string().min(2).max(240),
     regionLabel: z.string().min(2).max(80),
-    coverImage: z.string().default("/images/destinations/komodo-rinjani.png"),
+    coverImage: z.string().default("/images/destinations/komodo-rinjani.webp"),
     homeCurrency: z.string().default("EUR"),
     outboundDate: z.string().regex(isoDateRegex),
     arrivalGroundDate: z.string().regex(isoDateRegex).optional(),

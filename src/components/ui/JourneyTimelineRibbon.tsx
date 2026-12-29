@@ -41,18 +41,18 @@ export interface RibbonDayInput {
 }
 
 const SEA_MILESTONES_94: JourneyMilestone[] = [
-  { dayNumber: 1, dateLabel: "Jul 5", title: "Depart NL", stopSlug: "bangkok", countryCode: "TH", image: "/images/destinations/bangkok.png" },
-  { dayNumber: 7, dateLabel: "Jul 11", title: "Khao Sok", stopSlug: "khao-sok", countryCode: "TH", image: "/images/destinations/taman-negara.png" },
-  { dayNumber: 16, dateLabel: "Jul 20", title: "Full Moon", stopSlug: "koh-phangan", countryCode: "TH", image: "/images/destinations/thai-islands.png" },
-  { dayNumber: 18, dateLabel: "Jul 22", title: "Singapore", stopSlug: "singapore", countryCode: "SG", image: "/images/destinations/singapore.png" },
-  { dayNumber: 23, dateLabel: "Jul 27", title: "Borobudur", stopSlug: "yogyakarta", countryCode: "ID", image: "/images/activities/grand-palace.png" },
-  { dayNumber: 25, dateLabel: "Jul 29", title: "Mt. Bromo", stopSlug: "mount-bromo", countryCode: "ID", image: "/images/destinations/java-bromo.png" },
-  { dayNumber: 46, dateLabel: "Aug 19", title: "Rinjani 3D2N", stopSlug: "mount-rinjani", countryCode: "ID", image: "/images/destinations/komodo-rinjani.png" },
-  { dayNumber: 51, dateLabel: "Aug 24", title: "Komodo 4D3N", stopSlug: "komodo-liveaboard", countryCode: "ID", image: "/images/destinations/perhentian.png" },
-  { dayNumber: 56, dateLabel: "Aug 29", title: "Angkor Wat", stopSlug: "siem-reap", countryCode: "KH", image: "/images/destinations/bangkok.png" },
-  { dayNumber: 77, dateLabel: "Sep 19", title: "Ha Giang", stopSlug: "ha-giang-loop", countryCode: "VN", image: "/images/destinations/chiang-mai.png" },
-  { dayNumber: 81, dateLabel: "Sep 23", title: "Luang Prabang", stopSlug: "luang-prabang", countryCode: "LA", image: "/images/destinations/taman-negara.png" },
-  { dayNumber: 96, dateLabel: "Oct 8", title: "Fly Home", stopSlug: "ayutthaya-bangkok", countryCode: "TH", image: "/images/destinations/bangkok.png" },
+  { dayNumber: 1, dateLabel: "Jul 5", title: "Depart NL", stopSlug: "bangkok", countryCode: "TH", image: "/images/destinations/bangkok.webp" },
+  { dayNumber: 7, dateLabel: "Jul 11", title: "Khao Sok", stopSlug: "khao-sok", countryCode: "TH", image: "/images/destinations/taman-negara.webp" },
+  { dayNumber: 16, dateLabel: "Jul 20", title: "Full Moon", stopSlug: "koh-phangan", countryCode: "TH", image: "/images/destinations/thai-islands.webp" },
+  { dayNumber: 18, dateLabel: "Jul 22", title: "Singapore", stopSlug: "singapore", countryCode: "SG", image: "/images/destinations/singapore.webp" },
+  { dayNumber: 23, dateLabel: "Jul 27", title: "Borobudur", stopSlug: "yogyakarta", countryCode: "ID", image: "/images/activities/grand-palace.webp" },
+  { dayNumber: 25, dateLabel: "Jul 29", title: "Mt. Bromo", stopSlug: "mount-bromo", countryCode: "ID", image: "/images/destinations/java-bromo.webp" },
+  { dayNumber: 46, dateLabel: "Aug 19", title: "Rinjani 3D2N", stopSlug: "mount-rinjani", countryCode: "ID", image: "/images/destinations/komodo-rinjani.webp" },
+  { dayNumber: 51, dateLabel: "Aug 24", title: "Komodo 4D3N", stopSlug: "komodo-liveaboard", countryCode: "ID", image: "/images/destinations/perhentian.webp" },
+  { dayNumber: 56, dateLabel: "Aug 29", title: "Angkor Wat", stopSlug: "siem-reap", countryCode: "KH", image: "/images/destinations/bangkok.webp" },
+  { dayNumber: 77, dateLabel: "Sep 19", title: "Ha Giang", stopSlug: "ha-giang-loop", countryCode: "VN", image: "/images/destinations/chiang-mai.webp" },
+  { dayNumber: 81, dateLabel: "Sep 23", title: "Luang Prabang", stopSlug: "luang-prabang", countryCode: "LA", image: "/images/destinations/taman-negara.webp" },
+  { dayNumber: 96, dateLabel: "Oct 8", title: "Fly Home", stopSlug: "ayutthaya-bangkok", countryCode: "TH", image: "/images/destinations/bangkok.webp" },
 ];
 
 function buildDynamicMilestones(

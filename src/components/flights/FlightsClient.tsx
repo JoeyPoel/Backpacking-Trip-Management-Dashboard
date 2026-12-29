@@ -18,13 +18,13 @@ import { formatEur } from "@/lib/fx";
 import type { getFlightsAndTransitData } from "@/server/services/flights";
 
 const REGIONAL_FLIGHT_PHOTOS: Record<string, string> = {
-  "reg-usm-sin": "/images/destinations/singapore.png",
-  "reg-sin-yia": "/images/destinations/java-bromo.png",
-  "reg-lbj-sai": "/images/destinations/bangkok.png",
-  "reg-han-lpq": "/images/destinations/taman-negara.png",
-  "reg-cnx-urt": "/images/destinations/thai-islands.png",
-  "reg-pen-kbr": "/images/destinations/perhentian.png",
-  "reg-lbj-dps": "/images/destinations/bali-ubud.png",
+  "reg-usm-sin": "/images/destinations/singapore.webp",
+  "reg-sin-yia": "/images/destinations/java-bromo.webp",
+  "reg-lbj-sai": "/images/destinations/bangkok.webp",
+  "reg-han-lpq": "/images/destinations/taman-negara.webp",
+  "reg-cnx-urt": "/images/destinations/thai-islands.webp",
+  "reg-pen-kbr": "/images/destinations/perhentian.webp",
+  "reg-lbj-dps": "/images/destinations/bali-ubud.webp",
 };
 
 type FlightsData = Awaited<ReturnType<typeof getFlightsAndTransitData>>;
@@ -328,7 +328,7 @@ export function FlightsClient({ data }: { data: FlightsData }) {
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {regionalCore.map((fl) => {
             const d = getFlightDraft(fl);
-            const flPhoto = REGIONAL_FLIGHT_PHOTOS[fl.slug] ?? "/images/destinations/thai-islands.png";
+            const flPhoto = REGIONAL_FLIGHT_PHOTOS[fl.slug] ?? "/images/destinations/thai-islands.webp";
             return (
               <Card key={fl.id} className="overflow-hidden">
                 <div className="relative h-24 w-full bg-stone-900">

@@ -78,7 +78,7 @@ export function DashboardClient({ data }: { data: DashboardData }) {
   const focusMedia = focusStop
     ? getStopMedia(focusStop.slug, focusStop.stage.countryCode, focusStop.imageUrl)
     : {
-        image: data.activeTrip.coverImage || "/images/destinations/komodo-rinjani.png",
+        image: data.activeTrip.coverImage || "/images/destinations/komodo-rinjani.webp",
         alt: data.activeTrip.title,
         tagline: data.activeTrip.subtitle,
       };

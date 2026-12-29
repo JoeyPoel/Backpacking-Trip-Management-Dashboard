@@ -172,7 +172,7 @@ export function AppShell({
   }
 
   const tripTitle = activeTrip?.title ?? "Trip Command Center";
-  const coverImage = activeTrip?.coverImage || "/images/destinations/komodo-rinjani.png";
+  const coverImage = activeTrip?.coverImage || "/images/destinations/komodo-rinjani.webp";
   const dateRange = activeTrip
     ? formatHumanRange(activeTrip.outboundDate, activeTrip.returnDepartDate)
     : "Plan & Execute";

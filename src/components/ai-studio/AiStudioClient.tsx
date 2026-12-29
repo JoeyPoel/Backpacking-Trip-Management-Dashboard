@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -22,6 +22,7 @@ import {
   buildTripAdjustmentPrompt,
   SAMPLE_JAPAN_DEMO_TRIP,
 } from "@/lib/ai-prompts";
+import { apiRequest } from "@/lib/api-client";
 import { BASE_PATH, withBasePath } from "@/lib/base-path";
 import { formatHumanRange } from "@/lib/destination-media";
 import { formatEur } from "@/lib/fx";
@@ -64,11 +65,11 @@ type StudioTab = "plan" | "import" | "adjust" | "tours";
 export function AiStudioClient({
   activeTripId,
   tours,
-  initialExportJson,
+  initialExportJson = "",
 }: {
   activeTripId: string;
   tours: StudioTourItem[];
-  initialExportJson: string;
+  initialExportJson?: string;
 }) {
   const router = useRouter();
   const [tab, setTab] = useState<StudioTab>("plan");
@@ -100,6 +101,7 @@ export function AiStudioClient({
   const [adjustTripId, setAdjustTripId] = useState(activeTripId);
   const [exportedJson, setExportedJson] = useState(initialExportJson);
   const [loadingExport, setLoadingExport] = useState(false);
+  const loadedExportTripIdRef = useRef<string | null>(initialExportJson ? activeTripId : null);
   const [changeRequest, setChangeRequest] = useState(
     "Add an extra buffer activity on Day 3, update warnings on the main hub stop, and log a new rail expense.",
   );
@@ -112,61 +114,73 @@ export function AiStudioClient({
   const [busyTourId, setBusyTourId] = useState<string | null>(null);
   const [tourStatus, setTourStatus] = useState<{ ok: boolean; text: string } | null>(null);
 
-  const masterPrompt = buildMasterTripPlannerPrompt({
-    destinations,
-    datesOrDuration,
-    budgetTarget,
-    travelStyle,
-    passportCountry,
-    apiBaseUrl: originUrl,
-  });
+  const masterPrompt = useMemo(
+    () =>
+      buildMasterTripPlannerPrompt({
+        destinations,
+        datesOrDuration,
+        budgetTarget,
+        travelStyle,
+        passportCountry,
+        apiBaseUrl: originUrl,
+      }),
+    [destinations, datesOrDuration, budgetTarget, travelStyle, passportCountry, originUrl],
+  );
 
   const curlImportSnippet = `curl -X POST "${originUrl}/api/trips/import" -H "Content-Type: application/json" -d @trip.json`;
   const psImportSnippet = `Invoke-RestMethod -Uri "${originUrl}/api/trips/import" -Method Post -ContentType "application/json" -InFile "trip.json"`;
 
-  const selectedAdjustTour = tours.find((t) => t.id === adjustTripId) ?? tours[0];
-  const adjustmentPrompt = selectedAdjustTour
-    ? buildTripAdjustmentPrompt({
-        tripId: selectedAdjustTour.id,
-        tripTitle: selectedAdjustTour.title,
-        exportedJson,
-        userChangeRequest: changeRequest,
-        apiBaseUrl: originUrl,
-      })
-    : "";
+  const selectedAdjustTour = useMemo(
+    () => tours.find((t) => t.id === adjustTripId) ?? tours[0],
+    [tours, adjustTripId],
+  );
+  const adjustmentPrompt = useMemo(
+    () =>
+      selectedAdjustTour
+        ? buildTripAdjustmentPrompt({
+            tripId: selectedAdjustTour.id,
+            tripTitle: selectedAdjustTour.title,
+            exportedJson,
+            userChangeRequest: changeRequest,
+            apiBaseUrl: originUrl,
+          })
+        : "",
+    [selectedAdjustTour, exportedJson, changeRequest, originUrl],
+  );
 
-  // Live import JSON validation preview
-  let parsedImportPreview: {
+  const parsedImportPreview = useMemo<{
     valid: boolean;
     error?: string;
     payload?: TripImportPayload;
-  } | null = null;
-  if (importJsonText.trim()) {
+  } | null>(() => {
+    if (!importJsonText.trim()) return null;
     try {
       const raw: unknown = JSON.parse(importJsonText);
       const result = tripImportSchema.safeParse(raw);
       if (result.success) {
-        parsedImportPreview = { valid: true, payload: result.data };
-      } else {
-        const firstIssue = result.error.issues[0];
-        parsedImportPreview = {
-          valid: false,
-          error: firstIssue
-            ? `${firstIssue.path.join(".")}: ${firstIssue.message}`
-            : "Schema validation failed",
-        };
+        return { valid: true, payload: result.data };
       }
+      const firstIssue = result.error.issues[0];
+      return {
+        valid: false,
+        error: firstIssue
+          ? `${firstIssue.path.join(".")}: ${firstIssue.message}`
+          : "Schema validation failed",
+      };
     } catch (err: unknown) {
-      parsedImportPreview = {
+      return {
         valid: false,
         error: err instanceof Error ? `JSON syntax error: ${err.message}` : "Invalid JSON syntax",
       };
     }
-  }
+  }, [importJsonText]);
 
-  // Live adjust patch validation preview
-  let parsedPatchPreview: { valid: boolean; error?: string; keys?: string[] } | null = null;
-  if (patchJsonText.trim()) {
+  const parsedPatchPreview = useMemo<{
+    valid: boolean;
+    error?: string;
+    keys?: string[];
+  } | null>(() => {
+    if (!patchJsonText.trim()) return null;
     try {
       const raw: unknown = JSON.parse(patchJsonText);
       const result = tripAdjustSchema.safeParse(raw);
@@ -174,23 +188,22 @@ export function AiStudioClient({
         const activeKeys = Object.entries(result.data)
           .filter(([, val]) => (Array.isArray(val) ? val.length > 0 : Boolean(val)))
           .map(([k]) => k);
-        parsedPatchPreview = { valid: true, keys: activeKeys };
-      } else {
-        const firstIssue = result.error.issues[0];
-        parsedPatchPreview = {
-          valid: false,
-          error: firstIssue
-            ? `${firstIssue.path.join(".")}: ${firstIssue.message}`
-            : "Patch schema validation failed",
-        };
+        return { valid: true, keys: activeKeys };
       }
+      const firstIssue = result.error.issues[0];
+      return {
+        valid: false,
+        error: firstIssue
+          ? `${firstIssue.path.join(".")}: ${firstIssue.message}`
+          : "Patch schema validation failed",
+      };
     } catch (err: unknown) {
-      parsedPatchPreview = {
+      return {
         valid: false,
         error: err instanceof Error ? `JSON syntax error: ${err.message}` : "Invalid JSON syntax",
       };
     }
-  }
+  }, [patchJsonText]);
 
   async function copyText(
     value: string,
@@ -209,26 +222,21 @@ export function AiStudioClient({
     setImportingSample(true);
     setSampleMessage(null);
     try {
-      const res = await fetch(withBasePath("/api/trips/import"), {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(SAMPLE_JAPAN_DEMO_TRIP),
-      });
-      const json = (await res.json()) as {
-        trip?: { title: string; slug: string };
-        error?: string;
-      };
-      if (!res.ok) {
-        setSampleMessage(json.error ?? "Failed to import sample tour");
+      const result = await apiRequest<{ trip?: { title: string; slug: string } }>(
+        "/api/trips/import",
+        {
+          method: "POST",
+          body: SAMPLE_JAPAN_DEMO_TRIP,
+        },
+      );
+      if (!result.ok) {
+        setSampleMessage(result.error || "Failed to import sample tour");
         return;
       }
       setSampleMessage(
-        `Saved & activated "${json.trip?.title ?? "Japan Autumn 2027"}"! Switch back anytime in the sidebar.`,
+        `Saved & activated "${result.data.trip?.title ?? "Japan Autumn 2027"}"! Switch back anytime in the sidebar.`,
       );
       router.refresh();
-    } catch (error: unknown) {
-      console.error("Sample tour import error:", error);
-      setSampleMessage("Network error while importing sample tour");
     } finally {
       setImportingSample(false);
     }
@@ -240,28 +248,22 @@ export function AiStudioClient({
     setImportingJson(true);
     setImportStatus(null);
     try {
-      const res = await fetch(withBasePath("/api/trips/import"), {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(parsedImportPreview.payload),
-      });
-      const json = (await res.json()) as {
+      const result = await apiRequest<{
         trip?: { title: string };
         counts?: { stops: number; days: number };
-        error?: string;
-      };
-      if (!res.ok) {
-        setImportStatus({ ok: false, text: json.error ?? "Import rejected by server" });
+      }>("/api/trips/import", {
+        method: "POST",
+        body: parsedImportPreview.payload,
+      });
+      if (!result.ok) {
+        setImportStatus({ ok: false, text: result.error || "Import rejected by server" });
         return;
       }
       setImportStatus({
         ok: true,
-        text: `Imported "${json.trip?.title ?? "Tour"}" (${json.counts?.stops ?? 0} stops, ${json.counts?.days ?? 0} days) and activated it.`,
+        text: `Imported "${result.data.trip?.title ?? "Tour"}" (${result.data.counts?.stops ?? 0} stops, ${result.data.counts?.days ?? 0} days) and activated it.`,
       });
       router.refresh();
-    } catch (error: unknown) {
-      console.error("Import JSON error:", error);
-      setImportStatus({ ok: false, text: "Network error submitting trip JSON" });
     } finally {
       setImportingJson(false);
     }
@@ -279,21 +281,25 @@ export function AiStudioClient({
     reader.readAsText(file);
   }
 
-  async function handleSelectAdjustTour(tripId: string): Promise<void> {
+  const handleSelectAdjustTour = useCallback(async (tripId: string): Promise<void> => {
     setAdjustTripId(tripId);
     setLoadingExport(true);
     try {
-      const res = await fetch(withBasePath(`/api/trips/${tripId}/export`));
-      if (res.ok) {
-        const json = (await res.json()) as unknown;
-        setExportedJson(JSON.stringify(json, null, 2));
+      const result = await apiRequest<unknown>(`/api/trips/${tripId}/export`);
+      if (result.ok) {
+        setExportedJson(JSON.stringify(result.data, null, 2));
+        loadedExportTripIdRef.current = tripId;
       }
-    } catch (error: unknown) {
-      console.error("Failed to fetch export JSON:", error);
     } finally {
       setLoadingExport(false);
     }
-  }
+  }, []);
+
+  useEffect(() => {
+    if (tab === "adjust" && adjustTripId && loadedExportTripIdRef.current !== adjustTripId) {
+      void handleSelectAdjustTour(adjustTripId);
+    }
+  }, [tab, adjustTripId, handleSelectAdjustTour]);
 
   async function handleApplyAdjustment(e: React.FormEvent): Promise<void> {
     e.preventDefault();
@@ -301,20 +307,19 @@ export function AiStudioClient({
     setApplyingPatch(true);
     setAdjustStatus(null);
     try {
-      const res = await fetch(withBasePath(`/api/trips/${adjustTripId}/adjust`), {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: patchJsonText,
-      });
-      const json = (await res.json()) as {
-        summary?: Record<string, number>;
-        error?: string;
-      };
-      if (!res.ok) {
-        setAdjustStatus({ ok: false, text: json.error ?? "Adjustment failed" });
+      const result = await apiRequest<{ summary?: Record<string, number> }>(
+        `/api/trips/${adjustTripId}/adjust`,
+        {
+          method: "PATCH",
+          body: patchJsonText,
+          headers: { "Content-Type": "application/json" },
+        },
+      );
+      if (!result.ok) {
+        setAdjustStatus({ ok: false, text: result.error || "Adjustment failed" });
         return;
       }
-      const counts = Object.entries(json.summary ?? {})
+      const counts = Object.entries(result.data.summary ?? {})
         .filter(([, count]) => count > 0)
         .map(([k, count]) => `${k}: ${count}`)
         .join(" · ");
@@ -324,9 +329,6 @@ export function AiStudioClient({
       });
       await handleSelectAdjustTour(adjustTripId);
       router.refresh();
-    } catch (error: unknown) {
-      console.error("Apply AI patch error:", error);
-      setAdjustStatus({ ok: false, text: "Network error applying patch" });
     } finally {
       setApplyingPatch(false);
     }
@@ -336,16 +338,13 @@ export function AiStudioClient({
     setBusyTourId(tripId);
     setTourStatus(null);
     try {
-      const res = await fetch(withBasePath(`/api/trips/${tripId}/activate`), { method: "PATCH" });
-      if (res.ok) {
+      const result = await apiRequest(`/api/trips/${tripId}/activate`, { method: "PATCH" });
+      if (result.ok) {
         setTourStatus({ ok: true, text: "Switched active saved tour." });
         router.refresh();
       } else {
-        setTourStatus({ ok: false, text: "Could not activate tour." });
+        setTourStatus({ ok: false, text: result.error || "Could not activate tour." });
       }
-    } catch (error: unknown) {
-      console.error("Activate tour error:", error);
-      setTourStatus({ ok: false, text: "Network error switching tour." });
     } finally {
       setBusyTourId(null);
     }
@@ -355,17 +354,13 @@ export function AiStudioClient({
     setBusyTourId(tour.id);
     setTourStatus(null);
     try {
-      const res = await fetch(withBasePath(`/api/trips/${tour.id}`), { method: "DELETE" });
-      const json = (await res.json()) as { error?: string };
-      if (!res.ok) {
-        setTourStatus({ ok: false, text: json.error ?? "Failed to delete tour" });
+      const result = await apiRequest(`/api/trips/${tour.id}`, { method: "DELETE" });
+      if (!result.ok) {
+        setTourStatus({ ok: false, text: result.error || "Failed to delete tour" });
         return;
       }
       setTourStatus({ ok: true, text: `Deleted "${tour.title}".` });
       router.refresh();
-    } catch (error: unknown) {
-      console.error("Delete tour error:", error);
-      setTourStatus({ ok: false, text: "Network error deleting tour" });
     } finally {
       setBusyTourId(null);
     }

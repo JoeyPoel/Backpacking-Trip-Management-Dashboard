@@ -25,24 +25,38 @@ export async function getCalendarEvents(options?: {
   const activeTrip = await getActiveTrip();
   const tripId = activeTrip.id;
 
+  const needTodos = scope === "full" || scope === "deadlines";
+  const needStopsAndDays = scope === "full" || scope === "stage";
+  const needTransit = scope === "full" || scope === "transit" || scope === "stage";
+
   const [stops, days, flights, transitLegs, todos] = await Promise.all([
-    prisma.itineraryStop.findMany({
-      where: { tripId },
-      orderBy: { orderIndex: "asc" },
-      include: { stage: true },
-    }),
-    prisma.itineraryDay.findMany({
-      where: { tripId },
-      orderBy: { dayNumber: "asc" },
-      include: { activities: { orderBy: { orderIndex: "asc" } }, stop: true },
-    }),
-    prisma.flight.findMany({ where: { tripId }, orderBy: { targetDate: "asc" } }),
-    prisma.transitLeg.findMany({ where: { tripId }, orderBy: { orderIndex: "asc" } }),
-    prisma.todoTask.findMany({
-      where: { tripId, dueDate: { not: null } },
-      orderBy: { dueDate: "asc" },
-      include: { stop: { include: { stage: true } } },
-    }),
+    needStopsAndDays
+      ? prisma.itineraryStop.findMany({
+          where: { tripId },
+          orderBy: { orderIndex: "asc" },
+          include: { stage: true },
+        })
+      : Promise.resolve([]),
+    needStopsAndDays
+      ? prisma.itineraryDay.findMany({
+          where: { tripId },
+          orderBy: { dayNumber: "asc" },
+          include: { activities: { orderBy: { orderIndex: "asc" } }, stop: true },
+        })
+      : Promise.resolve([]),
+    needTransit
+      ? prisma.flight.findMany({ where: { tripId }, orderBy: { targetDate: "asc" } })
+      : Promise.resolve([]),
+    needTransit
+      ? prisma.transitLeg.findMany({ where: { tripId }, orderBy: { orderIndex: "asc" } })
+      : Promise.resolve([]),
+    needTodos
+      ? prisma.todoTask.findMany({
+          where: { tripId, dueDate: { not: null } },
+          orderBy: { dueDate: "asc" },
+          include: { stop: { include: { stage: true } } },
+        })
+      : Promise.resolve([]),
   ]);
 
   const events: CalendarEventItem[] = [];

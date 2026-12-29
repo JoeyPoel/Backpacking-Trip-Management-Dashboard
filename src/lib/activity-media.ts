@@ -91,7 +91,7 @@ export function getActivityMedia(input: {
     lower.includes("golden mount") ||
     (cc === "TH" && lower.includes("temple") && !lower.includes("chiang mai"))
   ) {
-    return { image: "/images/activities/grand-palace.png", alt: input.title, meta };
+    return { image: "/images/activities/grand-palace.webp", alt: input.title, meta };
   }
 
   if (
@@ -106,7 +106,7 @@ export function getActivityMedia(input: {
     lower.includes("dinner") ||
     lower.includes("petaling")
   ) {
-    return { image: "/images/activities/street-food-market.png", alt: input.title, meta };
+    return { image: "/images/activities/street-food-market.webp", alt: input.title, meta };
   }
 
   if (
@@ -120,7 +120,7 @@ export function getActivityMedia(input: {
     lower.includes("yia →") ||
     lower.includes("yia->")
   ) {
-    return { image: "/images/activities/sleeper-train.png", alt: input.title, meta };
+    return { image: "/images/activities/sleeper-train.webp", alt: input.title, meta };
   }
 
   if (
@@ -132,7 +132,7 @@ export function getActivityMedia(input: {
     lower.includes("whale shark") ||
     lower.includes("saleh bay")
   ) {
-    return { image: "/images/activities/scuba-diving.png", alt: input.title, meta };
+    return { image: "/images/activities/scuba-diving.webp", alt: input.title, meta };
   }
 
   if (
@@ -145,7 +145,7 @@ export function getActivityMedia(input: {
     lower.includes("yogyakarta") ||
     lower.includes("king kong hill")
   ) {
-    return { image: "/images/destinations/java-bromo.png", alt: input.title, meta };
+    return { image: "/images/destinations/java-bromo.webp", alt: input.title, meta };
   }
 
   if (
@@ -157,7 +157,7 @@ export function getActivityMedia(input: {
     lower.includes("penida") ||
     lower.includes("bangsal")
   ) {
-    return { image: "/images/destinations/komodo-rinjani.png", alt: input.title, meta };
+    return { image: "/images/destinations/komodo-rinjani.webp", alt: input.title, meta };
   }
 
   if (
@@ -172,7 +172,7 @@ export function getActivityMedia(input: {
     lower.includes("old man") ||
     lower.includes("sand bar")
   ) {
-    return { image: "/images/destinations/bali-ubud.png", alt: input.title, meta };
+    return { image: "/images/destinations/bali-ubud.webp", alt: input.title, meta };
   }
 
   if (
@@ -182,7 +182,7 @@ export function getActivityMedia(input: {
     lower.includes("sgac") ||
     lower.includes("boat quay")
   ) {
-    return { image: "/images/destinations/singapore.png", alt: input.title, meta };
+    return { image: "/images/destinations/singapore.webp", alt: input.title, meta };
   }
 
   if (
@@ -196,11 +196,11 @@ export function getActivityMedia(input: {
     lower.includes("tea") ||
     lower.includes("cameron")
   ) {
-    return { image: "/images/destinations/taman-negara.png", alt: input.title, meta };
+    return { image: "/images/destinations/taman-negara.webp", alt: input.title, meta };
   }
 
   if (lower.includes("perhentian") || lower.includes("kuta lombok")) {
-    return { image: "/images/destinations/perhentian.png", alt: input.title, meta };
+    return { image: "/images/destinations/perhentian.webp", alt: input.title, meta };
   }
 
   if (
@@ -212,7 +212,7 @@ export function getActivityMedia(input: {
     lower.includes("malacca") ||
     lower.includes("melaka")
   ) {
-    return { image: "/images/destinations/penang-kl.png", alt: input.title, meta };
+    return { image: "/images/destinations/penang-kl.webp", alt: input.title, meta };
   }
 
   if (
@@ -226,7 +226,7 @@ export function getActivityMedia(input: {
     lower.includes("eka jaya") ||
     lower.includes("lomprayah")
   ) {
-    return { image: "/images/destinations/thai-islands.png", alt: input.title, meta };
+    return { image: "/images/destinations/thai-islands.webp", alt: input.title, meta };
   }
 
   if (
@@ -237,7 +237,7 @@ export function getActivityMedia(input: {
     lower.includes("doi inthanon") ||
     lower.includes("pai")
   ) {
-    return { image: "/images/destinations/chiang-mai.png", alt: input.title, meta };
+    return { image: "/images/destinations/chiang-mai.webp", alt: input.title, meta };
   }
 
   return {
@@ -257,7 +257,7 @@ export function getTransitMedia(
 ): string {
   const lower = title.toLowerCase();
   if (mode === "LIVEABOARD" || lower.includes("wanua") || lower.includes("komodo")) {
-    return "/images/destinations/komodo-rinjani.png";
+    return "/images/destinations/komodo-rinjani.webp";
   }
   if (
     mode === "TRAIN" ||
@@ -267,18 +267,18 @@ export function getTransitMedia(
     lower.includes("kai") ||
     lower.includes("ktm")
   ) {
-    return "/images/activities/sleeper-train.png";
+    return "/images/activities/sleeper-train.webp";
   }
   if (mode === "FERRY_CATAMARAN" || lower.includes("ferry") || lower.includes("boat")) {
     return countryCode === "MY"
-      ? "/images/destinations/perhentian.png"
-      : "/images/destinations/thai-islands.png";
+      ? "/images/destinations/perhentian.webp"
+      : "/images/destinations/thai-islands.webp";
   }
   if (lower.includes("taman negara") || lower.includes("cameron")) {
-    return "/images/destinations/taman-negara.png";
+    return "/images/destinations/taman-negara.webp";
   }
   if (lower.includes("singapore") || lower.includes("melaka")) {
-    return "/images/destinations/singapore.png";
+    return "/images/destinations/singapore.webp";
   }
   return getStopMedia("", countryCode).image;
 }

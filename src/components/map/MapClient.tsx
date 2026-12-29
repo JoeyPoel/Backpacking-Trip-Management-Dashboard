@@ -22,6 +22,8 @@ const AddPinModal = dynamic(
   { ssr: false },
 );
 
+const PIN_PAGE_SIZE = 50;
+
 const GOOGLE_MY_MAPS_EMBED_URL =
   "https://www.google.com/maps/d/u/0/embed?mid=10kQBTO8p5BMNVDwD-sgrP4FvNDDCJWE&ehbc=2E312F";
 const GOOGLE_MY_MAPS_VIEWER_URL =
@@ -63,6 +65,11 @@ export function MapClient({ initialData }: { initialData: MapDataProp }) {
   const [noteDraft, setNoteDraft] = useState("");
   const [savingPin, setSavingPin] = useState(false);
   const [addModalOpen, setAddModalOpen] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(PIN_PAGE_SIZE);
+
+  useEffect(() => {
+    setVisibleCount(PIN_PAGE_SIZE);
+  }, [enabledLayers, countryFilter, priceFilter, statusFilter, offRouteOnly, searchQuery]);
 
   useEffect(() => {
     const slug = searchParams.get("pin");
@@ -375,7 +382,7 @@ export function MapClient({ initialData }: { initialData: MapDataProp }) {
               No pins match your current filters.
             </div>
           ) : (
-            filteredPins.map((pin) => {
+            filteredPins.slice(0, visibleCount).map((pin) => {
               const meta = MAP_LAYER_META[pin.layer];
               const isSelected = selectedPin?.id === pin.id;
               return (
@@ -429,6 +436,25 @@ export function MapClient({ initialData }: { initialData: MapDataProp }) {
               );
             })
           )}
+          {filteredPins.length > visibleCount ? (
+            <div className="flex flex-wrap items-center justify-center gap-2 bg-stone-50 px-4 py-3 text-xs">
+              <button
+                type="button"
+                onClick={() => setVisibleCount((c) => c + PIN_PAGE_SIZE)}
+                className="rounded-lg border border-stone-300 bg-white px-3 py-1.5 font-semibold text-stone-900 hover:bg-stone-100"
+              >
+                Show {Math.min(PIN_PAGE_SIZE, filteredPins.length - visibleCount)} more (
+                {filteredPins.length - visibleCount} remaining)
+              </button>
+              <button
+                type="button"
+                onClick={() => setVisibleCount(filteredPins.length)}
+                className="rounded-lg px-2.5 py-1.5 font-medium text-stone-600 hover:text-stone-950"
+              >
+                Show all {filteredPins.length}
+              </button>
+            </div>
+          ) : null}
         </div>
       </Card>
 

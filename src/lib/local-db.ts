@@ -189,7 +189,7 @@ const CASCADE_RULES: Partial<
 
 const MODEL_DEFAULTS: Record<ModelName, RecordRow> = {
   trip: {
-    coverImage: "/images/destinations/komodo-rinjani.png",
+    coverImage: "/images/destinations/komodo-rinjani.webp",
     homeCurrency: "EUR",
     isActive: false,
     isSeeded: false,

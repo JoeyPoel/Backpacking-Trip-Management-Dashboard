@@ -1,4 +1,4 @@
-import { exportTripPayload, getActiveTrip, listTripsWithCounts } from "@/server/services/trips";
+import { getActiveTrip, listTripsWithCounts } from "@/server/services/trips";
 import { AiStudioClient } from "@/components/ai-studio/AiStudioClient";
 
 export const dynamic = "force-dynamic";
@@ -6,10 +6,10 @@ export const dynamic = "force-dynamic";
 /**
  * AI Trip Studio (`/ai-studio`) Server Component providing Prompt Builder,
  * JSON Import, Non-Destructive AI Adjustment, and Saved Tours Manager.
+ * Export JSON is fetched lazily client-side when the Adjust tab is opened.
  */
 export default async function AiStudioPage() {
   const [activeTrip, allTrips] = await Promise.all([getActiveTrip(), listTripsWithCounts()]);
-  const initialExported = await exportTripPayload(activeTrip.id);
 
   const tours = allTrips.map((t) => {
     const primaryPlan = t.plans.find((p) => p.isActive) ?? t.plans[0];
@@ -38,7 +38,6 @@ export default async function AiStudioPage() {
     <AiStudioClient
       activeTripId={activeTrip.id}
       tours={tours}
-      initialExportJson={JSON.stringify(initialExported, null, 2)}
     />
   );
 }
