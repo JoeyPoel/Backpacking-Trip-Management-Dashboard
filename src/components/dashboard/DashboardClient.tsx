@@ -252,9 +252,7 @@ export function DashboardClient({ data }: { data: DashboardData }) {
             </div>
             <p className="mt-1.5 font-serif text-lg font-semibold text-stone-950">
               {isSea
-                ? data.isCore94
-                  ? "94n · e-VOA + ext"
-                  : "100n · e-VOA / C1"
+                ? "94n · e-VOA + ext"
                 : (data.activePlan?.indonesiaVisaType ?? "Verified")}
             </p>
             <p className="mt-1 text-xs font-medium text-stone-700">
@@ -343,7 +341,7 @@ export function DashboardClient({ data }: { data: DashboardData }) {
               const used = st.inclusiveCalendarDays;
               const limit = st.visaLimitDays;
               const margin = limit - used;
-              const nights = data.isCore94 && st.countryCode === "ID" ? 35 : st.nights;
+              const nights = st.nights;
 
               return (
                 <Link

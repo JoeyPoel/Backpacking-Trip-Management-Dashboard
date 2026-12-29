@@ -36,8 +36,8 @@ const SEA_QUICK_MONTHS = [
   { id: "2027-06", label: "Jun 2027", heading: "June 2027" },
   { id: "2027-07", label: "Jul 2027 (Trip)", heading: "July 2027 · South Thailand, SG & Java" },
   { id: "2027-08", label: "Aug 2027 (Trip)", heading: "August 2027 · Bali, Gilis, Lombok & Komodo" },
-  { id: "2027-09", label: "Sep 2027 (Trip)", heading: "September 2027 · Flores, Cambodia & Vietnam" },
-  { id: "2027-10", label: "Oct 2027 (Trip)", heading: "October 2027 · Laos & North Thailand Finale" },
+  { id: "2027-09", label: "Sep 2027 (Trip)", heading: "September 2027 · Cambodia, Vietnam & Laos" },
+  { id: "2027-10", label: "Oct 2027 (Trip)", heading: "October 2027 · North Thailand & Bangkok Finale" },
 ];
 
 function buildQuickMonths(

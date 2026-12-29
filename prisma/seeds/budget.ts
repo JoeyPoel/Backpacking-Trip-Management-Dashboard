@@ -2,7 +2,7 @@ import type { BudgetPillar, PrismaClient, ScenarioKind } from "@prisma/client";
 
 /**
  * Seeds the exact Section 5 Sweet Spot €7,500.00 94-night budget (€630 already paid → €6,870 cash needed)
- * plus modular toggles (+€300 Overland Flores 6n, +€400 reserve, and optional extraordinary splurges).
+ * plus modular toggles (+€400 reserve and optional extraordinary splurges).
  */
 export async function seedBudget(
   prisma: PrismaClient,
@@ -41,7 +41,7 @@ export async function seedBudget(
       slug: "bdg-return-bkk",
       orderIndex: 2,
       pillar: "PRE_TRIP_FIXED",
-      title: "Return Flight (BKK → AMS/DUS, Oct 14)",
+      title: "Return Flight (BKK → AMS/DUS, Oct 8)",
       localPriceText: "€600.00 (direct/flex; -€200–€250 if 1-stop)",
       localAmount: 600,
       localCurrency: "EUR",
@@ -154,15 +154,14 @@ export async function seedBudget(
     maxDeltaEur?: number;
     isEnabled: boolean;
   }> = [
-    { slug: "tgl-overland-flores", orderIndex: 1, title: "Optional Overland Flores Loop (6n, zero flights)", description: "Wae Rebo, Spiderweb rice fields, Bajawa & Kelimutu crater lakes (Aug 29 – Sep 4).", kind: "ADD_ON", deltaEur: 300, isEnabled: true },
-    { slug: "tgl-emergency-buffer", orderIndex: 2, title: "Untouched Emergency Buffer", description: "Optional cash reserve kept untouched unless needed.", kind: "RESERVE", deltaEur: 400, isEnabled: false },
-    { slug: "tgl-ang-thong-camping", orderIndex: 3, title: "Ang Thong Deserted Island Camping", description: "Koh Wua Ta Lap overnight (3,600 THB tour + 300 THB park fee).", kind: "ADD_ON", deltaEur: 103, isEnabled: false },
-    { slug: "tgl-pa-pae-retreat", orderIndex: 4, title: "Pa Pae Meditation Retreat (3-day)", description: "1,500 THB incl. room, 2 meals/day & white clothes (Hwy 1095).", kind: "ADD_ON", deltaEur: 40, isEnabled: false },
-    { slug: "tgl-gibbon-experience", orderIndex: 5, title: "The Gibbon Experience (Laos)", description: "€228 (2D1N Giant Loop) to €355 (3D2N Classic) from Huay Xai pier.", kind: "ADD_ON", deltaEur: 228, minDeltaEur: 228, maxDeltaEur: 355, isEnabled: false },
-    { slug: "tgl-hang-en-cave", orderIndex: 6, title: "Hang En 2D1N Cave Camping (Oxalis)", description: "9.5M VND (~€330) — verify Sep 16–18 dates (runs Dec to mid-Sep).", kind: "ADD_ON", deltaEur: 330, isEnabled: false },
-    { slug: "tgl-bungee-jump", orderIndex: 7, title: "X-Centre 50m Jungle Bungee (Chiang Mai)", description: "2,200 THB jump only / 2,700 THB w/ photos & shirt (~€60–€80).", kind: "ADD_ON", deltaEur: 70, minDeltaEur: 60, maxDeltaEur: 80, isEnabled: false },
-    { slug: "tgl-rabies-prep", orderIndex: 8, title: "2x Rabies Pre-Exposure Vaccines", description: "Optional add-on (+€192 at GGD Hollands Noorden).", kind: "ADD_ON", deltaEur: 192, isEnabled: false },
-    { slug: "tgl-nl-vaccine-cashback", orderIndex: 9, title: "Dutch Aanvullende Vaccine Cashback", description: "Only if insurer offers ≤€12/mo w/ 100% coverage without base surcharge.", kind: "CASHBACK", deltaEur: -160, minDeltaEur: -160, maxDeltaEur: -100, isEnabled: false },
+    { slug: "tgl-emergency-buffer", orderIndex: 1, title: "Untouched Emergency Buffer", description: "Optional cash reserve kept untouched unless needed.", kind: "RESERVE", deltaEur: 400, isEnabled: false },
+    { slug: "tgl-ang-thong-camping", orderIndex: 2, title: "Ang Thong Deserted Island Camping", description: "Koh Wua Ta Lap overnight (3,600 THB tour + 300 THB park fee).", kind: "ADD_ON", deltaEur: 103, isEnabled: false },
+    { slug: "tgl-pa-pae-retreat", orderIndex: 3, title: "Pa Pae Meditation Retreat (3-day)", description: "1,500 THB incl. room, 2 meals/day & white clothes (Hwy 1095).", kind: "ADD_ON", deltaEur: 40, isEnabled: false },
+    { slug: "tgl-gibbon-experience", orderIndex: 4, title: "The Gibbon Experience (Laos)", description: "€228 (2D1N Giant Loop) to €355 (3D2N Classic) from Huay Xai pier.", kind: "ADD_ON", deltaEur: 228, minDeltaEur: 228, maxDeltaEur: 355, isEnabled: false },
+    { slug: "tgl-hang-en-cave", orderIndex: 5, title: "Hang En 2D1N Cave Camping (Oxalis)", description: "9.5M VND (~€330) — verify Sep 10–12 dates (runs Dec to mid-Sep).", kind: "ADD_ON", deltaEur: 330, isEnabled: false },
+    { slug: "tgl-bungee-jump", orderIndex: 6, title: "X-Centre 50m Jungle Bungee (Chiang Mai)", description: "2,200 THB jump only / 2,700 THB w/ photos & shirt (~€60–€80).", kind: "ADD_ON", deltaEur: 70, minDeltaEur: 60, maxDeltaEur: 80, isEnabled: false },
+    { slug: "tgl-rabies-prep", orderIndex: 7, title: "2x Rabies Pre-Exposure Vaccines", description: "Optional add-on (+€192 at GGD Hollands Noorden).", kind: "ADD_ON", deltaEur: 192, isEnabled: false },
+    { slug: "tgl-nl-vaccine-cashback", orderIndex: 8, title: "Dutch Aanvullende Vaccine Cashback", description: "Only if insurer offers ≤€12/mo w/ 100% coverage without base surcharge.", kind: "CASHBACK", deltaEur: -160, minDeltaEur: -160, maxDeltaEur: -100, isEnabled: false },
   ];
 
   for (const t of toggles) {

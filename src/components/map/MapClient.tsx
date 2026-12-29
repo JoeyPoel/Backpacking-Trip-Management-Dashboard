@@ -188,8 +188,8 @@ export function MapClient({ initialData }: { initialData: MapDataProp }) {
               Open in Google Maps
             </a>
             <a
-              href={withBasePath("/maps/SEA-2027-Solo-Complete-All-In-One.kml")}
-              download="SEA-2027-Solo-Complete-All-In-One.kml"
+              href={withBasePath("/maps/SEA-2027-Solo-94N-No-Flores-All-In-One.kml")}
+              download="SEA-2027-Solo-94N-No-Flores-All-In-One.kml"
               className="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-white px-3 py-2 text-xs font-medium text-stone-800 hover:bg-stone-50"
             >
               <Download className="h-3.5 w-3.5" />

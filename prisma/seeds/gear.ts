@@ -502,7 +502,7 @@ export const FLAGSHIP_GEAR_ITEMS: SeedGearItemInput[] = [
     retailerName: "Trade Republic / Wise",
     purchaseUrl: "https://www.nederlandwereldwijd.nl/reisadvies",
     linkStatus: "VERIFIED_PRODUCT_URL",
-    whyNeededNote: "Passport valid ≥6m past Oct 14, 2027 + ANWB IRB + Visa saves 100 THB/ATM in Thailand (250 vs 350 THB Mastercard).",
+    whyNeededNote: "Passport valid ≥6m past Oct 8, 2027 + ANWB IRB + Visa saves 100 THB/ATM in Thailand (250 vs 350 THB Mastercard).",
     tripTags: ["Docs", "Finance", "ATM Savings"],
   },
 ];

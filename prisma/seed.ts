@@ -17,7 +17,7 @@ import { seedWishlistAndFlex } from "./seeds/wishlist";
 
 /**
  * Orchestrates idempotent seeding of the updated 6-country Southeast Asia 2027 Solo Master Trip
- * (94n Core / 100n w/ Overland Flores, Mon Jul 5 – Thu Oct 14, 2027, 308 KML map features).
+ * (94n, Mon Jul 5 – Fri Oct 8, 2027, 292 KML map features, no Overland Flores loop).
  * Cleans obsolete seeded child rows on `sea-2027-solo` while preserving user-created records
  * and leaving all other saved tours untouched.
  */
@@ -31,28 +31,31 @@ async function main(): Promise<void> {
     create: {
       slug: "sea-2027-solo",
       title: "Southeast Asia 2027 Solo",
-      subtitle: "Thailand · Singapore · Indonesia · Cambodia · Vietnam · Laos (Jul 5 – Oct 14, 2027)",
+      subtitle: "Thailand · Singapore · Indonesia · Cambodia · Vietnam · Laos (Jul 5 – Oct 8, 2027)",
       regionLabel: "6 Countries · SEA",
       coverImage: "/images/destinations/komodo-rinjani.png",
       homeCurrency: "EUR",
       isActive: !existingActive,
       isSeeded: true,
-      notes: "94n Core (€7,500 Sweet Spot / €6,870 cash needed) / 100n Full Loop w/ Overland Flores (+€300).",
+      notes: "94n Solo Master Plan (€7,500 Sweet Spot / €6,870 cash needed — €630 outbound flight paid).",
     },
     update: {
       title: "Southeast Asia 2027 Solo",
-      subtitle: "Thailand · Singapore · Indonesia · Cambodia · Vietnam · Laos (Jul 5 – Oct 14, 2027)",
+      subtitle: "Thailand · Singapore · Indonesia · Cambodia · Vietnam · Laos (Jul 5 – Oct 8, 2027)",
       regionLabel: "6 Countries · SEA",
       coverImage: "/images/destinations/komodo-rinjani.png",
       isSeeded: true,
-      notes: "94n Core (€7,500 Sweet Spot / €6,870 cash needed) / 100n Full Loop w/ Overland Flores (+€300).",
+      notes: "94n Solo Master Plan (€7,500 Sweet Spot / €6,870 cash needed — €630 outbound flight paid).",
     },
   });
 
   const tripId = seaTrip.id;
 
-  // Clear obsolete seeded records from the prior 4-country 77n/73n plan on `sea-2027-solo`
-  await prisma.tripPlan.deleteMany({ where: { tripId, slug: { in: ["master-77n", "alt-73n"] } } });
+  // Clear obsolete seeded records from prior plans (`77n`/`73n`/`full-100n` w/ Flores) on `sea-2027-solo`
+  await prisma.tripPlan.deleteMany({
+    where: { tripId, slug: { in: ["master-77n", "alt-73n", "full-100n"] } },
+  });
+  await prisma.flexDayAllocation.deleteMany({ where: { tripId, isUserCreated: false } });
   await prisma.itineraryDay.deleteMany({ where: { tripId } });
   await prisma.todoTask.deleteMany({ where: { tripId, isUserCreated: false } });
   await prisma.bookingLink.deleteMany({ where: { tripId, isUserCreated: false } });

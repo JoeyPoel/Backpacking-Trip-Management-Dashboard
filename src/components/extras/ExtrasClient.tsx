@@ -89,7 +89,7 @@ export function ExtrasClient({ data }: { data: ExtrasDataProp }) {
     whyWorthIt: "",
   });
 
-  const baseNights = data.activePlan?.totalNights ?? 100;
+  const baseNights = data.activePlan?.totalNights ?? 94;
   const selectedFlexNights = flexDays
     .filter((f) => f.isSelected)
     .reduce((acc, f) => acc + f.extraNights, 0);

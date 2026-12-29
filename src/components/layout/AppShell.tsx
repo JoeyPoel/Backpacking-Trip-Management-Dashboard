@@ -312,11 +312,7 @@ export function AppShell({
                         : "text-stone-300 hover:text-white",
                     )}
                   >
-                    {pl.slug === "full-100n"
-                      ? "100n + Flores"
-                      : pl.slug === "core-94n"
-                        ? "94n Core"
-                        : `${pl.totalNights}n`}
+                      {pl.slug === "core-94n" ? "94n Core" : `${pl.totalNights}n`}
                   </button>
                 ))}
               </div>
@@ -433,11 +429,7 @@ export function AppShell({
                           : "text-stone-400",
                       )}
                     >
-                      {pl.slug === "full-100n"
-                        ? "100n + Flores"
-                        : pl.slug === "core-94n"
-                          ? "94n Core"
-                          : `${pl.totalNights}n`}
+                        {pl.slug === "core-94n" ? "94n Core" : `${pl.totalNights}n`}
                     </button>
                   ))}
                 </div>
@@ -474,11 +466,7 @@ export function AppShell({
 
           <div className="flex shrink-0 items-center gap-2">
             <span className="hidden rounded-lg border border-stone-300 bg-white px-3 py-1.5 font-mono text-xs font-semibold text-stone-900 sm:inline-flex">
-              {isSeaMultiPlan
-                ? activePlanSlug === "core-94n"
-                  ? "94n Core · 6 Countries"
-                  : "100n Full · +Flores"
-                : `${totalNights}n · ${activeTrip?.regionLabel ?? tripTitle}`}
+              {`${totalNights}n · ${activeTrip?.regionLabel ?? tripTitle}`}
             </span>
             <Link
               href="/ai-studio"

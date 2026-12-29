@@ -162,7 +162,7 @@ export const COUNTRY_THEMES: Record<"TH" | "MY" | "SG" | "ID" | "KH" | "VN" | "L
   ID: {
     code: "ID",
     name: "Indonesia",
-    subtitle: "Java Volcanoes, Bali, Gilis, Rinjani, Komodo & Optional Flores",
+    subtitle: "Java Volcanoes, Bali, Gilis, Rinjani & Komodo",
     image: "/images/destinations/komodo-rinjani.png",
     barHex: "#C2410C",
     dotHex: "#EA580C",
@@ -375,7 +375,7 @@ const STOP_MEDIA_MAP: Record<string, StopMediaMeta> = {
   "komodo-liveaboard": {
     image: "/images/destinations/komodo-rinjani.png",
     alt: "Padar Island bays with wooden phinisi liveaboard boat",
-    tagline: "4D3N Lombok → Flores: whale sharks, Komodo dragons & Padar",
+    tagline: "4D3N Lombok → Labuan Bajo: whale sharks, Komodo dragons & Padar",
     transitToNext: "Docks Labuan Bajo Harbour Fri 15:00–17:00",
   },
   "labuan-bajo": {
@@ -448,12 +448,6 @@ const STOP_MEDIA_MAP: Record<string, StopMediaMeta> = {
     alt: "East Bali volcanic bay and clear reef water",
     tagline: "Lahangan Sweet sunrise & WWII USAT Liberty Shipwreck snorkel",
     transitToNext: "1.5h drive → Padang Bai → 40m Eka Jaya fast boat → Nusa Penida",
-  },
-  "overland-flores": {
-    image: "/images/destinations/komodo-rinjani.png",
-    alt: "Misty Flores mountain villages and volcanic lakes",
-    tagline: "OPTIONAL 6n: Spiderweb rice fields, Wae Rebo, Bena & Kelimutu",
-    transitToNext: "Return to Labuan Bajo → Sat Sep 4 Flight #4 LBJ→KUL→SAI",
   },
   "siem-reap": {
     image: "/images/activities/grand-palace.png",
@@ -549,7 +543,7 @@ const STOP_MEDIA_MAP: Record<string, StopMediaMeta> = {
     image: "/images/destinations/bangkok.png",
     alt: "Ancient Siam temple ruins and Chao Phraya skyline",
     tagline: "06:00 Ayutthaya ruins stop → 1h train → Bangkok Finale & Flight #6",
-    transitToNext: "Thu Oct 14 Flight #6 BKK → AMS/DUS",
+    transitToNext: "Fri Oct 8 Flight #6 BKK → AMS/DUS",
   },
 };
 

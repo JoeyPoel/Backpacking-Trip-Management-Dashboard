@@ -22,11 +22,11 @@ export async function seedNotes(prisma: PrismaClient, tripId: string): Promise<v
       isPinned: true,
     },
     {
-      slug: "note-flores-decision",
-      title: "Labuan Bajo Decision Point (Aug 29): Flores Loop (+6n / +€300)",
+      slug: "note-labuan-bajo-buffer",
+      title: "Labuan Bajo Sea-Delay Buffer (Aug 27–29)",
       content:
-        "Skipping the 6-night Overland Flores loop (Wae Rebo, Spiderweb fields, Bajawa, Kelimutu) shifts Cambodia, Vietnam, Laos & North Thailand 6 days earlier — or lets you park those 6 extra nights in Vietnam, Laos, or Thailand.",
-      tags: ["flex-days", "indonesia"],
+        "Labuan Bajo (2n) stays as the Komodo liveaboard sea-delay buffer + Rangko Cave & Batu Cermin before Flight #4 (LBJ → SIN/KUL → SAI) on Sun Aug 29. All onward dates shifted 6 days earlier (returning Fri Oct 8, 2027).",
+      tags: ["buffer", "indonesia"],
       isPinned: true,
     },
     {

@@ -1,5 +1,5 @@
 import type { ActivityCategory, PrismaClient } from "@prisma/client";
-import { MASTER_STOPS_39 } from "./stops";
+import { MASTER_STOPS_38 } from "./stops";
 
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] as const;
 
@@ -265,18 +265,12 @@ const DAY_OVERRIDES: Record<string, DayHighlightOverride> = {
     activities: [{ title: "Labuan Bajo buffer & Rangko Cave", category: "SIGHT" }],
   },
   "2027-08-29": {
-    title: "Decision Point: Overland Flores Loop (+6n) or Fly Out",
-    summary: "Start Trans-Flores Hwy (Wae Rebo, Bajawa, Kelimutu) OR fly Scoot LBJ→SIN to Siem Reap.",
+    title: "Flight #4 LBJ → SIN/KUL → Siem Reap (SAI)",
+    summary: "Depart Labuan Bajo after Komodo buffer for Siem Reap (Scoot via SIN or AirAsia via KUL). Zero Bali backtrack!",
     isTransitDay: true,
-    activities: [{ title: "Depart Labuan Bajo eastward (Optional Flores Loop)", category: "TRANSIT" }],
+    activities: [{ title: "Flight #4 LBJ → SIN/KUL → SAI", category: "TRANSIT", eurCost: 155 }],
   },
-  "2027-09-04": {
-    title: "Flight #4 LBJ → KUL/SIN → Siem Reap (SAI)",
-    summary: "AirAsia AK311 LBJ→KUL (15:00→18:25) onward to Siem Reap. Zero Bali backtrack!",
-    isTransitDay: true,
-    activities: [{ timeSlot: "15:00", title: "Flight #4 LBJ → KUL/SIN → SAI", category: "TRANSIT", eurCost: 155 }],
-  },
-  "2027-09-12": {
+  "2027-09-06": {
     title: "Da Lat Canyoning & Central VN Weather Checkpoint",
     summary: "Datanla Waterfall canyoning (~€58–€68) + check Central VN storm radar (fly DLI→HAN if typhoon!).",
     activities: [
@@ -284,55 +278,55 @@ const DAY_OVERRIDES: Record<string, DayHighlightOverride> = {
       { title: "Check Central VN typhoon forecast", category: "ADMIN", operationalWarning: "Fly DLI→HAN if severe storm" },
     ],
   },
-  "2027-09-15": {
+  "2027-09-09": {
     title: "Hai Van Pass Motorbike / Easy Rider → Hue",
     summary: "Full-day coastal mountain pass (40L bag sent ahead by van).",
     isTransitDay: true,
     activities: [{ title: "Hai Van Pass motorbike / Easy Rider → Hue", category: "TRANSIT" }],
   },
-  "2027-09-25": {
+  "2027-09-19": {
     title: "Ha Giang Loop 4D3N (Day 1 — VIP Bus + Quan Ba)",
     summary: "6.5h VIP cabin bus north → golden autumn mountains & Heaven Gate.",
     isTransitDay: true,
     activities: [{ title: "Ha Giang Loop Day 1: Quan Ba & Yen Minh", category: "HIKE" }],
   },
-  "2027-09-29": {
+  "2027-09-23": {
     title: "Flight #5: Hanoi (HAN) → Luang Prabang (LPQ)",
     summary: "1h 10m direct (skips 22h sleeper bus); Ha Giang bus drops near HAN airport.",
     isTransitDay: true,
     activities: [{ title: "Flight #5 HAN → LPQ (1h 10m direct)", category: "TRANSIT", eurCost: 100 }],
   },
-  "2027-10-03": {
+  "2027-09-27": {
     title: "2-Day Mekong Slow Boat (Day 1 → Pakbeng)",
     summary: "Buy ticket directly at LPQ Slow Boat Pier (~07:30, ~$20–$30). 6–7h riverboat.",
     isTransitDay: true,
     activities: [{ timeSlot: "07:30", title: "Mekong Slow Boat LPQ → Pakbeng", category: "TRANSIT" }],
   },
-  "2027-10-04": {
+  "2027-09-28": {
     title: "Slow Boat Day 2 → Huay Xai → Chiang Rai",
     summary: "Friendship Bridge #4 into Thailand (2nd TDAC + 1 of 2 land entries/yr) → 2h bus to Chiang Rai.",
     isTransitDay: true,
     activities: [{ title: "Pakbeng → Huay Xai → Bridge #4 → Chiang Rai", category: "TRANSIT" }],
   },
-  "2027-10-08": {
+  "2027-10-02": {
     title: "Pai → Pa Pae Meditation Retreat (Hwy 1095) → Chiang Mai",
     summary: "Optional stop at Pa Pae (~€40 / 1,500 THB, cash/Wise only, no ATM) on return to Chiang Mai.",
     isTransitDay: true,
     activities: [{ title: "Minivan Pai → Chiang Mai (via Pa Pae Hwy 1095)", category: "TRANSIT" }],
   },
-  "2027-10-11": {
+  "2027-10-05": {
     title: "Chiang Mai → SRT Overnight Sleeper #10 South",
     summary: "Board overnight sleeper (~12h) to Ayutthaya.",
     isTransitDay: true,
     activities: [{ timeSlot: "Evening", title: "SRT Sleeper Train #10 Chiang Mai → Ayutthaya", category: "TRANSIT" }],
   },
-  "2027-10-12": {
+  "2027-10-06": {
     title: "Ayutthaya Ruins Stop (06:00) → Bangkok Finale",
     summary: "Store bag at Ayutthaya Station; Wat Mahathat, Wat Chaiwatthanaram → 1h train to BKK.",
     isTransitDay: true,
     activities: [{ timeSlot: "06:00", title: "Ayutthaya ruined Siam temples → Bangkok", category: "SIGHT" }],
   },
-  "2027-10-14": {
+  "2027-10-08": {
     title: "Fly Home: Bangkok (BKK) → AMS/DUS (Flight #6)",
     summary: "Final morning street food, laundry & Flight #6 home to the Netherlands.",
     isTransitDay: true,
@@ -352,22 +346,22 @@ function getWeekday(iso: string): string {
 }
 
 function findStopForDate(iso: string) {
-  // Handle split Nong Khiaw (Oct 1-2) inside Luang Prabang (Sep 29-Oct 3)
-  if (iso === "2027-10-01") return MASTER_STOPS_39.find((s) => s.slug === "nong-khiaw")!;
-  if (iso === "2027-10-02") return MASTER_STOPS_39.find((s) => s.slug === "luang-prabang")!;
-  if (iso === "2027-07-05") return MASTER_STOPS_39[0]!;
-  if (iso === "2027-10-14") return MASTER_STOPS_39[MASTER_STOPS_39.length - 1]!;
+  // Handle split Nong Khiaw (Sep 25–26) inside Luang Prabang (Sep 23–27)
+  if (iso === "2027-09-25") return MASTER_STOPS_38.find((s) => s.slug === "nong-khiaw")!;
+  if (iso === "2027-09-26") return MASTER_STOPS_38.find((s) => s.slug === "luang-prabang")!;
+  if (iso === "2027-07-05") return MASTER_STOPS_38[0]!;
+  if (iso === "2027-10-08") return MASTER_STOPS_38[MASTER_STOPS_38.length - 1]!;
 
-  for (const s of MASTER_STOPS_39) {
+  for (const s of MASTER_STOPS_38) {
     if (s.slug === "nong-khiaw") continue;
     if (iso >= s.startDate && iso < s.endDate) return s;
   }
-  return MASTER_STOPS_39[MASTER_STOPS_39.length - 1]!;
+  return MASTER_STOPS_38[MASTER_STOPS_38.length - 1]!;
 }
 
 /**
- * Seeds all 102 calendar days (`Day 1: Mon Jul 5, 2027` → `Day 102: Thu Oct 14, 2027`)
- * linked cleanly to the 39 bases & exact highlights from the provided trip bible.
+ * Seeds all 96 calendar days (`Day 1: Mon Jul 5, 2027` → `Day 96: Fri Oct 8, 2027`)
+ * linked cleanly to the 38 bases & exact highlights (Overland Flores removed).
  */
 export async function seedDays(
   prisma: PrismaClient,
@@ -375,7 +369,7 @@ export async function seedDays(
   stopIds: Record<string, string>,
 ): Promise<number> {
   const startIso = "2027-07-05";
-  const endIso = "2027-10-14";
+  const endIso = "2027-10-08";
   const stageCountryBySlug: Record<string, string> = {
     "stage-th-south": "TH",
     "stage-sg": "SG",

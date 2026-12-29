@@ -136,11 +136,7 @@ export function BudgetClient({ data }: { data: BudgetData }) {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Card className="border-l-4 border-l-amber-600 p-5">
           <p className="text-xs font-semibold uppercase tracking-wider text-stone-600">
-            {isSea
-              ? data.isCore94
-                ? "94n Core Sweet Spot Base"
-                : "100n Full Sweet Spot Base"
-              : `${totalNights}n Tour Base Budget`}
+            {isSea ? "94n Sweet Spot Base" : `${totalNights}n Tour Base Budget`}
           </p>
           <p className="mt-1.5 font-mono text-2xl font-bold tabular-nums text-stone-950">
             {formatEur(data.totals.effectiveBaseEur)}

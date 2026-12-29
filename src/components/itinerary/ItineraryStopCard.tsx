@@ -190,9 +190,8 @@ export function ItineraryStopCard({
           <div className="space-y-5 border-t border-stone-200 bg-[#FAF9F6] p-4 sm:p-5">
             {stop.isOptional ? (
               <div className="rounded-xl border border-violet-200 bg-violet-50 px-3.5 py-2.5 text-xs text-violet-900">
-                <strong>Optional Overland Flores Loop (+6n / +€300):</strong> Skip to shift
-                Cambodia, Vietnam, Laos &amp; North Thailand 6 days earlier or park 6 extra nights
-                in VN/LA/TH.
+                <strong>Optional Stop (+{stop.nights}n):</strong> Skip or swap this stop to free up
+                extra flex days along your route.
               </div>
             ) : null}
 

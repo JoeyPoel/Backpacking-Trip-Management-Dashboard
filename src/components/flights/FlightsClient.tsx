@@ -123,7 +123,7 @@ export function FlightsClient({ data }: { data: FlightsData }) {
             Section A — Intercontinental Strategy Matrix
           </h2>
           <span className="rounded-lg border border-stone-200 bg-white px-2.5 py-1 font-mono text-xs font-medium text-stone-700">
-            Flight #1 PAID (€630) · Return Flight #6 target €600 (Oct 14)
+            Flight #1 PAID (€630) · Return Flight #6 target €600 (Oct 8)
           </span>
         </div>
 

@@ -344,9 +344,6 @@ function inferCountryCode(name: string, description: string, lat: number, lng: n
     text.includes("komodo") ||
     text.includes("labuan bajo") ||
     text.includes("flores") ||
-    text.includes("wae rebo") ||
-    text.includes("bajawa") ||
-    text.includes("kelimutu") ||
     text.includes("aling-aling") ||
     text.includes("madakaripura") ||
     text.includes("dieng") ||
@@ -359,8 +356,6 @@ function inferCountryCode(name: string, description: string, lat: number, lng: n
     text.includes("menjangan") ||
     text.includes("tiu kelep") ||
     text.includes("tetebatu") ||
-    text.includes("cunca wulang") ||
-    text.includes("riung") ||
     text.includes("padar") ||
     text.includes("saleh bay")
   ) {

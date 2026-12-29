@@ -194,19 +194,8 @@ const FLEX_DAY_ALLOCATIONS: Array<{
   isSelected: boolean;
 }> = [
   {
-    slug: "flex-overland-flores",
-    orderIndex: 1,
-    title: "Overland Flores Loop (Wae Rebo, Bajawa & Kelimutu)",
-    countryCode: "ID",
-    extraNights: 6,
-    estimatedEur: 300,
-    windowNote: "Aug 29 – Sep 4 (zero flights)",
-    whyWorthIt: "Spiderweb rice fields, cloud-forest cone-house village (Wae Rebo), Bena megalithic village & tri-colored Kelimutu lakes.",
-    isSelected: true,
-  },
-  {
     slug: "flex-cao-bang-ban-gioc",
-    orderIndex: 2,
+    orderIndex: 1,
     title: "Cao Bang — Ban Gioc Waterfall & Nguom Ngao Cave",
     countryCode: "VN",
     extraNights: 3,
@@ -217,7 +206,7 @@ const FLEX_DAY_ALLOCATIONS: Array<{
   },
   {
     slug: "flex-gibbon-experience",
-    orderIndex: 3,
+    orderIndex: 2,
     title: "The Gibbon Experience (3D2N Classic / 2D1N Giant Loop)",
     countryCode: "LA",
     extraNights: 3,
@@ -228,7 +217,7 @@ const FLEX_DAY_ALLOCATIONS: Array<{
   },
   {
     slug: "flex-vang-vieng-kong-lor",
-    orderIndex: 4,
+    orderIndex: 3,
     title: "Vang Vieng & Kong Lor Cave (7.5 km subterranean river)",
     countryCode: "LA",
     extraNights: 3,
@@ -239,7 +228,7 @@ const FLEX_DAY_ALLOCATIONS: Array<{
   },
   {
     slug: "flex-koh-rong",
-    orderIndex: 5,
+    orderIndex: 4,
     title: "Koh Rong / Koh Rong Samloem Islands",
     countryCode: "KH",
     extraNights: 3,
@@ -250,7 +239,7 @@ const FLEX_DAY_ALLOCATIONS: Array<{
   },
   {
     slug: "flex-sukhothai",
-    orderIndex: 6,
+    orderIndex: 5,
     title: "Sukhothai Historical Park",
     countryCode: "TH",
     extraNights: 2,
@@ -261,7 +250,7 @@ const FLEX_DAY_ALLOCATIONS: Array<{
   },
   {
     slug: "flex-ang-thong-camping",
-    orderIndex: 7,
+    orderIndex: 6,
     title: "Ang Thong Deserted Island Camping (Koh Wua Ta Lap)",
     countryCode: "TH",
     extraNights: 1,
@@ -272,19 +261,19 @@ const FLEX_DAY_ALLOCATIONS: Array<{
   },
   {
     slug: "flex-pa-pae-retreat",
-    orderIndex: 8,
+    orderIndex: 7,
     title: "Pa Pae Meditation Retreat (3-Day Structured)",
     countryCode: "TH",
     extraNights: 3,
     estimatedEur: 40,
-    windowNote: "Highway 1095 between Pai & Chiang Mai (Oct 8)",
+    windowNote: "Highway 1095 between Pai & Chiang Mai (Oct 2)",
     whyWorthIt: "1,500 THB all-in room, 2 meals/day & white clothes (cash/Wise only, no ATM in village).",
     isSelected: false,
   },
 ];
 
 /**
- * Seeds the 18 Dutch shareable wishlist items and 8 flex-day allocation options.
+ * Seeds the 18 Dutch shareable wishlist items and 7 flex-day allocation options.
  */
 export async function seedWishlistAndFlex(prisma: PrismaClient, tripId: string): Promise<void> {
   for (const w of WISHLIST_ITEMS) {

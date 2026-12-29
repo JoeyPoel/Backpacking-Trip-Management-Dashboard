@@ -227,13 +227,10 @@ export function ItineraryClient({
                 id: "ALL",
                 label: `All ${data.stages.length} ${data.stages.length === 1 ? "Stage" : "Stages"}`,
               },
-              ...data.stages.map((st) => {
-                const stNights = isCore94 && st.countryCode === "ID" ? 35 : st.nights;
-                return {
-                  id: st.id,
-                  label: `${st.name} (${stNights}n)`,
-                };
-              }),
+              ...data.stages.map((st) => ({
+                id: st.id,
+                label: `${st.name} (${st.nights}n)`,
+              })),
             ].map((c) => (
               <button
                 key={c.id}
@@ -285,7 +282,7 @@ export function ItineraryClient({
 
             const used = stage.inclusiveCalendarDays;
             const limit = stage.visaLimitDays;
-            const nights = isCore94 && stage.countryCode === "ID" ? 35 : stage.nights;
+            const nights = stage.nights;
 
             return (
               <section key={stage.id} className="space-y-4">

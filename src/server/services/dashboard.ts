@@ -202,7 +202,7 @@ export async function getDashboardData() {
 }
 
 /**
- * Switches which TripPlan within the active Trip (`full-100n` vs `core-94n`, etc.) is active.
+ * Switches which TripPlan within the active Trip is active.
  */
 export async function setActiveTripPlan(slug: string) {
   const activeTrip = await getActiveTrip();

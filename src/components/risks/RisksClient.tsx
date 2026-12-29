@@ -97,7 +97,7 @@ export function RisksClient({ data }: { data: RisksData }) {
                 <span className="text-stone-600">(30d e-VOA + 1 Bali extension = 60d · or 60d C1 Visit Visa)</span>
               </div>
               <span className="font-mono font-medium text-amber-700">
-                35n core / 41n w/ Flores (+19–25d margin after ext.)
+                35n (+24d margin after Bali extension)
               </span>
             </div>
             <div className="h-2.5 w-full overflow-hidden rounded-full bg-stone-100">
