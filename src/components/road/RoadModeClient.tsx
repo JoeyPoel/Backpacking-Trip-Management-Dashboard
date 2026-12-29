@@ -54,6 +54,7 @@ import {
   type PivotAction,
 } from "@/lib/road-pivot";
 import { RouteMapEmbed } from "@/components/map/RouteMapEmbed";
+import { SpotThumbnail } from "@/components/map/SpotThumbnail";
 import { MAP_LAYER_META, type MapLayerKeyValue } from "@/lib/kml-parser";
 import { buildDirectionsUrl, distanceKm, type MapPointFocus } from "@/lib/map-links";
 import { formatHumanRange } from "@/lib/destination-media";
@@ -1055,17 +1056,24 @@ export function RoadModeClient({ initialData }: { initialData: RoadModeData }) {
                       return (
                         <div
                           key={spot.id}
-                          className="flex items-center justify-between gap-2 px-3 py-2.5"
+                          className="flex items-center justify-between gap-2.5 px-3 py-2.5"
                         >
-                          <div className="min-w-0 flex-1">
-                            <p className="truncate text-xs font-semibold text-stone-950">
-                              {layerMeta ? `${layerMeta.emoji} ` : ""}
-                              {spot.name}
-                            </p>
-                            <p className="mt-0.5 font-mono text-[11px] text-stone-600">
-                              {spot.km.toFixed(1)} km
-                              {spot.priceLabel ? ` · ${spot.priceLabel}` : ""}
-                            </p>
+                          <div className="flex min-w-0 flex-1 items-center gap-2.5">
+                            <SpotThumbnail
+                              src={spot.imageUrl}
+                              alt={spot.name}
+                              fallbackEmoji={layerMeta?.emoji ?? "📍"}
+                              variant="thumb"
+                            />
+                            <div className="min-w-0 flex-1">
+                              <p className="truncate text-xs font-semibold text-stone-950">
+                                {spot.name}
+                              </p>
+                              <p className="mt-0.5 font-mono text-[11px] text-stone-600">
+                                {spot.km.toFixed(1)} km
+                                {spot.priceLabel ? ` · ${spot.priceLabel}` : ""}
+                              </p>
+                            </div>
                           </div>
                           <div className="flex shrink-0 items-center gap-1.5">
                             <button

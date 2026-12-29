@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Download, ExternalLink, Layers, Plus, Search } from "lucide-react";
 import { PinDetailDrawer } from "@/components/map/PinDetailDrawer";
 import { RouteMapEmbed } from "@/components/map/RouteMapEmbed";
+import { SpotThumbnail } from "@/components/map/SpotThumbnail";
 import { PIN_LAYERS, type MapPinRecord } from "@/components/map/types";
 import { Card, PageHeader } from "@/components/ui/Primitives";
 import { apiRequest } from "@/lib/api-client";
@@ -408,15 +409,20 @@ export function MapClient({ initialData }: { initialData: MapDataProp }) {
                     )}
                   >
                     <div className="flex min-w-0 items-center gap-3">
-                      <span
-                        style={{ backgroundColor: meta.colorHex }}
-                        className="h-2.5 w-2.5 shrink-0 rounded-full"
+                      <SpotThumbnail
+                        src={pin.imageUrl}
+                        alt={pin.name}
+                        fallbackEmoji={meta.emoji}
+                        variant="thumb"
+                        className="h-11 w-11"
                       />
                       <div className="min-w-0">
-                        <p className="truncate text-sm font-medium text-stone-950">
-                          {meta.emoji} {pin.name}
-                        </p>
+                        <p className="truncate text-sm font-medium text-stone-950">{pin.name}</p>
                         <p className="truncate text-xs text-stone-600">
+                          <span
+                            style={{ backgroundColor: meta.colorHex }}
+                            className="mr-1.5 inline-block h-2 w-2 rounded-full align-middle"
+                          />
                           {meta.shortLabel}
                           {pin.countryCode ? ` · ${pin.countryCode}` : ""}
                           {pin.priceLabel ? ` · ${pin.priceLabel}` : ""}

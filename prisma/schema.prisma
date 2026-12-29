@@ -742,6 +742,7 @@ model MapPin {
   lng           Float
   countryCode   String?
   styleKey      String       @default("pin")
+  imageUrl      String?
   priceTier     PinPriceTier @default(NONE)
   priceLabel    String?
   estimatedEur  Float?

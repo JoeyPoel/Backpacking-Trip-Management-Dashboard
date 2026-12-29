@@ -37,6 +37,13 @@ describe("KML Parser — SEA 2027 100N Andaman 10-layer export", () => {
     const mainStops = parsed.pins.filter((p) => p.layer === "MAIN_STOPS");
     expect(mainStops).toHaveLength(43);
 
+    const withImages = parsed.pins.filter((p) => Boolean(p.imageUrl));
+    expect(withImages.length).toBeGreaterThanOrEqual(160);
+    for (const pin of withImages) {
+      expect(pin.imageUrl?.startsWith("https://")).toBe(true);
+      expect(pin.description).not.toContain("<img");
+    }
+
     // Every pin must have valid lat/lng bounds
     for (const pin of parsed.pins) {
       expect(pin.lat).toBeGreaterThanOrEqual(-15);

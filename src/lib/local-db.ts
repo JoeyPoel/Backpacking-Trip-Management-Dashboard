@@ -363,6 +363,7 @@ const MODEL_DEFAULTS: Record<ModelName, RecordRow> = {
   mapPin: {
     countryCode: null,
     styleKey: "pin",
+    imageUrl: null,
     priceTier: "NONE",
     priceLabel: null,
     estimatedEur: null,

@@ -2,6 +2,7 @@
 
 import { ExternalLink, Navigation, Trash2, X } from "lucide-react";
 import { Card, CountryBadge } from "@/components/ui/Primitives";
+import { SpotThumbnail } from "@/components/map/SpotThumbnail";
 import { MAP_LAYER_META } from "@/lib/kml-parser";
 import { buildDirectionsUrl } from "@/lib/map-links";
 import { cn } from "@/lib/utils";
@@ -54,6 +55,13 @@ export function PinDetailDrawer({
             <X className="h-4 w-4" />
           </button>
         </div>
+
+        <SpotThumbnail
+          src={pin.imageUrl}
+          alt={pin.name}
+          fallbackEmoji={MAP_LAYER_META[pin.layer].emoji}
+          variant="hero"
+        />
 
         <div>
           <h2 className="font-serif text-lg font-medium text-stone-900">{pin.name}</h2>

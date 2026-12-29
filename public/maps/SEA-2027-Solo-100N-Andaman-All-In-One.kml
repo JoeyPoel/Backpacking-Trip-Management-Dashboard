@@ -128,44 +128,65 @@
       <name>1. Main Route Stops (43 Bases | 100 Nights | Andaman + No Flores)</name>
       <Placemark>
         <name>01. Bangkok (Jul 6-9 | 3n)</name>
-        <description>Stage 1: South Thailand | Land Tue Jul 6 (Flight #1 AMS-&gt;BKK). Grand Palace, Wat Pho, Wat Arun, Golden Mount, Song Wat &amp; Chinatown.</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/4Y1A1159_Bangkok_%2833536795515%29.jpg/960px-4Y1A1159_Bangkok_%2833536795515%29.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Stage 1: South Thailand | Land Tue Jul 6 (Flight #1 AMS-&gt;BKK). Grand Palace, Wat Pho, Wat Arun, Golden Mount, Song Wat &amp; Chinatown.</p>]]></description>
         <styleUrl>#stage_th_south</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/4Y1A1159_Bangkok_%2833536795515%29.jpg/960px-4Y1A1159_Bangkok_%2833536795515%29.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>100.5018,13.7563,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>02. Kanchanaburi (Jul 9-11 | 1n + 1n Train)</name>
-        <description>Stage 1: South Thailand | Erawan 7-Tier Waterfalls, Bridge over River Kwai, Death Railway. Evening transfer to Nakhon Pathom for SRT Overnight Sleeper Train south (Sat Jul 10).</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Kanchanaburi_city_gate.JPG/960px-Kanchanaburi_city_gate.JPG&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Stage 1: South Thailand | Erawan 7-Tier Waterfalls, Bridge over River Kwai, Death Railway. Evening transfer to Nakhon Pathom for SRT Overnight Sleeper Train south (Sat Jul 10).</p>]]></description>
         <styleUrl>#stage_th_south</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Kanchanaburi_city_gate.JPG/960px-Kanchanaburi_city_gate.JPG&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>99.5328,14.0228,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>03. Khao Sok National Park (Jul 11-14 | 3n)</name>
-        <description>Stage 1: South Thailand | Jungle night walk + 2D1N Cheow Lan Lake floating bungalows &amp; Coral Cave.</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/1022_KhaoSokNationalPark_2.jpg/960px-1022_KhaoSokNationalPark_2.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Stage 1: South Thailand | Jungle night walk + 2D1N Cheow Lan Lake floating bungalows &amp; Coral Cave.</p>]]></description>
         <styleUrl>#stage_th_south</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/1022_KhaoSokNationalPark_2.jpg/960px-1022_KhaoSokNationalPark_2.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>98.5269,8.9154,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>04. Koh Tao (Jul 14-18 | 4n)</name>
-        <description>Stage 1: South Thailand | Koh Nang Yuan, John-Suwan Viewpoint, Shark Bay &amp; Aow Leuk shore snorkeling.</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Ban_Mae_Haad_Ko_Tao.jpg/960px-Ban_Mae_Haad_Ko_Tao.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Stage 1: South Thailand | Koh Nang Yuan, John-Suwan Viewpoint, Shark Bay &amp; Aow Leuk shore snorkeling.</p>]]></description>
         <styleUrl>#stage_th_south</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Ban_Mae_Haad_Ko_Tao.jpg/960px-Ban_Mae_Haad_Ko_Tao.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>99.8404,10.0956,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>05. Koh Phangan (Jul 18-21 | 3n)</name>
-        <description>Stage 1: South Thailand | Asalha Bucha (Sun Jul 18), Khao Phansa (Mon Jul 19), Bottle Beach, Official Full Moon Party at Haad Rin (Tue Jul 20). Cross overland to Andaman Coast Wed Jul 21.</description>
+        <description><![CDATA[<img src="https://upload.wikimedia.org/wikipedia/commons/f/fd/Koh_Phangan01.jpg" width="400" /><br/><p>Stage 1: South Thailand | Asalha Bucha (Sun Jul 18), Khao Phansa (Mon Jul 19), Bottle Beach, Official Full Moon Party at Haad Rin (Tue Jul 20). Cross overland to Andaman Coast Wed Jul 21.</p>]]></description>
         <styleUrl>#stage_th_south</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://upload.wikimedia.org/wikipedia/commons/f/fd/Koh_Phangan01.jpg</value></Data>
+        </ExtendedData>
         <Point><coordinates>100.0136,9.7319,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>06. Phang Nga Bay &amp; Khao Lak (Jul 21-22 | 1n)</name>
-        <description>Stage 1: Andaman Coast | Samet Nangshe Viewpoint sunrise over karst bay, Tham Phung Chang ('Elephant Belly Cave' canoe + raft + wade), optional Hong by Starlight or Memories Beach monsoon surf.</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Khao_Lak_Beach%2C_Thailand.jpg/960px-Khao_Lak_Beach%2C_Thailand.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Stage 1: Andaman Coast | Samet Nangshe Viewpoint sunrise over karst bay, Tham Phung Chang ('Elephant Belly Cave' canoe + raft + wade), optional Hong by Starlight or Memories Beach monsoon surf.</p>]]></description>
         <styleUrl>#stage_th_south</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Khao_Lak_Beach%2C_Thailand.jpg/960px-Khao_Lak_Beach%2C_Thailand.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>98.4508,8.2392,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>07. Krabi Mainland - Ao Nang / Nong Thale (Jul 22-24 | 2n)</name>
-        <description>Stage 1: Andaman Coast | En route stop at Ao Luk / Bor Thor (kayak to 3,000-yr-old cave paintings). Early hike Dragon's Crest (Ngon Nak, closes 14:00), Wat Tham Suea (Tiger Cave Temple), Emerald Pool &amp; Khlong Thom Hot Spring Waterfall.</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Wat_Tham_Sua_18.jpg/960px-Wat_Tham_Sua_18.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Stage 1: Andaman Coast | En route stop at Ao Luk / Bor Thor (kayak to 3,000-yr-old cave paintings). Early hike Dragon's Crest (Ngon Nak, closes 14:00), Wat Tham Suea (Tiger Cave Temple), Emerald Pool &amp; Khlong Thom Hot Spring Waterfall.</p>]]></description>
         <styleUrl>#stage_th_south</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Wat_Tham_Sua_18.jpg/960px-Wat_Tham_Sua_18.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>98.8235,8.0322,0</coordinates></Point>
       </Placemark>
       <Placemark>
@@ -176,8 +197,11 @@
       </Placemark>
       <Placemark>
         <name>09. Phi Phi Islands (Jul 25-26 | 1n)</name>
-        <description>Stage 1: Andaman Coast | Passenger ferry before Maya Bay's Aug 1 closure! Morning longtail to Maya Bay &amp; lagoons, Phi Phi Viewpoint &amp; island nightlife.</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/KohPhiPhi.JPG/960px-KohPhiPhi.JPG&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Stage 1: Andaman Coast | Passenger ferry before Maya Bay's Aug 1 closure! Morning longtail to Maya Bay &amp; lagoons, Phi Phi Viewpoint &amp; island nightlife.</p>]]></description>
         <styleUrl>#stage_th_south</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/KohPhiPhi.JPG/960px-KohPhiPhi.JPG&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>98.7784,7.7407,0</coordinates></Point>
       </Placemark>
       <Placemark>
@@ -188,38 +212,56 @@
       </Placemark>
       <Placemark>
         <name>11. Singapore (Jul 27-30 | 3n)</name>
-        <description>Stage 1: Singapore | Flight #2 KBV-&gt;SIN (Tue Jul 27). Gardens by the Bay, Maxwell/Chinatown hawkers, Sultan Mosque, Haji Lane, MacRitchie TreeTop Walk &amp; Jewel.</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Flag_of_Singapore.svg/960px-Flag_of_Singapore.svg.png&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Stage 1: Singapore | Flight #2 KBV-&gt;SIN (Tue Jul 27). Gardens by the Bay, Maxwell/Chinatown hawkers, Sultan Mosque, Haji Lane, MacRitchie TreeTop Walk &amp; Jewel.</p>]]></description>
         <styleUrl>#stage_sg</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Flag_of_Singapore.svg/960px-Flag_of_Singapore.svg.png&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>103.8519,1.2903,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>12. Yogyakarta, Java (Jul 30-Aug 2 | 3n)</name>
-        <description>Stage 2: Overland Indonesia | Flight #3 Scoot TR248 SIN-&gt;YIA (Fri Jul 30). Fri: Taman Sari; Sat: Borobudur, Prambanan &amp; Sat 19:30 Ramayana Ballet; Sun: Keraton Palace &amp; Jomblang Cave.</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Special_Region_of_Yogyakarta_in_Indonesia_%28special_marker%29.svg/960px-Special_Region_of_Yogyakarta_in_Indonesia_%28special_marker%29.svg.png&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Stage 2: Overland Indonesia | Flight #3 Scoot TR248 SIN-&gt;YIA (Fri Jul 30). Fri: Taman Sari; Sat: Borobudur, Prambanan &amp; Sat 19:30 Ramayana Ballet; Sun: Keraton Palace &amp; Jomblang Cave.</p>]]></description>
         <styleUrl>#stage_id</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Special_Region_of_Yogyakarta_in_Indonesia_%28special_marker%29.svg/960px-Special_Region_of_Yogyakarta_in_Indonesia_%28special_marker%29.svg.png&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>110.3695,-7.7956,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>13. Tumpak Sewu Waterfall, East Java (Aug 2-3 | 1n)</name>
-        <description>Stage 2: Overland Indonesia | KAI train Yogya-&gt;Malang + 2h driver. 120m horseshoe waterfall canyon beneath Mt Semeru.</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Air_Terjun_Tumpak_Sewu.jpg/960px-Air_Terjun_Tumpak_Sewu.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Stage 2: Overland Indonesia | KAI train Yogya-&gt;Malang + 2h driver. 120m horseshoe waterfall canyon beneath Mt Semeru.</p>]]></description>
         <styleUrl>#stage_id</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Air_Terjun_Tumpak_Sewu.jpg/960px-Air_Terjun_Tumpak_Sewu.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>112.9175,-8.2301,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>14. Mount Bromo - Cemoro Lawang (Aug 3-4 | 1n)</name>
-        <description>Stage 2: Overland Indonesia | 03:00 DIY walk to King Kong Hill sunrise &amp; Sea of Sand. Afternoon 15:40 KAI Sri Tanjung train Probolinggo-&gt;Banyuwangi.</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Bromo-Semeru-Batok-Widodaren.jpg/960px-Bromo-Semeru-Batok-Widodaren.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Stage 2: Overland Indonesia | 03:00 DIY walk to King Kong Hill sunrise &amp; Sea of Sand. Afternoon 15:40 KAI Sri Tanjung train Probolinggo-&gt;Banyuwangi.</p>]]></description>
         <styleUrl>#stage_id</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Bromo-Semeru-Batok-Widodaren.jpg/960px-Bromo-Semeru-Batok-Widodaren.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>112.953,-7.9425,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>15. Kawah Ijen - Banyuwangi (Aug 4-6 | 2n)</name>
-        <description>Stage 2: Overland Indonesia | Thu Aug 5 00:30 Blue Fire &amp; acid crater lake trek (100% clear of First-Friday Aug 6 closure!) + recovery night. Ferry Ketapang-&gt;Gilimanuk Fri Aug 6.</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Sulfur_mining_in_Kawah_Ijen_-_Indonesia_-_20110608.jpg/960px-Sulfur_mining_in_Kawah_Ijen_-_Indonesia_-_20110608.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Stage 2: Overland Indonesia | Thu Aug 5 00:30 Blue Fire &amp; acid crater lake trek (100% clear of First-Friday Aug 6 closure!) + recovery night. Ferry Ketapang-&gt;Gilimanuk Fri Aug 6.</p>]]></description>
         <styleUrl>#stage_id</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Sulfur_mining_in_Kawah_Ijen_-_Indonesia_-_20110608.jpg/960px-Sulfur_mining_in_Kawah_Ijen_-_Indonesia_-_20110608.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>114.2422,-8.0583,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>16. Canggu &amp; Uluwatu, South Bali (Aug 6-10 | 4n)</name>
-        <description>Stage 2: Overland Indonesia | Surf at Batu Bolong, Tanah Lot, Padang Padang/Bingin beaches, Uluwatu Temple &amp; Kecak fire dance.</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Beach_Club_Canggu.jpg/960px-Beach_Club_Canggu.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Stage 2: Overland Indonesia | Surf at Batu Bolong, Tanah Lot, Padang Padang/Bingin beaches, Uluwatu Temple &amp; Kecak fire dance.</p>]]></description>
         <styleUrl>#stage_id</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Beach_Club_Canggu.jpg/960px-Beach_Club_Canggu.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>115.1385,-8.6478,0</coordinates></Point>
       </Placemark>
       <Placemark>
@@ -230,8 +272,11 @@
       </Placemark>
       <Placemark>
         <name>18. Sidemen Valley, East Bali (Aug 13-16 | 3n)</name>
-        <description>Stage 2: Overland Indonesia | Quiet rice valleys under Mt Agung, Gembleng infinity pools, Tenganan Bali Aga village &amp; Pura Besakih.</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Statue_of_God_Vishnu.jpg/960px-Statue_of_God_Vishnu.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Stage 2: Overland Indonesia | Quiet rice valleys under Mt Agung, Gembleng infinity pools, Tenganan Bali Aga village &amp; Pura Besakih.</p>]]></description>
         <styleUrl>#stage_id</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Statue_of_God_Vishnu.jpg/960px-Statue_of_God_Vishnu.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>115.4445,-8.4835,0</coordinates></Point>
       </Placemark>
       <Placemark>
@@ -242,26 +287,38 @@
       </Placemark>
       <Placemark>
         <name>20. Nusa Penida (Aug 19-21 | 2n)</name>
-        <description>Stage 2: Overland Indonesia | 40m Eka Jaya fast boat from Padang Bai. Kelingking, Broken Beach, Diamond Beach &amp; Manta Point snorkeling.</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Broken_Bay%2C_Nusa_Penida.jpg/960px-Broken_Bay%2C_Nusa_Penida.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Stage 2: Overland Indonesia | 40m Eka Jaya fast boat from Padang Bai. Kelingking, Broken Beach, Diamond Beach &amp; Manta Point snorkeling.</p>]]></description>
         <styleUrl>#stage_id</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Broken_Bay%2C_Nusa_Penida.jpg/960px-Broken_Bay%2C_Nusa_Penida.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>115.5444,-8.7278,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>21. Gili Trawangan (Aug 21-24 | 3n)</name>
-        <description>Stage 2: Overland Indonesia | Direct Eka Jaya fast ferry from Penida (~2.5h). Cycling, east-shore turtles &amp; Gili Meno statues.</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Gili_Islands_Region_map.png/960px-Gili_Islands_Region_map.png&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Stage 2: Overland Indonesia | Direct Eka Jaya fast ferry from Penida (~2.5h). Cycling, east-shore turtles &amp; Gili Meno statues.</p>]]></description>
         <styleUrl>#stage_id</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Gili_Islands_Region_map.png/960px-Gili_Islands_Region_map.png&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>116.0381,-8.3483,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>22. Mount Rinjani, Lombok (Aug 24-27 | 3n)</name>
-        <description>Stage 2: Overland Indonesia | 3D2N guided summit trek (3,726m), crater rim camp, Segara Anak Crater Lake &amp; hot springs.</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/KAGAGAHAN_RIJANI.jpg/960px-KAGAGAHAN_RIJANI.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Stage 2: Overland Indonesia | 3D2N guided summit trek (3,726m), crater rim camp, Segara Anak Crater Lake &amp; hot springs.</p>]]></description>
         <styleUrl>#stage_id</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/KAGAGAHAN_RIJANI.jpg/960px-KAGAGAHAN_RIJANI.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>116.4573,-8.4113,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>23. Kuta Lombok (Aug 27-28 | 1n)</name>
-        <description>Stage 2: Overland Indonesia | Post-Rinjani recovery massage, Bukit Merese sunset &amp; transfer to Kayangan Port for Sat Aug 28 sailing.</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Picking_fishes_%40_Kuta_beach%2C_Lombok.jpg/960px-Picking_fishes_%40_Kuta_beach%2C_Lombok.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Stage 2: Overland Indonesia | Post-Rinjani recovery massage, Bukit Merese sunset &amp; transfer to Kayangan Port for Sat Aug 28 sailing.</p>]]></description>
         <styleUrl>#stage_id</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Picking_fishes_%40_Kuta_beach%2C_Lombok.jpg/960px-Picking_fishes_%40_Kuta_beach%2C_Lombok.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>116.2806,-8.8936,0</coordinates></Point>
       </Placemark>
       <Placemark>
@@ -272,14 +329,20 @@
       </Placemark>
       <Placemark>
         <name>25. Labuan Bajo, Flores (Aug 31-Sep 2 | 2n)</name>
-        <description>Stage 2: Overland Indonesia | Sea-delay buffer + Rangko Cave &amp; Batu Cermin Cave. Flight #4 LBJ-&gt;KUL/SIN-&gt;SAI Thu Sep 2 (AirAsia AK311 direct day).</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Labuan_Bajo%2C_a_port_in_West_Flores%2C_Nusa_Tenggara%2C_Indonesia%3B_January_2020.jpg/960px-Labuan_Bajo%2C_a_port_in_West_Flores%2C_Nusa_Tenggara%2C_Indonesia%3B_January_2020.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Stage 2: Overland Indonesia | Sea-delay buffer + Rangko Cave &amp; Batu Cermin Cave. Flight #4 LBJ-&gt;KUL/SIN-&gt;SAI Thu Sep 2 (AirAsia AK311 direct day).</p>]]></description>
         <styleUrl>#stage_id</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Labuan_Bajo%2C_a_port_in_West_Flores%2C_Nusa_Tenggara%2C_Indonesia%3B_January_2020.jpg/960px-Labuan_Bajo%2C_a_port_in_West_Flores%2C_Nusa_Tenggara%2C_Indonesia%3B_January_2020.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>119.8877,-8.4964,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>26. Siem Reap, Cambodia (Sep 2-5 | 3n)</name>
-        <description>Stage 3: Cambodia &amp; Vietnam | 3-day Angkor Pass ($62): Angkor Wat sunrise, Bayon, Ta Prohm, Banteay Srei &amp; Beng Mealea.</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Front_porch_of_Wat_Damnak.jpg/960px-Front_porch_of_Wat_Damnak.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Stage 3: Cambodia &amp; Vietnam | 3-day Angkor Pass ($62): Angkor Wat sunrise, Bayon, Ta Prohm, Banteay Srei &amp; Beng Mealea.</p>]]></description>
         <styleUrl>#stage_kh_vn</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Front_porch_of_Wat_Damnak.jpg/960px-Front_porch_of_Wat_Damnak.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>103.8567,13.3633,0</coordinates></Point>
       </Placemark>
       <Placemark>
@@ -290,14 +353,20 @@
       </Placemark>
       <Placemark>
         <name>28. Ho Chi Minh City, Vietnam (Sep 7-9 | 2n)</name>
-        <description>Stage 3: Cambodia &amp; Vietnam | 6-7h cross-border Giant Ibis bus. War Remnants Museum, Cu Chi Tunnels &amp; street food.</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Ho_Chi_Minh_City%2C_City_Hall%2C_2020-01_CN-03.jpg/960px-Ho_Chi_Minh_City%2C_City_Hall%2C_2020-01_CN-03.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Stage 3: Cambodia &amp; Vietnam | 6-7h cross-border Giant Ibis bus. War Remnants Museum, Cu Chi Tunnels &amp; street food.</p>]]></description>
         <styleUrl>#stage_kh_vn</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Ho_Chi_Minh_City%2C_City_Hall%2C_2020-01_CN-03.jpg/960px-Ho_Chi_Minh_City%2C_City_Hall%2C_2020-01_CN-03.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>106.7009,10.7769,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>29. Da Lat (Sep 9-11 | 2n)</name>
-        <description>Stage 3: Cambodia &amp; Vietnam | 6.5h van. Datanla canyoning, Pongour falls, Crazy House. WEATHER CHECKPOINT before Central Vietnam.</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Xuan_Huong_Lake_11.jpg/960px-Xuan_Huong_Lake_11.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Stage 3: Cambodia &amp; Vietnam | 6.5h van. Datanla canyoning, Pongour falls, Crazy House. WEATHER CHECKPOINT before Central Vietnam.</p>]]></description>
         <styleUrl>#stage_kh_vn</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Xuan_Huong_Lake_11.jpg/960px-Xuan_Huong_Lake_11.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>108.4583,11.9404,0</coordinates></Point>
       </Placemark>
       <Placemark>
@@ -308,38 +377,56 @@
       </Placemark>
       <Placemark>
         <name>31. Hue (Sep 13-14 | 1n)</name>
-        <description>Stage 3: Cambodia &amp; Vietnam | Full-day Motorbike / Easy Rider over Hai Van Pass. Imperial City, royal tombs &amp; Ho Thuy Tien.</description>
+        <description><![CDATA[<img src="https://upload.wikimedia.org/wikipedia/commons/9/90/Colors-i54-ring.png" width="400" /><br/><p>Stage 3: Cambodia &amp; Vietnam | Full-day Motorbike / Easy Rider over Hai Van Pass. Imperial City, royal tombs &amp; Ho Thuy Tien.</p>]]></description>
         <styleUrl>#stage_kh_vn</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://upload.wikimedia.org/wikipedia/commons/9/90/Colors-i54-ring.png</value></Data>
+        </ExtendedData>
         <Point><coordinates>107.5909,16.4637,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>32. Phong Nha-Ke Bang (Sep 14-16 | 2n)</name>
-        <description>Stage 3: Cambodia &amp; Vietnam | 4h bus. Paradise Cave, Dark Cave (zipline + mud bath), Bong Lai Valley. Overnight bus north.</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Phongnhakebang6.jpg/960px-Phongnhakebang6.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Stage 3: Cambodia &amp; Vietnam | 4h bus. Paradise Cave, Dark Cave (zipline + mud bath), Bong Lai Valley. Overnight bus north.</p>]]></description>
         <styleUrl>#stage_kh_vn</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Phongnhakebang6.jpg/960px-Phongnhakebang6.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>106.283,17.5908,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>33. Ninh Binh - Tam Coc / Trang An (Sep 16-19 | 3n)</name>
-        <description>Stage 3: Cambodia &amp; Vietnam | Trang An bamboo boat caves, Hang Mua dragon ridge, Bich Dong &amp; valley cycling.</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Tam_Coc_by_Tuan_Mai_%22007%22_%288888350545%29.jpg/960px-Tam_Coc_by_Tuan_Mai_%22007%22_%288888350545%29.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Stage 3: Cambodia &amp; Vietnam | Trang An bamboo boat caves, Hang Mua dragon ridge, Bich Dong &amp; valley cycling.</p>]]></description>
         <styleUrl>#stage_kh_vn</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Tam_Coc_by_Tuan_Mai_%22007%22_%288888350545%29.jpg/960px-Tam_Coc_by_Tuan_Mai_%22007%22_%288888350545%29.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>105.9228,20.2144,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>34. Cat Ba Island &amp; Lan Ha Bay (Sep 19-21 | 2n)</name>
-        <description>Stage 3: Cambodia &amp; Vietnam | Lan Ha Bay kayaking, bioluminescent plankton night paddle &amp; Hospital Cave.</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Cat_Ba_town.JPG/960px-Cat_Ba_town.JPG&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Stage 3: Cambodia &amp; Vietnam | Lan Ha Bay kayaking, bioluminescent plankton night paddle &amp; Hospital Cave.</p>]]></description>
         <styleUrl>#stage_kh_vn</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Cat_Ba_town.JPG/960px-Cat_Ba_town.JPG&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>107.0485,20.7278,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>35. Hanoi (Sep 21-23 | 2n)</name>
-        <description>Stage 3: Cambodia &amp; Vietnam | Old Quarter, Temple of Literature, Train Street, egg coffee &amp; Bia Hoi.</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Hanoi_skyline_with_Ba_Vi_Mountain.jpg/960px-Hanoi_skyline_with_Ba_Vi_Mountain.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Stage 3: Cambodia &amp; Vietnam | Old Quarter, Temple of Literature, Train Street, egg coffee &amp; Bia Hoi.</p>]]></description>
         <styleUrl>#stage_kh_vn</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Hanoi_skyline_with_Ba_Vi_Mountain.jpg/960px-Hanoi_skyline_with_Ba_Vi_Mountain.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>105.8542,21.0285,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>36. Ha Giang Loop (Sep 23-27 | 4n)</name>
-        <description>Stage 3: Cambodia &amp; Vietnam | 4D3N Motorbike / Easy Rider Loop: Quan Ba, Dong Van, Ma Pi Leng Pass, Tu San Canyon &amp; Du Gia. Return drops near HAN.</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Ma_Pi_Leng_Pass_winding_road_Ha_Giang_Vietnam.jpg/960px-Ma_Pi_Leng_Pass_winding_road_Ha_Giang_Vietnam.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Stage 3: Cambodia &amp; Vietnam | 4D3N Motorbike / Easy Rider Loop: Quan Ba, Dong Van, Ma Pi Leng Pass, Tu San Canyon &amp; Du Gia. Return drops near HAN.</p>]]></description>
         <styleUrl>#stage_kh_vn</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Ma_Pi_Leng_Pass_winding_road_Ha_Giang_Vietnam.jpg/960px-Ma_Pi_Leng_Pass_winding_road_Ha_Giang_Vietnam.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>104.9836,22.8233,0</coordinates></Point>
       </Placemark>
       <Placemark>
@@ -362,26 +449,38 @@
       </Placemark>
       <Placemark>
         <name>40. Chiang Rai, Thailand (Oct 2-3 | 1n)</name>
-        <description>Stage 4: Laos &amp; North Thailand | White Temple (Wat Rong Khun), Blue Temple, Black House &amp; Khun Korn Waterfall.</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/%E0%B8%AB%E0%B8%AD%E0%B8%99%E0%B8%B2%E0%B8%AC%E0%B8%B4%E0%B8%81%E0%B8%B2%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B8%A3%E0%B8%B2%E0%B8%A2_Chiang_Rai_Clock_Tower.jpg/960px-%E0%B8%AB%E0%B8%AD%E0%B8%99%E0%B8%B2%E0%B8%AC%E0%B8%B4%E0%B8%81%E0%B8%B2%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B8%A3%E0%B8%B2%E0%B8%A2_Chiang_Rai_Clock_Tower.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Stage 4: Laos &amp; North Thailand | White Temple (Wat Rong Khun), Blue Temple, Black House &amp; Khun Korn Waterfall.</p>]]></description>
         <styleUrl>#stage_la_th_n</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/%E0%B8%AB%E0%B8%AD%E0%B8%99%E0%B8%B2%E0%B8%AC%E0%B8%B4%E0%B8%81%E0%B8%B2%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B8%A3%E0%B8%B2%E0%B8%A2_Chiang_Rai_Clock_Tower.jpg/960px-%E0%B8%AB%E0%B8%AD%E0%B8%99%E0%B8%B2%E0%B8%AC%E0%B8%B4%E0%B8%81%E0%B8%B2%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B8%A3%E0%B8%B2%E0%B8%A2_Chiang_Rai_Clock_Tower.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>99.8325,19.9105,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>41. Pai + Pa Pae Meditation Retreat (Oct 3-7 | 4n)</name>
-        <description>Stage 4: Laos &amp; North Thailand | Pai Canyon, Tham Nam Lod Cave, Sai Ngam Hot Springs, Bamboo Bridge + room for Pa Pae Meditation Retreat on Highway 1095.</description>
+        <description><![CDATA[<img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Dhammakaya_cetiya_night.jpg" width="400" /><br/><p>Stage 4: Laos &amp; North Thailand | Pai Canyon, Tham Nam Lod Cave, Sai Ngam Hot Springs, Bamboo Bridge + room for Pa Pae Meditation Retreat on Highway 1095.</p>]]></description>
         <styleUrl>#stage_la_th_n</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://upload.wikimedia.org/wikipedia/commons/c/c3/Dhammakaya_cetiya_night.jpg</value></Data>
+        </ExtendedData>
         <Point><coordinates>98.4405,19.3582,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>42. Chiang Mai (Oct 7-11 | 4n)</name>
-        <description>Stage 4: Laos &amp; North Thailand | Monk's Trail, Elephant Nature Park, Sunday Walking Street (Sun Oct 10!), Doi Inthanon &amp; Sticky Waterfalls.</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/0020-%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%AA%E0%B8%B4%E0%B8%87%E0%B8%AB%E0%B9%8C%E0%B8%A7%E0%B8%A3%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%A7%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3.jpg/960px-0020-%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%AA%E0%B8%B4%E0%B8%87%E0%B8%AB%E0%B9%8C%E0%B8%A7%E0%B8%A3%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%A7%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Stage 4: Laos &amp; North Thailand | Monk's Trail, Elephant Nature Park, Sunday Walking Street (Sun Oct 10!), Doi Inthanon &amp; Sticky Waterfalls.</p>]]></description>
         <styleUrl>#stage_la_th_n</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/0020-%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%AA%E0%B8%B4%E0%B8%87%E0%B8%AB%E0%B9%8C%E0%B8%A7%E0%B8%A3%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%A7%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3.jpg/960px-0020-%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%AA%E0%B8%B4%E0%B8%87%E0%B8%AB%E0%B9%8C%E0%B8%A7%E0%B8%A3%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%A7%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>98.9853,18.7883,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>43. Ayutthaya + Bangkok Finale (Oct 11-14 | 1n Train + 2n BKK)</name>
-        <description>Stage 4: Finale | SRT Sleeper Train #10 (Mon Oct 11) -&gt; Ayutthaya day stop (Tue Oct 12) -&gt; 2n Bangkok -&gt; Flight #6 BKK-&gt;AMS/DUS Thu Oct 14.</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Ayutthaya_World_Heritage_sign.jpg/960px-Ayutthaya_World_Heritage_sign.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Stage 4: Finale | SRT Sleeper Train #10 (Mon Oct 11) -&gt; Ayutthaya day stop (Tue Oct 12) -&gt; 2n Bangkok -&gt; Flight #6 BKK-&gt;AMS/DUS Thu Oct 14.</p>]]></description>
         <styleUrl>#stage_la_th_n</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Ayutthaya_World_Heritage_sign.jpg/960px-Ayutthaya_World_Heritage_sign.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>100.5693,14.3532,0</coordinates></Point>
       </Placemark>
     </Folder>
@@ -725,44 +824,65 @@
       <name>3. Departure Hubs (Stations, Piers, Krabi KBV &amp; Airports)</name>
       <Placemark>
         <name>Suvarnabhumi Airport (BKK)</name>
-        <description>Arrival Jul 6 (Flight #1) &amp; Departure Thu Oct 14 (Flight #6)</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Suvarnabhumi_Airport_Logo.png/960px-Suvarnabhumi_Airport_Logo.png&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Arrival Jul 6 (Flight #1) &amp; Departure Thu Oct 14 (Flight #6)</p>]]></description>
         <styleUrl>#hub</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Suvarnabhumi_Airport_Logo.png/960px-Suvarnabhumi_Airport_Logo.png&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>100.7501,13.69,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Sai Tai Mai Southern Bus Terminal</name>
-        <description>Bangkok buses to Kanchanaburi (2.5h)</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/New_Southern_Bus_Terminal_%28Sai_Tai_Mai%29_-_sign_-_2020.jpg/960px-New_Southern_Bus_Terminal_%28Sai_Tai_Mai%29_-_sign_-_2020.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Bangkok buses to Kanchanaburi (2.5h)</p>]]></description>
         <styleUrl>#hub</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/New_Southern_Bus_Terminal_%28Sai_Tai_Mai%29_-_sign_-_2020.jpg/960px-New_Southern_Bus_Terminal_%28Sai_Tai_Mai%29_-_sign_-_2020.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>100.4227,13.7805,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Nakhon Pathom Railway Station</name>
-        <description>Board SRT Overnight Sleeper Train south to Surat Thani (Sat Jul 10)</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Nakhon_Pathom_railway_station_in_the_evening_-_img_01.jpg/960px-Nakhon_Pathom_railway_station_in_the_evening_-_img_01.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Board SRT Overnight Sleeper Train south to Surat Thani (Sat Jul 10)</p>]]></description>
         <styleUrl>#hub</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Nakhon_Pathom_railway_station_in_the_evening_-_img_01.jpg/960px-Nakhon_Pathom_railway_station_in_the_evening_-_img_01.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>100.0622,13.8196,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Surat Thani Railway Station (Phunphin)</name>
-        <description>Morning arrival -&gt; 1.5h minivan to Khao Sok</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Surat_Thani_skyline.jpg/960px-Surat_Thani_skyline.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Morning arrival -&gt; 1.5h minivan to Khao Sok</p>]]></description>
         <styleUrl>#hub</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Surat_Thani_skyline.jpg/960px-Surat_Thani_skyline.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>99.233,8.98,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Donsak Pier (Lomprayah)</name>
-        <description>Catamaran to Koh Tao &amp; return from Koh Phangan for Andaman crossing</description>
+        <description><![CDATA[<img src="https://upload.wikimedia.org/wikipedia/commons/4/49/Don_Sak_Wat_Khao_Suwan_Pradit.jpg" width="400" /><br/><p>Catamaran to Koh Tao &amp; return from Koh Phangan for Andaman crossing</p>]]></description>
         <styleUrl>#hub</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://upload.wikimedia.org/wikipedia/commons/4/49/Don_Sak_Wat_Khao_Suwan_Pradit.jpg</value></Data>
+        </ExtendedData>
         <Point><coordinates>99.69,9.316,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Mae Haad Pier (Koh Tao)</name>
-        <description>Main ferry arrival/departure pier on Koh Tao</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Ban_Mae_Haad_Ko_Tao.jpg/960px-Ban_Mae_Haad_Ko_Tao.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Main ferry arrival/departure pier on Koh Tao</p>]]></description>
         <styleUrl>#hub</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Ban_Mae_Haad_Ko_Tao.jpg/960px-Ban_Mae_Haad_Ko_Tao.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>99.8253,10.0815,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Thong Sala Pier (Koh Phangan)</name>
-        <description>Main ferry pier on Koh Phangan (depart Wed Jul 21)</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Road_in_Thong_Sala.jpg/960px-Road_in_Thong_Sala.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Main ferry pier on Koh Phangan (depart Wed Jul 21)</p>]]></description>
         <styleUrl>#hub</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Road_in_Thong_Sala.jpg/960px-Road_in_Thong_Sala.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>99.9886,9.7118,0</coordinates></Point>
       </Placemark>
       <Placemark>
@@ -779,32 +899,47 @@
       </Placemark>
       <Placemark>
         <name>Tonsai Pier (Koh Phi Phi Don)</name>
-        <description>Main passenger ferry pier for Phi Phi -&gt; Ko Lanta</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Phuket_Aerial.jpg/960px-Phuket_Aerial.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Main passenger ferry pier for Phi Phi -&gt; Ko Lanta</p>]]></description>
         <styleUrl>#hub</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Phuket_Aerial.jpg/960px-Phuket_Aerial.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>98.7717,7.7375,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Saladan Pier (Ko Lanta)</name>
-        <description>Ferry arrival from Phi Phi &amp; start of car-ferry transfer to KBV</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Amphoe_8103.svg/960px-Amphoe_8103.svg.png&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Ferry arrival from Phi Phi &amp; start of car-ferry transfer to KBV</p>]]></description>
         <styleUrl>#hub</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Amphoe_8103.svg/960px-Amphoe_8103.svg.png&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>99.043,7.649,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Krabi International Airport (KBV)</name>
-        <description>Flight #2 KBV -&gt; SIN (Tue Jul 27, direct Scoot, 10kg cabin free)</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Checkin_counter_at_KBV.jpg/960px-Checkin_counter_at_KBV.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Flight #2 KBV -&gt; SIN (Tue Jul 27, direct Scoot, 10kg cabin free)</p>]]></description>
         <styleUrl>#hub</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Checkin_counter_at_KBV.jpg/960px-Checkin_counter_at_KBV.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>98.9862,8.0991,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Singapore Changi Airport (SIN)</name>
-        <description>Arrival Flight #2 &amp; Departure Flight #3 (Scoot TR248 Fri Jul 30)</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Jewel_Changi_Airport_13-11-2023%281%29.jpg/960px-Jewel_Changi_Airport_13-11-2023%281%29.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Arrival Flight #2 &amp; Departure Flight #3 (Scoot TR248 Fri Jul 30)</p>]]></description>
         <styleUrl>#hub</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Jewel_Changi_Airport_13-11-2023%281%29.jpg/960px-Jewel_Changi_Airport_13-11-2023%281%29.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>103.9915,1.3644,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Yogyakarta International Airport (YIA)</name>
-        <description>Arrival Flight #3 -&gt; 36m Airport Rail Link to Tugu</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/1772022271357282_397a1cda1c_berita_yogyakarta.webp/960px-1772022271357282_397a1cda1c_berita_yogyakarta.webp&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Arrival Flight #3 -&gt; 36m Airport Rail Link to Tugu</p>]]></description>
         <styleUrl>#hub</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/1772022271357282_397a1cda1c_berita_yogyakarta.webp/960px-1772022271357282_397a1cda1c_berita_yogyakarta.webp&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>110.0544,-7.9075,0</coordinates></Point>
       </Placemark>
       <Placemark>
@@ -815,20 +950,29 @@
       </Placemark>
       <Placemark>
         <name>Malang Kota Baru Station</name>
-        <description>Meet driver for Tumpak Sewu Waterfall (2h)</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Tugu_Malang.jpg/960px-Tugu_Malang.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Meet driver for Tumpak Sewu Waterfall (2h)</p>]]></description>
         <styleUrl>#hub</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Tugu_Malang.jpg/960px-Tugu_Malang.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>112.6369,-7.9775,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Probolinggo Railway Station</name>
-        <description>15:40 KAI Sri Tanjung train to Banyuwangi</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Gereja_Merah%2C_Kota_Probolinggo%2C_Jawa_Timur.jpg/960px-Gereja_Merah%2C_Kota_Probolinggo%2C_Jawa_Timur.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>15:40 KAI Sri Tanjung train to Banyuwangi</p>]]></description>
         <styleUrl>#hub</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Gereja_Merah%2C_Kota_Probolinggo%2C_Jawa_Timur.jpg/960px-Gereja_Merah%2C_Kota_Probolinggo%2C_Jawa_Timur.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>113.2158,-7.7466,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Banyuwangi Kota Station</name>
-        <description>Base station for Kawah Ijen</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Stasiun_Ketapang_2025.jpg/960px-Stasiun_Ketapang_2025.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Base station for Kawah Ijen</p>]]></description>
         <styleUrl>#hub</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Stasiun_Ketapang_2025.jpg/960px-Stasiun_Ketapang_2025.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>114.355,-8.2116,0</coordinates></Point>
       </Placemark>
       <Placemark>
@@ -839,14 +983,20 @@
       </Placemark>
       <Placemark>
         <name>Gilimanuk Ferry Port (Bali)</name>
-        <description>Bali arrival port from Java</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Gilimanuk_Bali_Indonesia_Gilimanuk-Harbour-Ferry-terminal-01.jpg/960px-Gilimanuk_Bali_Indonesia_Gilimanuk-Harbour-Ferry-terminal-01.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Bali arrival port from Java</p>]]></description>
         <styleUrl>#hub</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Gilimanuk_Bali_Indonesia_Gilimanuk-Harbour-Ferry-terminal-01.jpg/960px-Gilimanuk_Bali_Indonesia_Gilimanuk-Harbour-Ferry-terminal-01.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>114.436,-8.163,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Padang Bai Harbour (East Bali)</name>
-        <description>Bali Eka Jaya fast boat to Nusa Penida (40m)</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Padangbai_harbour_2017-08-14_%282%29.jpg/960px-Padangbai_harbour_2017-08-14_%282%29.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Bali Eka Jaya fast boat to Nusa Penida (40m)</p>]]></description>
         <styleUrl>#hub</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Padangbai_harbour_2017-08-14_%282%29.jpg/960px-Padangbai_harbour_2017-08-14_%282%29.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>115.509,-8.532,0</coordinates></Point>
       </Placemark>
       <Placemark>
@@ -857,20 +1007,29 @@
       </Placemark>
       <Placemark>
         <name>Gili Trawangan Harbour</name>
-        <description>Fast boat arrival &amp; public boat to Bangsal</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Gili_Islands_Region_map.png/960px-Gili_Islands_Region_map.png&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Fast boat arrival &amp; public boat to Bangsal</p>]]></description>
         <styleUrl>#hub</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Gili_Islands_Region_map.png/960px-Gili_Islands_Region_map.png&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>116.0434,-8.3514,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Bangsal Harbour (Lombok)</name>
-        <description>Lombok mainland port -&gt; pickup to Rinjani</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Gili_Islands_Region_map.png/960px-Gili_Islands_Region_map.png&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Lombok mainland port -&gt; pickup to Rinjani</p>]]></description>
         <styleUrl>#hub</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Gili_Islands_Region_map.png/960px-Gili_Islands_Region_map.png&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>116.099,-8.397,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Kayangan Port (East Lombok)</name>
-        <description>Wanua Adventure Komodo 4D3N liveaboard departure (Sat Aug 28)</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Flag_of_Perlis.svg/960px-Flag_of_Perlis.svg.png&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Wanua Adventure Komodo 4D3N liveaboard departure (Sat Aug 28)</p>]]></description>
         <styleUrl>#hub</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Flag_of_Perlis.svg/960px-Flag_of_Perlis.svg.png&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>116.663,-8.502,0</coordinates></Point>
       </Placemark>
       <Placemark>
@@ -887,14 +1046,20 @@
       </Placemark>
       <Placemark>
         <name>Giant Ibis Terminal (Phnom Penh)</name>
-        <description>Cross-border bus to Ho Chi Minh City</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Soekarno-Hatta_Airport_aerial_view.jpg/960px-Soekarno-Hatta_Airport_aerial_view.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Cross-border bus to Ho Chi Minh City</p>]]></description>
         <styleUrl>#hub</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Soekarno-Hatta_Airport_aerial_view.jpg/960px-Soekarno-Hatta_Airport_aerial_view.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>104.9255,11.5736,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Noi Bai International Airport (HAN)</name>
-        <description>Flight #5 HAN -&gt; LPQ (Mon Sep 27)</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Domestic_Terminal_of_Noi_Bai_International_Airport_20231213.jpg/960px-Domestic_Terminal_of_Noi_Bai_International_Airport_20231213.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Flight #5 HAN -&gt; LPQ (Mon Sep 27)</p>]]></description>
         <styleUrl>#hub</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Domestic_Terminal_of_Noi_Bai_International_Airport_20231213.jpg/960px-Domestic_Terminal_of_Noi_Bai_International_Airport_20231213.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>105.8072,21.2212,0</coordinates></Point>
       </Placemark>
       <Placemark>
@@ -911,20 +1076,29 @@
       </Placemark>
       <Placemark>
         <name>Thai-Lao Friendship Bridge #4 (Huay Xai / Chiang Khong)</name>
-        <description>Land border crossing Laos -&gt; Thailand</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Thai-Lao_Friendship_Bridge_%2810729268664%29.jpg/960px-Thai-Lao_Friendship_Bridge_%2810729268664%29.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Land border crossing Laos -&gt; Thailand</p>]]></description>
         <styleUrl>#hub</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Thai-Lao_Friendship_Bridge_%2810729268664%29.jpg/960px-Thai-Lao_Friendship_Bridge_%2810729268664%29.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>100.431,20.22,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Chiang Mai Railway Station</name>
-        <description>Board SRT Overnight Sleeper Train #10 south (Mon Oct 11)</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Chiang_Mai_Thailand_Chiang-Mai-Railway-Station-01.jpg/960px-Chiang_Mai_Thailand_Chiang-Mai-Railway-Station-01.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Board SRT Overnight Sleeper Train #10 south (Mon Oct 11)</p>]]></description>
         <styleUrl>#hub</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Chiang_Mai_Thailand_Chiang-Mai-Railway-Station-01.jpg/960px-Chiang_Mai_Thailand_Chiang-Mai-Railway-Station-01.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>99.0173,18.7834,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Ayutthaya Railway Station</name>
-        <description>Hop off Sleeper Train #10 (Tue Oct 12), store bag at station</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/%E0%B8%AA%E0%B8%96%E0%B8%B2%E0%B8%99%E0%B8%B5%E0%B8%AD%E0%B8%A2%E0%B8%B8%E0%B8%98%E0%B8%A2%E0%B8%B2.jpg/960px-%E0%B8%AA%E0%B8%96%E0%B8%B2%E0%B8%99%E0%B8%B5%E0%B8%AD%E0%B8%A2%E0%B8%B8%E0%B8%98%E0%B8%A2%E0%B8%B2.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Hop off Sleeper Train #10 (Tue Oct 12), store bag at station</p>]]></description>
         <styleUrl>#hub</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/%E0%B8%AA%E0%B8%96%E0%B8%B2%E0%B8%99%E0%B8%B5%E0%B8%AD%E0%B8%A2%E0%B8%B8%E0%B8%98%E0%B8%A2%E0%B8%B2.jpg/960px-%E0%B8%AA%E0%B8%96%E0%B8%B2%E0%B8%99%E0%B8%B5%E0%B8%AD%E0%B8%A2%E0%B8%B8%E0%B8%98%E0%B8%A2%E0%B8%B2.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>100.5835,14.3563,0</coordinates></Point>
       </Placemark>
     </Folder>
@@ -932,32 +1106,47 @@
       <name>4. Temples, Holy Sites &amp; Culture</name>
       <Placemark>
         <name>Grand Palace &amp; Wat Phra Kaew</name>
-        <description>Bangkok | 500 THB, go 08:30</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Wat_Phra_Kaew_by_Ninara_TSP_edit_crop.jpg/960px-Wat_Phra_Kaew_by_Ninara_TSP_edit_crop.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Bangkok | 500 THB, go 08:30</p>]]></description>
         <styleUrl>#temple</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Wat_Phra_Kaew_by_Ninara_TSP_edit_crop.jpg/960px-Wat_Phra_Kaew_by_Ninara_TSP_edit_crop.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>100.4913,13.75,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Wat Pho (Reclining Buddha)</name>
-        <description>Bangkok | 300 THB</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%9E%E0%B8%B8%E0%B8%97%E0%B8%98%E0%B9%84%E0%B8%AA%E0%B8%A2%E0%B8%B2%E0%B8%AA%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B9%80%E0%B8%8A%E0%B8%95%E0%B8%B8%E0%B8%9E%E0%B8%99.jpg/960px-%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%9E%E0%B8%B8%E0%B8%97%E0%B8%98%E0%B9%84%E0%B8%AA%E0%B8%A2%E0%B8%B2%E0%B8%AA%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B9%80%E0%B8%8A%E0%B8%95%E0%B8%B8%E0%B8%9E%E0%B8%99.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Bangkok | 300 THB</p>]]></description>
         <styleUrl>#temple</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%9E%E0%B8%B8%E0%B8%97%E0%B8%98%E0%B9%84%E0%B8%AA%E0%B8%A2%E0%B8%B2%E0%B8%AA%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B9%80%E0%B8%8A%E0%B8%95%E0%B8%B8%E0%B8%9E%E0%B8%99.jpg/960px-%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%9E%E0%B8%B8%E0%B8%97%E0%B8%98%E0%B9%84%E0%B8%AA%E0%B8%A2%E0%B8%B2%E0%B8%AA%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B9%80%E0%B8%8A%E0%B8%95%E0%B8%B8%E0%B8%9E%E0%B8%99.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>100.4927,13.7465,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Wat Arun (Temple of Dawn)</name>
-        <description>Bangkok | 200 THB, cross-river ferry</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/%E0%B9%80%E0%B8%88%E0%B8%94%E0%B8%B5%E0%B8%A2%E0%B9%8C%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%98%E0%B8%B2%E0%B8%99%E0%B8%97%E0%B8%A3%E0%B8%87%E0%B8%9B%E0%B8%A3%E0%B8%B2%E0%B8%87%E0%B8%84%E0%B9%8C%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%AD%E0%B8%A3%E0%B8%B8%E0%B8%932.jpg/960px-%E0%B9%80%E0%B8%88%E0%B8%94%E0%B8%B5%E0%B8%A2%E0%B9%8C%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%98%E0%B8%B2%E0%B8%99%E0%B8%97%E0%B8%A3%E0%B8%87%E0%B8%9B%E0%B8%A3%E0%B8%B2%E0%B8%87%E0%B8%84%E0%B9%8C%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%AD%E0%B8%A3%E0%B8%B8%E0%B8%932.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Bangkok | 200 THB, cross-river ferry</p>]]></description>
         <styleUrl>#temple</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/%E0%B9%80%E0%B8%88%E0%B8%94%E0%B8%B5%E0%B8%A2%E0%B9%8C%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%98%E0%B8%B2%E0%B8%99%E0%B8%97%E0%B8%A3%E0%B8%87%E0%B8%9B%E0%B8%A3%E0%B8%B2%E0%B8%87%E0%B8%84%E0%B9%8C%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%AD%E0%B8%A3%E0%B8%B8%E0%B8%932.jpg/960px-%E0%B9%80%E0%B8%88%E0%B8%94%E0%B8%B5%E0%B8%A2%E0%B9%8C%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%98%E0%B8%B2%E0%B8%99%E0%B8%97%E0%B8%A3%E0%B8%87%E0%B8%9B%E0%B8%A3%E0%B8%B2%E0%B8%87%E0%B8%84%E0%B9%8C%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%AD%E0%B8%A3%E0%B8%B8%E0%B8%932.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>100.4885,13.7437,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Golden Mount (Wat Saket)</name>
-        <description>Bangkok | 100 THB, sunset views</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%AA%E0%B8%A3%E0%B8%B0%E0%B9%80%E0%B8%81%E0%B8%A8-2.jpg/960px-%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%AA%E0%B8%A3%E0%B8%B0%E0%B9%80%E0%B8%81%E0%B8%A8-2.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Bangkok | 100 THB, sunset views</p>]]></description>
         <styleUrl>#temple</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%AA%E0%B8%A3%E0%B8%B0%E0%B9%80%E0%B8%81%E0%B8%A8-2.jpg/960px-%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%AA%E0%B8%A3%E0%B8%B0%E0%B9%80%E0%B8%81%E0%B8%A8-2.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>100.5065,13.7538,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Yaowarat Chinatown &amp; Song Wat Road</name>
-        <description>Bangkok | Historic street food &amp; hipster alleys</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Yaowarat_at_night_%2832455695783%29.jpg/960px-Yaowarat_at_night_%2832455695783%29.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Bangkok | Historic street food &amp; hipster alleys</p>]]></description>
         <styleUrl>#temple</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Yaowarat_at_night_%2832455695783%29.jpg/960px-Yaowarat_at_night_%2832455695783%29.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>100.5096,13.7412,0</coordinates></Point>
       </Placemark>
       <Placemark>
@@ -968,20 +1157,29 @@
       </Placemark>
       <Placemark>
         <name>Wat Tham Suea (Kanchanaburi Tiger Cave Temple)</name>
-        <description>Kanchanaburi | Giant golden Buddha over rice paddies</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Wat_Tham_Sua_15.jpg/960px-Wat_Tham_Sua_15.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Kanchanaburi | Giant golden Buddha over rice paddies</p>]]></description>
         <styleUrl>#temple</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Wat_Tham_Sua_15.jpg/960px-Wat_Tham_Sua_15.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>99.605,13.9519,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Wat Tham Suea (Krabi Tiger Cave Temple)</name>
-        <description>Krabi | Jungle cave sanctuary + 1,260-step climb to golden hilltop Buddha (open 06:00-18:00)</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Wat_Tham_Sua_15.jpg/960px-Wat_Tham_Sua_15.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Krabi | Jungle cave sanctuary + 1,260-step climb to golden hilltop Buddha (open 06:00-18:00)</p>]]></description>
         <styleUrl>#temple</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Wat_Tham_Sua_15.jpg/960px-Wat_Tham_Sua_15.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>98.9242,8.1261,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Ko Lanta Old Town</name>
-        <description>Ko Lanta | Historic teak stilt-houses over the sea &amp; quiet seafood restaurants</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Ko_Lanta_Beach.jpg/960px-Ko_Lanta_Beach.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Ko Lanta | Historic teak stilt-houses over the sea &amp; quiet seafood restaurants</p>]]></description>
         <styleUrl>#temple</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Ko_Lanta_Beach.jpg/960px-Ko_Lanta_Beach.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>99.091,7.5305,0</coordinates></Point>
       </Placemark>
       <Placemark>
@@ -992,50 +1190,74 @@
       </Placemark>
       <Placemark>
         <name>Sultan Mosque &amp; Haji Lane</name>
-        <description>Singapore | Kampong Glam street art &amp; cafés</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Sultan_Hassanal_Bolkiah_-_53857993945.jpg/960px-Sultan_Hassanal_Bolkiah_-_53857993945.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Singapore | Kampong Glam street art &amp; cafés</p>]]></description>
         <styleUrl>#temple</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Sultan_Hassanal_Bolkiah_-_53857993945.jpg/960px-Sultan_Hassanal_Bolkiah_-_53857993945.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>103.859,1.3023,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Sri Veeramakaliamman Temple (Little India)</name>
-        <description>Singapore | Colorful Hindu temple &amp; Tekka Centre</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Sri_Veerama_Kaliamman_Temple%2C_Sep_06.JPG/960px-Sri_Veerama_Kaliamman_Temple%2C_Sep_06.JPG&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Singapore | Colorful Hindu temple &amp; Tekka Centre</p>]]></description>
         <styleUrl>#temple</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Sri_Veerama_Kaliamman_Temple%2C_Sep_06.JPG/960px-Sri_Veerama_Kaliamman_Temple%2C_Sep_06.JPG&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>103.852,1.3078,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Keraton Sultan's Palace</name>
-        <description>Yogyakarta | Closed Mondays — visit Sun Aug 1</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Tower_in_Taman_Sari%2C_2014-05-19.jpg/960px-Tower_in_Taman_Sari%2C_2014-05-19.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Yogyakarta | Closed Mondays — visit Sun Aug 1</p>]]></description>
         <styleUrl>#temple</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Tower_in_Taman_Sari%2C_2014-05-19.jpg/960px-Tower_in_Taman_Sari%2C_2014-05-19.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>110.3642,-7.8053,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Taman Sari Water Castle</name>
-        <description>Yogyakarta | Underground mosque &amp; royal bathing pools (Fri Jul 30)</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Tower_in_Taman_Sari%2C_2014-05-19.jpg/960px-Tower_in_Taman_Sari%2C_2014-05-19.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Yogyakarta | Underground mosque &amp; royal bathing pools (Fri Jul 30)</p>]]></description>
         <styleUrl>#temple</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Tower_in_Taman_Sari%2C_2014-05-19.jpg/960px-Tower_in_Taman_Sari%2C_2014-05-19.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>110.359,-7.8101,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Borobudur Temple (UNESCO)</name>
-        <description>Central Java | World's largest Buddhist temple — book structure climb Sat Jul 31</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Pradaksina.jpg/960px-Pradaksina.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Central Java | World's largest Buddhist temple — book structure climb Sat Jul 31</p>]]></description>
         <styleUrl>#temple</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Pradaksina.jpg/960px-Pradaksina.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>110.2038,-7.6079,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Prambanan Temple &amp; Ramayana Ballet</name>
-        <description>Yogyakarta | 9th-century Hindu spires + Sat 19:30 outdoor ballet</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Ramayana_Java.jpg/960px-Ramayana_Java.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Yogyakarta | 9th-century Hindu spires + Sat 19:30 outdoor ballet</p>]]></description>
         <styleUrl>#temple</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Ramayana_Java.jpg/960px-Ramayana_Java.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>110.4915,-7.752,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Ratu Boko Palace Ruins</name>
-        <description>Yogyakarta | Hilltop sunset gates</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Keraton_Ratu_Boko_2.jpg/960px-Keraton_Ratu_Boko_2.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Yogyakarta | Hilltop sunset gates</p>]]></description>
         <styleUrl>#temple</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Keraton_Ratu_Boko_2.jpg/960px-Keraton_Ratu_Boko_2.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>110.4894,-7.7705,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Tanah Lot Sea Temple</name>
-        <description>Bali | Iconic ocean rock temple at sunset</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/TanahLot_2014.JPG/960px-TanahLot_2014.JPG&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Bali | Iconic ocean rock temple at sunset</p>]]></description>
         <styleUrl>#temple</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/TanahLot_2014.JPG/960px-TanahLot_2014.JPG&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>115.0868,-8.6212,0</coordinates></Point>
       </Placemark>
       <Placemark>
@@ -1046,14 +1268,20 @@
       </Placemark>
       <Placemark>
         <name>Tirta Empul Holy Water Temple</name>
-        <description>Ubud | Sacred spring purification pools (Galungan Wed Aug 11)</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Bali_-_bathing_%28Melukat%29_at_Pura_Tirta_Empul_%282025%29_-_img_07.jpg/960px-Bali_-_bathing_%28Melukat%29_at_Pura_Tirta_Empul_%282025%29_-_img_07.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Ubud | Sacred spring purification pools (Galungan Wed Aug 11)</p>]]></description>
         <styleUrl>#temple</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Bali_-_bathing_%28Melukat%29_at_Pura_Tirta_Empul_%282025%29_-_img_07.jpg/960px-Bali_-_bathing_%28Melukat%29_at_Pura_Tirta_Empul_%282025%29_-_img_07.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>115.3153,-8.4157,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Gunung Kawi Rock-Cut Shrines</name>
-        <description>Ubud | 11th-century 7m cliff-carved shrines</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Bali_-_Gunung_Kawi_%282025%29_-_img_07.jpg/960px-Bali_-_Gunung_Kawi_%282025%29_-_img_07.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Ubud | 11th-century 7m cliff-carved shrines</p>]]></description>
         <styleUrl>#temple</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Bali_-_Gunung_Kawi_%282025%29_-_img_07.jpg/960px-Bali_-_Gunung_Kawi_%282025%29_-_img_07.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>115.3125,-8.4232,0</coordinates></Point>
       </Placemark>
       <Placemark>
@@ -1076,8 +1304,11 @@
       </Placemark>
       <Placemark>
         <name>Tirta Gangga Water Palace</name>
-        <description>East Bali | Royal stepping-stone koi ponds</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Tirta_Gangga_water_palace%2C_Bali%2C_Indonesia.JPG/960px-Tirta_Gangga_water_palace%2C_Bali%2C_Indonesia.JPG&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>East Bali | Royal stepping-stone koi ponds</p>]]></description>
         <styleUrl>#temple</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Tirta_Gangga_water_palace%2C_Bali%2C_Indonesia.JPG/960px-Tirta_Gangga_water_palace%2C_Bali%2C_Indonesia.JPG&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>115.5873,-8.4123,0</coordinates></Point>
       </Placemark>
       <Placemark>
@@ -1100,8 +1331,11 @@
       </Placemark>
       <Placemark>
         <name>Bayon Temple (Angkor Thom)</name>
-        <description>Siem Reap | 216 giant smiling stone faces</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Bayon%2C_Angkor_Thom%2C_Camboya%2C_2013-08-17%2C_DD_37.JPG/960px-Bayon%2C_Angkor_Thom%2C_Camboya%2C_2013-08-17%2C_DD_37.JPG&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Siem Reap | 216 giant smiling stone faces</p>]]></description>
         <styleUrl>#temple</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Bayon%2C_Angkor_Thom%2C_Camboya%2C_2013-08-17%2C_DD_37.JPG/960px-Bayon%2C_Angkor_Thom%2C_Camboya%2C_2013-08-17%2C_DD_37.JPG&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>103.8585,13.4412,0</coordinates></Point>
       </Placemark>
       <Placemark>
@@ -1118,8 +1352,11 @@
       </Placemark>
       <Placemark>
         <name>Beng Mealea</name>
-        <description>Siem Reap | Untouched ruined jungle temple</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Bengmealea.jpg/960px-Bengmealea.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Siem Reap | Untouched ruined jungle temple</p>]]></description>
         <styleUrl>#temple</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Bengmealea.jpg/960px-Bengmealea.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>104.2378,13.4767,0</coordinates></Point>
       </Placemark>
       <Placemark>
@@ -1130,26 +1367,38 @@
       </Placemark>
       <Placemark>
         <name>Tuol Sleng Genocide Museum (S-21)</name>
-        <description>Phnom Penh | Sobering Khmer Rouge history</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Tuol_Sleng.jpg/960px-Tuol_Sleng.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Phnom Penh | Sobering Khmer Rouge history</p>]]></description>
         <styleUrl>#temple</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Tuol_Sleng.jpg/960px-Tuol_Sleng.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>104.9175,11.5495,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Choeung Ek Killing Fields</name>
-        <description>Phnom Penh | Audio-guided memorial</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Buddhist_Stupa_at_Choeung_Ek_killing_fields%2C_Cambodia.JPG/960px-Buddhist_Stupa_at_Choeung_Ek_killing_fields%2C_Cambodia.JPG&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Phnom Penh | Audio-guided memorial</p>]]></description>
         <styleUrl>#temple</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Buddhist_Stupa_at_Choeung_Ek_killing_fields%2C_Cambodia.JPG/960px-Buddhist_Stupa_at_Choeung_Ek_killing_fields%2C_Cambodia.JPG&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>104.9019,11.4843,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>War Remnants Museum</name>
-        <description>Ho Chi Minh City | Vietnam War history</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/War_Remnants_Museum%2C_HCMC%2C_front.JPG/960px-War_Remnants_Museum%2C_HCMC%2C_front.JPG&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Ho Chi Minh City | Vietnam War history</p>]]></description>
         <styleUrl>#temple</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/War_Remnants_Museum%2C_HCMC%2C_front.JPG/960px-War_Remnants_Museum%2C_HCMC%2C_front.JPG&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>106.6921,10.7795,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Cu Chi Tunnels</name>
-        <description>Ho Chi Minh City | Underground Viet Cong tunnel network</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/C%E1%BB%A7_Chi_tunnels_entrance.JPG/960px-C%E1%BB%A7_Chi_tunnels_entrance.JPG&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Ho Chi Minh City | Underground Viet Cong tunnel network</p>]]></description>
         <styleUrl>#temple</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/C%E1%BB%A7_Chi_tunnels_entrance.JPG/960px-C%E1%BB%A7_Chi_tunnels_entrance.JPG&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>106.4622,11.1436,0</coordinates></Point>
       </Placemark>
       <Placemark>
@@ -1160,32 +1409,47 @@
       </Placemark>
       <Placemark>
         <name>Hoi An Ancient Town (UNESCO)</name>
-        <description>Hoi An | Japanese Bridge, silk lanterns &amp; tailoring</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/10549-Hoi-An_%2837621348460%29.jpg/960px-10549-Hoi-An_%2837621348460%29.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Hoi An | Japanese Bridge, silk lanterns &amp; tailoring</p>]]></description>
         <styleUrl>#temple</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/10549-Hoi-An_%2837621348460%29.jpg/960px-10549-Hoi-An_%2837621348460%29.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>108.327,15.877,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>My Son Sanctuary (UNESCO)</name>
-        <description>Hoi An | 4th-13th century Cham brick temples in jungle valley</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/2024_-_M%E1%BB%B9_S%C6%A1n_Group_B%2C_C_and_D_-_img_23.jpg/960px-2024_-_M%E1%BB%B9_S%C6%A1n_Group_B%2C_C_and_D_-_img_23.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Hoi An | 4th-13th century Cham brick temples in jungle valley</p>]]></description>
         <styleUrl>#temple</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/2024_-_M%E1%BB%B9_S%C6%A1n_Group_B%2C_C_and_D_-_img_23.jpg/960px-2024_-_M%E1%BB%B9_S%C6%A1n_Group_B%2C_C_and_D_-_img_23.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>108.1242,15.7644,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Hue Imperial City (Citadel)</name>
-        <description>Hue | Nguyen Dynasty Forbidden Purple City</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Hu%E1%BA%BF_%282024%29_-_Meridian_Gate_-_Ng%E1%BB%8D_M%C3%B4n_%28Ho%C3%A0ng_th%C3%A0nh_Hu%E1%BA%BF%29_-_img_02.jpg/960px-Hu%E1%BA%BF_%282024%29_-_Meridian_Gate_-_Ng%E1%BB%8D_M%C3%B4n_%28Ho%C3%A0ng_th%C3%A0nh_Hu%E1%BA%BF%29_-_img_02.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Hue | Nguyen Dynasty Forbidden Purple City</p>]]></description>
         <styleUrl>#temple</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Hu%E1%BA%BF_%282024%29_-_Meridian_Gate_-_Ng%E1%BB%8D_M%C3%B4n_%28Ho%C3%A0ng_th%C3%A0nh_Hu%E1%BA%BF%29_-_img_02.jpg/960px-Hu%E1%BA%BF_%282024%29_-_Meridian_Gate_-_Ng%E1%BB%8D_M%C3%B4n_%28Ho%C3%A0ng_th%C3%A0nh_Hu%E1%BA%BF%29_-_img_02.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>107.5784,16.4698,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Tomb of Khai Dinh &amp; Tu Duc</name>
-        <description>Hue | Ornate hillside royal mausoleums</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Emperor_Khai_Dinh_in_Hue_%2839543600561%29.jpg/960px-Emperor_Khai_Dinh_in_Hue_%2839543600561%29.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Hue | Ornate hillside royal mausoleums</p>]]></description>
         <styleUrl>#temple</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Emperor_Khai_Dinh_in_Hue_%2839543600561%29.jpg/960px-Emperor_Khai_Dinh_in_Hue_%2839543600561%29.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>107.5902,16.399,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Ho Thuy Tien Abandoned Waterpark</name>
-        <description>Hue | Eerie giant concrete dragon lake</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Ho_Thuy_Tien_water_park_entrance.jpg/960px-Ho_Thuy_Tien_water_park_entrance.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Hue | Eerie giant concrete dragon lake</p>]]></description>
         <styleUrl>#temple</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Ho_Thuy_Tien_water_park_entrance.jpg/960px-Ho_Thuy_Tien_water_park_entrance.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>107.5772,16.4092,0</coordinates></Point>
       </Placemark>
       <Placemark>
@@ -1196,14 +1460,20 @@
       </Placemark>
       <Placemark>
         <name>Bai Dinh Pagoda Complex</name>
-        <description>Ninh Binh | Southeast Asia's largest Buddhist complex</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/M%E1%BB%98T_G%C3%93C_CH%C3%99A_B%C3%81I_%C4%90%C3%8DNH_-_panoramio.jpg/960px-M%E1%BB%98T_G%C3%93C_CH%C3%99A_B%C3%81I_%C4%90%C3%8DNH_-_panoramio.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Ninh Binh | Southeast Asia's largest Buddhist complex</p>]]></description>
         <styleUrl>#temple</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/M%E1%BB%98T_G%C3%93C_CH%C3%99A_B%C3%81I_%C4%90%C3%8DNH_-_panoramio.jpg/960px-M%E1%BB%98T_G%C3%93C_CH%C3%99A_B%C3%81I_%C4%90%C3%8DNH_-_panoramio.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>105.8645,20.2739,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Hanoi Old Quarter &amp; Train Street</name>
-        <description>Hanoi | Egg coffee, Bia Hoi &amp; narrow train alley</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Hanoi_Train_Street_%2820231225b%29_%2853489076293%29.jpg/960px-Hanoi_Train_Street_%2820231225b%29_%2853489076293%29.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Hanoi | Egg coffee, Bia Hoi &amp; narrow train alley</p>]]></description>
         <styleUrl>#temple</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Hanoi_Train_Street_%2820231225b%29_%2853489076293%29.jpg/960px-Hanoi_Train_Street_%2820231225b%29_%2853489076293%29.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>105.8435,21.0298,0</coordinates></Point>
       </Placemark>
       <Placemark>
@@ -1214,14 +1484,20 @@
       </Placemark>
       <Placemark>
         <name>Dong Van Old Quarter (Ha Giang)</name>
-        <description>Ha Giang | Century-old Hmong stone town</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/SaPhin_HaGiang_Vietnam.JPG/960px-SaPhin_HaGiang_Vietnam.JPG&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Ha Giang | Century-old Hmong stone town</p>]]></description>
         <styleUrl>#temple</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/SaPhin_HaGiang_Vietnam.JPG/960px-SaPhin_HaGiang_Vietnam.JPG&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>105.363,23.279,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Wat Xieng Thong</name>
-        <description>Luang Prabang | Sweeping golden-roofed 1560 monastery</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Temple_Wat_Xieng_Thong_-_Luang_Prabang_-_Laos.jpg/960px-Temple_Wat_Xieng_Thong_-_Luang_Prabang_-_Laos.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Luang Prabang | Sweeping golden-roofed 1560 monastery</p>]]></description>
         <styleUrl>#temple</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Temple_Wat_Xieng_Thong_-_Luang_Prabang_-_Laos.jpg/960px-Temple_Wat_Xieng_Thong_-_Luang_Prabang_-_Laos.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>102.1428,19.8975,0</coordinates></Point>
       </Placemark>
       <Placemark>
@@ -1232,44 +1508,65 @@
       </Placemark>
       <Placemark>
         <name>Wat Rong Khun (White Temple)</name>
-        <description>Chiang Rai | Surreal mirrored white contemporary temple</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Wat_Rong_Khun_-_Chiang_Rai.jpg/960px-Wat_Rong_Khun_-_Chiang_Rai.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Chiang Rai | Surreal mirrored white contemporary temple</p>]]></description>
         <styleUrl>#temple</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Wat_Rong_Khun_-_Chiang_Rai.jpg/960px-Wat_Rong_Khun_-_Chiang_Rai.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>99.7634,19.8242,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Wat Rong Suea Ten (Blue Temple)</name>
-        <description>Chiang Rai | Vivid sapphire &amp; gold murals</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Chiang_Rai_Blue_Temple_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%A3%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%AA%E0%B8%B7%E0%B8%AD%E0%B9%80%E0%B8%95%E0%B9%89%E0%B8%99.jpg/960px-Chiang_Rai_Blue_Temple_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%A3%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%AA%E0%B8%B7%E0%B8%AD%E0%B9%80%E0%B8%95%E0%B9%89%E0%B8%99.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Chiang Rai | Vivid sapphire &amp; gold murals</p>]]></description>
         <styleUrl>#temple</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Chiang_Rai_Blue_Temple_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%A3%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%AA%E0%B8%B7%E0%B8%AD%E0%B9%80%E0%B8%95%E0%B9%89%E0%B8%99.jpg/960px-Chiang_Rai_Blue_Temple_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%A3%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%AA%E0%B8%B7%E0%B8%AD%E0%B9%80%E0%B8%95%E0%B9%89%E0%B8%99.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>99.8419,19.9234,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Baan Dam Museum (Black House)</name>
-        <description>Chiang Rai | Dark wood art pavilions</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Muzeum_Baan_Dam%2C_nazywane_%E2%80%9ECzarnym_Domem%E2%80%9D_w_Chiang_Rai%2C_Tajlandia.jpg/960px-Muzeum_Baan_Dam%2C_nazywane_%E2%80%9ECzarnym_Domem%E2%80%9D_w_Chiang_Rai%2C_Tajlandia.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Chiang Rai | Dark wood art pavilions</p>]]></description>
         <styleUrl>#temple</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Muzeum_Baan_Dam%2C_nazywane_%E2%80%9ECzarnym_Domem%E2%80%9D_w_Chiang_Rai%2C_Tajlandia.jpg/960px-Muzeum_Baan_Dam%2C_nazywane_%E2%80%9ECzarnym_Domem%E2%80%9D_w_Chiang_Rai%2C_Tajlandia.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>99.8606,19.9923,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Wat Chedi Luang &amp; Silver Temple</name>
-        <description>Chiang Mai | Massive 1441 ruined chedi + Sunday Walking Street (Sun Oct 10)</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Wat_srichum_03.jpg/960px-Wat_srichum_03.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Chiang Mai | Massive 1441 ruined chedi + Sunday Walking Street (Sun Oct 10)</p>]]></description>
         <styleUrl>#temple</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Wat_srichum_03.jpg/960px-Wat_srichum_03.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>98.9866,18.787,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Wat Pha Lat (Hidden Jungle Temple)</name>
-        <description>Chiang Mai | Reached via early-morning Monk's Trail hike</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Chiang_Mai_-_Wat_Pha_Lat_-_0001.jpg/960px-Chiang_Mai_-_Wat_Pha_Lat_-_0001.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Chiang Mai | Reached via early-morning Monk's Trail hike</p>]]></description>
         <styleUrl>#temple</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Chiang_Mai_-_Wat_Pha_Lat_-_0001.jpg/960px-Chiang_Mai_-_Wat_Pha_Lat_-_0001.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>98.9344,18.7997,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Wat Phra That Doi Suthep</name>
-        <description>Chiang Mai | Golden mountain-top temple overlooking the city</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Wat_Phra_That_Doi_Suthep_-_Chiang_Mai.jpg/960px-Wat_Phra_That_Doi_Suthep_-_Chiang_Mai.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Chiang Mai | Golden mountain-top temple overlooking the city</p>]]></description>
         <styleUrl>#temple</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Wat_Phra_That_Doi_Suthep_-_Chiang_Mai.jpg/960px-Wat_Phra_That_Doi_Suthep_-_Chiang_Mai.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>98.9216,18.8049,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Ayutthaya Historical Park (Wat Mahathat &amp; Chaiwatthanaram)</name>
-        <description>Ayutthaya | Tree-root Buddha head &amp; riverside Khmer prangs (Tue Oct 12)</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Ayutthaya_World_Heritage_sign.jpg/960px-Ayutthaya_World_Heritage_sign.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Ayutthaya | Tree-root Buddha head &amp; riverside Khmer prangs (Tue Oct 12)</p>]]></description>
         <styleUrl>#temple</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Ayutthaya_World_Heritage_sign.jpg/960px-Ayutthaya_World_Heritage_sign.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>100.5675,14.357,0</coordinates></Point>
       </Placemark>
     </Folder>
@@ -1277,20 +1574,29 @@
       <name>5. Caves, Canyons, Volcanoes, Waterfalls &amp; Nature</name>
       <Placemark>
         <name>Erawan 7-Tier Waterfalls</name>
-        <description>Kanchanaburi | Emerald limestone pools</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Erawan_Waterfall%2C_Kanchanaburi_Province%2C_Thailand_-_June_2004.jpg/960px-Erawan_Waterfall%2C_Kanchanaburi_Province%2C_Thailand_-_June_2004.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Kanchanaburi | Emerald limestone pools</p>]]></description>
         <styleUrl>#nature</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Erawan_Waterfall%2C_Kanchanaburi_Province%2C_Thailand_-_June_2004.jpg/960px-Erawan_Waterfall%2C_Kanchanaburi_Province%2C_Thailand_-_June_2004.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>99.1449,14.3687,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Cheow Lan Lake &amp; Coral Cave (Khao Sok)</name>
-        <description>Khao Sok | Vertical karst cliffs &amp; floating bungalows</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/1022_KhaoSokNationalPark_2.jpg/960px-1022_KhaoSokNationalPark_2.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Khao Sok | Vertical karst cliffs &amp; floating bungalows</p>]]></description>
         <styleUrl>#nature</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/1022_KhaoSokNationalPark_2.jpg/960px-1022_KhaoSokNationalPark_2.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>98.783,9.042,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Koh Nang Yuan Sandbar</name>
-        <description>Koh Tao | Iconic triple-island sandbar viewpoint</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Ban_Mae_Haad_Ko_Tao.jpg/960px-Ban_Mae_Haad_Ko_Tao.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Koh Tao | Iconic triple-island sandbar viewpoint</p>]]></description>
         <styleUrl>#nature</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Ban_Mae_Haad_Ko_Tao.jpg/960px-Ban_Mae_Haad_Ko_Tao.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>99.8127,10.1173,0</coordinates></Point>
       </Placemark>
       <Placemark>
@@ -1319,14 +1625,20 @@
       </Placemark>
       <Placemark>
         <name>Samet Nangshe Viewpoint (Phang Nga Bay)</name>
-        <description>Phang Nga | Iconic sunrise panorama over limestone islands (open 05:30-19:00)</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Khao_Lak_Beach%2C_Thailand.jpg/960px-Khao_Lak_Beach%2C_Thailand.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Phang Nga | Iconic sunrise panorama over limestone islands (open 05:30-19:00)</p>]]></description>
         <styleUrl>#nature</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Khao_Lak_Beach%2C_Thailand.jpg/960px-Khao_Lak_Beach%2C_Thailand.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>98.4508,8.2392,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Tham Phung Chang ('Elephant Belly Cave')</name>
-        <description>Phang Nga Town | 500 THB (~€14) 1.2km canoe + bamboo raft + headlamp wade past world's smallest bats</description>
+        <description><![CDATA[<img src="https://upload.wikimedia.org/wikipedia/commons/f/f9/Ph%C3%B9ng_Kh%C3%A1nh_Linh_t%E1%BA%A1i_Spotify_Wrapped_2025_061225_%28cropped%29.jpg" width="400" /><br/><p>Phang Nga Town | 500 THB (~€14) 1.2km canoe + bamboo raft + headlamp wade past world's smallest bats</p>]]></description>
         <styleUrl>#nature</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://upload.wikimedia.org/wikipedia/commons/f/f9/Ph%C3%B9ng_Kh%C3%A1nh_Linh_t%E1%BA%A1i_Spotify_Wrapped_2025_061225_%28cropped%29.jpg</value></Data>
+        </ExtendedData>
         <Point><coordinates>98.5142,8.4418,0</coordinates></Point>
       </Placemark>
       <Placemark>
@@ -1337,8 +1649,11 @@
       </Placemark>
       <Placemark>
         <name>Dragon's Crest (Ngon Nak Nature Trail)</name>
-        <description>Krabi | Steep rainforest ridge hike to exposed cliff ledge. Entry closes strictly at 14:00 — start 07:30!</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Friedrich-Johann-Justin-Bertuch_Mythical-Creature-Dragon_1806.jpg/960px-Friedrich-Johann-Justin-Bertuch_Mythical-Creature-Dragon_1806.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Krabi | Steep rainforest ridge hike to exposed cliff ledge. Entry closes strictly at 14:00 — start 07:30!</p>]]></description>
         <styleUrl>#nature</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Friedrich-Johann-Justin-Bertuch_Mythical-Creature-Dragon_1806.jpg/960px-Friedrich-Johann-Justin-Bertuch_Mythical-Creature-Dragon_1806.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>98.7498,8.0972,0</coordinates></Point>
       </Placemark>
       <Placemark>
@@ -1355,62 +1670,92 @@
       </Placemark>
       <Placemark>
         <name>Tonsai &amp; Railay Limestone Cliffs</name>
-        <description>Krabi | Boat-only overhanging cliffs, gritty climber cove &amp; slacklines</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Natalija_Gros_in_Kamenjak%2C_Croatia%2C_2009_photo_Jure_Breceljnik.jpg/960px-Natalija_Gros_in_Kamenjak%2C_Croatia%2C_2009_photo_Jure_Breceljnik.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Krabi | Boat-only overhanging cliffs, gritty climber cove &amp; slacklines</p>]]></description>
         <styleUrl>#nature</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Natalija_Gros_in_Kamenjak%2C_Croatia%2C_2009_photo_Jure_Breceljnik.jpg/960px-Natalija_Gros_in_Kamenjak%2C_Croatia%2C_2009_photo_Jure_Breceljnik.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>98.8318,8.0155,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Maya Bay &amp; Phi Phi Leh Lagoons</name>
-        <description>Phi Phi | Iconic karst bay — open in July right before Aug 1 annual closure!</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Lifeguard_stand%2C_Miami_Beach.jpg/960px-Lifeguard_stand%2C_Miami_Beach.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Phi Phi | Iconic karst bay — open in July right before Aug 1 annual closure!</p>]]></description>
         <styleUrl>#nature</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Lifeguard_stand%2C_Miami_Beach.jpg/960px-Lifeguard_stand%2C_Miami_Beach.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>98.7658,7.6778,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Gardens by the Bay (Cloud Forest &amp; Flower Dome)</name>
-        <description>Singapore | Indoor waterfall &amp; free Supertree light show</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Supertree_Grove%2C_Gardens_by_the_Bay%2C_Singapore_-_20120712-02.jpg/960px-Supertree_Grove%2C_Gardens_by_the_Bay%2C_Singapore_-_20120712-02.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Singapore | Indoor waterfall &amp; free Supertree light show</p>]]></description>
         <styleUrl>#nature</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Supertree_Grove%2C_Gardens_by_the_Bay%2C_Singapore_-_20120712-02.jpg/960px-Supertree_Grove%2C_Gardens_by_the_Bay%2C_Singapore_-_20120712-02.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>103.8636,1.2816,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>MacRitchie TreeTop Walk</name>
-        <description>Singapore | 250m canopy suspension bridge</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Info_Board_MacRitchie_Reservoir_Singapore_Feb23_D72_25337.jpg/960px-Info_Board_MacRitchie_Reservoir_Singapore_Feb23_D72_25337.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Singapore | 250m canopy suspension bridge</p>]]></description>
         <styleUrl>#nature</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Info_Board_MacRitchie_Reservoir_Singapore_Feb23_D72_25337.jpg/960px-Info_Board_MacRitchie_Reservoir_Singapore_Feb23_D72_25337.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>103.8124,1.3607,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Jewel Changi Rain Vortex</name>
-        <description>Singapore | World's tallest indoor waterfall</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Jewel_Changi_Airport_13-11-2023%281%29.jpg/960px-Jewel_Changi_Airport_13-11-2023%281%29.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Singapore | World's tallest indoor waterfall</p>]]></description>
         <styleUrl>#nature</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Jewel_Changi_Airport_13-11-2023%281%29.jpg/960px-Jewel_Changi_Airport_13-11-2023%281%29.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>103.9897,1.3602,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Jomblang Cave (Heaven's Light)</name>
-        <description>Yogyakarta | 60m vertical rappel into jungle sinkhole (Sun Aug 1)</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Lokasi_DIY_Kabupaten_Gunungkidul.svg/960px-Lokasi_DIY_Kabupaten_Gunungkidul.svg.png&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Yogyakarta | 60m vertical rappel into jungle sinkhole (Sun Aug 1)</p>]]></description>
         <styleUrl>#nature</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Lokasi_DIY_Kabupaten_Gunungkidul.svg/960px-Lokasi_DIY_Kabupaten_Gunungkidul.svg.png&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>110.6383,-8.0281,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Tumpak Sewu Waterfall</name>
-        <description>East Java | 120m horseshoe waterfall curtain</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Air_Terjun_Tumpak_Sewu.jpg/960px-Air_Terjun_Tumpak_Sewu.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>East Java | 120m horseshoe waterfall curtain</p>]]></description>
         <styleUrl>#nature</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Air_Terjun_Tumpak_Sewu.jpg/960px-Air_Terjun_Tumpak_Sewu.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>112.9175,-8.2301,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Mount Bromo &amp; King Kong Hill</name>
-        <description>East Java | 03:00 DIY sunrise over smoking caldera</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Bromo-Semeru-Batok-Widodaren.jpg/960px-Bromo-Semeru-Batok-Widodaren.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>East Java | 03:00 DIY sunrise over smoking caldera</p>]]></description>
         <styleUrl>#nature</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Bromo-Semeru-Batok-Widodaren.jpg/960px-Bromo-Semeru-Batok-Widodaren.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>112.953,-7.9425,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Kawah Ijen Crater &amp; Blue Fire</name>
-        <description>East Java | Thu Aug 5 midnight electric-blue sulfur flames (clear of Aug 6 closure)</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Sulfur_mining_in_Kawah_Ijen_-_Indonesia_-_20110608.jpg/960px-Sulfur_mining_in_Kawah_Ijen_-_Indonesia_-_20110608.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>East Java | Thu Aug 5 midnight electric-blue sulfur flames (clear of Aug 6 closure)</p>]]></description>
         <styleUrl>#nature</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Sulfur_mining_in_Kawah_Ijen_-_Indonesia_-_20110608.jpg/960px-Sulfur_mining_in_Kawah_Ijen_-_Indonesia_-_20110608.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>114.2422,-8.0583,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Padang Padang &amp; Bingin Cliff Beaches</name>
-        <description>Uluwatu | Limestone surf coves</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Padang_Padang_Beach_Bali.jpg/960px-Padang_Padang_Beach_Bali.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Uluwatu | Limestone surf coves</p>]]></description>
         <styleUrl>#nature</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Padang_Padang_Beach_Bali.jpg/960px-Padang_Padang_Beach_Bali.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>115.1038,-8.8112,0</coordinates></Point>
       </Placemark>
       <Placemark>
@@ -1421,14 +1766,20 @@
       </Placemark>
       <Placemark>
         <name>Tukad Cepung Waterfall</name>
-        <description>Bali | Sunbeams pouring into canyon cave waterfall</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Mount_batur_and_lake.jpg/960px-Mount_batur_and_lake.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Bali | Sunbeams pouring into canyon cave waterfall</p>]]></description>
         <styleUrl>#nature</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Mount_batur_and_lake.jpg/960px-Mount_batur_and_lake.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>115.3867,-8.4408,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Leke-Leke Waterfall</name>
-        <description>Bali | Slender jungle cascade</description>
+        <description><![CDATA[<img src="https://upload.wikimedia.org/wikipedia/commons/b/bb/Wolayita.jpg" width="400" /><br/><p>Bali | Slender jungle cascade</p>]]></description>
         <styleUrl>#nature</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://upload.wikimedia.org/wikipedia/commons/b/bb/Wolayita.jpg</value></Data>
+        </ExtendedData>
         <Point><coordinates>115.192,-8.3635,0</coordinates></Point>
       </Placemark>
       <Placemark>
@@ -1445,50 +1796,74 @@
       </Placemark>
       <Placemark>
         <name>USAT Liberty Shipwreck (Tulamben)</name>
-        <description>Amed | Shore-accessible WWII coral-encrusted wreck</description>
+        <description><![CDATA[<img src="https://upload.wikimedia.org/wikipedia/commons/a/a0/USAT_Liberty.jpg" width="400" /><br/><p>Amed | Shore-accessible WWII coral-encrusted wreck</p>]]></description>
         <styleUrl>#nature</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://upload.wikimedia.org/wikipedia/commons/a/a0/USAT_Liberty.jpg</value></Data>
+        </ExtendedData>
         <Point><coordinates>115.5931,-8.2742,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Jemeluk Bay Coral Garden</name>
-        <description>Amed | Calm reef &amp; underwater temple</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Balinese_Local_in_Amed_Beach.jpg/960px-Balinese_Local_in_Amed_Beach.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Amed | Calm reef &amp; underwater temple</p>]]></description>
         <styleUrl>#nature</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Balinese_Local_in_Amed_Beach.jpg/960px-Balinese_Local_in_Amed_Beach.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>115.657,-8.336,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Kelingking Beach (T-Rex Cliff)</name>
-        <description>Nusa Penida | Dramatic limestone headland</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Broken_Bay%2C_Nusa_Penida.jpg/960px-Broken_Bay%2C_Nusa_Penida.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Nusa Penida | Dramatic limestone headland</p>]]></description>
         <styleUrl>#nature</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Broken_Bay%2C_Nusa_Penida.jpg/960px-Broken_Bay%2C_Nusa_Penida.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>115.474,-8.751,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Broken Beach &amp; Angel's Billabong</name>
-        <description>Nusa Penida | Natural sea arch &amp; tidal infinity pool</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Broken_Bay%2C_Nusa_Penida.jpg/960px-Broken_Bay%2C_Nusa_Penida.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Nusa Penida | Natural sea arch &amp; tidal infinity pool</p>]]></description>
         <styleUrl>#nature</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Broken_Bay%2C_Nusa_Penida.jpg/960px-Broken_Bay%2C_Nusa_Penida.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>115.4514,-8.733,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Diamond Beach &amp; Atuh Beach</name>
-        <description>Nusa Penida | Carved cliff stairs to turquoise cove</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Broken_Bay%2C_Nusa_Penida.jpg/960px-Broken_Bay%2C_Nusa_Penida.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Nusa Penida | Carved cliff stairs to turquoise cove</p>]]></description>
         <styleUrl>#nature</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Broken_Bay%2C_Nusa_Penida.jpg/960px-Broken_Bay%2C_Nusa_Penida.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>115.6203,-8.7755,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Gili Trawangan Turtle Point</name>
-        <description>Gili T | Free shore snorkeling with sea turtles</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Gili_Islands_Region_map.png/960px-Gili_Islands_Region_map.png&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Gili T | Free shore snorkeling with sea turtles</p>]]></description>
         <styleUrl>#nature</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Gili_Islands_Region_map.png/960px-Gili_Islands_Region_map.png&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>116.0445,-8.344,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Gili Meno Underwater Statues (Nest)</name>
-        <description>Gili Meno | Jason deCaires Taylor circle of sculptures</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Gili_Islands_Region_map.png/960px-Gili_Islands_Region_map.png&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Gili Meno | Jason deCaires Taylor circle of sculptures</p>]]></description>
         <styleUrl>#nature</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Gili_Islands_Region_map.png/960px-Gili_Islands_Region_map.png&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>116.051,-8.349,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Mount Rinjani Summit (3,726m) &amp; Segara Anak Lake</name>
-        <description>Lombok | 3D2N volcanic summit push &amp; crater hot springs</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/KAGAGAHAN_RIJANI.jpg/960px-KAGAGAHAN_RIJANI.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Lombok | 3D2N volcanic summit push &amp; crater hot springs</p>]]></description>
         <styleUrl>#nature</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/KAGAGAHAN_RIJANI.jpg/960px-KAGAGAHAN_RIJANI.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>116.4573,-8.4113,0</coordinates></Point>
       </Placemark>
       <Placemark>
@@ -1499,8 +1874,11 @@
       </Placemark>
       <Placemark>
         <name>Kenawa Island</name>
-        <description>Komodo Liveaboard | Savanna hill &amp; reef</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Pacoa_Jara.jpg/960px-Pacoa_Jara.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Komodo Liveaboard | Savanna hill &amp; reef</p>]]></description>
         <styleUrl>#nature</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Pacoa_Jara.jpg/960px-Pacoa_Jara.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>116.832,-8.497,0</coordinates></Point>
       </Placemark>
       <Placemark>
@@ -1523,8 +1901,11 @@
       </Placemark>
       <Placemark>
         <name>Rangko Cave (Glowing Blue Pool)</name>
-        <description>Labuan Bajo | Neon-blue saltwater stalactite grotto</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Flores_Topography.png/960px-Flores_Topography.png&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Labuan Bajo | Neon-blue saltwater stalactite grotto</p>]]></description>
         <styleUrl>#nature</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Flores_Topography.png/960px-Flores_Topography.png&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>119.969,-8.409,0</coordinates></Point>
       </Placemark>
       <Placemark>
@@ -1535,8 +1916,11 @@
       </Placemark>
       <Placemark>
         <name>Pongour Waterfall</name>
-        <description>Da Lat | Massive tiered waterfall</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Lien_Khuong_Airport_04.jpg/960px-Lien_Khuong_Airport_04.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Da Lat | Massive tiered waterfall</p>]]></description>
         <styleUrl>#nature</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Lien_Khuong_Airport_04.jpg/960px-Lien_Khuong_Airport_04.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>108.334,11.689,0</coordinates></Point>
       </Placemark>
       <Placemark>
@@ -1547,8 +1931,11 @@
       </Placemark>
       <Placemark>
         <name>Paradise Cave (Thien Duong)</name>
-        <description>Phong Nha | 31 km cathedral cavern</description>
+        <description><![CDATA[<img src="https://upload.wikimedia.org/wikipedia/commons/3/37/Jaskiniaraj.jpg" width="400" /><br/><p>Phong Nha | 31 km cathedral cavern</p>]]></description>
         <styleUrl>#nature</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://upload.wikimedia.org/wikipedia/commons/3/37/Jaskiniaraj.jpg</value></Data>
+        </ExtendedData>
         <Point><coordinates>106.2233,17.5194,0</coordinates></Point>
       </Placemark>
       <Placemark>
@@ -1559,38 +1946,56 @@
       </Placemark>
       <Placemark>
         <name>Phong Nha River Cave</name>
-        <description>Phong Nha | Dragon boat into 7.7 km underground river</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Phongnhakebang6.jpg/960px-Phongnhakebang6.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Phong Nha | Dragon boat into 7.7 km underground river</p>]]></description>
         <styleUrl>#nature</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Phongnhakebang6.jpg/960px-Phongnhakebang6.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>106.283,17.581,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Trang An Scenic Landscape (UNESCO)</name>
-        <description>Ninh Binh | 3h bamboo rowboat through karst river caves</description>
+        <description><![CDATA[<img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Muaxuantamcoc.jpg" width="400" /><br/><p>Ninh Binh | 3h bamboo rowboat through karst river caves</p>]]></description>
         <styleUrl>#nature</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://upload.wikimedia.org/wikipedia/commons/0/08/Muaxuantamcoc.jpg</value></Data>
+        </ExtendedData>
         <Point><coordinates>105.915,20.2506,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Hang Mua (Lying Dragon Peak)</name>
-        <description>Ninh Binh | 500-step panoramic limestone ridge</description>
+        <description><![CDATA[<img src="https://upload.wikimedia.org/wikipedia/commons/7/79/JUSTATEE_%28cropped%29.png" width="400" /><br/><p>Ninh Binh | 500-step panoramic limestone ridge</p>]]></description>
         <styleUrl>#nature</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://upload.wikimedia.org/wikipedia/commons/7/79/JUSTATEE_%28cropped%29.png</value></Data>
+        </ExtendedData>
         <Point><coordinates>105.937,20.2314,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Lan Ha Bay Karst Islands</name>
-        <description>Cat Ba | Quieter emerald limestone bay kayaking</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Ha_Long_Bay_in_2019.jpg/960px-Ha_Long_Bay_in_2019.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Cat Ba | Quieter emerald limestone bay kayaking</p>]]></description>
         <styleUrl>#nature</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Ha_Long_Bay_in_2019.jpg/960px-Ha_Long_Bay_in_2019.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>107.095,20.735,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Hospital Cave (Hang Quan Y)</name>
-        <description>Cat Ba | Secret 3-story Vietnam War cave hospital</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Jessie_Cave_2022_Cropped.jpg/960px-Jessie_Cave_2022_Cropped.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Cat Ba | Secret 3-story Vietnam War cave hospital</p>]]></description>
         <styleUrl>#nature</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Jessie_Cave_2022_Cropped.jpg/960px-Jessie_Cave_2022_Cropped.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>107.022,20.768,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Quan Ba Heaven Gate &amp; Twin Mountains</name>
-        <description>Ha Giang Loop | Dramatic karst pass</description>
+        <description><![CDATA[<img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/%C4%90%C3%A8o_M%C3%A3_P%C3%AC_L%C3%A8ng.jpg" width="400" /><br/><p>Ha Giang Loop | Dramatic karst pass</p>]]></description>
         <styleUrl>#nature</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://upload.wikimedia.org/wikipedia/commons/2/2f/%C4%90%C3%A8o_M%C3%A3_P%C3%AC_L%C3%A8ng.jpg</value></Data>
+        </ExtendedData>
         <Point><coordinates>104.992,23.058,0</coordinates></Point>
       </Placemark>
       <Placemark>
@@ -1601,14 +2006,20 @@
       </Placemark>
       <Placemark>
         <name>Tu San Canyon &amp; Nho Que River</name>
-        <description>Ha Giang Loop | Boat ride through ~800m vertical canyon</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/S%C3%B4ng_Nho_Qu%E1%BA%BF_2022_-_NKS.jpg/960px-S%C3%B4ng_Nho_Qu%E1%BA%BF_2022_-_NKS.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Ha Giang Loop | Boat ride through ~800m vertical canyon</p>]]></description>
         <styleUrl>#nature</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/S%C3%B4ng_Nho_Qu%E1%BA%BF_2022_-_NKS.jpg/960px-S%C3%B4ng_Nho_Qu%E1%BA%BF_2022_-_NKS.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>105.415,23.245,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Du Gia Waterfall</name>
-        <description>Ha Giang Loop | Swimming hole in terraced village</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/K50_Waterfall_Kon_Chu_Rang_Nature_Reserve_Gia_Lai_Vietnam.png/960px-K50_Waterfall_Kon_Chu_Rang_Nature_Reserve_Gia_Lai_Vietnam.png&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Ha Giang Loop | Swimming hole in terraced village</p>]]></description>
         <styleUrl>#nature</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/K50_Waterfall_Kon_Chu_Rang_Nature_Reserve_Gia_Lai_Vietnam.png/960px-K50_Waterfall_Kon_Chu_Rang_Nature_Reserve_Gia_Lai_Vietnam.png&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>105.23,22.92,0</coordinates></Point>
       </Placemark>
       <Placemark>
@@ -1619,8 +2030,11 @@
       </Placemark>
       <Placemark>
         <name>Pak Ou Buddha Caves</name>
-        <description>Luang Prabang | Riverside cliffs filled with 4,000 Buddhas</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Pak-Ou-Caves-2017.jpg/960px-Pak-Ou-Caves-2017.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Luang Prabang | Riverside cliffs filled with 4,000 Buddhas</p>]]></description>
         <styleUrl>#nature</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Pak-Ou-Caves-2017.jpg/960px-Pak-Ou-Caves-2017.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>102.205,20.053,0</coordinates></Point>
       </Placemark>
       <Placemark>
@@ -1643,20 +2057,29 @@
       </Placemark>
       <Placemark>
         <name>Pai Canyon (Kong Lan)</name>
-        <description>Pai | Narrow red-earth sunset ridges</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Pai_In_Colors_2009_%28128417933%29.jpeg/960px-Pai_In_Colors_2009_%28128417933%29.jpeg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Pai | Narrow red-earth sunset ridges</p>]]></description>
         <styleUrl>#nature</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Pai_In_Colors_2009_%28128417933%29.jpeg/960px-Pai_In_Colors_2009_%28128417933%29.jpeg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>98.452,19.306,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Tham Nam Lod Cave</name>
-        <description>Pai | Bamboo lantern raft through massive stalactite cavern</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/en/thumb/4/49/Tham_Lot_Cave_Exit_2025.jpg/960px-Tham_Lot_Cave_Exit_2025.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Pai | Bamboo lantern raft through massive stalactite cavern</p>]]></description>
         <styleUrl>#nature</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/en/thumb/4/49/Tham_Lot_Cave_Exit_2025.jpg/960px-Tham_Lot_Cave_Exit_2025.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>98.28,19.566,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>Sai Ngam Hot Springs</name>
-        <description>Pai | Clear 34C forest mineral pools</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Aerial_view_of_Grand_Prismatic_%2823428929375%29.jpg/960px-Aerial_view_of_Grand_Prismatic_%2823428929375%29.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Pai | Clear 34C forest mineral pools</p>]]></description>
         <styleUrl>#nature</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Aerial_view_of_Grand_Prismatic_%2823428929375%29.jpg/960px-Aerial_view_of_Grand_Prismatic_%2823428929375%29.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>98.361,19.442,0</coordinates></Point>
       </Placemark>
       <Placemark>
@@ -1679,8 +2102,11 @@
       </Placemark>
       <Placemark>
         <name>Bua Thong Sticky Waterfalls</name>
-        <description>Chiang Mai | Grippy mineral limestone falls you walk straight up</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Near_the_Top_of_Doi_Inthanon_2014.jpg/960px-Near_the_Top_of_Doi_Inthanon_2014.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Chiang Mai | Grippy mineral limestone falls you walk straight up</p>]]></description>
         <styleUrl>#nature</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Near_the_Top_of_Doi_Inthanon_2014.jpg/960px-Near_the_Top_of_Doi_Inthanon_2014.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>99.079,19.069,0</coordinates></Point>
       </Placemark>
     </Folder>
@@ -1688,26 +2114,38 @@
       <name>6. Off-Route Detours &amp; Bonus Gems</name>
       <Placemark>
         <name>DETOUR: Maeklong Railway Market</name>
-        <description>Thailand | 1h SW of Bangkok (en route to Kanchanaburi)</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Talad_Rom_Hoop_%28II%29.jpg/960px-Talad_Rom_Hoop_%28II%29.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Thailand | 1h SW of Bangkok (en route to Kanchanaburi)</p>]]></description>
         <styleUrl>#detour</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Talad_Rom_Hoop_%28II%29.jpg/960px-Talad_Rom_Hoop_%28II%29.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>99.9985,13.4075,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>DETOUR: Sangkhlaburi Mon Wooden Bridge</name>
-        <description>Thailand | 3.5h NW of Kanchanaburi, sunken temple</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Mon_bridge_sangkhla.jpg/960px-Mon_bridge_sangkhla.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Thailand | 3.5h NW of Kanchanaburi, sunken temple</p>]]></description>
         <styleUrl>#detour</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Mon_bridge_sangkhla.jpg/960px-Mon_bridge_sangkhla.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>98.45,15.145,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>DETOUR: Sukhothai Historical Park</name>
-        <description>Thailand | Quiet 13th-c Siam ruins on Chiang Mai-&gt;BKK rail line</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Wat_srichum_03.jpg/960px-Wat_srichum_03.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Thailand | Quiet 13th-c Siam ruins on Chiang Mai-&gt;BKK rail line</p>]]></description>
         <styleUrl>#detour</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Wat_srichum_03.jpg/960px-Wat_srichum_03.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>99.703,17.018,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>DETOUR: Lopburi Monkey Temple</name>
-        <description>Thailand | Directly on the rail line north of Ayutthaya</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Lopburi_Prang_Sam_Yot_2.jpg/960px-Lopburi_Prang_Sam_Yot_2.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Thailand | Directly on the rail line north of Ayutthaya</p>]]></description>
         <styleUrl>#detour</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Lopburi_Prang_Sam_Yot_2.jpg/960px-Lopburi_Prang_Sam_Yot_2.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>100.614,14.803,0</coordinates></Point>
       </Placemark>
       <Placemark>
@@ -1724,14 +2162,20 @@
       </Placemark>
       <Placemark>
         <name>DETOUR: Mae Salong Tea Hills</name>
-        <description>Thailand | 1.5h NW of Chiang Rai</description>
+        <description><![CDATA[<img src="https://upload.wikimedia.org/wikipedia/commons/8/87/Maesalong.png" width="400" /><br/><p>Thailand | 1.5h NW of Chiang Rai</p>]]></description>
         <styleUrl>#detour</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://upload.wikimedia.org/wikipedia/commons/8/87/Maesalong.png</value></Data>
+        </ExtendedData>
         <Point><coordinates>99.622,20.165,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>DETOUR: Phu Chi Fa Sea-of-Clouds Cliff</name>
-        <description>Thailand | 2h east of Chiang Rai</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Thai-Lao_Friendship_Bridge_%2810729268664%29.jpg/960px-Thai-Lao_Friendship_Bridge_%2810729268664%29.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Thailand | 2h east of Chiang Rai</p>]]></description>
         <styleUrl>#detour</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Thai-Lao_Friendship_Bridge_%2810729268664%29.jpg/960px-Thai-Lao_Friendship_Bridge_%2810729268664%29.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>100.453,19.85,0</coordinates></Point>
       </Placemark>
       <Placemark>
@@ -1742,32 +2186,47 @@
       </Placemark>
       <Placemark>
         <name>DETOUR: Southern Ridges &amp; Henderson Waves</name>
-        <description>Singapore | Elevated jungle boardwalks</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/HendersonWaves-Singapore-externalview-20090220.jpg/960px-HendersonWaves-Singapore-externalview-20090220.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Singapore | Elevated jungle boardwalks</p>]]></description>
         <styleUrl>#detour</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/HendersonWaves-Singapore-externalview-20090220.jpg/960px-HendersonWaves-Singapore-externalview-20090220.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>103.8153,1.276,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>DETOUR: Haw Par Villa</name>
-        <description>Singapore | Free bizarre mythological sculpture park</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/A_walk_in_Haw_Par_Villa_Singapore_%282025%29_-_img_15.jpg/960px-A_walk_in_Haw_Par_Villa_Singapore_%282025%29_-_img_15.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Singapore | Free bizarre mythological sculpture park</p>]]></description>
         <styleUrl>#detour</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/A_walk_in_Haw_Par_Villa_Singapore_%282025%29_-_img_15.jpg/960px-A_walk_in_Haw_Par_Villa_Singapore_%282025%29_-_img_15.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>103.782,1.2836,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>DETOUR: Batu Caves &amp; Jalan Alor (KL Layover)</name>
-        <description>Malaysia | Half-day stop if Flight #4 routes via KUL</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Railway_overhead_wires_Batu_Gajah%2C_Perak%2C_Malaysia.jpg/960px-Railway_overhead_wires_Batu_Gajah%2C_Perak%2C_Malaysia.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Malaysia | Half-day stop if Flight #4 routes via KUL</p>]]></description>
         <styleUrl>#detour</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Railway_overhead_wires_Batu_Gajah%2C_Perak%2C_Malaysia.jpg/960px-Railway_overhead_wires_Batu_Gajah%2C_Perak%2C_Malaysia.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>101.684,3.2379,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>DETOUR: Madakaripura Waterfall</name>
-        <description>East Java | ONLY 45m from Bromo! 200m vertical canyon ring</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/East_Java_in_Indonesia.svg/960px-East_Java_in_Indonesia.svg.png&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>East Java | ONLY 45m from Bromo! 200m vertical canyon ring</p>]]></description>
         <styleUrl>#detour</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/East_Java_in_Indonesia.svg/960px-East_Java_in_Indonesia.svg.png&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>113.019,-7.849,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>DETOUR: Dieng Plateau</name>
-        <description>Central Java | 3.5h NW of Yogya, colored lakes &amp; craters</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Arjuna_Temple_Complex_in_the_Dieng_Plateau.jpg/960px-Arjuna_Temple_Complex_in_the_Dieng_Plateau.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Central Java | 3.5h NW of Yogya, colored lakes &amp; craters</p>]]></description>
         <styleUrl>#detour</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Arjuna_Temple_Complex_in_the_Dieng_Plateau.jpg/960px-Arjuna_Temple_Complex_in_the_Dieng_Plateau.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>109.908,-7.206,0</coordinates></Point>
       </Placemark>
       <Placemark>
@@ -1778,14 +2237,20 @@
       </Placemark>
       <Placemark>
         <name>DETOUR: Jodipan Rainbow Village (Malang)</name>
-        <description>East Java | 10m walk from Malang Station</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Tugu_Malang.jpg/960px-Tugu_Malang.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>East Java | 10m walk from Malang Station</p>]]></description>
         <styleUrl>#detour</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Tugu_Malang.jpg/960px-Tugu_Malang.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>112.637,-7.983,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>DETOUR: Baluran National Park</name>
-        <description>East Java | 'Little Africa' savanna 1h north of Banyuwangi</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Golden_hour_at_bekol_savannah.jpg/960px-Golden_hour_at_bekol_savannah.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>East Java | 'Little Africa' savanna 1h north of Banyuwangi</p>]]></description>
         <styleUrl>#detour</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Golden_hour_at_bekol_savannah.jpg/960px-Golden_hour_at_bekol_savannah.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>114.387,-7.845,0</coordinates></Point>
       </Placemark>
       <Placemark>
@@ -1796,20 +2261,29 @@
       </Placemark>
       <Placemark>
         <name>DETOUR: Munduk &amp; Sekumpul Waterfalls</name>
-        <description>North Bali | Misty highlands &amp; Bali's grandest falls</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Danau_Buyan.jpg/960px-Danau_Buyan.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>North Bali | Misty highlands &amp; Bali's grandest falls</p>]]></description>
         <styleUrl>#detour</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Danau_Buyan.jpg/960px-Danau_Buyan.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>115.078,-8.268,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>DETOUR: Jatiluwih UNESCO Rice Terraces</name>
-        <description>Central Bali | Vast quiet subak terraces</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Jatiluwih_paddy_fields%2C_Bali%3B_August_2014.jpg/960px-Jatiluwih_paddy_fields%2C_Bali%3B_August_2014.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Central Bali | Vast quiet subak terraces</p>]]></description>
         <styleUrl>#detour</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Jatiluwih_paddy_fields%2C_Bali%3B_August_2014.jpg/960px-Jatiluwih_paddy_fields%2C_Bali%3B_August_2014.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>115.131,-8.37,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>DETOUR: Mount Batur Sunrise</name>
-        <description>Bali | Easy 2h volcano sunrise if skipping Rinjani</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Gunung_Agung%2C_an_active_volcano_in_Bali%2C_Indonesia%3B_January_2020.jpg/960px-Gunung_Agung%2C_an_active_volcano_in_Bali%2C_Indonesia%3B_January_2020.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Bali | Easy 2h volcano sunrise if skipping Rinjani</p>]]></description>
         <styleUrl>#detour</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Gunung_Agung%2C_an_active_volcano_in_Bali%2C_Indonesia%3B_January_2020.jpg/960px-Gunung_Agung%2C_an_active_volcano_in_Bali%2C_Indonesia%3B_January_2020.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>115.375,-8.242,0</coordinates></Point>
       </Placemark>
       <Placemark>
@@ -1820,8 +2294,11 @@
       </Placemark>
       <Placemark>
         <name>DETOUR: Gili Air &amp; Gili Meno</name>
-        <description>Lombok | Quieter sister islands 15m from Gili T</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Gili_Islands_Region_map.png/960px-Gili_Islands_Region_map.png&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Lombok | Quieter sister islands 15m from Gili T</p>]]></description>
         <styleUrl>#detour</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Gili_Islands_Region_map.png/960px-Gili_Islands_Region_map.png&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>116.082,-8.357,0</coordinates></Point>
       </Placemark>
       <Placemark>
@@ -1850,38 +2327,56 @@
       </Placemark>
       <Placemark>
         <name>DETOUR: Phnom Kulen Sacred Waterfall</name>
-        <description>Cambodia | 1.5h north of Siem Reap</description>
+        <description><![CDATA[<img src="https://upload.wikimedia.org/wikipedia/commons/a/a3/Phnom_Kulen8.JPG" width="400" /><br/><p>Cambodia | 1.5h north of Siem Reap</p>]]></description>
         <styleUrl>#detour</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://upload.wikimedia.org/wikipedia/commons/a/a3/Phnom_Kulen8.JPG</value></Data>
+        </ExtendedData>
         <Point><coordinates>104.107,13.565,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>DETOUR: Battambang (Bamboo Train &amp; Bat Cave)</name>
-        <description>Cambodia | 3h SW of Siem Reap</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Aerial_view_of_Battambang_city.jpg/960px-Aerial_view_of_Battambang_city.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Cambodia | 3h SW of Siem Reap</p>]]></description>
         <styleUrl>#detour</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Aerial_view_of_Battambang_city.jpg/960px-Aerial_view_of_Battambang_city.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>103.202,13.095,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>DETOUR: Kampot &amp; Kep Pepper Farms</name>
-        <description>Cambodia | 3h south of Phnom Penh</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Poivre_kampot01.jpg/960px-Poivre_kampot01.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Cambodia | 3h south of Phnom Penh</p>]]></description>
         <styleUrl>#detour</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Poivre_kampot01.jpg/960px-Poivre_kampot01.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>104.181,10.61,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>DETOUR: Koh Rong &amp; Koh Rong Samloem</name>
-        <description>Cambodia | White-sand islands</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Koh_Rong_Sanloem_estuary.jpg/960px-Koh_Rong_Sanloem_estuary.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Cambodia | White-sand islands</p>]]></description>
         <styleUrl>#detour</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Koh_Rong_Sanloem_estuary.jpg/960px-Koh_Rong_Sanloem_estuary.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>103.283,10.717,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>DETOUR: Mekong Delta (Ben Tre / Can Tho)</name>
-        <description>Vietnam | Floating markets south of HCMC</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/C%E1%BA%A7u_Cao_L%C3%A3nh.jpg/960px-C%E1%BA%A7u_Cao_L%C3%A3nh.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Vietnam | Floating markets south of HCMC</p>]]></description>
         <styleUrl>#detour</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/C%E1%BA%A7u_Cao_L%C3%A3nh.jpg/960px-C%E1%BA%A7u_Cao_L%C3%A3nh.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>106.375,10.243,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>DETOUR: Mui Ne Sand Dunes</name>
-        <description>Vietnam | Coastal red &amp; white dunes</description>
+        <description><![CDATA[<img src="https://upload.wikimedia.org/wikipedia/commons/6/6f/Mui_Ne2.jpg" width="400" /><br/><p>Vietnam | Coastal red &amp; white dunes</p>]]></description>
         <styleUrl>#detour</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://upload.wikimedia.org/wikipedia/commons/6/6f/Mui_Ne2.jpg</value></Data>
+        </ExtendedData>
         <Point><coordinates>108.287,10.933,0</coordinates></Point>
       </Placemark>
       <Placemark>
@@ -1898,8 +2393,11 @@
       </Placemark>
       <Placemark>
         <name>DETOUR: Bach Ma National Park</name>
-        <description>Vietnam | Cloud forest &amp; Do Quyen Waterfall near Hue</description>
+        <description><![CDATA[<img src="https://upload.wikimedia.org/wikipedia/commons/4/42/Thacdoquyen.jpg" width="400" /><br/><p>Vietnam | Cloud forest &amp; Do Quyen Waterfall near Hue</p>]]></description>
         <styleUrl>#detour</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://upload.wikimedia.org/wikipedia/commons/4/42/Thacdoquyen.jpg</value></Data>
+        </ExtendedData>
         <Point><coordinates>107.856,16.195,0</coordinates></Point>
       </Placemark>
       <Placemark>
@@ -1910,20 +2408,29 @@
       </Placemark>
       <Placemark>
         <name>DETOUR: Mai Chau Valley</name>
-        <description>Vietnam | Stilt-house cycling valley</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Mai_Chau_2008.jpg/960px-Mai_Chau_2008.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Vietnam | Stilt-house cycling valley</p>]]></description>
         <styleUrl>#detour</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Mai_Chau_2008.jpg/960px-Mai_Chau_2008.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>105.083,20.66,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>DETOUR: Ba Be National Park</name>
-        <description>Vietnam | Karst lake between Hanoi &amp; Cao Bang</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Ba_Be_Lake_6464.jpg/960px-Ba_Be_Lake_6464.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Vietnam | Karst lake between Hanoi &amp; Cao Bang</p>]]></description>
         <styleUrl>#detour</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Ba_Be_Lake_6464.jpg/960px-Ba_Be_Lake_6464.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>105.616,22.415,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>DETOUR: Sapa &amp; Mount Fansipan</name>
-        <description>Vietnam | 6h NW of Hanoi, highest peak in Indochina</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Fansipan_Summit.jpg/960px-Fansipan_Summit.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Vietnam | 6h NW of Hanoi, highest peak in Indochina</p>]]></description>
         <styleUrl>#detour</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Fansipan_Summit.jpg/960px-Fansipan_Summit.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>103.844,22.336,0</coordinates></Point>
       </Placemark>
       <Placemark>
@@ -1934,50 +2441,74 @@
       </Placemark>
       <Placemark>
         <name>DETOUR: Cao Bang - Ban Gioc Waterfall</name>
-        <description>Vietnam | Epic 2-3d extension east of Ha Giang Loop</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Ban_Gioc_-_Detian_Falls2.jpg/960px-Ban_Gioc_-_Detian_Falls2.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Vietnam | Epic 2-3d extension east of Ha Giang Loop</p>]]></description>
         <styleUrl>#detour</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Ban_Gioc_-_Detian_Falls2.jpg/960px-Ban_Gioc_-_Detian_Falls2.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>106.723,22.855,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>DETOUR: Nguom Ngao Tiger Cave (Cao Bang)</name>
-        <description>Vietnam | Massive limestone cave beside Ban Gioc</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/%C4%90%E1%BB%99ng_Ng%C6%B0%E1%BB%9Dm_Ngao.jpg/960px-%C4%90%E1%BB%99ng_Ng%C6%B0%E1%BB%9Dm_Ngao.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Vietnam | Massive limestone cave beside Ban Gioc</p>]]></description>
         <styleUrl>#detour</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/%C4%90%E1%BB%99ng_Ng%C6%B0%E1%BB%9Dm_Ngao.jpg/960px-%C4%90%E1%BB%99ng_Ng%C6%B0%E1%BB%9Dm_Ngao.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>106.712,22.83,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>DETOUR: Vang Vieng</name>
-        <description>Laos | 55m south of LPQ by high-speed train, lagoons &amp; balloons</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/VientianeProvince_VangVieng9_tango7174.jpg/960px-VientianeProvince_VangVieng9_tango7174.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Laos | 55m south of LPQ by high-speed train, lagoons &amp; balloons</p>]]></description>
         <styleUrl>#detour</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/VientianeProvince_VangVieng9_tango7174.jpg/960px-VientianeProvince_VangVieng9_tango7174.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>102.447,18.923,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>DETOUR: Kong Lor Cave (7.5 km River Boat)</name>
-        <description>Laos | Boat straight through a 7.5 km mountain cavern</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Tham_Kong_Lo_%282%29.JPG/960px-Tham_Kong_Lo_%282%29.JPG&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Laos | Boat straight through a 7.5 km mountain cavern</p>]]></description>
         <styleUrl>#detour</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Tham_Kong_Lo_%282%29.JPG/960px-Tham_Kong_Lo_%282%29.JPG&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>104.737,17.96,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>DETOUR: Plain of Jars (Phonsavan)</name>
-        <description>Laos | Ancient megalithic stone jars</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Plainofjars_2.jpg/960px-Plainofjars_2.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Laos | Ancient megalithic stone jars</p>]]></description>
         <styleUrl>#detour</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Plainofjars_2.jpg/960px-Plainofjars_2.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>103.152,19.431,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>DETOUR: Luang Namtha Eco-Trekking</name>
-        <description>Laos | Nam Ha Protected Area jungle treks</description>
+        <description><![CDATA[<img src="https://upload.wikimedia.org/wikipedia/commons/4/42/Map_of_Luang_Namtha_Province%2C_Laos.jpg" width="400" /><br/><p>Laos | Nam Ha Protected Area jungle treks</p>]]></description>
         <styleUrl>#detour</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://upload.wikimedia.org/wikipedia/commons/4/42/Map_of_Luang_Namtha_Province%2C_Laos.jpg</value></Data>
+        </ExtendedData>
         <Point><coordinates>101.402,20.948,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>DETOUR: 4,000 Islands (Si Phan Don)</name>
-        <description>South Laos | Mekong river islands</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Khone_Phapheng_Falls%2C_Si_Phan_Don%2C_Laos%2C_widest_waterfall_in_the_world.jpg/960px-Khone_Phapheng_Falls%2C_Si_Phan_Don%2C_Laos%2C_widest_waterfall_in_the_world.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>South Laos | Mekong river islands</p>]]></description>
         <styleUrl>#detour</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Khone_Phapheng_Falls%2C_Si_Phan_Don%2C_Laos%2C_widest_waterfall_in_the_world.jpg/960px-Khone_Phapheng_Falls%2C_Si_Phan_Don%2C_Laos%2C_widest_waterfall_in_the_world.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>105.918,13.979,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>DETOUR: Bolaven Plateau Waterfalls</name>
-        <description>South Laos | Coffee farms &amp; Tad Fane twin falls</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Tad_Fane_Waterfall_20251228.jpg/960px-Tad_Fane_Waterfall_20251228.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>South Laos | Coffee farms &amp; Tad Fane twin falls</p>]]></description>
         <styleUrl>#detour</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Tad_Fane_Waterfall_20251228.jpg/960px-Tad_Fane_Waterfall_20251228.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>106.25,15.18,0</coordinates></Point>
       </Placemark>
     </Folder>
@@ -1991,14 +2522,20 @@
       </Placemark>
       <Placemark>
         <name>🌋❗💰💰 Volcano Crater Rim Camping - Mount Rinjani 3D2N</name>
-        <description>~€210-€300 (in core budget) | Camp on the volcanic crater rim at 2,639m before the 02:00 summit push (3,726m).</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Crater_Lake_National_Park_%282023%29.jpg/960px-Crater_Lake_National_Park_%282023%29.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>~€210-€300 (in core budget) | Camp on the volcanic crater rim at 2,639m before the 02:00 summit push (3,726m).</p>]]></description>
         <styleUrl>#ext_sleep</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Crater_Lake_National_Park_%282023%29.jpg/960px-Crater_Lake_National_Park_%282023%29.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>116.4573,-8.4113,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>🦇❗💰💰💰 Underground Cave Camping - Hang En 2D1N (Oxalis)</name>
-        <description>~€330 (9.5M VND) | Pitch tents on an underground beach inside the world's 3rd-largest cave. Fits Sep 14-16 window!</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/The_Caverns_Underground_Venue_During_PBS_Taping.jpg/960px-The_Caverns_Underground_Venue_During_PBS_Taping.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>~€330 (9.5M VND) | Pitch tents on an underground beach inside the world's 3rd-largest cave. Fits Sep 14-16 window!</p>]]></description>
         <styleUrl>#ext_sleep</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/The_Caverns_Underground_Venue_During_PBS_Taping.jpg/960px-The_Caverns_Underground_Venue_During_PBS_Taping.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>106.288,17.442,0</coordinates></Point>
       </Placemark>
       <Placemark>
@@ -2018,14 +2555,20 @@
       <name>8. Extraordinary: Deep Water Soloing, Surf, Cliff Jumps &amp; Bungee</name>
       <Placemark>
         <name>🧗💵 Deep Water Soloing - Tonsai / Railay (Basecamp Tonsai)</name>
-        <description>~€40 (1,500 THB half-day boat) | Climb sheer limestone sea cliffs with no rope and drop straight into deep ocean water!</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Natalija_Gros_in_Kamenjak%2C_Croatia%2C_2009_photo_Jure_Breceljnik.jpg/960px-Natalija_Gros_in_Kamenjak%2C_Croatia%2C_2009_photo_Jure_Breceljnik.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>~€40 (1,500 THB half-day boat) | Climb sheer limestone sea cliffs with no rope and drop straight into deep ocean water!</p>]]></description>
         <styleUrl>#ext_adrenaline</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Natalija_Gros_in_Kamenjak%2C_Croatia%2C_2009_photo_Jure_Breceljnik.jpg/960px-Natalija_Gros_in_Kamenjak%2C_Croatia%2C_2009_photo_Jure_Breceljnik.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>98.8318,8.0155,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>🏄💵 Monsoon Surfing - Memories Beach (Khao Lak)</name>
-        <description>~€15-€30 board/lesson | Peak July surf season on the Andaman coast with consistent 0.5-2m rolling beach-break waves.</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Surfing_Classes_2_%2815489039166%29.jpg/960px-Surfing_Classes_2_%2815489039166%29.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>~€15-€30 board/lesson | Peak July surf season on the Andaman coast with consistent 0.5-2m rolling beach-break waves.</p>]]></description>
         <styleUrl>#ext_adrenaline</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Surfing_Classes_2_%2815489039166%29.jpg/960px-Surfing_Classes_2_%2815489039166%29.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>98.2298,8.7325,0</coordinates></Point>
       </Placemark>
       <Placemark>
@@ -2075,20 +2618,29 @@
       </Placemark>
       <Placemark>
         <name>🌊💵 Giant Reef Mantas - Manta Point</name>
-        <description>~€14-€20 shared boat | Nusa Penida south cliffs. Swim with 3-4m reef manta rays.</description>
+        <description><![CDATA[<img src="https://upload.wikimedia.org/wikipedia/commons/d/df/Manta_birostris-Thailand4.jpg" width="400" /><br/><p>~€14-€20 shared boat | Nusa Penida south cliffs. Swim with 3-4m reef manta rays.</p>]]></description>
         <styleUrl>#ext_ocean</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://upload.wikimedia.org/wikipedia/commons/d/df/Manta_birostris-Thailand4.jpg</value></Data>
+        </ExtendedData>
         <Point><coordinates>115.525,-8.795,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>🐋❗💰💰 Wild Whale Sharks at Dawn - Saleh Bay</name>
-        <description>Included in 4D3N Komodo Liveaboard | Swim alongside wild whale sharks under traditional bagan fishing platforms.</description>
+        <description><![CDATA[<img src="https://upload.wikimedia.org/wikipedia/commons/e/e2/Southern_right_whale.jpg" width="400" /><br/><p>Included in 4D3N Komodo Liveaboard | Swim alongside wild whale sharks under traditional bagan fishing platforms.</p>]]></description>
         <styleUrl>#ext_ocean</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://upload.wikimedia.org/wikipedia/commons/e/e2/Southern_right_whale.jpg</value></Data>
+        </ExtendedData>
         <Point><coordinates>117.78,-8.58,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>✨💵 Bioluminescent Plankton Night Kayak - Lan Ha Bay</name>
-        <description>~€25-€35 full-day boat + night paddle | Cat Ba Island. Glowing blue water with every paddle stroke.</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Ha_Long_Bay_in_2019.jpg/960px-Ha_Long_Bay_in_2019.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>~€25-€35 full-day boat + night paddle | Cat Ba Island. Glowing blue water with every paddle stroke.</p>]]></description>
         <styleUrl>#ext_ocean</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Ha_Long_Bay_in_2019.jpg/960px-Ha_Long_Bay_in_2019.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>107.095,20.735,0</coordinates></Point>
       </Placemark>
     </Folder>
@@ -2102,8 +2654,11 @@
       </Placemark>
       <Placemark>
         <name>🧘🆓 Wat Pa Tam Wua Forest Monastery</name>
-        <description>FREE / voluntary donation | 1h west of Pai, walk-in friendly forest meditation.</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Abhayagiri_Cloister_Rainbow.jpg/960px-Abhayagiri_Cloister_Rainbow.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>FREE / voluntary donation | 1h west of Pai, walk-in friendly forest meditation.</p>]]></description>
         <styleUrl>#ext_culture</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Abhayagiri_Cloister_Rainbow.jpg/960px-Abhayagiri_Cloister_Rainbow.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>98.065,19.515,0</coordinates></Point>
       </Placemark>
       <Placemark>
@@ -2114,56 +2669,83 @@
       </Placemark>
       <Placemark>
         <name>🎨💸 Javanese Batik Wax Workshop</name>
-        <description>~€12-€25 | Yogyakarta Taman Sari area. Hand-draw &amp; dye your own batik cloth (packs flat).</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Tower_in_Taman_Sari%2C_2014-05-19.jpg/960px-Tower_in_Taman_Sari%2C_2014-05-19.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>~€12-€25 | Yogyakarta Taman Sari area. Hand-draw &amp; dye your own batik cloth (packs flat).</p>]]></description>
         <styleUrl>#ext_culture</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Tower_in_Taman_Sari%2C_2014-05-19.jpg/960px-Tower_in_Taman_Sari%2C_2014-05-19.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>110.361,-7.809,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>🙏💸 Balinese Melukat Water Purification</name>
-        <description>~€4-€8 | Tirta Empul Temple around Galungan (Wed Aug 11).</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Bali_-_bathing_%28Melukat%29_at_Pura_Tirta_Empul_%282025%29_-_img_07.jpg/960px-Bali_-_bathing_%28Melukat%29_at_Pura_Tirta_Empul_%282025%29_-_img_07.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>~€4-€8 | Tirta Empul Temple around Galungan (Wed Aug 11).</p>]]></description>
         <styleUrl>#ext_culture</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Bali_-_bathing_%28Melukat%29_at_Pura_Tirta_Empul_%282025%29_-_img_07.jpg/960px-Bali_-_bathing_%28Melukat%29_at_Pura_Tirta_Empul_%282025%29_-_img_07.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>115.3153,-8.4157,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>💍💵 Silver-Smithing Ring Workshop</name>
-        <description>~€28-€30 (IDR 500k incl. 5g pure silver) | Ubud / Sidemen. Forge your own silver ring.</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/One_Ring_Blender_Render.png/960px-One_Ring_Blender_Render.png&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>~€28-€30 (IDR 500k incl. 5g pure silver) | Ubud / Sidemen. Forge your own silver ring.</p>]]></description>
         <styleUrl>#ext_culture</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/One_Ring_Blender_Render.png/960px-One_Ring_Blender_Render.png&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>115.268,-8.512,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>🍲💵 Organic Farm Thai Cooking Class (Chiang Mai)</name>
-        <description>~€25-€35 | Market tour + cook 5 Thai dishes on an organic farm.</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Tegillarca_granosa_%28MNHN-IM-2009-2370%29.jpeg/960px-Tegillarca_granosa_%28MNHN-IM-2009-2370%29.jpeg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>~€25-€35 | Market tour + cook 5 Thai dishes on an organic farm.</p>]]></description>
         <styleUrl>#ext_culture</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Tegillarca_granosa_%28MNHN-IM-2009-2370%29.jpeg/960px-Tegillarca_granosa_%28MNHN-IM-2009-2370%29.jpeg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>98.995,18.785,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>🍲💵 Basket-Boat Cooking Class (Hoi An)</name>
-        <description>~€28-€38 | Coconut-palm basket boat + Vietnamese cooking class.</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Suscol_Intertribal_Council_2015_Pow-wow_-_Stierch_31.jpg/960px-Suscol_Intertribal_Council_2015_Pow-wow_-_Stierch_31.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>~€28-€38 | Coconut-palm basket boat + Vietnamese cooking class.</p>]]></description>
         <styleUrl>#ext_culture</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Suscol_Intertribal_Council_2015_Pow-wow_-_Stierch_31.jpg/960px-Suscol_Intertribal_Council_2015_Pow-wow_-_Stierch_31.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>108.368,15.875,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>🥊💸 Drop-In Muay Thai Training (Hongthong / Dang)</name>
-        <description>~€8-€14 per 2h group session | Chiang Mai. Beginner-friendly authentic Muay Thai.</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/MJK31291_Jonny_Lee_Miller_%28T2_Trainspotting%2C_Berlinale_2017%29.jpg/960px-MJK31291_Jonny_Lee_Miller_%28T2_Trainspotting%2C_Berlinale_2017%29.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>~€8-€14 per 2h group session | Chiang Mai. Beginner-friendly authentic Muay Thai.</p>]]></description>
         <styleUrl>#ext_culture</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/MJK31291_Jonny_Lee_Miller_%28T2_Trainspotting%2C_Berlinale_2017%29.jpg/960px-MJK31291_Jonny_Lee_Miller_%28T2_Trainspotting%2C_Berlinale_2017%29.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>98.993,18.789,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>🎸💵 Learn Guitar - Canggu &amp; Uluwatu Guitar Store</name>
-        <description>~€33/lesson (4 for ~€110) | Bali. Learn posture &amp; first 5 chords, then practice FREE on hostel guitars all trip.</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Beach_Club_Canggu.jpg/960px-Beach_Club_Canggu.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>~€33/lesson (4 for ~€110) | Bali. Learn posture &amp; first 5 chords, then practice FREE on hostel guitars all trip.</p>]]></description>
         <styleUrl>#ext_culture</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Beach_Club_Canggu.jpg/960px-Beach_Club_Canggu.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>115.134,-8.652,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>🎸💵 Learn Guitar - Hanoi (Goku Music)</name>
-        <description>~$10-$25/hr | Hanoi Old Quarter tutors &amp; jam cafés.</description>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Hanoi_Train_Street_%2820231225b%29_%2853489076293%29.jpg/960px-Hanoi_Train_Street_%2820231225b%29_%2853489076293%29.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>~$10-$25/hr | Hanoi Old Quarter tutors &amp; jam cafés.</p>]]></description>
         <styleUrl>#ext_culture</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Hanoi_Train_Street_%2820231225b%29_%2853489076293%29.jpg/960px-Hanoi_Train_Street_%2820231225b%29_%2853489076293%29.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
         <Point><coordinates>105.845,21.033,0</coordinates></Point>
       </Placemark>
       <Placemark>
         <name>🎸🆓 Pai Open Mic &amp; Free Hostel Guitars</name>
-        <description>FREE | Jazz House &amp; Mojo nightly jams; local tutors ~€8-€14/hr.</description>
+        <description><![CDATA[<img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Dhammakaya_cetiya_night.jpg" width="400" /><br/><p>FREE | Jazz House &amp; Mojo nightly jams; local tutors ~€8-€14/hr.</p>]]></description>
         <styleUrl>#ext_culture</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://upload.wikimedia.org/wikipedia/commons/c/c3/Dhammakaya_cetiya_night.jpg</value></Data>
+        </ExtendedData>
         <Point><coordinates>98.4405,19.3582,0</coordinates></Point>
       </Placemark>
       <Placemark>

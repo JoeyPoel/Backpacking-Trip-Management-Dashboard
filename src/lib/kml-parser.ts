@@ -30,6 +30,7 @@ export interface ParsedKmlPin {
   lng: number;
   countryCode: string | null;
   styleKey: string;
+  imageUrl: string | null;
   priceTier: PinPriceTierValue;
   priceLabel: string | null;
   estimatedEur: number | null;
@@ -467,7 +468,23 @@ export function parseKmlContent(kmlXml: string): ParsedKmlDocument {
     while (pmMatch !== null) {
       const pmBody = pmMatch[1] ?? "";
       const name = getTagText(pmBody, "name");
-      const description = getTagText(pmBody, "description");
+      const rawDescription = getTagText(pmBody, "description");
+      const gxMediaMatch = /<Data\s+name="gx_media_links">\s*<value>([\s\S]*?)<\/value>\s*<\/Data>/i.exec(
+        pmBody,
+      );
+      const descImgMatch = /<img[^>]+src="([^"]+)"/i.exec(rawDescription);
+      const rawImageUrl = gxMediaMatch?.[1]
+        ? decodeXmlEntities(gxMediaMatch[1])
+        : (descImgMatch?.[1] ? decodeXmlEntities(descImgMatch[1]) : "");
+      const cleanImageUrl = rawImageUrl.startsWith("https://")
+        ? rawImageUrl.split("?")[0] ?? null
+        : null;
+      const description = rawDescription
+        .replace(/<img[^>]*>/gi, "")
+        .replace(/<br\s*\/?>/gi, " ")
+        .replace(/<\/?p>/gi, "")
+        .replace(/\s+/g, " ")
+        .trim();
       const styleKey = getTagText(pmBody, "styleUrl").replace(/^#/, "");
 
       const pointBody = /<Point>([\s\S]*?)<\/Point>/i.exec(pmBody)?.[1];
@@ -499,6 +516,7 @@ export function parseKmlContent(kmlXml: string): ParsedKmlDocument {
             lng,
             countryCode: inferCountryCode(name, description, lat, lng),
             styleKey: styleKey || layer.toLowerCase(),
+            imageUrl: cleanImageUrl,
             priceTier: inferPriceTier(name, description),
             priceLabel: extractPriceLabel(name),
             estimatedEur: extractEstimatedEur(name, description),

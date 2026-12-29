@@ -13,6 +13,7 @@ export interface MapPinRecord {
   lat: number;
   lng: number;
   countryCode: string | null;
+  imageUrl?: string | null;
   priceTier: PinPriceTierValue;
   priceLabel: string | null;
   estimatedEur: number | null;

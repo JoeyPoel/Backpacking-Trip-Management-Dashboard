@@ -197,6 +197,7 @@ export async function getRoadModeData() {
           lat: true,
           lng: true,
           countryCode: true,
+          imageUrl: true,
           priceLabel: true,
           isOffRoute: true,
           status: true,

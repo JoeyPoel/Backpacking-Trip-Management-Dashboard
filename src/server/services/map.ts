@@ -108,6 +108,7 @@ export async function getMapPageData() {
         lat: true,
         lng: true,
         countryCode: true,
+        imageUrl: true,
         priceTier: true,
         priceLabel: true,
         estimatedEur: true,

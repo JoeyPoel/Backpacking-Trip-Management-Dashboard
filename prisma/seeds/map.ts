@@ -36,6 +36,7 @@ export async function seedMapFromKml(prisma: PrismaClient, tripId: string): Prom
       lng: p.lng,
       countryCode: p.countryCode,
       styleKey: p.styleKey,
+      imageUrl: p.imageUrl,
       priceTier: p.priceTier,
       priceLabel: p.priceLabel,
       estimatedEur: p.estimatedEur,
