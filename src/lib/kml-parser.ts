@@ -141,12 +141,12 @@ export const PRICE_TIER_META: Record<
   PinPriceTierValue,
   { label: string; shortLabel: string; badgeClass: string }
 > = {
-  NONE: { label: "Standard / Route", shortLabel: "Route", badgeClass: "border-stone-200 bg-stone-50 text-stone-600" },
-  FREE_CHEAP: { label: "🆓 / 💸 Free–€15", shortLabel: "Free–€15", badgeClass: "border-emerald-200 bg-emerald-50 text-emerald-800" },
-  MODERATE: { label: "💵 €16–€60", shortLabel: "€16–€60", badgeClass: "border-sky-200 bg-sky-50 text-sky-800" },
-  MID_HIGH: { label: "⚠️💰 €61–€150", shortLabel: "€61–€150", badgeClass: "border-amber-200 bg-amber-50 text-amber-900" },
-  PRICEY: { label: "❗💰💰 €151–€250", shortLabel: "€151–€250", badgeClass: "border-orange-200 bg-orange-50 text-orange-900" },
-  SPLURGE: { label: "❗💰💰💰 €250+", shortLabel: "€250+", badgeClass: "border-rose-200 bg-rose-50 text-rose-800" },
+  NONE: { label: "Standard / Route", shortLabel: "Route", badgeClass: "border-stone-400 bg-stone-200 text-stone-900" },
+  FREE_CHEAP: { label: "🆓 / 💸 Free–€15", shortLabel: "Free–€15", badgeClass: "border-emerald-800 bg-emerald-700 text-white" },
+  MODERATE: { label: "💵 €16–€60", shortLabel: "€16–€60", badgeClass: "border-sky-800 bg-sky-700 text-white" },
+  MID_HIGH: { label: "⚠️💰 €61–€150", shortLabel: "€61–€150", badgeClass: "border-amber-600 bg-amber-400 text-stone-950" },
+  PRICEY: { label: "❗💰💰 €151–€250", shortLabel: "€151–€250", badgeClass: "border-orange-800 bg-orange-600 text-white" },
+  SPLURGE: { label: "❗💰💰💰 €250+", shortLabel: "€250+", badgeClass: "border-rose-800 bg-rose-600 text-white" },
 };
 
 function decodeXmlEntities(input: string): string {

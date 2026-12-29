@@ -57,42 +57,49 @@ interface WeatherDataProp {
 
 const RAIN_META: Record<
   WeatherRainLevelType,
-  { label: string; className: string; barHex: string }
+  { label: string; className: string; barHex: string; borderHex: string }
 > = {
   ALMOST_NONE: {
     label: "Almost None",
-    className: "border-amber-200 bg-amber-50 text-amber-800",
-    barHex: "#F59E0B",
+    className: "border-amber-700 bg-amber-600 text-white",
+    barHex: "#D97706",
+    borderHex: "#D97706",
   },
   VERY_LOW: {
     label: "Very Low",
-    className: "border-amber-200 bg-amber-50/70 text-amber-800",
-    barHex: "#FBBF24",
+    className: "border-amber-600 bg-amber-400 text-stone-950",
+    barHex: "#D97706",
+    borderHex: "#D97706",
   },
   LOW_MED: {
     label: "Low–Med",
-    className: "border-sky-200 bg-sky-50 text-sky-700",
-    barHex: "#38BDF8",
+    className: "border-sky-700 bg-sky-600 text-white",
+    barHex: "#0284C7",
+    borderHex: "#0284C7",
   },
   MEDIUM: {
     label: "Medium",
-    className: "border-sky-200 bg-sky-50 text-sky-800",
-    barHex: "#0EA5E9",
+    className: "border-sky-800 bg-sky-700 text-white",
+    barHex: "#0284C7",
+    borderHex: "#0284C7",
   },
   MED_HIGH: {
     label: "Med–High",
-    className: "border-indigo-200 bg-indigo-50 text-indigo-700",
-    barHex: "#6366F1",
+    className: "border-indigo-800 bg-indigo-700 text-white",
+    barHex: "#4338CA",
+    borderHex: "#4338CA",
   },
   HIGH: {
     label: "High Rain",
-    className: "border-blue-200 bg-blue-50 text-blue-800",
-    barHex: "#2563EB",
+    className: "border-blue-900 bg-blue-700 text-white",
+    barHex: "#1D4ED8",
+    borderHex: "#1D4ED8",
   },
   STORM_RISK: {
     label: "Storm Risk",
-    className: "border-rose-200 bg-rose-50 text-rose-800",
+    className: "border-rose-800 bg-rose-600 text-white",
     barHex: "#E11D48",
+    borderHex: "#E11D48",
   },
 };
 
@@ -224,7 +231,7 @@ export function WeatherClient({ data }: { data: WeatherDataProp }) {
       ))}
 
       {/* Filter Pills */}
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="no-scrollbar flex flex-nowrap items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap">
         {(
           [
             ["ALL", `All Segments (${data.segments.length})`],
@@ -238,10 +245,10 @@ export function WeatherClient({ data }: { data: WeatherDataProp }) {
             type="button"
             onClick={() => setFilterMode(key)}
             className={cn(
-              "rounded-xl border px-3 py-1.5 text-xs font-medium transition-colors",
+              "min-h-[38px] shrink-0 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors",
               filterMode === key
                 ? "border-stone-900 bg-stone-900 text-white"
-                : "border-stone-200 bg-white text-stone-700 hover:bg-stone-50",
+                : "border-stone-300 bg-white text-stone-800 hover:bg-stone-50",
             )}
           >
             {label}
@@ -259,9 +266,10 @@ export function WeatherClient({ data }: { data: WeatherDataProp }) {
           return (
             <Card
               key={seg.id}
+              style={{ borderLeftColor: meta.borderHex }}
               className={cn(
-                "p-5 sm:p-6",
-                seg.isCheckpoint && "border-rose-300 ring-1 ring-rose-100",
+                "border-l-4 p-5 sm:p-6",
+                seg.isCheckpoint && "ring-2 ring-rose-500/30",
               )}
             >
               <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-center">

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { ExternalLink, ShieldAlert } from "lucide-react";
+import { ChevronDown, ChevronRight, ExternalLink, ShieldAlert } from "lucide-react";
 import {
   Card,
   CountryBadge,
@@ -26,6 +26,7 @@ export function RisksClient({ data }: { data: RisksData }) {
   const router = useRouter();
   const [categoryFilter, setCategoryFilter] = useState("ALL");
   const [severityFilter, setSeverityFilter] = useState("ALL");
+  const [expandedRiskId, setExpandedRiskId] = useState<string | null>(null);
   const [noteDrafts, setNoteDrafts] = useState<Record<string, string>>({});
 
   const filteredRisks = data.risks.filter((r) => {
@@ -136,14 +137,25 @@ export function RisksClient({ data }: { data: RisksData }) {
         </select>
       </div>
 
-      {/* Risk Cards */}
+      {/* Risk Cards — Scannable with progressive disclosure */}
       <div className="space-y-3">
         {filteredRisks.map((risk) => {
           const noteVal = noteDrafts[risk.id] ?? risk.notes ?? "";
+          const isExpanded = expandedRiskId === risk.id;
+          const borderAccent =
+            risk.severity === "CRITICAL"
+              ? "border-l-rose-600"
+              : risk.severity === "HIGH"
+                ? "border-l-amber-500"
+                : "border-l-stone-500";
           return (
-            <Card key={risk.id} className="p-4 sm:p-5">
-              <div className="flex flex-wrap items-start justify-between gap-2">
-                <div className="flex items-start gap-3">
+            <Card key={risk.id} className={`overflow-hidden border-l-4 ${borderAccent}`}>
+              <button
+                type="button"
+                onClick={() => setExpandedRiskId(isExpanded ? null : risk.id)}
+                className="flex w-full flex-wrap items-center justify-between gap-3 p-4 text-left transition-colors hover:bg-stone-50 sm:p-5"
+              >
+                <div className="flex min-w-0 flex-1 items-start gap-3">
                   <Image
                     src={withBasePath(
                       getActivityMedia({
@@ -155,94 +167,110 @@ export function RisksClient({ data }: { data: RisksData }) {
                     alt={risk.title}
                     width={128}
                     height={96}
-                    className="hidden h-12 w-16 shrink-0 rounded-lg border border-stone-200 object-cover sm:block"
+                    className="hidden h-12 w-16 shrink-0 rounded-lg border border-stone-300 object-cover sm:block"
                   />
-                  <div className="space-y-1">
+                  <div className="min-w-0 flex-1 space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <ShieldAlert className="h-4 w-4 text-stone-700" />
-                      <span className="font-mono text-xs font-medium text-stone-600">
-                        {risk.category.replace(/_/g, " ")}
-                      </span>
                       {risk.countryCode ? <CountryBadge countryCode={risk.countryCode} /> : null}
                       <StatusPill value={risk.severity} />
-                      <StatusPill value={risk.status} />
-                      <VerificationBadge status={risk.verificationStatus} />
+                      {risk.status !== "OPEN" ? <StatusPill value={risk.status} /> : null}
+                      <VerificationBadge status={risk.verificationStatus} hideWhenVerified />
+                      {risk.planBDeltaEur !== 0 ? (
+                        <span className="rounded-md border border-amber-500 bg-amber-300 px-2 py-0.5 font-mono text-xs font-semibold text-stone-950">
+                          +{formatEur(risk.planBDeltaEur)}
+                        </span>
+                      ) : null}
                     </div>
-                    <h3 className="font-serif text-base font-medium text-stone-900">{risk.title}</h3>
-                    <p className="font-mono text-xs text-stone-600">
-                      {risk.affectedDates} · {risk.affectedStops}
+                    <h3 className="font-serif text-lg font-semibold text-stone-950">{risk.title}</h3>
+                    <p className="line-clamp-1 text-xs text-stone-700">
+                      <span className="font-mono font-semibold text-stone-600">
+                        {risk.affectedDates}
+                      </span>{" "}
+                      · <strong className="text-stone-900">Plan B:</strong> {risk.planBAction}
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2">
-                  {risk.planBDeltaEur !== 0 ? (
-                    <span className="rounded-md border border-amber-200 bg-amber-50 px-2 py-0.5 font-mono text-xs font-semibold text-amber-800">
-                      Plan B: +{formatEur(risk.planBDeltaEur)}
+                <span className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-stone-300 bg-white px-2.5 py-1 text-xs font-semibold text-stone-800">
+                  {isExpanded ? "Hide" : "Details"}
+                  {isExpanded ? (
+                    <ChevronDown className="h-3.5 w-3.5" />
+                  ) : (
+                    <ChevronRight className="h-3.5 w-3.5" />
+                  )}
+                </span>
+              </button>
+
+              {isExpanded ? (
+                <div className="space-y-4 border-t border-stone-200 bg-stone-50/70 p-4 sm:p-5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-stone-700">
+                    <span className="inline-flex items-center gap-1.5 font-mono font-medium">
+                      <ShieldAlert className="h-4 w-4 text-stone-700" />
+                      {risk.category.replace(/_/g, " ")} · {risk.affectedStops}
                     </span>
-                  ) : null}
-                  <select
-                    value={risk.status}
-                    onChange={(e) => updateRisk(risk.id, { status: e.target.value })}
-                    className="rounded-lg border border-stone-200 bg-white px-2 py-1 text-xs"
-                  >
-                    <option value="OPEN">OPEN</option>
-                    <option value="MONITORING">MONITORING</option>
-                    <option value="MITIGATED">MITIGATED</option>
-                  </select>
-                </div>
-              </div>
+                    <select
+                      value={risk.status}
+                      onChange={(e) => updateRisk(risk.id, { status: e.target.value })}
+                      className="rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-stone-900"
+                    >
+                      <option value="OPEN">OPEN</option>
+                      <option value="MONITORING">MONITORING</option>
+                      <option value="MITIGATED">MITIGATED</option>
+                    </select>
+                  </div>
 
-              <div className="mt-3 grid grid-cols-1 gap-3 text-xs lg:grid-cols-3">
-                <div className="rounded-xl border border-stone-200 bg-stone-50 p-3">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-stone-600">
-                    Verified Rule / Hazard
-                  </p>
-                  <p className="mt-1 leading-relaxed text-stone-700">{risk.verifiedRule}</p>
-                </div>
-                <div className="rounded-xl border border-emerald-200 bg-emerald-50/50 p-3">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-emerald-800">
-                    Built-In Mitigation
-                  </p>
-                  <p className="mt-1 leading-relaxed text-stone-800">{risk.builtInMitigation}</p>
-                </div>
-                <div className="rounded-xl border border-sky-200 bg-sky-50/50 p-3">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-sky-800">
-                    Executable Plan B
-                  </p>
-                  <p className="mt-1 leading-relaxed text-stone-800">{risk.planBAction}</p>
-                </div>
-              </div>
+                  <div className="grid grid-cols-1 gap-3 text-xs lg:grid-cols-3">
+                    <div className="rounded-xl border border-stone-300 bg-white p-3.5">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-stone-700">
+                        Verified Rule / Hazard
+                      </p>
+                      <p className="mt-1.5 leading-relaxed text-stone-800">{risk.verifiedRule}</p>
+                    </div>
+                    <div className="rounded-xl border border-emerald-400 bg-emerald-50 p-3.5">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-emerald-900">
+                        Built-In Mitigation
+                      </p>
+                      <p className="mt-1.5 leading-relaxed text-stone-900">{risk.builtInMitigation}</p>
+                    </div>
+                    <div className="rounded-xl border border-sky-400 bg-sky-50 p-3.5">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-sky-900">
+                        Executable Plan B
+                      </p>
+                      <p className="mt-1.5 leading-relaxed text-stone-900">{risk.planBAction}</p>
+                    </div>
+                  </div>
 
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-stone-100 pt-3">
-                <div className="flex flex-1 items-center gap-2">
-                  <input
-                    value={noteVal}
-                    onChange={(e) =>
-                      setNoteDrafts((prev) => ({ ...prev, [risk.id]: e.target.value }))
-                    }
-                    placeholder="Personal verification log / note..."
-                    className="min-w-52 flex-1 rounded-lg border border-stone-200 px-2.5 py-1 text-xs"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => updateRisk(risk.id, { notes: noteVal || null })}
-                    className="rounded-lg border border-stone-200 px-2.5 py-1 text-xs font-medium text-stone-700 hover:bg-stone-50"
-                  >
-                    Save Note
-                  </button>
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                    <div className="flex flex-1 items-center gap-2">
+                      <input
+                        value={noteVal}
+                        onChange={(e) =>
+                          setNoteDrafts((prev) => ({ ...prev, [risk.id]: e.target.value }))
+                        }
+                        placeholder="Personal verification log / note..."
+                        className="min-w-52 flex-1 rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-xs"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => updateRisk(risk.id, { notes: noteVal || null })}
+                        className="rounded-lg bg-stone-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-stone-800"
+                      >
+                        Save Note
+                      </button>
+                    </div>
+                    {risk.liveCheckUrl ? (
+                      <a
+                        href={risk.liveCheckUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-xs font-semibold text-stone-900 hover:bg-stone-100"
+                      >
+                        Live Check <ExternalLink className="h-3.5 w-3.5" />
+                      </a>
+                    ) : null}
+                  </div>
                 </div>
-                {risk.liveCheckUrl ? (
-                  <a
-                    href={risk.liveCheckUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1 rounded-lg border border-stone-200 px-2.5 py-1 text-xs font-medium text-stone-700 hover:bg-stone-50"
-                  >
-                    Live Check URL <ExternalLink className="h-3 w-3" />
-                  </a>
-                ) : null}
-              </div>
+              ) : null}
             </Card>
           );
         })}

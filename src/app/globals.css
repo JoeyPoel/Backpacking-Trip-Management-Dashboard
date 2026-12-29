@@ -9,7 +9,10 @@
   }
 
   body {
-    @apply bg-[#F4F2EC] text-stone-900 leading-relaxed antialiased;
+    @apply bg-[#E6E3DB] text-stone-900 leading-relaxed antialiased;
+    overflow-x: clip;
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
   }
 
   :focus-visible {
@@ -34,6 +37,15 @@
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* Subtle editorial scrollbars for horizontal tables and side lists */

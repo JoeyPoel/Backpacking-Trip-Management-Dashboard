@@ -308,7 +308,7 @@ export function MapClient({ initialData }: { initialData: MapDataProp }) {
             loading="lazy"
             allowFullScreen
             referrerPolicy="no-referrer-when-downgrade"
-            className="h-[580px] w-full rounded-2xl border border-stone-200 bg-stone-100 lg:h-[680px]"
+            className="h-[52vh] min-h-[340px] w-full rounded-2xl border border-stone-300 bg-stone-100 sm:h-[580px] lg:h-[680px]"
           />
         </div>
 
@@ -476,7 +476,7 @@ export function MapClient({ initialData }: { initialData: MapDataProp }) {
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-1.5">
+        <div className="no-scrollbar flex flex-nowrap gap-1.5 overflow-x-auto pb-1 sm:flex-wrap">
           {PIN_LAYERS.map((layer) => {
             const meta = MAP_LAYER_META[layer];
             const active = enabledLayers.has(layer);
@@ -487,10 +487,10 @@ export function MapClient({ initialData }: { initialData: MapDataProp }) {
                 type="button"
                 onClick={() => toggleLayer(layer)}
                 className={cn(
-                  "inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors",
+                  "inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors",
                   active
                     ? "border-stone-900 bg-stone-900 text-white"
-                    : "border-stone-200 bg-stone-50 text-stone-600 hover:bg-stone-100",
+                    : "border-stone-300 bg-stone-50 text-stone-700 hover:bg-stone-100",
                 )}
               >
                 <span

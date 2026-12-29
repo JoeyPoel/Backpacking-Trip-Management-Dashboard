@@ -62,41 +62,42 @@ export function CommandSearchModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-zinc-950/40 p-4 pt-16 backdrop-blur-[1px]"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-stone-950/50 p-0 backdrop-blur-[2px] sm:items-start sm:p-4 sm:pt-16"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-xl overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-xl"
+        className="max-h-[88vh] w-full max-w-xl overflow-y-auto rounded-t-3xl border border-stone-300 bg-white shadow-2xl sm:rounded-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-2 border-b border-zinc-200 px-4 py-3">
-          <Search className="h-4 w-4 text-zinc-400" />
+        <div className="flex items-center gap-2.5 border-b border-stone-200 px-4 py-3.5">
+          <Search className="h-4.5 w-4.5 shrink-0 text-stone-600" />
           <input
             autoFocus
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search stops, Jerantut ATM, SRT #9, C1 visa, Puri Garden, Wanua..."
-            className="w-full bg-transparent text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none"
+            placeholder="Search Komodo, Ha Giang, Rinjani, Angkor, TDAC, DLI..."
+            className="min-h-[38px] w-full bg-transparent text-sm text-stone-950 placeholder:text-stone-500 focus:outline-none"
           />
           <button
             type="button"
             onClick={onClose}
-            className="rounded-md p-1 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-700"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-stone-600 hover:bg-stone-100 hover:text-stone-950"
             aria-label="Close search"
           >
-            <X className="h-4 w-4" />
+            <X className="h-5 w-5" />
           </button>
         </div>
 
-        <div className="max-h-96 overflow-y-auto p-2">
+        <div className="max-h-96 overflow-y-auto p-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
           {!query.trim() ? (
-            <div className="px-3 py-6 text-center text-xs text-zinc-500">
-              Try searching: <span className="font-mono text-zinc-700">Jerantut</span>,{" "}
-              <span className="font-mono text-zinc-700">Firefly</span>,{" "}
-              <span className="font-mono text-zinc-700">Clean Friday</span>,{" "}
-              <span className="font-mono text-zinc-700">Puri Garden</span>, or{" "}
-              <span className="font-mono text-zinc-700">C1</span>
+            <div className="px-3 py-6 text-center text-xs text-stone-600">
+              Try searching: <span className="font-mono font-semibold text-stone-900">Komodo</span>,{" "}
+              <span className="font-mono font-semibold text-stone-900">Ha Giang</span>,{" "}
+              <span className="font-mono font-semibold text-stone-900">Rinjani</span>,{" "}
+              <span className="font-mono font-semibold text-stone-900">Angkor</span>,{" "}
+              <span className="font-mono font-semibold text-stone-900">TDAC</span>, or{" "}
+              <span className="font-mono font-semibold text-stone-900">DLI</span>
             </div>
           ) : isLoading ? (
             <div className="px-3 py-6 text-center text-xs text-zinc-500">Searching...</div>

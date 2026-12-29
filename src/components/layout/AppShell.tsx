@@ -90,7 +90,12 @@ const NAV_GROUPS = [
   },
 ] as const;
 
-const MOBILE_BOTTOM_NAV = NAV_GROUPS[0].items.slice(0, 5);
+const MOBILE_BOTTOM_NAV = [
+  { href: "/", label: "Home", icon: LayoutDashboard },
+  { href: "/map", label: "Map", icon: MapIcon },
+  { href: "/itinerary", label: "Route", icon: MapPin },
+  { href: "/budget", label: "Budget", icon: Wallet },
+] as const;
 
 /**
  * Persistent dark espresso sidebar (`bg-stone-950`) with Saved Tour switcher,
@@ -175,7 +180,7 @@ export function AppShell({
     activePlan?.totalNights ?? stages.reduce((acc, s) => acc + s.nights, 0);
 
   return (
-    <div className="min-h-screen bg-[#F4F2EC] text-stone-900">
+    <div className="min-h-screen bg-[#E6E3DB] text-stone-900">
       {/* Desktop Dark Espresso Sidebar */}
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-[272px] flex-col border-r border-stone-800 bg-stone-950 text-stone-200 lg:flex">
         {/* Saved Tour Switcher */}
@@ -335,7 +340,7 @@ export function AppShell({
           onClick={() => setMobileMenuOpen(false)}
         >
           <aside
-            className="flex h-full w-72 flex-col bg-stone-950 p-4 text-stone-200 shadow-2xl"
+            className="flex h-full w-[85vw] max-w-80 flex-col bg-stone-950 p-4 text-stone-200 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-stone-800 pb-3">
@@ -348,9 +353,10 @@ export function AppShell({
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
-                className="rounded-md p-1 text-stone-400 hover:bg-stone-900"
+                className="flex h-10 w-10 items-center justify-center rounded-xl text-stone-300 hover:bg-stone-800"
+                aria-label="Close navigation menu"
               >
-                <X className="h-4 w-4" />
+                <X className="h-5 w-5" />
               </button>
             </div>
 
@@ -392,7 +398,7 @@ export function AppShell({
                           href={item.href}
                           onClick={() => setMobileMenuOpen(false)}
                           className={cn(
-                            "flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-[13.5px]",
+                            "flex items-center gap-3 rounded-xl px-3.5 py-3 text-sm",
                             active
                               ? "bg-white font-semibold text-stone-950"
                               : "font-medium text-stone-200 hover:bg-stone-800/80",
@@ -439,31 +445,31 @@ export function AppShell({
 
       {/* Main Content Shell */}
       <div className="lg:pl-[272px]">
-        <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b border-stone-200 bg-[#F4F2EC]/95 px-4 backdrop-blur sm:px-8">
-          <div className="flex items-center gap-2.5">
+        <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-2.5 border-b border-stone-300 bg-[#E6E3DB]/95 px-3.5 backdrop-blur sm:h-16 sm:px-8">
+          <div className="flex min-w-0 flex-1 items-center gap-2 sm:flex-none">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
-              className="rounded-lg border border-stone-200 bg-white p-2 text-stone-800 hover:bg-stone-50 lg:hidden"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-stone-300 bg-white text-stone-900 hover:bg-stone-50 lg:hidden"
               aria-label="Open navigation menu"
             >
-              <Menu className="h-4 w-4" />
+              <Menu className="h-5 w-5" />
             </button>
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="flex items-center gap-2.5 rounded-xl border border-stone-200 bg-white px-3.5 py-2 text-sm text-stone-600 shadow-[0_1px_2px_rgba(28,25,23,0.04)] hover:border-stone-300 hover:text-stone-900 sm:w-96"
+              className="flex h-10 min-w-0 flex-1 items-center gap-2 rounded-xl border border-stone-300 bg-white px-3 text-sm text-stone-700 shadow-sm hover:border-stone-400 hover:text-stone-950 sm:w-96 sm:flex-none sm:px-3.5"
             >
-              <Search className="h-4 w-4 shrink-0 text-stone-500" />
-              <span className="truncate">Search stops, transit, visas, tasks...</span>
-              <kbd className="ml-auto hidden rounded border border-stone-200 bg-stone-100 px-1.5 py-0.5 font-mono text-[11px] text-stone-600 sm:inline">
+              <Search className="h-4 w-4 shrink-0 text-stone-600" />
+              <span className="truncate">Search stops, visas, tasks...</span>
+              <kbd className="ml-auto hidden rounded border border-stone-300 bg-stone-100 px-1.5 py-0.5 font-mono text-[11px] text-stone-700 sm:inline">
                 ⌘K
               </kbd>
             </button>
           </div>
 
-          <div className="flex items-center gap-2.5">
-            <span className="hidden rounded-lg border border-stone-200 bg-white px-3 py-1.5 font-mono text-xs font-medium text-stone-800 sm:inline-flex">
+          <div className="flex shrink-0 items-center gap-2">
+            <span className="hidden rounded-lg border border-stone-300 bg-white px-3 py-1.5 font-mono text-xs font-semibold text-stone-900 sm:inline-flex">
               {isSeaMultiPlan
                 ? activePlanSlug === "core-94n"
                   ? "94n Core · 6 Countries"
@@ -472,7 +478,7 @@ export function AppShell({
             </span>
             <Link
               href="/ai-studio"
-              className="hidden items-center gap-1.5 rounded-xl border border-stone-200 bg-white px-3.5 py-2 text-sm font-medium text-stone-800 hover:bg-stone-50 md:inline-flex"
+              className="hidden items-center gap-1.5 rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-sm font-medium text-stone-900 hover:bg-stone-50 md:inline-flex"
             >
               <Sparkles className="h-4 w-4 text-amber-600" />
               <span>AI Studio</span>
@@ -480,7 +486,7 @@ export function AppShell({
             <button
               type="button"
               onClick={() => setQuickAddOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-stone-900 px-3.5 py-2 text-sm font-medium text-white shadow-sm hover:bg-stone-800"
+              className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-stone-900 px-3.5 text-sm font-semibold text-white shadow-sm hover:bg-stone-800"
             >
               <Plus className="h-4 w-4" />
               <span>Add</span>
@@ -488,11 +494,11 @@ export function AppShell({
           </div>
         </header>
 
-        <main className="mx-auto max-w-7xl px-4 py-7 pb-24 sm:px-8 lg:pb-14">{children}</main>
+        <main className="mx-auto max-w-7xl px-4 py-6 pb-28 sm:px-8 sm:py-7 lg:pb-14">{children}</main>
       </div>
 
-      {/* Mobile Bottom Nav Bar */}
-      <nav className="fixed inset-x-0 bottom-0 z-20 flex items-center justify-around border-t border-stone-200 bg-white/95 py-2 backdrop-blur lg:hidden">
+      {/* Mobile Thumb-Zone Bottom Dock (5 slots incl. Menu drawer trigger) */}
+      <nav className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 items-center gap-1 border-t border-stone-300 bg-white/95 px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-4px_14px_rgba(28,25,23,0.08)] backdrop-blur lg:hidden">
         {MOBILE_BOTTOM_NAV.map((item) => {
           const Icon = item.icon;
           const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
@@ -501,15 +507,24 @@ export function AppShell({
               key={item.href}
               href={item.href}
               className={cn(
-                "flex flex-col items-center gap-0.5 px-2 py-1 text-[11px] font-medium",
-                active ? "text-stone-950 font-semibold" : "text-stone-600",
+                "flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1 text-[11px] font-semibold transition-colors",
+                active ? "bg-stone-900 text-white" : "text-stone-700 hover:bg-stone-100",
               )}
             >
-              <Icon className="h-4 w-4" />
-              <span>{item.label.split(" ")[0]}</span>
+              <Icon className="h-4.5 w-4.5" />
+              <span>{item.label}</span>
             </Link>
           );
         })}
+        <button
+          type="button"
+          onClick={() => setMobileMenuOpen(true)}
+          className="flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1 text-[11px] font-semibold text-stone-700 transition-colors hover:bg-stone-100"
+          aria-label="Open full menu"
+        >
+          <Menu className="h-4.5 w-4.5" />
+          <span>Menu</span>
+        </button>
       </nav>
 
       <CommandSearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />

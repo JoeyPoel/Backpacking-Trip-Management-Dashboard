@@ -238,11 +238,11 @@ export function ItineraryClient({
           `${data.activeTrip.subtitle} · ${data.activePlan?.totalNights ?? data.stages.reduce((a, s) => a + s.nights, 0)} nights`
         }
         actions={
-          <div className="flex rounded-xl border border-stone-200 bg-white p-1">
+          <div className="grid w-full grid-cols-3 rounded-xl border border-stone-300 bg-white p-1 sm:flex sm:w-auto">
             {(
               [
-                { id: "stages" as const, label: "Visual Journey" },
-                { id: "days" as const, label: `${visibleDaysCount}-Day Storyline` },
+                { id: "stages" as const, label: "Journey" },
+                { id: "days" as const, label: `${visibleDaysCount} Days` },
                 ...(primaryPlan && secondaryPlan
                   ? [
                       {
@@ -257,10 +257,10 @@ export function ItineraryClient({
                 key={tab.id}
                 type="button"
                 onClick={() => setViewMode(tab.id)}
-                className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
+                className={`min-h-[38px] rounded-lg px-3 py-1.5 text-center text-xs font-semibold transition-colors ${
                   viewMode === tab.id
                     ? "bg-stone-900 text-white"
-                    : "text-stone-600 hover:text-stone-900"
+                    : "text-stone-700 hover:text-stone-950"
                 }`}
               >
                 {tab.label}
@@ -300,8 +300,8 @@ export function ItineraryClient({
 
       {/* Filter Bar */}
       {viewMode !== "compare" ? (
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap gap-1.5">
+        <div className="space-y-2.5 lg:flex lg:flex-wrap lg:items-center lg:justify-between lg:gap-3 lg:space-y-0">
+          <div className="no-scrollbar flex flex-nowrap gap-1.5 overflow-x-auto pb-1 sm:flex-wrap">
             {[
               { code: "ALL", label: `All ${data.stages.length} ${data.stages.length === 1 ? "Country" : "Countries"}` },
               ...data.stages.map((st) => {
@@ -316,10 +316,10 @@ export function ItineraryClient({
                 key={c.code}
                 type="button"
                 onClick={() => setCountryFilter(c.code)}
-                className={`rounded-xl border px-3 py-1.5 text-xs font-medium transition-colors ${
+                className={`min-h-[38px] shrink-0 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors ${
                   countryFilter === c.code
                     ? "border-stone-900 bg-stone-900 text-white"
-                    : "border-stone-200 bg-white text-stone-700 hover:bg-stone-50"
+                    : "border-stone-300 bg-white text-stone-800 hover:bg-stone-50"
                 }`}
               >
                 {c.label}
@@ -327,7 +327,7 @@ export function ItineraryClient({
             ))}
           </div>
 
-          <div className="flex flex-wrap gap-1.5">
+          <div className="no-scrollbar flex flex-nowrap gap-1.5 overflow-x-auto pb-1 sm:flex-wrap">
             {[
               { id: "ALL", label: "All Tags" },
               { id: "HIKE", label: "Hikes" },
@@ -340,10 +340,10 @@ export function ItineraryClient({
                 key={tag.id}
                 type="button"
                 onClick={() => setTagFilter(tag.id)}
-                className={`rounded-lg border px-2.5 py-1 text-xs font-medium ${
+                className={`min-h-[36px] shrink-0 rounded-lg border px-2.5 py-1 text-xs font-semibold ${
                   tagFilter === tag.id
-                    ? "border-stone-900 bg-stone-800 text-white"
-                    : "border-stone-200 bg-white text-stone-600 hover:bg-stone-50"
+                    ? "border-stone-900 bg-stone-900 text-white"
+                    : "border-stone-300 bg-white text-stone-700 hover:bg-stone-50"
                 }`}
               >
                 {tag.label}
@@ -460,45 +460,35 @@ export function ItineraryClient({
                                     {formatHumanRange(stop.startDate, stop.endDate)}
                                   </span>
                                   {stop.isBundledNight ? (
-                                    <span className="rounded-md border border-sky-200 bg-sky-50 px-2 py-0.5 text-xs font-medium text-sky-700">
-                                      Bundled Sleep
+                                    <span className="rounded-md bg-sky-700 px-2 py-0.5 text-xs font-semibold text-white">
+                                      Bundled
                                     </span>
                                   ) : null}
                                   {stop.isOptional ? (
-                                    <span className="rounded-md border border-violet-200 bg-violet-50 px-2 py-0.5 text-xs font-semibold text-violet-800">
-                                      Optional Add-On
+                                    <span className="rounded-md bg-violet-700 px-2 py-0.5 text-xs font-semibold text-white">
+                                      Optional
                                     </span>
                                   ) : null}
-                                  <StatusPill value={stop.bookingStatus} />
-                                  <VerificationBadge status={stop.verificationStatus} />
+                                  {stop.bookingStatus !== "UNBOOKED" ? (
+                                    <StatusPill value={stop.bookingStatus} />
+                                  ) : null}
+                                  <VerificationBadge status={stop.verificationStatus} hideWhenVerified />
+                                  {warnings.length > 0 ? (
+                                    <span className="inline-flex items-center gap-1 rounded-md border border-amber-500 bg-amber-300 px-2 py-0.5 text-xs font-semibold text-stone-950">
+                                      <AlertTriangle className="h-3.5 w-3.5" />
+                                      {warnings.length} {warnings.length === 1 ? "alert" : "alerts"}
+                                    </span>
+                                  ) : null}
                                 </div>
 
-                                <h3 className="mt-1 font-serif text-base font-medium text-stone-900 sm:text-lg">
+                                <h3 className="mt-1.5 font-serif text-lg font-semibold text-stone-950">
                                   {stop.title}
                                 </h3>
-                                <p className="text-xs text-stone-600">{media.tagline}</p>
-                                <p className="mt-0.5 text-xs text-stone-600">
-                                  {stop.bookedHostelName ? (
-                                    <span className="inline-flex items-center gap-1 font-medium text-emerald-700">
-                                      <BedDouble className="h-3 w-3" /> Booked: {stop.bookedHostelName}
-                                    </span>
-                                  ) : (
-                                    <span>{stop.priceRangeNote}</span>
-                                  )}
-                                </p>
-
-                                {warnings.length > 0 ? (
-                                  <div className="mt-2 flex flex-wrap gap-1.5">
-                                    {warnings.slice(0, 2).map((w) => (
-                                      <span
-                                        key={w}
-                                        className="inline-flex items-center gap-1 rounded-md border border-amber-200 bg-amber-50 px-2 py-0.5 text-xs text-amber-900"
-                                      >
-                                        <AlertTriangle className="h-3 w-3 shrink-0 text-amber-700" />
-                                        <span className="line-clamp-1">{w}</span>
-                                      </span>
-                                    ))}
-                                  </div>
+                                <p className="line-clamp-1 text-sm text-stone-700">{media.tagline}</p>
+                                {stop.bookedHostelName ? (
+                                  <p className="mt-0.5 inline-flex items-center gap-1 text-xs font-semibold text-emerald-800">
+                                    <BedDouble className="h-3.5 w-3.5" /> Booked: {stop.bookedHostelName}
+                                  </p>
                                 ) : null}
                               </div>
                             </div>
@@ -748,7 +738,7 @@ export function ItineraryClient({
                                             value={newActTitle}
                                             onChange={(e) => setNewActTitle(e.target.value)}
                                             placeholder="Activity title..."
-                                            className="min-w-48 flex-1 rounded-md border border-stone-200 bg-white px-2 py-1 text-xs"
+                                            className="min-h-[40px] w-full flex-1 rounded-md border border-stone-300 bg-white px-2.5 py-1.5 text-xs sm:min-w-48"
                                           />
                                           <select
                                             value={newActCategory}

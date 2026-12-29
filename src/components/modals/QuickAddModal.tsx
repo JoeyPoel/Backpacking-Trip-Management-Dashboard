@@ -126,31 +126,32 @@ export function QuickAddModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/40 p-4 backdrop-blur-[1px]"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-stone-950/50 p-0 backdrop-blur-[2px] sm:items-center sm:p-4"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-lg rounded-xl border border-zinc-200 bg-white shadow-xl"
+        className="max-h-[88vh] w-full max-w-lg overflow-y-auto rounded-t-3xl border border-stone-300 bg-white pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-2xl sm:rounded-2xl sm:pb-0"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-zinc-200 px-5 py-3.5">
-          <h2 className="text-sm font-semibold text-zinc-900">Quick Add Trip Item</h2>
+        <div className="flex items-center justify-between border-b border-stone-200 px-5 py-4">
+          <h2 className="font-serif text-base font-semibold text-stone-950">Quick Add Trip Item</h2>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-md p-1 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-700"
+            className="flex h-9 w-9 items-center justify-center rounded-xl text-stone-600 hover:bg-stone-100 hover:text-stone-950"
+            aria-label="Close quick add"
           >
-            <X className="h-4 w-4" />
+            <X className="h-5 w-5" />
           </button>
         </div>
 
-        <div className="flex border-b border-zinc-200 px-5">
+        <div className="grid grid-cols-4 border-b border-stone-200 px-3 sm:flex sm:px-5">
           {(
             [
               { id: "task", label: "Task" },
               { id: "expense", label: "Expense" },
               { id: "link", label: "Link" },
-              { id: "note", label: "Road Note" },
+              { id: "note", label: "Note" },
             ] as const
           ).map((item) => (
             <button
@@ -160,10 +161,10 @@ export function QuickAddModal({
                 setTab(item.id);
                 setErrorMsg(null);
               }}
-              className={`border-b-2 px-3 py-2.5 text-xs font-medium transition-colors ${
+              className={`min-h-[42px] border-b-2 px-2 py-2.5 text-xs font-semibold transition-colors sm:px-3.5 ${
                 tab === item.id
-                  ? "border-zinc-900 text-zinc-900"
-                  : "border-transparent text-zinc-500 hover:text-zinc-800"
+                  ? "border-stone-950 text-stone-950"
+                  : "border-transparent text-stone-600 hover:text-stone-900"
               }`}
             >
               {item.label}

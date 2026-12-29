@@ -36,6 +36,7 @@ export function TodosClient({ todos }: { todos: TodosData }) {
   const [statusFilter, setStatusFilter] = useState("ALL");
   const [phaseFilter, setPhaseFilter] = useState("ALL");
   const [refDrafts, setRefDrafts] = useState<Record<string, string>>({});
+  const [openRefId, setOpenRefId] = useState<string | null>(null);
   const [newTitle, setNewTitle] = useState("");
   const [newPhase, setNewPhase] = useState("ON_THE_ROAD_T72H");
   const [newWindow, setNewWindow] = useState("Custom");
@@ -204,83 +205,111 @@ export function TodosClient({ todos }: { todos: TodosData }) {
                 {phaseTasks.map((task) => {
                   const isDone = task.status === "DONE";
                   const refValue = refDrafts[task.id] ?? task.bookingRef ?? "";
+                  const isRefOpen = openRefId === task.id;
 
                   return (
-                    <div key={task.id} className="flex flex-col gap-3 p-4 sm:flex-row sm:items-start">
-                      <button
-                        type="button"
-                        onClick={() => updateTodo(task.id, { status: isDone ? "TODO" : "DONE" })}
-                        className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border ${
-                          isDone
-                            ? "border-emerald-600 bg-emerald-600 text-white"
-                            : "border-stone-300 bg-white hover:border-stone-500"
-                        }`}
-                        aria-label={`Toggle ${task.title}`}
-                      >
-                        {isDone ? <Check className="h-3.5 w-3.5" /> : null}
-                      </button>
-
-                      <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-mono text-xs font-medium text-stone-600">
-                            {task.windowLabel}
-                          </span>
-                          <StatusPill value={task.priority} />
-                          <StatusPill value={task.status} />
-                          <VerificationBadge status={task.verificationStatus} />
-                          {task.stop ? (
-                            <CountryBadge countryCode={task.stop.stage.countryCode} />
-                          ) : null}
-                        </div>
-                        <p
-                          className={`mt-1 text-sm font-medium ${
-                            isDone ? "text-stone-400 line-through" : "text-stone-900"
-                          }`}
-                        >
-                          {task.title}
-                        </p>
-                        {task.description ? (
-                          <p className="mt-0.5 text-xs text-stone-600">{task.description}</p>
-                        ) : null}
-                      </div>
-
-                      <div className="flex shrink-0 flex-wrap items-center gap-1.5">
-                        <input
-                          value={refValue}
-                          onChange={(e) =>
-                            setRefDrafts((prev) => ({ ...prev, [task.id]: e.target.value }))
-                          }
-                          placeholder="Ref / PNR"
-                          className="w-24 rounded-lg border border-stone-200 px-2 py-1 font-mono text-xs"
-                        />
+                    <div key={task.id} className="p-4 transition-colors hover:bg-stone-50/70">
+                      <div className="flex items-start gap-3">
                         <button
                           type="button"
-                          onClick={() => updateTodo(task.id, { bookingRef: refValue || null })}
-                          className="rounded-lg border border-stone-200 px-2 py-1 text-xs font-medium text-stone-700 hover:bg-stone-50"
+                          onClick={() => updateTodo(task.id, { status: isDone ? "TODO" : "DONE" })}
+                          className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border-2 ${
+                            isDone
+                              ? "border-emerald-700 bg-emerald-700 text-white"
+                              : "border-stone-400 bg-white hover:border-stone-700"
+                          }`}
+                          aria-label={`Toggle ${task.title}`}
                         >
-                          Save Ref
+                          {isDone ? <Check className="h-3.5 w-3.5" /> : null}
                         </button>
-                        {task.linkedUrl ? (
-                          <a
-                            href={task.linkedUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="rounded-lg border border-stone-200 p-1.5 text-stone-600 hover:text-stone-900"
+
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="font-mono text-xs font-semibold text-stone-700">
+                              {task.windowLabel}
+                            </span>
+                            {task.priority === "CRITICAL" || task.priority === "HIGH" ? (
+                              <StatusPill value={task.priority} />
+                            ) : null}
+                            <VerificationBadge status={task.verificationStatus} hideWhenVerified />
+                            {task.stop ? (
+                              <CountryBadge countryCode={task.stop.stage.countryCode} />
+                            ) : null}
+                            {task.bookingRef ? (
+                              <span className="rounded bg-stone-200 px-2 py-0.5 font-mono text-xs font-semibold text-stone-900">
+                                Ref: {task.bookingRef}
+                              </span>
+                            ) : null}
+                          </div>
+                          <p
+                            className={`mt-1 text-sm font-semibold ${
+                              isDone ? "text-stone-500 line-through" : "text-stone-950"
+                            }`}
                           >
-                            <ExternalLink className="h-3.5 w-3.5" />
-                          </a>
-                        ) : null}
-                        {task.isUserCreated ? (
+                            {task.title}
+                          </p>
+                          {task.description ? (
+                            <p
+                              className={`mt-0.5 text-xs text-stone-700 ${
+                                isRefOpen ? "" : "line-clamp-1"
+                              }`}
+                            >
+                              {task.description}
+                            </p>
+                          ) : null}
+                        </div>
+
+                        <div className="flex shrink-0 items-center gap-1.5">
                           <button
                             type="button"
-                            onClick={() => deleteTodo(task.id)}
-                            className="rounded-lg border border-stone-200 p-1.5 text-stone-400 hover:text-rose-600"
-                            aria-label="Delete custom task"
+                            onClick={() => setOpenRefId(isRefOpen ? null : task.id)}
+                            className="rounded-lg border border-stone-300 bg-white px-2.5 py-1 text-xs font-semibold text-stone-800 hover:bg-stone-100"
                           >
-                            <Trash2 className="h-3.5 w-3.5" />
+                            {isRefOpen ? "Close" : "Ref / Details"}
                           </button>
-                        ) : null}
+                          {task.linkedUrl ? (
+                            <a
+                              href={task.linkedUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="rounded-lg border border-stone-300 bg-white p-1.5 text-stone-700 hover:bg-stone-100"
+                              title="Open link"
+                            >
+                              <ExternalLink className="h-4 w-4" />
+                            </a>
+                          ) : null}
+                          {task.isUserCreated ? (
+                            <button
+                              type="button"
+                              onClick={() => deleteTodo(task.id)}
+                              className="rounded-lg border border-stone-300 bg-white p-1.5 text-stone-600 hover:text-rose-700"
+                              aria-label="Delete custom task"
+                            >
+                              <Trash2 className="h-4 w-4" />
+                            </button>
+                          ) : null}
+                        </div>
                       </div>
+
+                      {isRefOpen ? (
+                        <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-stone-200 pt-3 pl-8">
+                          <input
+                            value={refValue}
+                            onChange={(e) =>
+                              setRefDrafts((prev) => ({ ...prev, [task.id]: e.target.value }))
+                            }
+                            placeholder="Booking ref / PNR..."
+                            className="w-48 rounded-lg border border-stone-300 bg-white px-3 py-1.5 font-mono text-xs"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => updateTodo(task.id, { bookingRef: refValue || null })}
+                            className="rounded-lg bg-stone-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-stone-800"
+                          >
+                            Save Ref
+                          </button>
+                        </div>
+                      ) : null}
                     </div>
                   );
                 })}

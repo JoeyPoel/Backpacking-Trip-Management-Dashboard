@@ -259,7 +259,7 @@ export function WishlistClient({ data }: { data: WishlistDataProp }) {
       ) : null}
 
       {/* Filter Pills */}
-      <div className="flex flex-wrap gap-1.5">
+      <div className="no-scrollbar flex flex-nowrap gap-1.5 overflow-x-auto pb-1 sm:flex-wrap">
         {(
           [
             ["ALL", `All (${items.length})`],
@@ -273,10 +273,10 @@ export function WishlistClient({ data }: { data: WishlistDataProp }) {
             type="button"
             onClick={() => setStatusFilter(key)}
             className={cn(
-              "rounded-xl border px-3 py-1.5 text-xs font-medium",
+              "min-h-[38px] shrink-0 rounded-xl border px-3 py-1.5 text-xs font-semibold",
               statusFilter === key
                 ? "border-stone-900 bg-stone-900 text-white"
-                : "border-stone-200 bg-white text-stone-700 hover:bg-stone-50",
+                : "border-stone-300 bg-white text-stone-800 hover:bg-stone-50",
             )}
           >
             {label}
@@ -285,29 +285,32 @@ export function WishlistClient({ data }: { data: WishlistDataProp }) {
       </div>
 
       {/* Wishlist Grid */}
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         {visibleItems.map((item) => (
           <Card
             key={item.id}
             className={cn(
-              "flex flex-col justify-between p-5",
-              item.status === "RECEIVED" && "border-emerald-200 bg-emerald-50/40",
-              item.status === "CLAIMED" && "border-amber-200 bg-amber-50/35",
+              "flex flex-col justify-between border-l-4 p-5",
+              item.status === "RECEIVED"
+                ? "border-l-emerald-700 bg-emerald-50/40"
+                : item.status === "CLAIMED"
+                  ? "border-l-amber-500 bg-amber-50/40"
+                  : "border-l-stone-500",
             )}
           >
             <div>
               <div className="flex items-start justify-between gap-2">
-                <span className="rounded-md border border-stone-200 bg-stone-100 px-2.5 py-0.5 font-mono text-xs font-semibold text-stone-900">
+                <span className="rounded-md border border-stone-400 bg-stone-200 px-2.5 py-0.5 font-mono text-xs font-semibold text-stone-950">
                   {item.priceLabel}
                 </span>
                 <span
                   className={cn(
-                    "rounded-md border px-2.5 py-0.5 text-xs font-semibold",
+                    "rounded-md px-2.5 py-0.5 text-xs font-semibold",
                     item.status === "RECEIVED"
-                      ? "border-emerald-200 bg-emerald-100 text-emerald-800"
+                      ? "bg-emerald-700 text-white"
                       : item.status === "CLAIMED"
-                        ? "border-amber-200 bg-amber-100 text-amber-900"
-                        : "border-stone-200 bg-white text-stone-700",
+                        ? "bg-amber-400 text-stone-950"
+                        : "bg-stone-200 text-stone-900",
                   )}
                 >
                   {item.status}
@@ -316,9 +319,11 @@ export function WishlistClient({ data }: { data: WishlistDataProp }) {
               </div>
               <h3 className="mt-2.5 font-serif text-lg font-semibold text-stone-950">{item.title}</h3>
               {item.specNote ? (
-                <p className="mt-1.5 text-sm leading-relaxed text-stone-700">{item.specNote}</p>
+                <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-stone-700">
+                  {item.specNote}
+                </p>
               ) : null}
-              <p className="mt-2 text-xs text-stone-600">Retailers: {item.retailers}</p>
+              <p className="mt-2 text-xs font-medium text-stone-600">Retailers: {item.retailers}</p>
             </div>
 
             <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-stone-100 pt-2.5">

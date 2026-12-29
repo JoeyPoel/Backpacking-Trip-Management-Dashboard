@@ -185,7 +185,7 @@ export function JourneyTimelineRibbon({
       </div>
 
       {/* Signature Milestone Thumbnails */}
-      <div className="mt-4 flex gap-3 overflow-x-auto pb-1.5">
+      <div className="no-scrollbar mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1.5">
         {milestones.map((m) => {
           const theme = getCountryTheme(m.countryCode);
           const isSelected = activeDayNumber === m.dayNumber;
@@ -193,8 +193,8 @@ export function JourneyTimelineRibbon({
           const cardInner = (
             <div
               className={cn(
-                "group flex w-32 shrink-0 flex-col overflow-hidden rounded-xl border bg-stone-50 text-left transition-all hover:-translate-y-0.5 hover:border-stone-400 hover:bg-white",
-                isSelected ? "border-stone-900 bg-white ring-2 ring-stone-900/15" : "border-stone-200",
+                "group flex w-32 shrink-0 snap-start flex-col overflow-hidden rounded-xl border bg-stone-50 text-left transition-all hover:-translate-y-0.5 hover:border-stone-400 hover:bg-white",
+                isSelected ? "border-amber-600 bg-white ring-2 ring-amber-500" : "border-stone-300",
               )}
             >
               <div className="relative h-16 w-full overflow-hidden bg-stone-200">

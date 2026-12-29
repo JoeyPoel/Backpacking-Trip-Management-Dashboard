@@ -79,6 +79,7 @@ export function ExtrasClient({ data }: { data: ExtrasDataProp }) {
   const [flexDays, setFlexDays] = useState(data.flexDays);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [showAddFlex, setShowAddFlex] = useState(false);
+  const [expandedPinIds, setExpandedPinIds] = useState<Set<string>>(() => new Set());
   const [flexForm, setFlexForm] = useState({
     title: "",
     countryCode: "VN",
@@ -228,15 +229,15 @@ export function ExtrasClient({ data }: { data: ExtrasDataProp }) {
       />
 
       {/* Tabs */}
-      <div className="flex flex-wrap gap-2 border-b border-stone-200 pb-3">
+      <div className="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto border-b border-stone-300 pb-3 sm:flex-wrap">
         <button
           type="button"
           onClick={() => setTab("extras")}
           className={cn(
-            "inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-medium transition-colors",
+            "inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors",
             tab === "extras"
               ? "bg-stone-900 text-white"
-              : "border border-stone-200 bg-white text-stone-700 hover:bg-stone-50",
+              : "border border-stone-300 bg-white text-stone-800 hover:bg-stone-50",
           )}
         >
           <Sparkles className="h-3.5 w-3.5" />
@@ -246,10 +247,10 @@ export function ExtrasClient({ data }: { data: ExtrasDataProp }) {
           type="button"
           onClick={() => setTab("detours")}
           className={cn(
-            "inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-medium transition-colors",
+            "inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors",
             tab === "detours"
               ? "bg-stone-900 text-white"
-              : "border border-stone-200 bg-white text-stone-700 hover:bg-stone-50",
+              : "border border-stone-300 bg-white text-stone-800 hover:bg-stone-50",
           )}
         >
           <Compass className="h-3.5 w-3.5" />
@@ -259,10 +260,10 @@ export function ExtrasClient({ data }: { data: ExtrasDataProp }) {
           type="button"
           onClick={() => setTab("flex")}
           className={cn(
-            "inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-medium transition-colors",
+            "inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors",
             tab === "flex"
               ? "bg-stone-900 text-white"
-              : "border border-stone-200 bg-white text-stone-700 hover:bg-stone-50",
+              : "border border-stone-300 bg-white text-stone-800 hover:bg-stone-50",
           )}
         >
           <CalendarPlus className="h-3.5 w-3.5" />
@@ -273,7 +274,7 @@ export function ExtrasClient({ data }: { data: ExtrasDataProp }) {
       {/* Tab 1: Priced Extraordinary Experiences */}
       {tab === "extras" ? (
         <div className="space-y-4">
-          <div className="flex flex-wrap gap-1.5">
+          <div className="no-scrollbar flex flex-nowrap gap-1.5 overflow-x-auto pb-1 sm:flex-wrap">
             {(
               [
                 ["ALL", `All (${extraPins.length})`],
@@ -288,10 +289,10 @@ export function ExtrasClient({ data }: { data: ExtrasDataProp }) {
                 type="button"
                 onClick={() => setExtraLayerFilter(key)}
                 className={cn(
-                  "rounded-xl border px-3 py-1.5 text-xs font-medium",
+                  "min-h-[38px] shrink-0 rounded-xl border px-3 py-1.5 text-xs font-semibold",
                   extraLayerFilter === key
                     ? "border-stone-900 bg-stone-900 text-white"
-                    : "border-stone-200 bg-white text-stone-700 hover:bg-stone-50",
+                    : "border-stone-300 bg-white text-stone-800 hover:bg-stone-50",
                 )}
               >
                 {label}
@@ -299,16 +300,22 @@ export function ExtrasClient({ data }: { data: ExtrasDataProp }) {
             ))}
           </div>
 
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
             {visibleExtras.map((pin) => {
               const meta = MAP_LAYER_META[pin.layer];
               const priceMeta = PRICE_TIER_META[pin.priceTier];
+              const isPinOpen = expandedPinIds.has(pin.id);
+              const isLongDesc = (pin.description?.length ?? 0) > 130;
               return (
-                <Card key={pin.id} className="flex flex-col justify-between p-5">
+                <Card
+                  key={pin.id}
+                  style={{ borderLeftColor: meta.colorHex }}
+                  className="flex flex-col justify-between border-l-4 p-5"
+                >
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="rounded-md border border-stone-200 bg-stone-50 px-2.5 py-0.5 text-xs font-medium text-stone-800">
+                        <span className="rounded-md border border-stone-300 bg-stone-100 px-2.5 py-0.5 text-xs font-semibold text-stone-900">
                           {meta.emoji} {meta.shortLabel}
                         </span>
                         {pin.countryCode ? <CountryBadge countryCode={pin.countryCode} /> : null}
@@ -326,9 +333,32 @@ export function ExtrasClient({ data }: { data: ExtrasDataProp }) {
                       {pin.name}
                     </h3>
                     {pin.description ? (
-                      <p className="mt-1.5 text-sm leading-relaxed text-stone-700">
-                        {pin.description}
-                      </p>
+                      <div className="mt-1.5">
+                        <p
+                          className={cn(
+                            "text-sm leading-relaxed text-stone-700",
+                            !isPinOpen && "line-clamp-2",
+                          )}
+                        >
+                          {pin.description}
+                        </p>
+                        {isLongDesc ? (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setExpandedPinIds((prev) => {
+                                const next = new Set(prev);
+                                if (next.has(pin.id)) next.delete(pin.id);
+                                else next.add(pin.id);
+                                return next;
+                              })
+                            }
+                            className="mt-1 text-xs font-semibold text-stone-900 hover:underline"
+                          >
+                            {isPinOpen ? "Show less" : "Read more"}
+                          </button>
+                        ) : null}
+                      </div>
                     ) : null}
                   </div>
                   <div className="mt-3 flex items-center justify-between gap-2 border-t border-stone-100 pt-2.5">
@@ -367,15 +397,15 @@ export function ExtrasClient({ data }: { data: ExtrasDataProp }) {
       {/* Tab 2: 59 Off-Route Detours */}
       {tab === "detours" ? (
         <div className="space-y-4">
-          <div className="flex flex-wrap gap-1.5">
+          <div className="no-scrollbar flex flex-nowrap gap-1.5 overflow-x-auto pb-1 sm:flex-wrap">
             <button
               type="button"
               onClick={() => setDetourCountryFilter("ALL")}
               className={cn(
-                "rounded-xl border px-3 py-1.5 text-xs font-medium",
+                "min-h-[38px] shrink-0 rounded-xl border px-3 py-1.5 text-xs font-semibold",
                 detourCountryFilter === "ALL"
                   ? "border-stone-900 bg-stone-900 text-white"
-                  : "border-stone-200 bg-white text-stone-700 hover:bg-stone-50",
+                  : "border-stone-300 bg-white text-stone-800 hover:bg-stone-50",
               )}
             >
               All ({detourPins.length})
@@ -386,10 +416,10 @@ export function ExtrasClient({ data }: { data: ExtrasDataProp }) {
                 type="button"
                 onClick={() => setDetourCountryFilter(cc)}
                 className={cn(
-                  "rounded-xl border px-3 py-1.5 text-xs font-medium",
+                  "min-h-[38px] shrink-0 rounded-xl border px-3 py-1.5 text-xs font-semibold",
                   detourCountryFilter === cc
                     ? "border-stone-900 bg-stone-900 text-white"
-                    : "border-stone-200 bg-white text-stone-700 hover:bg-stone-50",
+                    : "border-stone-300 bg-white text-stone-800 hover:bg-stone-50",
                 )}
               >
                 {cc} ({detourPins.filter((p) => p.countryCode === cc).length})
@@ -397,13 +427,16 @@ export function ExtrasClient({ data }: { data: ExtrasDataProp }) {
             ))}
           </div>
 
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {visibleDetours.map((pin) => (
-              <Card key={pin.id} className="flex flex-col justify-between p-5">
+              <Card
+                key={pin.id}
+                className="flex flex-col justify-between border-l-4 border-l-violet-700 p-5"
+              >
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     {pin.countryCode ? <CountryBadge countryCode={pin.countryCode} /> : <span />}
-                    <span className="rounded-md border border-violet-200 bg-violet-50 px-2.5 py-0.5 text-xs font-semibold text-violet-800">
+                    <span className="rounded-md bg-violet-700 px-2.5 py-0.5 text-xs font-semibold text-white">
                       Off-Route
                     </span>
                   </div>
@@ -411,7 +444,7 @@ export function ExtrasClient({ data }: { data: ExtrasDataProp }) {
                     {pin.name}
                   </h3>
                   {pin.description ? (
-                    <p className="mt-1.5 line-clamp-4 text-sm leading-relaxed text-stone-700">
+                    <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-stone-700">
                       {pin.description}
                     </p>
                   ) : null}

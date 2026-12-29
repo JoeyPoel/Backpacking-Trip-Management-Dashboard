@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import {
   CalendarPlus,
@@ -129,6 +129,13 @@ export function CalendarClient({
   const [exportOpen, setExportOpen] = useState(false);
   const [exportCountry, setExportCountry] = useState(stages[0]?.countryCode ?? "");
 
+  // Default to readable Agenda view on phones while keeping Month grid on desktop
+  useEffect(() => {
+    if (typeof window !== "undefined" && window.innerWidth < 768) {
+      setViewMode("agenda");
+    }
+  }, []);
+
   const filteredEvents = events.filter((ev) => {
     if (categoryFilter !== "ALL" && ev.category !== categoryFilter) return false;
     return true;
@@ -179,16 +186,16 @@ export function CalendarClient({
 
       {/* Month Jump & Category Filters */}
       <div className="space-y-3">
-        <div className="flex flex-wrap gap-1.5">
+        <div className="no-scrollbar flex flex-nowrap gap-1.5 overflow-x-auto pb-1 sm:flex-wrap">
           {quickMonths.map((m) => (
             <button
               key={m.id}
               type="button"
               onClick={() => setActiveMonth(m.id)}
-              className={`rounded-xl border px-2.5 py-1 font-mono text-xs font-medium ${
+              className={`min-h-[38px] shrink-0 rounded-xl border px-3 py-1.5 font-mono text-xs font-semibold ${
                 activeMonth === m.id
                   ? "border-stone-900 bg-stone-900 text-white"
-                  : "border-stone-200 bg-white text-stone-700 hover:bg-stone-50"
+                  : "border-stone-300 bg-white text-stone-800 hover:bg-stone-50"
               }`}
             >
               {m.label}
@@ -197,17 +204,17 @@ export function CalendarClient({
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap gap-1.5">
+          <div className="no-scrollbar flex flex-nowrap gap-1.5 overflow-x-auto pb-1 sm:flex-wrap">
             {(["ALL", "FLIGHT", "TRANSIT", "STAY", "ACTIVITY", "DEADLINE", "WARNING"] as const).map(
               (cat) => (
                 <button
                   key={cat}
                   type="button"
                   onClick={() => setCategoryFilter(cat)}
-                  className={`rounded-lg border px-2.5 py-1 text-xs font-medium ${
+                  className={`min-h-[36px] shrink-0 rounded-lg border px-3 py-1 text-xs font-semibold ${
                     categoryFilter === cat
-                      ? "border-stone-900 bg-stone-800 text-white"
-                      : "border-stone-200 bg-white text-stone-600"
+                      ? "border-stone-900 bg-stone-900 text-white"
+                      : "border-stone-300 bg-white text-stone-700"
                   }`}
                 >
                   {cat}
@@ -215,23 +222,25 @@ export function CalendarClient({
               ),
             )}
           </div>
-          <h2 className="font-serif text-base font-medium text-stone-900">
+          <h2 className="font-serif text-base font-semibold text-stone-950">
             {activeMonthMeta?.heading ?? activeMonth}
           </h2>
         </div>
       </div>
 
-      {/* MONTH GRID VIEW */}
+      {/* MONTH GRID VIEW (horizontally scrollable on narrow screens so 7 columns stay readable) */}
       {viewMode === "month" ? (
         <Card className="overflow-hidden">
-          <div className="grid grid-cols-7 border-b border-stone-200 bg-stone-50 text-center font-mono text-xs font-semibold text-stone-600">
-            {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d) => (
-              <div key={d} className="py-2">
-                {d}
+          <div className="overflow-x-auto">
+            <div className="min-w-[680px]">
+              <div className="grid grid-cols-7 border-b border-stone-300 bg-stone-200/80 text-center font-mono text-xs font-semibold text-stone-950">
+                {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d) => (
+                  <div key={d} className="py-2.5">
+                    {d}
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
-          <div className="grid grid-cols-7 divide-x divide-y divide-stone-100">
+              <div className="grid grid-cols-7 divide-x divide-y divide-stone-200">
             {monthCells.map((cell, idx) => {
               if (!cell) {
                 return <div key={`empty-${idx}`} className="min-h-24 bg-stone-50/40 p-1.5" />;
@@ -287,6 +296,8 @@ export function CalendarClient({
                 </div>
               );
             })}
+              </div>
+            </div>
           </div>
         </Card>
       ) : (
