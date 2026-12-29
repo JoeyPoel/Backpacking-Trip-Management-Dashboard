@@ -16,6 +16,8 @@ export interface JourneyMilestone {
 }
 
 export interface RibbonStageInput {
+  id?: string;
+  slug?: string;
   countryCode: string;
   name: string;
   nights: number;
@@ -168,12 +170,19 @@ export function JourneyTimelineRibbon({
         {stages.map((s) => {
           const theme = getCountryTheme(s.countryCode, s.name);
           const pct = (s.nights / totalNights) * 100;
+          const href = s.slug
+            ? `/itinerary?stage=${s.slug}`
+            : `/itinerary?country=${s.countryCode}`;
           return (
             <Link
-              key={`${s.countryCode}-${s.entryDate}`}
-              href={`/itinerary?country=${s.countryCode}`}
-              style={{ width: `${pct}%`, backgroundColor: theme.barHex }}
-              className="group relative flex items-center justify-center px-2 text-xs font-semibold text-white transition-opacity hover:opacity-90"
+              key={s.id ?? `${s.countryCode}-${s.entryDate}`}
+              href={href}
+              style={{
+                width: `${pct}%`,
+                minWidth: pct < 6 ? "48px" : undefined,
+                backgroundColor: theme.barHex,
+              }}
+              className="group relative flex items-center justify-center px-1.5 text-xs font-semibold text-white transition-opacity hover:opacity-90"
               title={`${theme.name}: ${s.nights} nights (${formatHumanRange(s.entryDate, s.exitDate)})`}
             >
               <span className="truncate drop-shadow-sm">

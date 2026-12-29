@@ -357,7 +357,7 @@ export function DashboardClient({ data }: { data: DashboardData }) {
               return (
                 <Link
                   key={st.id}
-                  href={`/itinerary?country=${st.countryCode}`}
+                  href={`/itinerary?stage=${st.slug}`}
                   className="group overflow-hidden rounded-2xl border border-stone-300 bg-white shadow-sm transition-all hover:-translate-y-0.5 hover:border-stone-500"
                 >
                   <div className="relative h-24 w-full overflow-hidden bg-stone-200">

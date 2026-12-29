@@ -12,6 +12,7 @@
     "postinstall": "prisma generate",
     "db:push": "prisma db push",
     "db:seed": "prisma db seed",
+    "seed:local": "tsx prisma/seed.ts",
     "verify:seed": "tsx scripts/verify-seed-integrity.ts"
   },
   "prisma": {

@@ -864,9 +864,9 @@ export function AiStudioClient({
                 <div className="space-y-3 p-4">
                   <p className="text-xs text-stone-600">{tour.subtitle}</p>
                   <div className="flex flex-wrap gap-1.5">
-                    {tour.stages.map((st) => (
+                    {tour.stages.map((st, idx) => (
                       <CountryBadge
-                        key={`${tour.id}-${st.countryCode}`}
+                        key={`${tour.id}-${st.countryCode}-${idx}`}
                         countryCode={st.countryCode}
                         countryName={st.name}
                         showName

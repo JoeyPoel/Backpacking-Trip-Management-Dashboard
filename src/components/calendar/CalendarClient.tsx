@@ -563,7 +563,23 @@ export function CalendarClient({
                     onChange={(e) => setExportCountry(e.target.value)}
                     className="rounded-md border border-stone-200 px-2 py-1 text-xs"
                   >
-                    {stages.map((st) => (
+                    {Array.from(
+                      stages
+                        .reduce((map, st) => {
+                          const existing = map.get(st.countryCode);
+                          if (existing) {
+                            existing.nights += st.nights;
+                          } else {
+                            map.set(st.countryCode, {
+                              countryCode: st.countryCode,
+                              name: st.name.replace(/\s*\(Entry\s+\d+[^)]*\)/i, ""),
+                              nights: st.nights,
+                            });
+                          }
+                          return map;
+                        }, new Map<string, { countryCode: string; name: string; nights: number }>())
+                        .values(),
+                    ).map((st) => (
                       <option key={st.countryCode} value={st.countryCode}>
                         {st.name} ({st.nights}n)
                       </option>

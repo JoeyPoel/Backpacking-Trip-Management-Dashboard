@@ -1,4 +1,4 @@
-import { PrismaClient } from "@prisma/client";
+import { prisma } from "../src/lib/prisma";
 import { seedPlans } from "./seeds/plans";
 import { seedStages } from "./seeds/stages";
 import { seedStops } from "./seeds/stops";
@@ -14,8 +14,6 @@ import { seedGear } from "./seeds/gear";
 import { seedWeather } from "./seeds/weather";
 import { seedMapFromKml } from "./seeds/map";
 import { seedWishlistAndFlex } from "./seeds/wishlist";
-
-const prisma = new PrismaClient();
 
 /**
  * Orchestrates idempotent seeding of the updated 6-country Southeast Asia 2027 Solo Master Trip

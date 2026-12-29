@@ -70,11 +70,13 @@ function ActivityCategoryIcon({ category }: { category: string }) {
  */
 export function ItineraryClient({
   data,
+  initialStageSlug,
   initialCountry,
   initialStopSlug,
   initialView,
 }: {
   data: ItineraryData;
+  initialStageSlug?: string;
   initialCountry?: string;
   initialStopSlug?: string;
   initialView?: string;
@@ -84,6 +86,17 @@ export function ItineraryClient({
     ? data.stops.find((s) => s.slug === initialStopSlug)
     : (data.stops[1] ?? data.stops[0]);
 
+  const resolvedInitialStageId =
+    (initialStageSlug
+      ? data.stages.find((s) => s.slug === initialStageSlug)?.id
+      : undefined) ??
+    (initialCountry
+      ? data.stages.find(
+          (s) => s.countryCode.toUpperCase() === initialCountry.toUpperCase(),
+        )?.id
+      : undefined) ??
+    "ALL";
+
   const [viewMode, setViewMode] = useState<ViewMode>(
     initialView === "days"
       ? "days"
@@ -91,12 +104,7 @@ export function ItineraryClient({
         ? "compare"
         : "stages",
   );
-  const [countryFilter, setCountryFilter] = useState<string>(
-    initialCountry &&
-      data.stages.some((s) => s.countryCode.toUpperCase() === initialCountry.toUpperCase())
-      ? initialCountry.toUpperCase()
-      : "ALL",
-  );
+  const [stageFilter, setStageFilter] = useState<string>(resolvedInitialStageId);
   const [tagFilter, setTagFilter] = useState<string>("ALL");
   const [expandedStopId, setExpandedStopId] = useState<string | null>(
     initialStopRecord?.id ?? data.stops[1]?.id ?? data.stops[0]?.id ?? null,
@@ -140,11 +148,11 @@ export function ItineraryClient({
   }
 
   const visibleStages = data.stages.filter(
-    (st) => countryFilter === "ALL" || st.countryCode === countryFilter,
+    (st) => stageFilter === "ALL" || st.id === stageFilter,
   );
 
   const filteredDays = data.days.filter((day) => {
-    if (countryFilter !== "ALL" && day.countryCode !== countryFilter) return false;
+    if (stageFilter !== "ALL" && day.stop.stageId !== stageFilter) return false;
     if (tagFilter === "TRANSIT" && !day.isTransitDay) return false;
     if (tagFilter === "RECOVERY" && !day.isBufferDay) return false;
     if (
@@ -303,21 +311,21 @@ export function ItineraryClient({
         <div className="space-y-2.5 lg:flex lg:flex-wrap lg:items-center lg:justify-between lg:gap-3 lg:space-y-0">
           <div className="no-scrollbar flex flex-nowrap gap-1.5 overflow-x-auto pb-1 sm:flex-wrap">
             {[
-              { code: "ALL", label: `All ${data.stages.length} ${data.stages.length === 1 ? "Country" : "Countries"}` },
+              { id: "ALL", label: `All ${data.stages.length} ${data.stages.length === 1 ? "Stage" : "Stages"}` },
               ...data.stages.map((st) => {
                 const stNights = isCore94 && st.countryCode === "ID" ? 35 : st.nights;
                 return {
-                  code: st.countryCode,
+                  id: st.id,
                   label: `${st.name} (${stNights}n)`,
                 };
               }),
             ].map((c) => (
               <button
-                key={c.code}
+                key={c.id}
                 type="button"
-                onClick={() => setCountryFilter(c.code)}
+                onClick={() => setStageFilter(c.id)}
                 className={`min-h-[38px] shrink-0 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors ${
-                  countryFilter === c.code
+                  stageFilter === c.id
                     ? "border-stone-900 bg-stone-900 text-white"
                     : "border-stone-300 bg-white text-stone-800 hover:bg-stone-50"
                 }`}

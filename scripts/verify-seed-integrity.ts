@@ -1,10 +1,9 @@
 import assert from "node:assert/strict";
-import { FlightScope, PrismaClient } from "@prisma/client";
+import { FlightScope } from "@prisma/client";
 import { computeGearTelemetry } from "../src/lib/gear";
 import { buildIcsCalendar } from "../src/lib/ics";
+import { prisma } from "../src/lib/prisma";
 import { getCalendarEvents } from "../src/server/services/calendar";
-
-const prisma = new PrismaClient();
 
 /**
  * Deterministic verification script validating the 6-country SEA 2027 Solo Master Trip
