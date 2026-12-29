@@ -30,7 +30,7 @@ export function PinDetailDrawer({
   onDelete: () => void;
 }) {
   return (
-    <Card className="flex flex-col justify-between p-4 lg:col-span-4">
+    <Card className="flex flex-col justify-between p-4 lg:col-span-5">
       <div className="space-y-3">
         <div className="flex items-start justify-between gap-2">
           <div className="flex flex-wrap items-center gap-1.5">

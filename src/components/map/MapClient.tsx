@@ -45,17 +45,24 @@ interface MapDataProp {
   };
 }
 
+type CategoryFilter = "ALL" | "EXTRAS" | MapLayerKeyValue;
+
+const EXTRA_LAYERS = new Set<MapLayerKeyValue>([
+  "EXTRA_SLEEPS",
+  "EXTRA_FEARS",
+  "EXTRA_OCEAN",
+  "EXTRA_CULTURE",
+]);
+
 /**
- * Embedded Google My Maps view paired with the database-backed Synced Pin Tracker,
- * status/notes side drawer, `.kml` download, lazy-loaded `+ Add Pin` modal, and `?pin=<slug>` deep-links.
+ * Full-width Google My Maps embed paired with a standalone, single-select Trip Spots Directory
+ * (decoupled from the map), inline detail drawer, `.kml` download, lazy `+ Add Pin` modal, and `?pin=<slug>` deep-links.
  */
 export function MapClient({ initialData }: { initialData: MapDataProp }) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [pins, setPins] = useState<MapPinRecord[]>(initialData.pins);
-  const [enabledLayers, setEnabledLayers] = useState<Set<MapLayerKeyValue>>(
-    () => new Set(PIN_LAYERS),
-  );
+  const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>("ALL");
   const [countryFilter, setCountryFilter] = useState<string>("ALL");
   const [priceFilter, setPriceFilter] = useState<string>("ALL");
   const [statusFilter, setStatusFilter] = useState<string>("ALL");
@@ -69,7 +76,7 @@ export function MapClient({ initialData }: { initialData: MapDataProp }) {
 
   useEffect(() => {
     setVisibleCount(PIN_PAGE_SIZE);
-  }, [enabledLayers, countryFilter, priceFilter, statusFilter, offRouteOnly, searchQuery]);
+  }, [categoryFilter, countryFilter, priceFilter, statusFilter, offRouteOnly, searchQuery]);
 
   useEffect(() => {
     const slug = searchParams.get("pin");
@@ -78,11 +85,7 @@ export function MapClient({ initialData }: { initialData: MapDataProp }) {
     if (match) {
       setSelectedPin(match);
       setNoteDraft(match.notes ?? "");
-      setEnabledLayers((prev) => {
-        const next = new Set(prev);
-        next.add(match.layer);
-        return next;
-      });
+      setCategoryFilter(match.layer);
     }
   }, [searchParams, pins]);
 
@@ -94,20 +97,26 @@ export function MapClient({ initialData }: { initialData: MapDataProp }) {
     return counts;
   }, [pins]);
 
-  const { visitedCount, wishlistCount } = useMemo(() => {
+  const { visitedCount, wishlistCount, extrasCount } = useMemo(() => {
     let visited = 0;
     let wishlist = 0;
+    let extras = 0;
     for (const p of pins) {
       if (p.status === "VISITED") visited += 1;
       else if (p.status === "WISHLIST") wishlist += 1;
+      if (EXTRA_LAYERS.has(p.layer)) extras += 1;
     }
-    return { visitedCount: visited, wishlistCount: wishlist };
+    return { visitedCount: visited, wishlistCount: wishlist, extrasCount: extras };
   }, [pins]);
 
   const filteredPins = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return pins.filter((p) => {
-      if (!enabledLayers.has(p.layer)) return false;
+      if (categoryFilter === "EXTRAS") {
+        if (!EXTRA_LAYERS.has(p.layer)) return false;
+      } else if (categoryFilter !== "ALL" && p.layer !== categoryFilter) {
+        return false;
+      }
       if (countryFilter !== "ALL" && p.countryCode !== countryFilter) return false;
       if (priceFilter !== "ALL" && p.priceTier !== priceFilter) return false;
       if (statusFilter !== "ALL" && p.status !== statusFilter) return false;
@@ -122,15 +131,10 @@ export function MapClient({ initialData }: { initialData: MapDataProp }) {
       }
       return true;
     });
-  }, [pins, enabledLayers, countryFilter, priceFilter, statusFilter, offRouteOnly, searchQuery]);
+  }, [pins, categoryFilter, countryFilter, priceFilter, statusFilter, offRouteOnly, searchQuery]);
 
-  function toggleLayer(layer: MapLayerKeyValue): void {
-    setEnabledLayers((prev) => {
-      const next = new Set(prev);
-      if (next.has(layer)) next.delete(layer);
-      else next.add(layer);
-      return next;
-    });
+  function selectCategory(next: CategoryFilter): void {
+    setCategoryFilter((prev) => (prev === next ? "ALL" : next));
   }
 
   function selectPin(pin: MapPinRecord): void {
@@ -181,8 +185,8 @@ export function MapClient({ initialData }: { initialData: MapDataProp }) {
   return (
     <div className="space-y-4">
       <PageHeader
-        title="Route Map & Synced Pin Tracker"
-        subtitle={`${pins.length} pins · ${totalRouteLegs} transport lines · ${initialData.summary.detourCount} off-route detours · ${initialData.summary.extraCount} extraordinary extras`}
+        title="Route Map & Spots Directory"
+        subtitle={`${pins.length} spots · ${totalRouteLegs} transport lines · ${initialData.summary.detourCount} off-route detours · ${initialData.summary.extraCount} extraordinary extras`}
         actions={
           <>
             <a
@@ -214,80 +218,82 @@ export function MapClient({ initialData }: { initialData: MapDataProp }) {
         }
       />
 
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-        <div className={cn(selectedPin ? "lg:col-span-8" : "lg:col-span-12")}>
-          <iframe
-            src={GOOGLE_MY_MAPS_EMBED_URL}
-            title="Southeast Asia 2027 Solo Route Map"
-            loading="lazy"
-            allowFullScreen
-            referrerPolicy="no-referrer-when-downgrade"
-            className="h-[52vh] min-h-[340px] w-full rounded-2xl border border-stone-300 bg-stone-100 sm:h-[580px] lg:h-[680px]"
-          />
-        </div>
-
-        {selectedPin ? (
-          <PinDetailDrawer
-            pin={selectedPin}
-            noteDraft={noteDraft}
-            saving={savingPin}
-            onNoteDraftChange={setNoteDraft}
-            onClose={() => setSelectedPin(null)}
-            onUpdateStatus={(status) => updateSelectedPin({ status })}
-            onSaveNotes={() => updateSelectedPin({ notes: noteDraft })}
-            onDelete={deleteSelectedPin}
-          />
-        ) : null}
+      {/* Always full-width Google My Maps Embed (independent of directory selection) */}
+      <div>
+        <iframe
+          src={GOOGLE_MY_MAPS_EMBED_URL}
+          title="Southeast Asia 2027 Solo Route Map"
+          loading="lazy"
+          allowFullScreen
+          referrerPolicy="no-referrer-when-downgrade"
+          className="h-[52vh] min-h-[340px] w-full rounded-2xl border border-stone-300 bg-stone-100 sm:h-[580px] lg:h-[680px]"
+        />
       </div>
 
+      {/* Standalone Single-Select Trip Spots Directory */}
       <Card className="space-y-3 p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-1.5 text-xs font-semibold text-stone-800">
             <Layers className="h-3.5 w-3.5" />
-            Synced Pin Tracker ({filteredPins.length} of {pins.length})
+            Trip Spots Directory ({filteredPins.length} of {pins.length})
           </div>
           <div className="flex flex-wrap items-center gap-2 text-xs font-medium">
             <span className="text-emerald-700">{visitedCount} visited</span>
             <span className="text-stone-300">·</span>
             <span className="text-violet-700">{wishlistCount} wishlist</span>
-            <button
-              type="button"
-              onClick={() => setEnabledLayers(new Set(PIN_LAYERS))}
-              className="rounded-md border border-stone-200 px-2 py-0.5 text-stone-600 hover:bg-stone-50"
-            >
-              All
-            </button>
-            <button
-              type="button"
-              onClick={() => setEnabledLayers(new Set(["MAIN_STOPS"]))}
-              className="rounded-md border border-stone-200 px-2 py-0.5 text-stone-600 hover:bg-stone-50"
-            >
-              Spine Only
-            </button>
-            <button
-              type="button"
-              onClick={() =>
-                setEnabledLayers(
-                  new Set(["EXTRA_SLEEPS", "EXTRA_FEARS", "EXTRA_OCEAN", "EXTRA_CULTURE"]),
-                )
-              }
-              className="rounded-md border border-stone-200 px-2 py-0.5 text-stone-600 hover:bg-stone-50"
-            >
-              Extras Only
-            </button>
           </div>
         </div>
 
         <div className="no-scrollbar flex flex-nowrap gap-1.5 overflow-x-auto pb-1 sm:flex-wrap">
+          <button
+            type="button"
+            onClick={() => setCategoryFilter("ALL")}
+            className={cn(
+              "inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors",
+              categoryFilter === "ALL"
+                ? "border-stone-900 bg-stone-900 text-white"
+                : "border-stone-300 bg-stone-50 text-stone-700 hover:bg-stone-100",
+            )}
+          >
+            <span>All</span>
+            <span
+              className={cn(
+                "font-mono text-xs",
+                categoryFilter === "ALL" ? "text-stone-300" : "text-stone-400",
+              )}
+            >
+              {pins.length}
+            </span>
+          </button>
+          <button
+            type="button"
+            onClick={() => selectCategory("EXTRAS")}
+            className={cn(
+              "inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors",
+              categoryFilter === "EXTRAS"
+                ? "border-stone-900 bg-stone-900 text-white"
+                : "border-stone-300 bg-stone-50 text-stone-700 hover:bg-stone-100",
+            )}
+          >
+            <span>All Extras</span>
+            <span
+              className={cn(
+                "font-mono text-xs",
+                categoryFilter === "EXTRAS" ? "text-stone-300" : "text-stone-400",
+              )}
+            >
+              {extrasCount}
+            </span>
+          </button>
           {PIN_LAYERS.map((layer) => {
             const meta = MAP_LAYER_META[layer];
-            const active = enabledLayers.has(layer);
+            const active = categoryFilter === layer;
             const count = layerCounts.get(layer) ?? 0;
             return (
               <button
                 key={layer}
                 type="button"
-                onClick={() => toggleLayer(layer)}
+                onClick={() => selectCategory(layer)}
                 className={cn(
                   "inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors",
                   active
@@ -376,84 +382,104 @@ export function MapClient({ initialData }: { initialData: MapDataProp }) {
           </div>
         </div>
 
-        <div className="max-h-96 divide-y divide-stone-100 overflow-y-auto rounded-xl border border-stone-200 bg-white">
-          {filteredPins.length === 0 ? (
-            <div className="px-4 py-8 text-center text-xs text-stone-600">
-              No pins match your current filters.
-            </div>
-          ) : (
-            filteredPins.slice(0, visibleCount).map((pin) => {
-              const meta = MAP_LAYER_META[pin.layer];
-              const isSelected = selectedPin?.id === pin.id;
-              return (
-                <button
-                  key={pin.id}
-                  type="button"
-                  onClick={() => selectPin(pin)}
-                  className={cn(
-                    "flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-stone-50",
-                    isSelected && "bg-amber-50/70",
-                  )}
-                >
-                  <div className="flex min-w-0 items-center gap-3">
-                    <span
-                      style={{ backgroundColor: meta.colorHex }}
-                      className="h-2.5 w-2.5 shrink-0 rounded-full"
-                    />
-                    <div className="min-w-0">
-                      <p className="truncate text-sm font-medium text-stone-950">
-                        {meta.emoji} {pin.name}
-                      </p>
-                      <p className="truncate text-xs text-stone-600">
-                        {meta.shortLabel}
-                        {pin.countryCode ? ` · ${pin.countryCode}` : ""}
-                        {pin.priceLabel ? ` · ${pin.priceLabel}` : ""}
-                      </p>
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+          <div
+            className={cn(
+              "max-h-[460px] divide-y divide-stone-100 overflow-y-auto rounded-xl border border-stone-200 bg-white",
+              selectedPin ? "lg:col-span-7" : "lg:col-span-12",
+            )}
+          >
+            {filteredPins.length === 0 ? (
+              <div className="px-4 py-8 text-center text-xs text-stone-600">
+                No spots match your current filters.
+              </div>
+            ) : (
+              filteredPins.slice(0, visibleCount).map((pin) => {
+                const meta = MAP_LAYER_META[pin.layer];
+                const isSelected = selectedPin?.id === pin.id;
+                return (
+                  <button
+                    key={pin.id}
+                    type="button"
+                    onClick={() => selectPin(pin)}
+                    className={cn(
+                      "flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-stone-50",
+                      isSelected && "bg-amber-50/70",
+                    )}
+                  >
+                    <div className="flex min-w-0 items-center gap-3">
+                      <span
+                        style={{ backgroundColor: meta.colorHex }}
+                        className="h-2.5 w-2.5 shrink-0 rounded-full"
+                      />
+                      <div className="min-w-0">
+                        <p className="truncate text-sm font-medium text-stone-950">
+                          {meta.emoji} {pin.name}
+                        </p>
+                        <p className="truncate text-xs text-stone-600">
+                          {meta.shortLabel}
+                          {pin.countryCode ? ` · ${pin.countryCode}` : ""}
+                          {pin.priceLabel ? ` · ${pin.priceLabel}` : ""}
+                        </p>
+                      </div>
                     </div>
-                  </div>
-                  <div className="flex shrink-0 items-center gap-1.5">
-                    {pin.isOffRoute ? (
-                      <span className="rounded border border-violet-200 bg-violet-50 px-1.5 py-0.5 text-xs font-medium text-violet-800">
-                        Off-Route
+                    <div className="flex shrink-0 items-center gap-1.5">
+                      {pin.isOffRoute ? (
+                        <span className="rounded border border-violet-200 bg-violet-50 px-1.5 py-0.5 text-xs font-medium text-violet-800">
+                          Off-Route
+                        </span>
+                      ) : null}
+                      <span
+                        className={cn(
+                          "rounded border px-1.5 py-0.5 font-mono text-xs font-medium",
+                          pin.status === "VISITED"
+                            ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+                            : pin.status === "WISHLIST"
+                              ? "border-violet-200 bg-violet-50 text-violet-700"
+                              : pin.status === "SKIPPED"
+                                ? "border-stone-200 bg-stone-100 text-stone-600"
+                                : "border-stone-200 bg-white text-stone-600",
+                        )}
+                      >
+                        {pin.status}
                       </span>
-                    ) : null}
-                    <span
-                      className={cn(
-                        "rounded border px-1.5 py-0.5 font-mono text-xs font-medium",
-                        pin.status === "VISITED"
-                          ? "border-emerald-200 bg-emerald-50 text-emerald-700"
-                          : pin.status === "WISHLIST"
-                            ? "border-violet-200 bg-violet-50 text-violet-700"
-                            : pin.status === "SKIPPED"
-                              ? "border-stone-200 bg-stone-100 text-stone-600"
-                              : "border-stone-200 bg-white text-stone-600",
-                      )}
-                    >
-                      {pin.status}
-                    </span>
-                  </div>
+                    </div>
+                  </button>
+                );
+              })
+            )}
+            {filteredPins.length > visibleCount ? (
+              <div className="flex flex-wrap items-center justify-center gap-2 bg-stone-50 px-4 py-3 text-xs">
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount((c) => c + PIN_PAGE_SIZE)}
+                  className="rounded-lg border border-stone-300 bg-white px-3 py-1.5 font-semibold text-stone-900 hover:bg-stone-100"
+                >
+                  Show {Math.min(PIN_PAGE_SIZE, filteredPins.length - visibleCount)} more (
+                  {filteredPins.length - visibleCount} remaining)
                 </button>
-              );
-            })
-          )}
-          {filteredPins.length > visibleCount ? (
-            <div className="flex flex-wrap items-center justify-center gap-2 bg-stone-50 px-4 py-3 text-xs">
-              <button
-                type="button"
-                onClick={() => setVisibleCount((c) => c + PIN_PAGE_SIZE)}
-                className="rounded-lg border border-stone-300 bg-white px-3 py-1.5 font-semibold text-stone-900 hover:bg-stone-100"
-              >
-                Show {Math.min(PIN_PAGE_SIZE, filteredPins.length - visibleCount)} more (
-                {filteredPins.length - visibleCount} remaining)
-              </button>
-              <button
-                type="button"
-                onClick={() => setVisibleCount(filteredPins.length)}
-                className="rounded-lg px-2.5 py-1.5 font-medium text-stone-600 hover:text-stone-950"
-              >
-                Show all {filteredPins.length}
-              </button>
-            </div>
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount(filteredPins.length)}
+                  className="rounded-lg px-2.5 py-1.5 font-medium text-stone-600 hover:text-stone-950"
+                >
+                  Show all {filteredPins.length}
+                </button>
+              </div>
+            ) : null}
+          </div>
+
+          {selectedPin ? (
+            <PinDetailDrawer
+              pin={selectedPin}
+              noteDraft={noteDraft}
+              saving={savingPin}
+              onNoteDraftChange={setNoteDraft}
+              onClose={() => setSelectedPin(null)}
+              onUpdateStatus={(status) => updateSelectedPin({ status })}
+              onSaveNotes={() => updateSelectedPin({ notes: noteDraft })}
+              onDelete={deleteSelectedPin}
+            />
           ) : null}
         </div>
       </Card>
