@@ -203,4 +203,126 @@ describe("Local JSON file store (zero-database persistence)", () => {
     await db.trip.delete({ where: { id: trip.id } });
     expect(await db.tripNote.count({ where: { tripId: trip.id } })).toBe(0);
   });
+
+  it("keeps secondary indexes consistent across slug updates, dayId joins, and failed tx creates", async () => {
+    const storePath = makeTempStorePath();
+    const db = createLocalDbClient(storePath);
+
+    const trip = await db.trip.create({
+      data: {
+        slug: "idx-trip",
+        title: "Index Trip",
+        subtitle: "Testing secondary indexes",
+        regionLabel: "SEA",
+      },
+    });
+
+    const stage = await db.countryStage.create({
+      data: {
+        tripId: trip.id,
+        slug: "idx-stage",
+        countryCode: "VN",
+        name: "Vietnam",
+        orderIndex: 1,
+        entryDate: "2027-09-09",
+        exitDate: "2027-09-29",
+        nights: 20,
+        inclusiveCalendarDays: 21,
+        inclusiveCalendarDays73: 21,
+        visaType: "Visa-Free",
+        visaLimitDays: 45,
+        visaLimitDays73: 45,
+        arrivalCardName: "None",
+        arrivalCardUrl: "https://evisa.xuatnhapcanh.gov.vn/",
+        arrivalCardWindow: "On arrival",
+        dailyLivingRateEur: 25,
+        atmRules: "TPBank",
+        criticalCaveats: "Typhoon check",
+      },
+    });
+
+    const stop = await db.itineraryStop.create({
+      data: {
+        tripId: trip.id,
+        slug: "idx-stop",
+        stageId: stage.id,
+        orderIndex: 1,
+        title: "Hanoi",
+        location: "Hanoi",
+        category: "CITY_CULTURE",
+        startDate: "2027-09-23",
+        endDate: "2027-09-25",
+        nights: 2,
+        nights73: 2,
+        timezone: "Asia/Ho_Chi_Minh",
+        recommendedHostelsJson: "[]",
+        priceRangeNote: "€10",
+        operationalWarningsJson: "[]",
+      },
+    });
+
+    const day = await db.itineraryDay.create({
+      data: {
+        tripId: trip.id,
+        slug: "idx-day-1",
+        stopId: stop.id,
+        dayNumber: 1,
+        date: "2027-09-23",
+        dayOfWeek: "Thu",
+        title: "Arrive Hanoi",
+        summary: "Old Quarter",
+        countryCode: "VN",
+        timezone: "Asia/Ho_Chi_Minh",
+      },
+    });
+
+    await db.dayActivity.create({
+      data: {
+        slug: "idx-act-1",
+        dayId: day.id,
+        orderIndex: 1,
+        title: "Egg coffee",
+        category: "SIGHT",
+      },
+    });
+
+    // Indexed slug lookup + nested relation join
+    const bySlug = await db.itineraryDay.findUnique({
+      where: { slug: "idx-day-1" },
+      include: { activities: true, stop: true },
+    });
+    expect(bySlug?.stop.slug).toBe("idx-stop");
+    expect(bySlug?.activities).toHaveLength(1);
+
+    // Updating slug invalidates old slug index immediately
+    await db.itineraryStop.update({
+      where: { id: stop.id },
+      data: { slug: "idx-stop-renamed" },
+    });
+    expect(await db.itineraryStop.findUnique({ where: { slug: "idx-stop" } })).toBeNull();
+    expect((await db.itineraryStop.findUnique({ where: { slug: "idx-stop-renamed" } }))?.id).toBe(
+      stop.id,
+    );
+
+    // Creating a row inside a rolled-back transaction must not leak into indexes
+    await expect(
+      db.$transaction(async (tx) => {
+        await tx.tripNote.create({
+          data: {
+            tripId: trip.id,
+            slug: "ghost-note",
+            title: "Should vanish",
+            content: "Rollback me",
+          },
+        });
+        expect((await tx.tripNote.findUnique({ where: { slug: "ghost-note" } }))?.title).toBe(
+          "Should vanish",
+        );
+        throw new Error("Force rollback");
+      }),
+    ).rejects.toThrow("Force rollback");
+
+    expect(await db.tripNote.findUnique({ where: { slug: "ghost-note" } })).toBeNull();
+    expect(await db.tripNote.count({ where: { tripId: trip.id } })).toBe(0);
+  });
 });

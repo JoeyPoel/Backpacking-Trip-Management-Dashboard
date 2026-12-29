@@ -4,15 +4,14 @@ import { getGearSummaryForTrip } from "@/server/services/gear";
 import { getMapSummaryForTrip } from "@/server/services/map";
 import { getWeatherSummaryForTrip } from "@/server/services/weather";
 import { getWishlistSummaryForTrip } from "@/server/services/wishlist";
-import { getActiveTrip, listTripsWithCounts } from "@/server/services/trips";
+import { getActiveTrip } from "@/server/services/trips";
 
 /**
- * Fetches full Command Dashboard state scoped to the active Trip:
- * active plan, all plans, stages, stops, upcoming tasks, risks, budget totals,
- * map/weather/wishlist summaries, gear readiness, and notes.
+ * Fetches trimmed Command Dashboard state scoped to the active Trip.
+ * Projects only the fields rendered by `/` to keep the SSR/RSC payload compact.
  */
 export async function getDashboardData() {
-  const [activeTrip, allTrips] = await Promise.all([getActiveTrip(), listTripsWithCounts()]);
+  const activeTrip = await getActiveTrip();
   const tripId = activeTrip.id;
 
   const [
@@ -54,7 +53,6 @@ export async function getDashboardData() {
     prisma.itineraryDay.findMany({
       where: { tripId },
       orderBy: { dayNumber: "asc" },
-      include: { activities: { orderBy: { orderIndex: "asc" } }, stop: true },
     }),
     getGearSummaryForTrip(tripId),
     getMapSummaryForTrip(tripId),
@@ -64,6 +62,8 @@ export async function getDashboardData() {
 
   const activePlan = plans.find((p) => p.isActive) ?? plans[0] ?? null;
   const isCore94 = activeTrip.slug === "sea-2027-solo" && activePlan?.slug === "core-94n";
+
+  const stopSlugById = new Map(stops.map((s) => [s.id, s.slug]));
 
   const plannedTotalEur =
     budgetItems.length > 0
@@ -81,18 +81,111 @@ export async function getDashboardData() {
     Math.round((scenarioTotalEur - actualSpentEur) * 100) / 100,
   );
 
+  const todoStats = {
+    total: todos.length,
+    done: todos.filter((t) => t.status === "DONE").length,
+    criticalRemaining: todos.filter((t) => t.priority === "CRITICAL" && t.status !== "DONE").length,
+  };
+
+  const urgentTodos = todos
+    .filter((t) => t.status !== "DONE" && t.status !== "SKIPPED")
+    .slice(0, 3)
+    .map((t) => ({
+      id: t.id,
+      status: t.status,
+      windowLabel: t.windowLabel,
+      priority: t.priority,
+      verificationStatus: t.verificationStatus,
+      title: t.title,
+      description: t.description,
+      linkedUrl: t.linkedUrl,
+    }));
+
+  const priorityRisks = risks
+    .filter((r) => r.status !== "MITIGATED" || r.verificationStatus === "NEEDS_LIVE_CHECK")
+    .slice(0, 3)
+    .map((r) => ({
+      id: r.id,
+      title: r.title,
+      severity: r.severity,
+      planBAction: r.planBAction,
+    }));
+
+  const pinnedNotes = notes
+    .filter((n) => n.isPinned)
+    .slice(0, 3)
+    .map((n) => ({
+      id: n.id,
+      title: n.title,
+      content: n.content,
+    }));
+
   return {
-    activeTrip,
-    allTrips,
-    plans,
-    activePlan,
+    activeTrip: {
+      id: activeTrip.id,
+      slug: activeTrip.slug,
+      title: activeTrip.title,
+      subtitle: activeTrip.subtitle,
+      coverImage: activeTrip.coverImage,
+    },
+    activePlan: activePlan
+      ? {
+          id: activePlan.id,
+          slug: activePlan.slug,
+          name: activePlan.name,
+          outboundDate: activePlan.outboundDate,
+          returnDepartDate: activePlan.returnDepartDate,
+          returnLandNlDate: activePlan.returnLandNlDate,
+          totalNights: activePlan.totalNights,
+          indonesiaVisaType: activePlan.indonesiaVisaType,
+        }
+      : null,
     isCore94,
-    stages,
-    stops,
-    todos,
-    risks,
-    notes,
-    days,
+    stages: stages.map((st) => ({
+      id: st.id,
+      slug: st.slug,
+      countryCode: st.countryCode,
+      name: st.name,
+      entryDate: st.entryDate,
+      exitDate: st.exitDate,
+      nights: st.nights,
+      inclusiveCalendarDays: st.inclusiveCalendarDays,
+      visaLimitDays: st.visaLimitDays,
+      arrivalCardName: st.arrivalCardName,
+      dailyLivingRateEur: st.dailyLivingRateEur,
+    })),
+    stops: stops.map((s) => ({
+      id: s.id,
+      slug: s.slug,
+      title: s.title,
+      location: s.location,
+      startDate: s.startDate,
+      endDate: s.endDate,
+      nights: s.nights,
+      timezone: s.timezone,
+      imageUrl: s.imageUrl,
+      operationalWarningsJson: s.operationalWarningsJson,
+      stage: {
+        id: s.stage.id,
+        countryCode: s.stage.countryCode,
+        name: s.stage.name,
+      },
+    })),
+    todoStats,
+    urgentTodos,
+    priorityRisks,
+    pinnedNotes,
+    days: days.map((d) => ({
+      id: d.id,
+      dayNumber: d.dayNumber,
+      date: d.date,
+      dayOfWeek: d.dayOfWeek,
+      title: d.title,
+      summary: d.summary,
+      countryCode: d.countryCode,
+      stopId: d.stopId,
+      stopSlug: stopSlugById.get(d.stopId) ?? "",
+    })),
     gearSummary,
     mapSummary,
     weatherSummary,

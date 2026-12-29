@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -24,11 +25,19 @@ import {
   Wallet,
   X,
 } from "lucide-react";
-import { CommandSearchModal } from "@/components/modals/CommandSearchModal";
-import { QuickAddModal } from "@/components/modals/QuickAddModal";
+import { apiRequest } from "@/lib/api-client";
 import { withBasePath } from "@/lib/base-path";
 import { formatHumanRange, getCountryTheme } from "@/lib/destination-media";
 import { cn } from "@/lib/utils";
+
+const CommandSearchModal = dynamic(
+  () => import("@/components/modals/CommandSearchModal").then((mod) => mod.CommandSearchModal),
+  { ssr: false },
+);
+const QuickAddModal = dynamic(
+  () => import("@/components/modals/QuickAddModal").then((mod) => mod.QuickAddModal),
+  { ssr: false },
+);
 
 export interface SavedTourSummary {
   id: string;
@@ -135,16 +144,13 @@ export function AppShell({
     if (slug === activePlanSlug || isSwitchingPlan) return;
     setIsSwitchingPlan(true);
     try {
-      const res = await fetch(withBasePath("/api/plans"), {
+      const result = await apiRequest("/api/plans", {
         method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ slug }),
+        body: { slug },
       });
-      if (res.ok) {
+      if (result.ok) {
         router.refresh();
       }
-    } catch (error: unknown) {
-      console.error("Failed to switch plan:", error);
     } finally {
       setIsSwitchingPlan(false);
     }
@@ -154,14 +160,12 @@ export function AppShell({
     if (!tripId || tripId === activeTrip?.id || isSwitchingTrip) return;
     setIsSwitchingTrip(true);
     try {
-      const res = await fetch(withBasePath(`/api/trips/${tripId}/activate`), {
+      const result = await apiRequest(`/api/trips/${tripId}/activate`, {
         method: "PATCH",
       });
-      if (res.ok) {
+      if (result.ok) {
         router.refresh();
       }
-    } catch (error: unknown) {
-      console.error("Failed to switch saved tour:", error);
     } finally {
       setIsSwitchingTrip(false);
     }
@@ -527,8 +531,12 @@ export function AppShell({
         </button>
       </nav>
 
-      <CommandSearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
-      <QuickAddModal isOpen={quickAddOpen} onClose={() => setQuickAddOpen(false)} />
+      {searchOpen ? (
+        <CommandSearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
+      ) : null}
+      {quickAddOpen ? (
+        <QuickAddModal isOpen={quickAddOpen} onClose={() => setQuickAddOpen(false)} />
+      ) : null}
     </div>
   );
 }

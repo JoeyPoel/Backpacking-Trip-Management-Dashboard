@@ -391,9 +391,110 @@ const MODEL_DEFAULTS: Record<ModelName, RecordRow> = {
   },
 };
 
+const INDEXED_FKS = ["dayId", "stopId", "stageId", "flightId", "tripId"] as const;
+const STAT_CHECK_INTERVAL_MS = 200;
+
+interface ModelIndex {
+  byId: Map<string, RecordRow>;
+  bySlug: Map<string, RecordRow>;
+  byFk: Map<string, Map<string, RecordRow[]>>;
+}
+
+type StoreIndexes = Record<ModelName, ModelIndex>;
+
 interface CacheEntry {
   store: StoreData;
+  indexes: StoreIndexes;
+  dirty: boolean;
   mtimeMs: number;
+  lastCheckedAt: number;
+}
+
+/**
+ * Adds a single record to its model's in-memory `byId`, `bySlug`, and foreign-key indexes.
+ */
+function indexRow(modelIdx: ModelIndex, row: RecordRow): void {
+  if (typeof row.id === "string") {
+    modelIdx.byId.set(row.id, row);
+  }
+  if (typeof row.slug === "string") {
+    modelIdx.bySlug.set(row.slug, row);
+  }
+  for (const fk of INDEXED_FKS) {
+    const fkVal = row[fk];
+    if (typeof fkVal === "string") {
+      let fkMap = modelIdx.byFk.get(fk);
+      if (!fkMap) {
+        fkMap = new Map<string, RecordRow[]>();
+        modelIdx.byFk.set(fk, fkMap);
+      }
+      let bucket = fkMap.get(fkVal);
+      if (!bucket) {
+        bucket = [];
+        fkMap.set(fkVal, bucket);
+      }
+      bucket.push(row);
+    }
+  }
+}
+
+/**
+ * Builds secondary hash indexes (`byId`, `bySlug`, and foreign-key buckets) for all models.
+ */
+function buildIndexes(store: StoreData): StoreIndexes {
+  const indexes = {} as StoreIndexes;
+  for (const name of MODEL_NAMES) {
+    const modelIdx: ModelIndex = {
+      byId: new Map<string, RecordRow>(),
+      bySlug: new Map<string, RecordRow>(),
+      byFk: new Map<string, Map<string, RecordRow[]>>(),
+    };
+    const rows = store[name];
+    for (let i = 0; i < rows.length; i += 1) {
+      indexRow(modelIdx, rows[i]!);
+    }
+    indexes[name] = modelIdx;
+  }
+  return indexes;
+}
+
+/**
+ * Ensures the cache entry's secondary indexes reflect the latest mutations before a read.
+ */
+function ensureIndexes(entry: CacheEntry): CacheEntry {
+  if (entry.dirty) {
+    entry.indexes = buildIndexes(entry.store);
+    entry.dirty = false;
+  }
+  return entry;
+}
+
+/**
+ * Narrows candidate rows in O(1) using `byId`, `bySlug`, or the most selective indexed foreign key.
+ */
+function getCandidateRows(
+  store: StoreData,
+  indexes: StoreIndexes,
+  model: ModelName,
+  where?: RecordRow,
+): RecordRow[] {
+  if (!where) return store[model];
+  const modelIdx = indexes[model];
+  if (typeof where.id === "string") {
+    const found = modelIdx.byId.get(where.id);
+    return found ? [found] : [];
+  }
+  if (typeof where.slug === "string") {
+    const found = modelIdx.bySlug.get(where.slug);
+    return found ? [found] : [];
+  }
+  for (const fk of INDEXED_FKS) {
+    const fkVal = where[fk];
+    if (typeof fkVal === "string") {
+      return modelIdx.byFk.get(fk)?.get(fkVal) ?? [];
+    }
+  }
+  return store[model];
 }
 
 const globalForLocalDb = globalThis as unknown as {
@@ -593,22 +694,40 @@ interface QueryArgs {
 export function createLocalDbClient(explicitPath?: string): PrismaClient {
   const filePath = resolveStorePath(explicitPath);
   let txDepth = 0;
+  let activeTxEntry: CacheEntry | null = null;
 
-  function loadStore(): StoreData {
+  function loadEntry(): CacheEntry {
+    if (txDepth > 0 && activeTxEntry) {
+      return ensureIndexes(activeTxEntry);
+    }
+
     const cache = getCacheMap();
+    const now = Date.now();
+    const cached = cache.get(filePath);
+    if (cached && now - cached.lastCheckedAt < STAT_CHECK_INTERVAL_MS) {
+      return ensureIndexes(cached);
+    }
+
     const exists = fs.existsSync(filePath);
     if (!exists) {
       const empty = createEmptyStore();
+      const entry: CacheEntry = {
+        store: empty,
+        indexes: buildIndexes(empty),
+        dirty: false,
+        mtimeMs: -1,
+        lastCheckedAt: now,
+      };
       if (txDepth === 0) {
-        cache.set(filePath, { store: empty, mtimeMs: -1 });
+        cache.set(filePath, entry);
       }
-      return empty;
+      return entry;
     }
 
     const stat = fs.statSync(filePath);
-    const cached = cache.get(filePath);
     if (cached && cached.mtimeMs === stat.mtimeMs) {
-      return cached.store;
+      cached.lastCheckedAt = now;
+      return ensureIndexes(cached);
     }
 
     try {
@@ -623,31 +742,50 @@ export function createLocalDbClient(explicitPath?: string): PrismaClient {
           }
         }
       }
-      cache.set(filePath, { store, mtimeMs: stat.mtimeMs });
-      return store;
+      const entry: CacheEntry = {
+        store,
+        indexes: buildIndexes(store),
+        dirty: false,
+        mtimeMs: stat.mtimeMs,
+        lastCheckedAt: now,
+      };
+      cache.set(filePath, entry);
+      return entry;
     } catch (error: unknown) {
       console.error(`Failed to read local store at ${filePath}:`, error);
       throw error;
     }
   }
 
-  function flushStore(store: StoreData): void {
+  function flushStore(entry: CacheEntry): void {
     fs.mkdirSync(path.dirname(filePath), { recursive: true });
     const tmpPath = `${filePath}.${process.pid}.${Date.now()}.tmp`;
-    fs.writeFileSync(tmpPath, JSON.stringify(store), "utf8");
+    fs.writeFileSync(tmpPath, JSON.stringify(entry.store), "utf8");
     fs.renameSync(tmpPath, filePath);
     const stat = fs.statSync(filePath);
-    getCacheMap().set(filePath, { store, mtimeMs: stat.mtimeMs });
+    entry.mtimeMs = stat.mtimeMs;
+    entry.lastCheckedAt = Date.now();
+    getCacheMap().set(filePath, entry);
   }
 
-  function persistIfOutsideTx(store: StoreData): void {
+  function persistIfOutsideTx(entry: CacheEntry): void {
     if (txDepth === 0) {
-      flushStore(store);
+      flushStore(entry);
     }
+  }
+
+  function countRelated(
+    indexes: StoreIndexes,
+    relDef: RelationDef,
+    parentId: unknown,
+  ): number {
+    if (typeof parentId !== "string") return 0;
+    return indexes[relDef.target].byFk.get(relDef.foreignKey)?.get(parentId)?.length ?? 0;
   }
 
   function materializeRow(
     store: StoreData,
+    indexes: StoreIndexes,
     model: ModelName,
     row: RecordRow,
     include?: RecordRow,
@@ -663,9 +801,7 @@ export function createLocalDbClient(explicitPath?: string): PrismaClient {
             if (!want) continue;
             const relDef = RELATIONS[model][relKey];
             if (relDef && relDef.type === "many") {
-              counts[relKey] = store[relDef.target].filter(
-                (r) => r[relDef.foreignKey] === row.id,
-              ).length;
+              counts[relKey] = countRelated(indexes, relDef, row.id);
             }
           }
           out._count = counts;
@@ -673,7 +809,13 @@ export function createLocalDbClient(explicitPath?: string): PrismaClient {
         }
         const relDef = RELATIONS[model][key];
         if (relDef) {
-          out[key] = resolveRelation(store, relDef, row, isPlainObject(spec) ? spec : undefined);
+          out[key] = resolveRelation(
+            store,
+            indexes,
+            relDef,
+            row,
+            isPlainObject(spec) ? spec : undefined,
+          );
         } else {
           const val = row[key];
           out[key] =
@@ -695,9 +837,7 @@ export function createLocalDbClient(explicitPath?: string): PrismaClient {
             if (!want) continue;
             const relDef = RELATIONS[model][subKey];
             if (relDef && relDef.type === "many") {
-              counts[subKey] = store[relDef.target].filter(
-                (r) => r[relDef.foreignKey] === row.id,
-              ).length;
+              counts[subKey] = countRelated(indexes, relDef, row.id);
             }
           }
           result._count = counts;
@@ -707,6 +847,7 @@ export function createLocalDbClient(explicitPath?: string): PrismaClient {
         if (relDef) {
           result[relKey] = resolveRelation(
             store,
+            indexes,
             relDef,
             row,
             isPlainObject(spec) ? spec : undefined,
@@ -719,6 +860,7 @@ export function createLocalDbClient(explicitPath?: string): PrismaClient {
 
   function resolveRelation(
     store: StoreData,
+    indexes: StoreIndexes,
     relDef: RelationDef,
     parentRow: RecordRow,
     spec?: RecordRow,
@@ -730,19 +872,22 @@ export function createLocalDbClient(explicitPath?: string): PrismaClient {
 
     if (relDef.type === "one") {
       const fkVal = parentRow[relDef.foreignKey];
-      if (fkVal === null || fkVal === undefined) return null;
-      const targetRow = store[relDef.target].find((r) => r.id === fkVal);
+      if (typeof fkVal !== "string") return null;
+      const targetRow = indexes[relDef.target].byId.get(fkVal);
       return targetRow
-        ? materializeRow(store, relDef.target, targetRow, subInclude, subSelect)
+        ? materializeRow(store, indexes, relDef.target, targetRow, subInclude, subSelect)
         : null;
     }
 
-    let related = store[relDef.target].filter((r) => r[relDef.foreignKey] === parentRow.id);
-    if (subWhere) {
-      related = related.filter((r) => matchesWhere(r, subWhere));
-    }
+    const bucket =
+      typeof parentRow.id === "string"
+        ? (indexes[relDef.target].byFk.get(relDef.foreignKey)?.get(parentRow.id) ?? [])
+        : [];
+    let related = subWhere ? bucket.filter((r) => matchesWhere(r, subWhere)) : bucket;
     related = sortRows(related, subOrderBy);
-    return related.map((r) => materializeRow(store, relDef.target, r, subInclude, subSelect));
+    return related.map((r) =>
+      materializeRow(store, indexes, relDef.target, r, subInclude, subSelect),
+    );
   }
 
   function buildNewRow(model: ModelName, data: RecordRow): RecordRow {
@@ -767,8 +912,11 @@ export function createLocalDbClient(explicitPath?: string): PrismaClient {
   function createDelegate(model: ModelName) {
     return {
       async findMany(args?: QueryArgs): Promise<RecordRow[]> {
-        const store = loadStore();
-        let rows = store[model].filter((r) => matchesWhere(r, args?.where));
+        const entry = loadEntry();
+        const candidates = getCandidateRows(entry.store, entry.indexes, model, args?.where);
+        let rows = args?.where
+          ? candidates.filter((r) => matchesWhere(r, args.where))
+          : candidates;
         rows = sortRows(rows, args?.orderBy);
         if (typeof args?.skip === "number" && args.skip > 0) {
           rows = rows.slice(args.skip);
@@ -776,31 +924,46 @@ export function createLocalDbClient(explicitPath?: string): PrismaClient {
         if (typeof args?.take === "number" && args.take >= 0) {
           rows = rows.slice(0, args.take);
         }
-        return rows.map((r) => materializeRow(store, model, r, args?.include, args?.select));
+        return rows.map((r) =>
+          materializeRow(entry.store, entry.indexes, model, r, args?.include, args?.select),
+        );
       },
 
       async findFirst(args?: QueryArgs): Promise<RecordRow | null> {
-        const store = loadStore();
-        let rows = store[model].filter((r) => matchesWhere(r, args?.where));
+        const entry = loadEntry();
+        const candidates = getCandidateRows(entry.store, entry.indexes, model, args?.where);
+        let rows = args?.where
+          ? candidates.filter((r) => matchesWhere(r, args.where))
+          : candidates;
         rows = sortRows(rows, args?.orderBy);
         const match = rows[0];
-        return match ? materializeRow(store, model, match, args?.include, args?.select) : null;
+        return match
+          ? materializeRow(entry.store, entry.indexes, model, match, args?.include, args?.select)
+          : null;
       },
 
       async findUnique(args?: QueryArgs): Promise<RecordRow | null> {
-        const store = loadStore();
-        const match = store[model].find((r) => matchesWhere(r, args?.where));
-        return match ? materializeRow(store, model, match, args?.include, args?.select) : null;
+        const entry = loadEntry();
+        const candidates = getCandidateRows(entry.store, entry.indexes, model, args?.where);
+        const match = candidates.find((r) => matchesWhere(r, args?.where));
+        return match
+          ? materializeRow(entry.store, entry.indexes, model, match, args?.include, args?.select)
+          : null;
       },
 
       async count(args?: QueryArgs): Promise<number> {
-        const store = loadStore();
-        return store[model].filter((r) => matchesWhere(r, args?.where)).length;
+        const entry = loadEntry();
+        const candidates = getCandidateRows(entry.store, entry.indexes, model, args?.where);
+        if (!args?.where) return candidates.length;
+        return candidates.filter((r) => matchesWhere(r, args.where)).length;
       },
 
       async aggregate(args?: QueryArgs): Promise<RecordRow> {
-        const store = loadStore();
-        const rows = store[model].filter((r) => matchesWhere(r, args?.where));
+        const entry = loadEntry();
+        const candidates = getCandidateRows(entry.store, entry.indexes, model, args?.where);
+        const rows = args?.where
+          ? candidates.filter((r) => matchesWhere(r, args.where))
+          : candidates;
         const result: RecordRow = {};
         if (args?._max) {
           const maxOut: RecordRow = {};
@@ -822,37 +985,46 @@ export function createLocalDbClient(explicitPath?: string): PrismaClient {
       },
 
       async create(args: QueryArgs): Promise<RecordRow> {
-        const store = loadStore();
+        const entry = loadEntry();
         const data = isPlainObject(args.data) ? args.data : {};
         const row = buildNewRow(model, data);
-        store[model].push(row);
-        persistIfOutsideTx(store);
-        return materializeRow(store, model, row, args.include, args.select);
+        entry.store[model].push(row);
+        if (!entry.dirty) {
+          indexRow(entry.indexes[model], row);
+        }
+        persistIfOutsideTx(entry);
+        const ready = ensureIndexes(entry);
+        return materializeRow(ready.store, ready.indexes, model, row, args.include, args.select);
       },
 
       async createMany(args: QueryArgs): Promise<{ count: number }> {
-        const store = loadStore();
+        const entry = loadEntry();
         const list = Array.isArray(args.data) ? args.data : [];
         let inserted = 0;
         for (const item of list) {
           if (!isPlainObject(item)) continue;
           if (args.skipDuplicates && typeof item.slug === "string") {
-            if (store[model].some((r) => r.slug === item.slug)) continue;
+            if (!entry.dirty && entry.indexes[model].bySlug.has(item.slug)) continue;
+            if (entry.dirty && entry.store[model].some((r) => r.slug === item.slug)) continue;
           }
-          store[model].push(buildNewRow(model, item));
+          const created = buildNewRow(model, item);
+          entry.store[model].push(created);
+          if (!entry.dirty) {
+            indexRow(entry.indexes[model], created);
+          }
           inserted += 1;
         }
-        persistIfOutsideTx(store);
+        persistIfOutsideTx(entry);
         return { count: inserted };
       },
 
       async update(args: QueryArgs): Promise<RecordRow> {
-        const store = loadStore();
-        const idx = store[model].findIndex((r) => matchesWhere(r, args.where));
-        if (idx === -1) {
+        const entry = loadEntry();
+        const candidates = getCandidateRows(entry.store, entry.indexes, model, args.where);
+        const existing = candidates.find((r) => matchesWhere(r, args.where));
+        if (!existing) {
           throw new Error(`Record not found for ${model}.update`);
         }
-        const existing = store[model][idx]!;
         const data = isPlainObject(args.data) ? args.data : {};
         for (const [k, v] of Object.entries(data)) {
           if (v !== undefined) {
@@ -860,16 +1032,26 @@ export function createLocalDbClient(explicitPath?: string): PrismaClient {
           }
         }
         existing.updatedAt = new Date().toISOString();
-        persistIfOutsideTx(store);
-        return materializeRow(store, model, existing, args.include, args.select);
+        entry.dirty = true;
+        persistIfOutsideTx(entry);
+        const ready = ensureIndexes(entry);
+        return materializeRow(
+          ready.store,
+          ready.indexes,
+          model,
+          existing,
+          args.include,
+          args.select,
+        );
       },
 
       async updateMany(args: QueryArgs): Promise<{ count: number }> {
-        const store = loadStore();
+        const entry = loadEntry();
+        const candidates = getCandidateRows(entry.store, entry.indexes, model, args.where);
         const data = isPlainObject(args.data) ? args.data : {};
         const nowIso = new Date().toISOString();
         let count = 0;
-        for (const row of store[model]) {
+        for (const row of candidates) {
           if (!matchesWhere(row, args.where)) continue;
           for (const [k, v] of Object.entries(data)) {
             if (v !== undefined) {
@@ -880,14 +1062,16 @@ export function createLocalDbClient(explicitPath?: string): PrismaClient {
           count += 1;
         }
         if (count > 0) {
-          persistIfOutsideTx(store);
+          entry.dirty = true;
+          persistIfOutsideTx(entry);
         }
         return { count };
       },
 
       async upsert(args: QueryArgs): Promise<RecordRow> {
-        const store = loadStore();
-        const existing = store[model].find((r) => matchesWhere(r, args.where));
+        const entry = loadEntry();
+        const candidates = getCandidateRows(entry.store, entry.indexes, model, args.where);
+        const existing = candidates.find((r) => matchesWhere(r, args.where));
         if (existing) {
           const updateData = isPlainObject(args.update) ? args.update : {};
           for (const [k, v] of Object.entries(updateData)) {
@@ -896,39 +1080,76 @@ export function createLocalDbClient(explicitPath?: string): PrismaClient {
             }
           }
           existing.updatedAt = new Date().toISOString();
-          persistIfOutsideTx(store);
-          return materializeRow(store, model, existing, args.include, args.select);
+          entry.dirty = true;
+          persistIfOutsideTx(entry);
+          const ready = ensureIndexes(entry);
+          return materializeRow(
+            ready.store,
+            ready.indexes,
+            model,
+            existing,
+            args.include,
+            args.select,
+          );
         }
         const createData = isPlainObject(args.create) ? args.create : {};
         const created = buildNewRow(model, createData);
-        store[model].push(created);
-        persistIfOutsideTx(store);
-        return materializeRow(store, model, created, args.include, args.select);
+        entry.store[model].push(created);
+        if (!entry.dirty) {
+          indexRow(entry.indexes[model], created);
+        }
+        persistIfOutsideTx(entry);
+        const ready = ensureIndexes(entry);
+        return materializeRow(
+          ready.store,
+          ready.indexes,
+          model,
+          created,
+          args.include,
+          args.select,
+        );
       },
 
       async delete(args: QueryArgs): Promise<RecordRow> {
-        const store = loadStore();
-        const idx = store[model].findIndex((r) => matchesWhere(r, args.where));
+        const entry = loadEntry();
+        const candidates = getCandidateRows(entry.store, entry.indexes, model, args.where);
+        const match = candidates.find((r) => matchesWhere(r, args.where));
+        const idx = match ? entry.store[model].indexOf(match) : -1;
         if (idx === -1) {
           throw new Error(`Record not found for ${model}.delete`);
         }
-        const [removed] = store[model].splice(idx, 1);
+        const [removed] = entry.store[model].splice(idx, 1);
         if (removed) {
-          cascadeDelete(store, model, removed.id);
+          cascadeDelete(entry.store, model, removed.id);
         }
-        persistIfOutsideTx(store);
-        return removed ? materializeRow(store, model, removed, args.include, args.select) : {};
+        entry.dirty = true;
+        persistIfOutsideTx(entry);
+        if (!removed) return {};
+        const ready = ensureIndexes(entry);
+        return materializeRow(
+          ready.store,
+          ready.indexes,
+          model,
+          removed,
+          args.include,
+          args.select,
+        );
       },
 
       async deleteMany(args?: QueryArgs): Promise<{ count: number }> {
-        const store = loadStore();
-        const toRemove = store[model].filter((r) => matchesWhere(r, args?.where));
+        const entry = loadEntry();
+        const candidates = getCandidateRows(entry.store, entry.indexes, model, args?.where);
+        const toRemove = args?.where
+          ? candidates.filter((r) => matchesWhere(r, args.where))
+          : [...candidates];
         if (toRemove.length === 0) return { count: 0 };
-        store[model] = store[model].filter((r) => !matchesWhere(r, args?.where));
+        const removeSet = new Set<RecordRow>(toRemove);
+        entry.store[model] = entry.store[model].filter((r) => !removeSet.has(r));
         for (const removed of toRemove) {
-          cascadeDelete(store, model, removed.id);
+          cascadeDelete(entry.store, model, removed.id);
         }
-        persistIfOutsideTx(store);
+        entry.dirty = true;
+        persistIfOutsideTx(entry);
         return { count: toRemove.length };
       },
     };
@@ -945,21 +1166,31 @@ export function createLocalDbClient(explicitPath?: string): PrismaClient {
     if (Array.isArray(arg)) {
       return Promise.all(arg);
     }
-    const store = loadStore();
-    const snapshot = JSON.stringify(store);
+    const entry = loadEntry();
+    const snapshot = JSON.stringify(entry.store);
+    const isOuterTx = txDepth === 0;
+    if (isOuterTx) {
+      activeTxEntry = entry;
+    }
     txDepth += 1;
     try {
       const result = await arg(clientObj as unknown as PrismaClient);
       txDepth -= 1;
       if (txDepth === 0) {
-        flushStore(store);
+        activeTxEntry = null;
+        flushStore(entry);
       }
       return result;
     } catch (error: unknown) {
       txDepth -= 1;
       const restored = JSON.parse(snapshot) as StoreData;
       for (const name of MODEL_NAMES) {
-        store[name] = restored[name];
+        entry.store[name] = restored[name];
+      }
+      entry.dirty = true;
+      if (txDepth === 0) {
+        activeTxEntry = null;
+        ensureIndexes(entry);
       }
       throw error;
     }

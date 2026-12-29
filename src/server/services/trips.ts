@@ -1,7 +1,17 @@
+import * as React from "react";
 import { Prisma, type Trip } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import type { TripAdjustPayload, TripImportPayload } from "@/lib/trip-import-schema";
 import { parseHostelsJson, parseStringArray } from "@/lib/utils";
+
+/**
+ * Wraps a server read function with `React.cache` when running inside the `react-server`
+ * runtime, falling back to a no-op wrapper inside CLI scripts and Vitest.
+ */
+const cachePerRequest =
+  "cache" in React && typeof (React as { cache?: unknown }).cache === "function"
+    ? (React as unknown as { cache: <T extends (...args: never[]) => unknown>(fn: T) => T }).cache
+    : <T extends (...args: never[]) => unknown>(fn: T): T => fn;
 
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] as const;
 
@@ -22,8 +32,9 @@ function stripNsSlug(tripSlug: string, storedSlug: string): string {
 
 /**
  * Returns the currently active Trip, falling back to the first Trip in DB.
+ * Deduplicated per RSC request via `React.cache`.
  */
-export async function getActiveTrip(): Promise<Trip> {
+export const getActiveTrip = cachePerRequest(async (): Promise<Trip> => {
   const active = await prisma.trip.findFirst({
     where: { isActive: true },
     orderBy: { createdAt: "asc" },
@@ -35,12 +46,13 @@ export async function getActiveTrip(): Promise<Trip> {
     throw new Error("No trips found in database. Run `npx prisma db seed` or import a trip.");
   }
   return first;
-}
+});
 
 /**
  * Lists all saved tours with stop/day/budget counts and primary plan metadata.
+ * Deduplicated per RSC request via `React.cache`.
  */
-export async function listTripsWithCounts() {
+export const listTripsWithCounts = cachePerRequest(async () => {
   return prisma.trip.findMany({
     orderBy: [{ isActive: "desc" }, { createdAt: "asc" }],
     include: {
@@ -59,7 +71,7 @@ export async function listTripsWithCounts() {
       },
     },
   });
-}
+});
 
 /**
  * Switches which saved Tour (`Trip`) is globally active.

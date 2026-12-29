@@ -87,6 +87,74 @@ export async function getMapData() {
 }
 
 /**
+ * Loads lightweight map data for `/map` SSR without serializing route polyline coordinate arrays.
+ * Preserves full `getMapData()` for API consumers (`GET /api/map/pins`).
+ */
+export async function getMapPageData() {
+  const activeTrip = await getActiveTrip();
+  const tripId = activeTrip.id;
+
+  const [pins, totalRouteLegs] = await Promise.all([
+    prisma.mapPin.findMany({
+      where: { tripId },
+      orderBy: [{ layer: "asc" }, { orderIndex: "asc" }],
+      select: {
+        id: true,
+        slug: true,
+        orderIndex: true,
+        layer: true,
+        name: true,
+        description: true,
+        lat: true,
+        lng: true,
+        countryCode: true,
+        priceTier: true,
+        priceLabel: true,
+        estimatedEur: true,
+        isOffRoute: true,
+        isOptional: true,
+        status: true,
+        notes: true,
+        isUserCreated: true,
+      },
+    }),
+    prisma.mapRouteLeg.count({ where: { tripId } }),
+  ]);
+
+  const layerCounts: Record<string, number> = {};
+  for (const pin of pins) {
+    layerCounts[pin.layer] = (layerCounts[pin.layer] ?? 0) + 1;
+  }
+  layerCounts.TRANSPORT_LINES = totalRouteLegs;
+
+  const countries = Array.from(
+    new Set(pins.map((p) => p.countryCode).filter((c): c is string => Boolean(c))),
+  ).sort();
+
+  const summary = {
+    totalPins: pins.length,
+    totalRouteLegs,
+    detourCount: pins.filter((p) => p.layer === "OFF_ROUTE_DETOURS").length,
+    extraCount: pins.filter((p) => p.layer.startsWith("EXTRA_")).length,
+    visitedCount: pins.filter((p) => p.status === "VISITED").length,
+    wishlistCount: pins.filter((p) => p.status === "WISHLIST").length,
+    countries,
+    layerCounts,
+  };
+
+  return {
+    activeTrip: {
+      id: activeTrip.id,
+      title: activeTrip.title,
+      slug: activeTrip.slug,
+    },
+    pins,
+    routeLegCount: totalRouteLegs,
+    summary,
+  };
+}
+
+/**
  * Returns lightweight map counts for the Command Dashboard overview card.
  */
 export async function getMapSummaryForTrip(tripId: string) {

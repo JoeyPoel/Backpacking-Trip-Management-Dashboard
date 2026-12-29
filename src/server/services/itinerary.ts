@@ -20,7 +20,6 @@ export async function getItineraryData() {
       where: { tripId },
       orderBy: { dayNumber: "asc" },
       include: {
-        stop: true,
         activities: { orderBy: { orderIndex: "asc" } },
       },
     }),

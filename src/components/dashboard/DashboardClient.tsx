@@ -30,6 +30,7 @@ import {
   getCountryTheme,
   getStopMedia,
 } from "@/lib/destination-media";
+import { apiRequest } from "@/lib/api-client";
 import { withBasePath } from "@/lib/base-path";
 import { formatEur } from "@/lib/fx";
 import { parseStringArray } from "@/lib/utils";
@@ -84,28 +85,19 @@ export function DashboardClient({ data }: { data: DashboardData }) {
 
   const focusWarnings = focusStop ? parseStringArray(focusStop.operationalWarningsJson) : [];
 
-  const urgentTodos = data.todos
-    .filter((t) => t.status !== "DONE" && t.status !== "SKIPPED")
-    .slice(0, 3);
-  const priorityRisks = data.risks
-    .filter((r) => r.status !== "MITIGATED" || r.verificationStatus === "NEEDS_LIVE_CHECK")
-    .slice(0, 3);
-  const pinnedNotes = data.notes.filter((n) => n.isPinned).slice(0, 3);
+  const { urgentTodos, priorityRisks, pinnedNotes, todoStats } = data;
 
   async function toggleTodoDone(todoId: string, currentStatus: string): Promise<void> {
     setUpdatingTodoId(todoId);
     try {
       const nextStatus = currentStatus === "DONE" ? "TODO" : "DONE";
-      const res = await fetch(withBasePath(`/api/todos/${todoId}`), {
+      const result = await apiRequest(`/api/todos/${todoId}`, {
         method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ status: nextStatus }),
+        body: { status: nextStatus },
       });
-      if (res.ok) {
+      if (result.ok) {
         router.refresh();
       }
-    } catch (error: unknown) {
-      console.error("Failed to toggle todo:", error);
     } finally {
       setUpdatingTodoId(null);
     }
@@ -277,11 +269,10 @@ export function DashboardClient({ data }: { data: DashboardData }) {
               Pre-Trip Tasks
             </p>
             <p className="mt-1.5 font-mono text-2xl font-bold tabular-nums text-stone-950">
-              {data.todos.filter((t) => t.status === "DONE").length} / {data.todos.length}
+              {todoStats.done} / {todoStats.total}
             </p>
             <p className="mt-1 text-xs font-medium text-stone-700">
-              {data.todos.filter((t) => t.priority === "CRITICAL" && t.status !== "DONE").length}{" "}
-              critical remaining
+              {todoStats.criticalRemaining} critical remaining
             </p>
           </Card>
         </Link>
@@ -318,7 +309,7 @@ export function DashboardClient({ data }: { data: DashboardData }) {
         days={visibleDays.map((d) => ({
           dayNumber: d.dayNumber,
           date: d.date,
-          stopSlug: d.stop.slug,
+          stopSlug: d.stopSlug,
         }))}
         dateWindowLabel={formatHumanRange(
           outboundDate,
@@ -471,7 +462,7 @@ export function DashboardClient({ data }: { data: DashboardData }) {
                 href="/todos"
                 className="text-xs font-semibold text-stone-800 hover:underline"
               >
-                All {data.todos.length} →
+                All {todoStats.total} →
               </Link>
             </div>
 
