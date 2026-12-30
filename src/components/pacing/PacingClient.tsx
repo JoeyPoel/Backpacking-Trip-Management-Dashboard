@@ -81,7 +81,8 @@ export function PacingClient({ data }: { data: PacingData }) {
   const [stageFilter, setStageFilter] = useState<string>("ALL");
   const [dayLoadFilter, setDayLoadFilter] = useState<DayLoadFilter>("ALL");
   const [focusedDayNum, setFocusedDayNum] = useState<number | null>(null);
-  const rowRefs = useRef<Map<number, HTMLElement>>(new Map());
+  const desktopRowRefs = useRef<Map<number, HTMLElement>>(new Map());
+  const mobileRowRefs = useRef<Map<number, HTMLElement>>(new Map());
 
   const { summary } = data;
   const maxNightsInStop = useMemo(
@@ -123,15 +124,21 @@ export function PacingClient({ data }: { data: PacingData }) {
   }
 
   function focusDay(dayNumber: number): void {
+    setViewMode("days");
     setDayLoadFilter("ALL");
     setStageFilter("ALL");
     setFocusedDayNum(dayNumber);
-    requestAnimationFrame(() => {
-      const target = rowRefs.current.get(dayNumber);
+    window.setTimeout(() => {
+      const desktopTarget = desktopRowRefs.current.get(dayNumber);
+      const mobileTarget = mobileRowRefs.current.get(dayNumber);
+      const target =
+        desktopTarget && desktopTarget.offsetParent !== null
+          ? desktopTarget
+          : (mobileTarget ?? desktopTarget);
       if (target) {
         target.scrollIntoView({ behavior: "smooth", block: "center" });
       }
-    });
+    }, 50);
   }
 
   return (
@@ -231,6 +238,58 @@ export function PacingClient({ data }: { data: PacingData }) {
           </Card>
         </button>
       </div>
+
+      {/* Always-Visible Travel Load Strip */}
+      <Card className="p-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="font-serif text-base font-semibold text-stone-950">
+              {data.dayRows.length}-Day Travel Load Strip
+            </h2>
+            <p className="text-xs text-stone-600">
+              Click any day bar to jump straight to that day&apos;s transit details.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2.5 text-[11px] font-semibold text-stone-700">
+            {(["STAY", "LIGHT", "MODERATE", "HEAVY", "OVERNIGHT"] as TravelLoadTier[]).map(
+              (tier) => (
+                <span key={tier} className="inline-flex items-center gap-1">
+                  <span className={cn("h-2.5 w-2.5 rounded-sm", LOAD_STYLES[tier].dotClass)} />
+                  {LOAD_STYLES[tier].label}
+                </span>
+              ),
+            )}
+          </div>
+        </div>
+
+        <div className="mt-3 flex h-24 items-end gap-1 overflow-x-auto pb-2">
+          {data.dayRows.map((d) => {
+            const style = LOAD_STYLES[d.travelLoad];
+            const heightPct =
+              d.travelLoad === "STAY"
+                ? 12
+                : Math.max(24, Math.min(100, Math.round((d.travelHours / maxDayHours) * 100)));
+            const isFocused = focusedDayNum === d.dayNumber;
+            return (
+              <button
+                key={d.id}
+                type="button"
+                onClick={() => focusDay(d.dayNumber)}
+                title={`Day ${d.dayNumber} (${formatHumanDate(d.date)}) · ${d.stopTitle} · ${d.travelDurationLabel}`}
+                className={cn(
+                  "flex h-full w-2.5 shrink-0 flex-col items-center justify-end rounded-t transition-opacity hover:opacity-80",
+                  isFocused && "ring-2 ring-stone-950 ring-offset-1",
+                )}
+              >
+                <span
+                  style={{ height: `${heightPct}%`, backgroundColor: style.barHex }}
+                  className="w-full rounded-t-sm"
+                />
+              </button>
+            );
+          })}
+        </div>
+      </Card>
 
       {/* Stage Filter Strip */}
       <div className="no-scrollbar flex flex-nowrap gap-1.5 overflow-x-auto pb-1 sm:flex-wrap">
@@ -405,61 +464,9 @@ export function PacingClient({ data }: { data: PacingData }) {
         </div>
       ) : null}
 
-      {/* Mode 2: Day-by-Day Travel (102 Days) */}
+      {/* Mode 2: Day-by-Day Travel */}
       {viewMode === "days" ? (
         <div className="space-y-4">
-          {/* Interactive 102-Day Visual Travel Bar Strip */}
-          <Card className="p-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h2 className="font-serif text-base font-semibold text-stone-950">
-                  102-Day Travel Load Strip
-                </h2>
-                <p className="text-xs text-stone-600">
-                  Click any day bar to jump straight to that day&apos;s transit details.
-                </p>
-              </div>
-              <div className="flex flex-wrap items-center gap-2.5 text-[11px] font-semibold text-stone-700">
-                {(["STAY", "LIGHT", "MODERATE", "HEAVY", "OVERNIGHT"] as TravelLoadTier[]).map(
-                  (tier) => (
-                    <span key={tier} className="inline-flex items-center gap-1">
-                      <span className={cn("h-2.5 w-2.5 rounded-sm", LOAD_STYLES[tier].dotClass)} />
-                      {LOAD_STYLES[tier].label}
-                    </span>
-                  ),
-                )}
-              </div>
-            </div>
-
-            <div className="mt-3 flex h-24 items-end gap-1 overflow-x-auto pb-2">
-              {data.dayRows.map((d) => {
-                const style = LOAD_STYLES[d.travelLoad];
-                const heightPct =
-                  d.travelLoad === "STAY"
-                    ? 12
-                    : Math.max(24, Math.min(100, Math.round((d.travelHours / maxDayHours) * 100)));
-                const isFocused = focusedDayNum === d.dayNumber;
-                return (
-                  <button
-                    key={d.id}
-                    type="button"
-                    onClick={() => focusDay(d.dayNumber)}
-                    title={`Day ${d.dayNumber} (${formatHumanDate(d.date)}) · ${d.stopTitle} · ${d.travelDurationLabel}`}
-                    className={cn(
-                      "flex h-full w-2.5 shrink-0 flex-col items-center justify-end rounded-t transition-opacity hover:opacity-80",
-                      isFocused && "ring-2 ring-stone-950 ring-offset-1",
-                    )}
-                  >
-                    <span
-                      style={{ height: `${heightPct}%`, backgroundColor: style.barHex }}
-                      className="w-full rounded-t-sm"
-                    />
-                  </button>
-                );
-              })}
-            </div>
-          </Card>
-
           {/* Load Filter Chips */}
           <div className="no-scrollbar flex flex-nowrap gap-1.5 overflow-x-auto pb-1 sm:flex-wrap">
             {(
@@ -496,14 +503,19 @@ export function PacingClient({ data }: { data: PacingData }) {
                   ? Math.max(8, Math.min(100, Math.round((d.travelHours / maxDayHours) * 100)))
                   : 0;
               return (
-                <Card
+                <div
                   key={`mob-${d.id}`}
-                  className={cn(
-                    "space-y-2 border-l-4 p-3.5",
-                    focusedDayNum === d.dayNumber && "ring-2 ring-stone-900",
-                  )}
-                  style={{ borderLeftColor: loadMeta.barHex }}
+                  ref={(el) => {
+                    if (el) mobileRowRefs.current.set(d.dayNumber, el);
+                  }}
                 >
+                  <Card
+                    className={cn(
+                      "space-y-2 border-l-4 p-3.5",
+                      focusedDayNum === d.dayNumber && "ring-2 ring-stone-900",
+                    )}
+                    style={{ borderLeftColor: loadMeta.barHex }}
+                  >
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <div className="flex flex-wrap items-center gap-1.5">
@@ -557,7 +569,8 @@ export function PacingClient({ data }: { data: PacingData }) {
                       ))}
                     </div>
                   ) : null}
-                </Card>
+                  </Card>
+                </div>
               );
             })}
           </div>
@@ -585,7 +598,7 @@ export function PacingClient({ data }: { data: PacingData }) {
                       <tr
                         key={d.id}
                         ref={(el) => {
-                          if (el) rowRefs.current.set(d.dayNumber, el);
+                          if (el) desktopRowRefs.current.set(d.dayNumber, el);
                         }}
                         className={cn(
                           "even:bg-stone-50/70",
