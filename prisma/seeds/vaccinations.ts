@@ -28,7 +28,7 @@ const VACCINATION_SEEDS: VaccinationSeed[] = [
   {
     slug: "vac-ggd-consult",
     orderIndex: 1,
-    name: "GGD Reizigersadvies Consult",
+    name: "Reisprik Hoorn Consult",
     category: "CONSULT_ADMIN",
     priority: "CORE",
     status: "NEEDED",
@@ -36,10 +36,10 @@ const VACCINATION_SEEDS: VaccinationSeed[] = [
     dosesCompleted: 0,
     estimatedEur: 35,
     targetWindow: "May – Early Jun 2027",
-    clinicName: "GGD Hollands Noorden",
+    clinicName: "Reisprik Hoorn",
     appliesToCountries: "TH,SG,ID,KH,VN,LA",
     guidanceNote:
-      "Mandatory travel health intake consultation (GGD/LCR benchmark €35) to verify personal immunization history and administer shots 4–6 weeks before Jul 5 departure.",
+      "Chosen clinic: contracted Reisprik Hoorn out-of-pocket (skipping Dutch aanvullende zorgverzekering switch). Total standard package = €198.",
     officialUrl: "https://www.ggdreisvaccinaties.nl/",
     verificationStatus: "VERIFIED_IN_DOC",
   },
@@ -52,12 +52,12 @@ const VACCINATION_SEEDS: VaccinationSeed[] = [
     status: "NEEDED",
     dosesRequired: 1,
     dosesCompleted: 0,
-    estimatedEur: 34,
+    estimatedEur: 35,
     targetWindow: "May – Early Jun 2027",
-    clinicName: "GGD Hollands Noorden",
+    clinicName: "Reisprik Hoorn",
     appliesToCountries: "TH,SG,ID,KH,VN,LA",
     guidanceNote:
-      "Core recommended 1-dose booster across all 6 Southeast Asia countries if last booster is expired (GGD/LCR tariff benchmark €34).",
+      "Core 1-dose booster covering all 6 Southeast Asia countries (included in €198 Reisprik Hoorn standard package).",
     officialUrl: "https://www.ggdreisvaccinaties.nl/",
     verificationStatus: "VERIFIED_IN_DOC",
   },
@@ -70,12 +70,12 @@ const VACCINATION_SEEDS: VaccinationSeed[] = [
     status: "NEEDED",
     dosesRequired: 1,
     dosesCompleted: 0,
-    estimatedEur: 70,
+    estimatedEur: 72,
     targetWindow: "May – Early Jun 2027",
-    clinicName: "GGD Hollands Noorden",
+    clinicName: "Reisprik Hoorn",
     appliesToCountries: "TH,SG,ID,KH,VN,LA",
     guidanceNote:
-      "Core recommended pre-trip shot covering food/waterborne Hepatitis A across all 6 countries (GGD/LCR benchmark €70).",
+      "Core pre-trip shot covering food/waterborne Hepatitis A across all 6 countries (included in €198 Reisprik Hoorn standard package).",
     officialUrl: "https://www.ggdreisvaccinaties.nl/",
     verificationStatus: "VERIFIED_IN_DOC",
   },
@@ -88,12 +88,12 @@ const VACCINATION_SEEDS: VaccinationSeed[] = [
     status: "NEEDED",
     dosesRequired: 1,
     dosesCompleted: 0,
-    estimatedEur: 48,
+    estimatedEur: 51,
     targetWindow: "May – Early Jun 2027",
-    clinicName: "GGD Hollands Noorden",
+    clinicName: "Reisprik Hoorn",
     appliesToCountries: "TH,SG,ID,KH,VN,LA",
     guidanceNote:
-      "Core recommended shot for street food and overland travel in Thailand, Indonesia, Cambodia, Vietnam & Laos (GGD/LCR benchmark €48).",
+      "Core shot for street food and overland travel in TH, ID, KH, VN & LA (included in €198 Reisprik Hoorn standard package).",
     officialUrl: "https://www.ggdreisvaccinaties.nl/",
     verificationStatus: "VERIFIED_IN_DOC",
   },
@@ -108,28 +108,28 @@ const VACCINATION_SEEDS: VaccinationSeed[] = [
     dosesCompleted: 0,
     estimatedEur: 5,
     targetWindow: "May – Early Jun 2027",
-    clinicName: "GGD Hollands Noorden",
+    clinicName: "Reisprik Hoorn",
     appliesToCountries: "TH,SG,ID,KH,VN,LA",
     guidanceNote:
-      "Mandatory physical immunization record (benchmark €5). Pack inside waterproof sleeve alongside your Dutch passport.",
+      "Mandatory physical immunization record (included in €198 Reisprik Hoorn standard package). Pack with your Dutch passport.",
     officialUrl: "https://www.ggdreisvaccinaties.nl/",
     verificationStatus: "VERIFIED_IN_DOC",
   },
   {
     slug: "vac-rabies-prep",
     orderIndex: 6,
-    name: "Rabies Pre-Exposure (PrEP — 2x Doses)",
+    name: "Rabies Pre-Exposure (PrEP — 2× Doses ≥7d apart)",
     category: "VACCINE",
     priority: "OPTIONAL",
     status: "SKIPPED",
     dosesRequired: 2,
     dosesCompleted: 0,
-    estimatedEur: 192,
+    estimatedEur: 194,
     targetWindow: "May – Early Jun 2027",
-    clinicName: "GGD Hollands Noorden",
+    clinicName: "Reisprik Hoorn",
     appliesToCountries: "TH,SG,ID,KH,VN,LA",
     guidanceNote:
-      "Optional +€192 add-on at GGD Hollands Noorden (€87–€110/dose range in audit). Adding Rabies makes a €9–€12/mo Dutch aanvullende zorgverzekering package significantly more likely to pay off.",
+      "Optional +€194 add-on at Reisprik Hoorn (2× doses spaced ≥7 days apart → €392 total out-of-pocket; trip total €7,813 w/ Rabies vs €7,619 without).",
     officialUrl: "https://www.ggdreisvaccinaties.nl/",
     verificationStatus: "NEEDS_LIVE_CHECK",
   },
@@ -146,15 +146,15 @@ const VACCINATION_SEEDS: VaccinationSeed[] = [
     targetWindow: "All Trip (Daytime Prevention)",
     appliesToCountries: "TH,SG,ID,KH,VN,LA",
     guidanceNote:
-      "Per LCR / LUMC guidance, Qdenga is restricted in the Netherlands to travelers with prior confirmed dengue >1 year ago. Primary protection: 30–50% DEET spray (≤100 ml container for 6-flight carry-on rule) during daytime across all 6 countries.",
+      "Qdenga is restricted in the Netherlands. Primary defense: dengue-smart muted/light-contrast clothing palette + 30–50% DEET spray (≤100 ml container) during daytime across all 6 countries.",
     officialUrl: "https://lcr.nl/infectieziekten/390",
     verificationStatus: "VERIFIED_IN_DOC",
   },
 ];
 
 /**
- * Seeds the 7 source-grounded vaccination, consult & prevention records from the
- * authoritative workspace audit docs and SEA 2027 trip bible (zero fabricated medical claims).
+ * Seeds the 7 source-grounded vaccination records for the Final Adjusted Solo Trip Plan
+ * (Reisprik Hoorn out-of-pocket: €198 core sum, +€194 optional 2× Rabies = €392).
  */
 export async function seedVaccinations(prisma: PrismaClient, tripId: string): Promise<void> {
   for (const v of VACCINATION_SEEDS) {
@@ -177,7 +177,7 @@ export async function seedVaccinations(prisma: PrismaClient, tripId: string): Pr
         guidanceNote: v.guidanceNote,
         officialUrl: v.officialUrl ?? null,
         verificationStatus: v.verificationStatus,
-        sourceDoc: "SEA-2027-Bible",
+        sourceDoc: "SEA-2027-Final-Adjusted",
       },
       update: {
         orderIndex: v.orderIndex,

@@ -31,7 +31,7 @@ export async function getVaccinationsData() {
     coreItems.reduce((acc, v) => acc + v.estimatedEur, 0) * 100,
   ) / 100;
   const rabiesItem = vaccinations.find((v) => v.slug === "vac-rabies-prep");
-  const optionalRabiesEur = rabiesItem?.estimatedEur ?? 192;
+  const optionalRabiesEur = rabiesItem?.estimatedEur ?? 194;
   const actualPaidEur = Math.round(
     vaccinations.reduce((acc, v) => acc + (v.actualPaidEur ?? 0), 0) * 100,
   ) / 100;
@@ -52,7 +52,7 @@ export async function getVaccinationsData() {
       dosesCompleted,
       dosesRequired,
       estimatedCoreEur,
-      sweetSpotEur: budgetItems[0]?.plannedEur ?? 210,
+      sweetSpotEur: budgetItems[0]?.plannedEur ?? 198,
       optionalRabiesEur,
       actualPaidEur,
       reimbursedEur,

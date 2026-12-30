@@ -4,8 +4,8 @@ import type { PrismaClient } from "@prisma/client";
 import { parseKmlContent } from "../../src/lib/kml-parser";
 
 /**
- * Reads `public/maps/SEA-2027-Solo-100N-Andaman-All-In-One.kml` and batch-seeds all
- * 281 MapPin records and 37 MapRouteLeg polylines (318 total features across 10 layers).
+ * Reads `public/maps/SEA-2027-Solo-100N-Final-Adjusted.kml` and batch-seeds all
+ * 93 MapPin records and 20 MapRouteLeg polylines (113 total features across 4 folders).
  */
 export async function seedMapFromKml(prisma: PrismaClient, tripId: string): Promise<{
   pins: number;
@@ -15,7 +15,7 @@ export async function seedMapFromKml(prisma: PrismaClient, tripId: string): Prom
     process.cwd(),
     "public",
     "maps",
-    "SEA-2027-Solo-100N-Andaman-All-In-One.kml",
+    "SEA-2027-Solo-100N-Final-Adjusted.kml",
   );
   const kmlXml = fs.readFileSync(kmlPath, "utf-8");
   const parsed = parseKmlContent(kmlXml);

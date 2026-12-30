@@ -6,8 +6,9 @@ import { prisma } from "../src/lib/prisma";
 import { getCalendarEvents } from "../src/server/services/calendar";
 
 /**
- * Deterministic verification script validating the 100-Night Gulf + Andaman SEA 2027
- * Solo Master Trip (43 bases, 102 days, €7,700 budget, 318 KML features, 7 vaccination records).
+ * Deterministic verification script validating the Final Adjusted 100-Night SEA 2027
+ * Solo Master Trip (8 stages, 45 stops, 102 days, €7,619 no-Rabies base / €7,813 w/ Rabies,
+ * 29-day ID e-VOA w/ zero extension, 113 KML features, 7 vaccination records).
  */
 async function main(): Promise<void> {
   const seaTrip = await prisma.trip.findUnique({ where: { slug: "sea-2027-solo" } });
@@ -18,7 +19,8 @@ async function main(): Promise<void> {
   const masterPlan = plans.find((p) => p.slug === "master-100n");
   assert.ok(masterPlan, "Missing master-100n plan");
   assert.equal(masterPlan.totalNights, 100);
-  assert.equal(masterPlan.baseBudgetEur, 7700);
+  assert.equal(masterPlan.baseBudgetEur, 7619);
+  assert.equal(masterPlan.reserveEur, 500);
   assert.equal(masterPlan.returnDepartDate, "2027-10-14");
 
   const stages = await prisma.countryStage.findMany({
@@ -26,16 +28,42 @@ async function main(): Promise<void> {
     include: { stops: true },
     orderBy: { orderIndex: "asc" },
   });
-  assert.equal(stages.length, 7, `Expected 7 CountryStages (6 countries), got ${stages.length}`);
-
+  assert.equal(stages.length, 8, `Expected 8 CountryStages (6 countries), got ${stages.length}`);
   const stageNightTotal = stages.reduce((acc, s) => acc + s.nights, 0);
   assert.equal(stageNightTotal, 100, `Expected 100 stage nights, got ${stageNightTotal}`);
+  const idStage = stages.find((s) => s.slug === "stage-id");
+  assert.ok(idStage, "Missing stage-id");
+  assert.equal(idStage.nights, 28, `Expected 28 ID nights, got ${idStage.nights}`);
+  assert.equal(idStage.inclusiveCalendarDays, 29, `Expected 29 ID inclusive days, got ${idStage.inclusiveCalendarDays}`);
+  assert.ok(idStage.inclusiveCalendarDays <= idStage.visaLimitDays, "ID stay must fit 30d e-VOA w/ zero extension");
 
   const stops = await prisma.itineraryStop.findMany({ where: { tripId: seaTrip.id } });
-  assert.equal(stops.length, 43, `Expected 43 stops, got ${stops.length}`);
-  assert.ok(!stops.some((s) => s.slug === "overland-flores"), "overland-flores must be removed");
-  assert.ok(stops.some((s) => s.slug === "phang-nga-khao-lak"), "Missing phang-nga-khao-lak stop");
-  assert.ok(stops.some((s) => s.slug === "ko-lanta-kbv"), "Missing ko-lanta-kbv stop");
+  assert.equal(stops.length, 45, `Expected 45 stops, got ${stops.length}`);
+  for (const requiredSlug of [
+    "krabi-town-buffer",
+    "uluwatu",
+    "east-bali",
+    "senggigi",
+    "singapore-transit",
+    "hanoi-buffer",
+    "luang-prabang-1",
+    "luang-prabang-2",
+    "huay-xai-buffer",
+    "srt-10-ayutthaya",
+    "bangkok-finale",
+  ]) {
+    assert.ok(stops.some((s) => s.slug === requiredSlug), `Missing required stop: ${requiredSlug}`);
+  }
+  for (const removedSlug of [
+    "overland-flores",
+    "canggu-uluwatu",
+    "kuta-lombok",
+    "phang-nga-khao-lak",
+    "ko-lanta-kbv",
+    "hue",
+  ]) {
+    assert.ok(!stops.some((s) => s.slug === removedSlug), `Removed stop still present: ${removedSlug}`);
+  }
   const sumNights = stops.reduce((acc, s) => acc + s.nights, 0);
   assert.equal(sumNights, 100, `Expected 100 stop nights, got ${sumNights}`);
 
@@ -52,23 +80,23 @@ async function main(): Promise<void> {
   const regCount = flights.filter((f) => f.scope === FlightScope.REGIONAL_CORE).length;
   const bypassCount = flights.filter((f) => f.scope === FlightScope.BYPASS_OPTION).length;
   assert.equal(icCount, 2, `Expected 2 intercontinental flights, got ${icCount}`);
-  assert.equal(regCount, 4, `Expected 4 regional core flights, got ${regCount}`);
-  assert.equal(bypassCount, 2, `Expected 2 bypass options, got ${bypassCount}`);
+  assert.equal(regCount, 5, `Expected 5 regional core rows (#2, #3, #4A, #4B, #5), got ${regCount}`);
+  assert.equal(bypassCount, 1, `Expected 1 storm bypass (DLI->HAN), got ${bypassCount}`);
+  const coreFlightSum = flights
+    .filter((f) => f.scope !== FlightScope.BYPASS_OPTION)
+    .reduce((acc, f) => acc + f.targetBudgetEur, 0);
+  assert.equal(coreFlightSum, 1600, `Expected €1,600 core flights sum, got €${coreFlightSum}`);
   const f1 = flights.find((f) => f.slug === "ic-flight-1-ams-bkk");
   assert.equal(f1?.bookingStatus, "BOOKED");
   assert.equal(f1?.bookedPriceEur, 630);
-  const f2 = flights.find((f) => f.slug === "reg-flight-2-kbv-sin");
-  assert.equal(f2?.originIata, "KBV");
-  const f6 = flights.find((f) => f.slug === "ic-flight-6-bkk-ams");
-  assert.equal(f6?.targetDate, "2027-10-14");
 
   const budgetItems = await prisma.budgetItem.findMany({
     where: { tripId: seaTrip.id, isUserCreated: false },
   });
   const totalBudgetEur = budgetItems.reduce((acc, item) => acc + item.plannedEur, 0);
   assert.ok(
-    Math.abs(totalBudgetEur - 7700) <= 0.05,
-    `Expected €7,700 budget, got €${totalBudgetEur}`,
+    Math.abs(totalBudgetEur - 7619) <= 0.05,
+    `Expected €7,619 base budget, got €${totalBudgetEur}`,
   );
   const paidEur = budgetItems.reduce(
     (acc, item) => acc + (item.isPaid ? (item.actualPaidEur ?? 0) : 0),
@@ -78,10 +106,8 @@ async function main(): Promise<void> {
 
   const mapPins = await prisma.mapPin.findMany({ where: { tripId: seaTrip.id } });
   const routeLegs = await prisma.mapRouteLeg.findMany({ where: { tripId: seaTrip.id } });
-  assert.equal(mapPins.length, 281, `Expected 281 KML pins, got ${mapPins.length}`);
-  assert.equal(routeLegs.length, 37, `Expected 37 KML route legs, got ${routeLegs.length}`);
-  const offRouteCount = mapPins.filter((p) => p.layer === "OFF_ROUTE_DETOURS").length;
-  assert.equal(offRouteCount, 49, `Expected 49 off-route detours, got ${offRouteCount}`);
+  assert.equal(mapPins.length, 93, `Expected 93 KML pins, got ${mapPins.length}`);
+  assert.equal(routeLegs.length, 20, `Expected 20 KML route legs, got ${routeLegs.length}`);
 
   const weatherCount = await prisma.weatherSegment.count({ where: { tripId: seaTrip.id } });
   const wishlistCount = await prisma.wishlistItem.count({ where: { tripId: seaTrip.id } });
@@ -117,22 +143,23 @@ async function main(): Promise<void> {
   assert.equal(optVacs.length, 1, `Expected 1 OPTIONAL vaccination item, got ${optVacs.length}`);
   assert.equal(infoVacs.length, 1, `Expected 1 RESTRICTED_INFO vaccination item, got ${infoVacs.length}`);
   const coreVacSum = coreVacs.reduce((acc, v) => acc + v.estimatedEur, 0);
-  assert.equal(coreVacSum, 192, `Expected €192 GGD core benchmark sum, got €${coreVacSum}`);
+  assert.equal(coreVacSum, 198, `Expected €198 Reisprik Hoorn core sum, got €${coreVacSum}`);
+  assert.equal(optVacs[0]?.estimatedEur, 194, `Expected €194 optional Rabies, got €${optVacs[0]?.estimatedEur}`);
 
   const calendarEvents = await getCalendarEvents({ scope: "full" });
   const icsOutput = buildIcsCalendar(calendarEvents, "SEA 2027 Integrity Check");
   assert.ok(icsOutput.startsWith("BEGIN:VCALENDAR\r\n"));
   assert.ok(icsOutput.endsWith("END:VCALENDAR\r\n"));
 
-  console.log("Full 100-Night Gulf + Andaman SEA 2027 Integrity Verified:");
-  console.log(`- Plans: ${plans.length} (100n €${masterPlan.baseBudgetEur}, returns ${masterPlan.returnDepartDate})`);
-  console.log(`- Stages: ${stages.length} (6 countries, ${stageNightTotal}n) | Stops: ${stops.length} (${sumNights}n)`);
+  console.log("Final Adjusted 100-Night SEA 2027 Integrity Verified:");
+  console.log(`- Plans: ${plans.length} (100n €${masterPlan.baseBudgetEur} / reserve €${masterPlan.reserveEur}, returns ${masterPlan.returnDepartDate})`);
+  console.log(`- Stages: ${stages.length} (6 countries, ${stageNightTotal}n, ID ${idStage.inclusiveCalendarDays}d/30d zero ext.) | Stops: ${stops.length} (${sumNights}n)`);
   console.log(`- Days: ${days.length} (${days[0]?.date} -> ${days[days.length - 1]?.date})`);
-  console.log(`- Flights: ${icCount} IC + ${regCount} Regional (F2 KBV->SIN) + ${bypassCount} Bypass (F1 PAID €${paidEur})`);
-  console.log(`- Budget: €${totalBudgetEur.toFixed(2)} (€${paidEur} paid, €${totalBudgetEur - paidEur} cash needed)`);
-  console.log(`- KML Map: ${mapPins.length} pins (${offRouteCount} detours) + ${routeLegs.length} routes = ${mapPins.length + routeLegs.length}`);
+  console.log(`- Flights: ${icCount} IC + ${regCount} Regional (#4A/#4B split) + ${bypassCount} Bypass = €${coreFlightSum} (F1 PAID €${paidEur})`);
+  console.log(`- Budget: €${totalBudgetEur.toFixed(2)} (€${paidEur} paid, €${totalBudgetEur - paidEur} cash needed; w/ Rabies €7,813)`);
+  console.log(`- KML Map: ${mapPins.length} pins + ${routeLegs.length} routes = ${mapPins.length + routeLegs.length}`);
   console.log(`- Weather: ${weatherCount} | Wishlist: ${wishlistCount} | Flex Options: ${flexCount}`);
-  console.log(`- Vaccinations: ${vaccinations.length} (5 core = €${coreVacSum}, 1 opt, 1 restricted)`);
+  console.log(`- Vaccinations: ${vaccinations.length} (Reisprik Hoorn 5 core = €${coreVacSum}, Rabies = €194, 1 restricted)`);
   console.log(`- Gear: ${gearItems.length} items (${tel.inBagVolumeLiters} L / 40 L, ${tel.inBagWeightKg} kg) + ${gearExclusions.length} exclusions`);
   console.log(`- .ics Events: ${calendarEvents.length}`);
 }

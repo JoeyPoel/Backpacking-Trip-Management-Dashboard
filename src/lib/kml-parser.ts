@@ -195,10 +195,16 @@ export function kmlColorToHex(kmlColor: string, fallback = "#2563EB"): string {
 
 function mapFolderToLayer(folderName: string): MapLayerKeyValue {
   const n = folderName.toLowerCase();
-  if (n.startsWith("01.") || n.includes("main route")) return "MAIN_STOPS";
-  if (n.startsWith("02.") || n.includes("transport line")) return "TRANSPORT_LINES";
-  if (n.startsWith("03.") || n.includes("departure hub")) return "DEPARTURE_HUBS";
-  if (n.startsWith("04.") || n.includes("temple")) return "TEMPLES_CULTURE";
+  if (n.startsWith("01.") || n.startsWith("1.") || n.includes("route stop") || n.includes("main route")) {
+    return "MAIN_STOPS";
+  }
+  if (n.includes("hub") || n.startsWith("03.")) return "DEPARTURE_HUBS";
+  if (n.includes("transit line") || n.includes("transport line") || n.startsWith("02.")) {
+    return "TRANSPORT_LINES";
+  }
+  if (n.startsWith("04.") || n.startsWith("4.") || n.includes("headline") || n.includes("temple")) {
+    return "TEMPLES_CULTURE";
+  }
   if (n.startsWith("05.") || n.includes("cave") || n.includes("volcano")) return "CAVES_NATURE";
   if (n.startsWith("06.") || n.includes("detour")) return "OFF_ROUTE_DETOURS";
   if (n.startsWith("07.") || n.includes("unforgettable sleep")) return "EXTRA_SLEEPS";
@@ -210,11 +216,22 @@ function mapFolderToLayer(folderName: string): MapLayerKeyValue {
 function inferRouteMode(styleKey: string, name: string): MapRouteModeValue {
   const s = `${styleKey} ${name}`.toLowerCase();
   if (s.includes("flight")) return "FLIGHT";
-  if (s.includes("boat") || s.includes("ferry") || s.includes("liveaboard") || s.includes("catamaran")) {
+  if (
+    s.includes("boat") ||
+    s.includes("ferry") ||
+    s.includes("liveaboard") ||
+    s.includes("catamaran") ||
+    s.includes("river") ||
+    s.includes("sea")
+  ) {
     return "BOAT";
   }
-  if (s.includes("train") || s.includes("srt") || s.includes("kai")) return "TRAIN";
-  if (s.includes("moto") || s.includes("ha giang") || s.includes("hai van")) return "MOTO";
+  if (s.includes("train") || s.includes("rail") || s.includes("srt") || s.includes("kai")) {
+    return "TRAIN";
+  }
+  if (s.includes("moto") || s.includes("motorbike") || s.includes("ha giang") || s.includes("hai van")) {
+    return "MOTO";
+  }
   return "BUS";
 }
 
@@ -266,13 +283,16 @@ function inferCountryCode(name: string, description: string, lat: number, lng: n
     text.includes("koh rong") ||
     text.includes("koh ker") ||
     text.includes("kulen") ||
-    text.includes("beng mealea")
+    text.includes("beng mealea") ||
+    text.includes("bavet") ||
+    text.includes("moc bai")
   ) {
     return "KH";
   }
   if (
     text.includes("vietnam") ||
     text.includes("hanoi") ||
+    text.includes("noi bai") ||
     text.includes("ho chi minh") ||
     text.includes("saigon") ||
     text.includes("da lat") ||
@@ -304,6 +324,7 @@ function inferCountryCode(name: string, description: string, lat: number, lng: n
   if (
     text.includes("laos") ||
     text.includes("luang prabang") ||
+    text.includes("ban don") ||
     text.includes("nong khiaw") ||
     text.includes("muang ngoi") ||
     text.includes("pakbeng") ||
@@ -326,6 +347,7 @@ function inferCountryCode(name: string, description: string, lat: number, lng: n
     text.includes("prambanan") ||
     text.includes("jomblang") ||
     text.includes("tumpak sewu") ||
+    text.includes("pronojiwo") ||
     text.includes("bromo") ||
     text.includes("ijen") ||
     text.includes("banyuwangi") ||
@@ -341,6 +363,9 @@ function inferCountryCode(name: string, description: string, lat: number, lng: n
     text.includes("lembongan") ||
     text.includes("gili") ||
     text.includes("lombok") ||
+    text.includes("senggigi") ||
+    text.includes("bangsal") ||
+    text.includes("kayangan") ||
     text.includes("rinjani") ||
     text.includes("komodo") ||
     text.includes("labuan bajo") ||
@@ -365,12 +390,16 @@ function inferCountryCode(name: string, description: string, lat: number, lng: n
   if (
     text.includes("thailand") ||
     text.includes("bangkok") ||
+    text.includes("krung thep aphiwat") ||
     text.includes("kanchanaburi") ||
     text.includes("khao sok") ||
+    text.includes("ratchaprapha") ||
+    text.includes("pakarang") ||
     text.includes("koh tao") ||
     text.includes("koh phangan") ||
     text.includes("samui") ||
     text.includes("krabi") ||
+    text.includes("krabi town") ||
     text.includes("phang nga") ||
     text.includes("khao lak") ||
     text.includes("samet nangshe") ||
@@ -380,6 +409,7 @@ function inferCountryCode(name: string, description: string, lat: number, lng: n
     text.includes("ao luk") ||
     text.includes("bor thor") ||
     text.includes("ao nang") ||
+    text.includes("nopparat thara") ||
     text.includes("nong thale") ||
     text.includes("ngon nak") ||
     text.includes("dragon's crest") ||
@@ -392,6 +422,8 @@ function inferCountryCode(name: string, description: string, lat: number, lng: n
     text.includes("koh lanta") ||
     text.includes("kbv") ||
     text.includes("chiang rai") ||
+    text.includes("chiang khong") ||
+    text.includes("friendship bridge") ||
     text.includes("chiang mai") ||
     text.includes("pai") ||
     text.includes("ayutthaya") ||
@@ -402,6 +434,7 @@ function inferCountryCode(name: string, description: string, lat: number, lng: n
     text.includes("pa pae") ||
     text.includes("donsak") ||
     text.includes("surat thani") ||
+    text.includes("phunphin") ||
     text.includes("nakhon pathom")
   ) {
     return "TH";

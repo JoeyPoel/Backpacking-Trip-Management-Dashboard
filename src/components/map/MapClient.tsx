@@ -197,8 +197,8 @@ export function MapClient({ initialData }: { initialData: MapDataProp }) {
               Open in Google Maps
             </a>
             <a
-              href={withBasePath("/maps/SEA-2027-Solo-100N-Andaman-All-In-One.kml")}
-              download="SEA-2027-Solo-100N-Andaman-All-In-One.kml"
+              href={withBasePath("/maps/SEA-2027-Solo-100N-Final-Adjusted.kml")}
+              download="SEA-2027-Solo-100N-Final-Adjusted.kml"
               className="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-white px-3 py-2 text-xs font-medium text-stone-800 hover:bg-stone-50"
             >
               <Download className="h-3.5 w-3.5" />
@@ -266,27 +266,29 @@ export function MapClient({ initialData }: { initialData: MapDataProp }) {
               {pins.length}
             </span>
           </button>
-          <button
-            type="button"
-            onClick={() => selectCategory("EXTRAS")}
-            className={cn(
-              "inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors",
-              categoryFilter === "EXTRAS"
-                ? "border-stone-900 bg-stone-900 text-white"
-                : "border-stone-300 bg-stone-50 text-stone-700 hover:bg-stone-100",
-            )}
-          >
-            <span>All Extras</span>
-            <span
+          {extrasCount > 0 ? (
+            <button
+              type="button"
+              onClick={() => selectCategory("EXTRAS")}
               className={cn(
-                "font-mono text-xs",
-                categoryFilter === "EXTRAS" ? "text-stone-300" : "text-stone-400",
+                "inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors",
+                categoryFilter === "EXTRAS"
+                  ? "border-stone-900 bg-stone-900 text-white"
+                  : "border-stone-300 bg-stone-50 text-stone-700 hover:bg-stone-100",
               )}
             >
-              {extrasCount}
-            </span>
-          </button>
-          {PIN_LAYERS.map((layer) => {
+              <span>All Extras</span>
+              <span
+                className={cn(
+                  "font-mono text-xs",
+                  categoryFilter === "EXTRAS" ? "text-stone-300" : "text-stone-400",
+                )}
+              >
+                {extrasCount}
+              </span>
+            </button>
+          ) : null}
+          {PIN_LAYERS.filter((layer) => (layerCounts.get(layer) ?? 0) > 0).map((layer) => {
             const meta = MAP_LAYER_META[layer];
             const active = categoryFilter === layer;
             const count = layerCounts.get(layer) ?? 0;

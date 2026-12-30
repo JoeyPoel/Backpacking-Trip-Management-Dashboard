@@ -117,7 +117,7 @@ export function VaccinationsClient({ data }: { data: VaccinationsData }) {
   const [newDoses, setNewDoses] = useState<string>("1");
   const [newEstimatedEur, setNewEstimatedEur] = useState<string>("0");
   const [newTargetWindow, setNewTargetWindow] = useState<string>("May – Early Jun 2027");
-  const [newClinicName, setNewClinicName] = useState<string>("GGD Hollands Noorden");
+  const [newClinicName, setNewClinicName] = useState<string>("Reisprik Hoorn");
   const [newGuidance, setNewGuidance] = useState<string>("");
   const [isCreating, setIsCreating] = useState<boolean>(false);
 
@@ -300,7 +300,7 @@ export function VaccinationsClient({ data }: { data: VaccinationsData }) {
     <div className="space-y-6">
       <PageHeader
         title="Vaccinations & Travel Health"
-        subtitle={`Source-grounded GGD Hollands Noorden / LCR immunization plan for ${data.activeTrip.title}.`}
+        subtitle={`Reisprik Hoorn out-of-pocket plan (€198 standard / €392 w/ 2× Rabies — skipping aanvullende switch) for ${data.activeTrip.title}.`}
         actions={
           <button
             type="button"
@@ -367,13 +367,13 @@ export function VaccinationsClient({ data }: { data: VaccinationsData }) {
 
         <Card className="border-l-4 border-l-rose-600 p-5">
           <p className="text-xs font-semibold uppercase tracking-wider text-stone-600">
-            Key Deadlines
+            Decision Locked
           </p>
           <p className="mt-1.5 font-serif text-lg font-semibold text-stone-950">
-            Dec 31, 2026
+            Reisprik Hoorn
           </p>
           <p className="mt-1 text-xs font-medium text-stone-700">
-            Aanvullende cutoff · GGD May–Jun 2027
+            Out-of-pocket · May–Jun 2027 (no switch)
           </p>
         </Card>
       </div>
@@ -390,8 +390,8 @@ export function VaccinationsClient({ data }: { data: VaccinationsData }) {
                 Dutch 2027 Aanvullende Zorgverzekering Break-Even Calculator
               </h2>
               <p className="mt-0.5 text-xs text-stone-600">
-                Rule: only add an aanvullende package before Dec 31, 2026 if ≤€12/mo with 100% vaccine
-                coverage &amp; zero extra base-policy surcharge — or if adding 2x Rabies (+€192).
+                Decision made: skipping aanvullende switch and using contracted Reisprik Hoorn
+                out-of-pocket (€198 standard / €392 w/ 2× Rabies spaced ≥7d apart).
               </p>
             </div>
           </div>
@@ -649,7 +649,7 @@ export function VaccinationsClient({ data }: { data: VaccinationsData }) {
                       Clinic Name
                       <input
                         type="text"
-                        placeholder="GGD Hollands Noorden"
+                        placeholder="Reisprik Hoorn"
                         value={draft.clinicName}
                         onChange={(e) => updateDraftField(item, "clinicName", e.target.value)}
                         className="w-full rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 text-xs text-stone-950"

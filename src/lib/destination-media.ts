@@ -231,8 +231,8 @@ const STOP_MEDIA_MAP: Record<string, StopMediaMeta> = {
   bangkok: {
     image: "/images/destinations/bangkok.webp",
     alt: "Wat Arun temple and longtail boat on the Chao Phraya River",
-    tagline: "Song Wat Road, Chinatown & Big 3 riverside temples",
-    transitToNext: "SRT Sleeper Train #9 · 18:40 → ~07:00–08:40 (12–14h)",
+    tagline: "Swap €500 at SuperRich, Big 3 temples, Song Wat & Chinatown",
+    transitToNext: "2.5h bus Sai Tai Mai → Kanchanaburi",
   },
   "srt-sleeper-9": {
     image: "/images/destinations/chiang-mai.webp",
@@ -416,14 +416,14 @@ const STOP_MEDIA_MAP: Record<string, StopMediaMeta> = {
   "mount-bromo": {
     image: "/images/destinations/java-bromo.webp",
     alt: "Golden sunrise over Mount Bromo caldera",
-    tagline: "03:00 DIY walk to King Kong Hill sunrise",
-    transitToNext: "Van → Probolinggo + 15:40 KAI Sri Tanjung → Banyuwangi Kota",
+    tagline: "03:00 DIY King Kong Hill (2–5°C) · leave by 11:30 for 14:59 train!",
+    transitToNext: "Van → Probolinggo + 14:59 KA Sri Tanjung → Banyuwangi 19:35",
   },
   "kawah-ijen": {
     image: "/images/destinations/java-bromo.webp",
     alt: "East Java volcanic ridge at dawn",
-    tagline: "Sat Jul 31 00:30 midnight Blue Fire trek (clear of Aug 6 closure!)",
-    transitToNext: "Ketapang → Gilimanuk Ferry (+1h WITA) + 4h shuttle → Canggu",
+    tagline: "Sat Aug 7 00:30 Blue Fire (clears Fri Aug 6 Clean Friday!)",
+    transitToNext: "Ketapang → Gilimanuk Ferry (+1h WITA) + shuttle → Uluwatu",
   },
   "canggu-uluwatu": {
     image: "/images/destinations/bali-ubud.webp",
@@ -574,6 +574,72 @@ const STOP_MEDIA_MAP: Record<string, StopMediaMeta> = {
     alt: "Ancient Siam temple ruins and Chao Phraya skyline",
     tagline: "06:00 Ayutthaya ruins stop → 1h train → Bangkok Finale & Flight #6",
     transitToNext: "Thu Oct 14 Flight #6 BKK → AMS/DUS",
+  },
+  "krabi-town-buffer": {
+    image: "/images/destinations/perhentian.webp",
+    alt: "Krabi Town waterfront before flight departure",
+    tagline: "Mainland flight buffer (replaces Ko Lanta) — 20m ride to KBV",
+    transitToNext: "Thu Jul 29 Flight #2 Scoot TR685 KBV → SIN (17:25 → 20:20)",
+  },
+  uluwatu: {
+    image: "/images/destinations/bali-ubud.webp",
+    alt: "Uluwatu cliffside temple and offshore surf coast in South Bali",
+    tagline: "Peak Aug offshore surf, Padang Padang, Bingin & Kecak (replaces Canggu)",
+    transitToNext: "Tue Aug 10 transfer → Ubud (1d before Galungan!)",
+  },
+  "east-bali": {
+    image: "/images/destinations/bali-ubud.webp",
+    alt: "Sidemen rice valleys and East Bali coastline beneath Mount Agung",
+    tagline: "Consolidated Sidemen + Amed base, Pura Besakih & USAT Liberty shipwreck",
+    transitToNext: "Padang Bai → Bali Eka Jaya fast boat → Nusa Penida",
+  },
+  senggigi: {
+    image: "/images/destinations/perhentian.webp",
+    alt: "Calm North Lombok recovery coast near Bangsal",
+    tagline: "Post-Rinjani massage & sleep (saves ~5h vs Kuta Lombok!)",
+    transitToNext: "25m Wanua free Bangsal pickup → Kayangan Port",
+  },
+  "singapore-transit": {
+    image: "/images/destinations/singapore.webp",
+    alt: "Singapore Changi Jewel Rain Vortex overnight transit",
+    tagline: "SGAC #2 · Jewel Rain Vortex + overnight pod before SQ164",
+    transitToNext: "Mon Aug 30 Flight #4B SQ164 SIN → SAI (08:25 → 09:40, 25 kg FREE)",
+  },
+  "hanoi-buffer": {
+    image: "/images/activities/street-food-market.webp",
+    alt: "Noi Bai Airport overnight flight buffer after Ha Giang",
+    tagline: "Full night sleep after ~21:30–23:00 Fri Ha Giang return bus",
+    transitToNext: "Sat Sep 25 Flight #5 VN931 HAN → LPQ (12:40 → 13:50)",
+  },
+  "luang-prabang-1": {
+    image: "/images/destinations/chiang-mai.webp",
+    alt: "Golden Lao temples and turquoise Kuang Si Falls",
+    tagline: "Kuang Si Falls, Pak Ou Caves, Wat Xieng Thong & Night Market",
+    transitToNext: "4–5h van + 10:30 AM boat → Nong Khiaw / Muang Ngoi (2n)",
+  },
+  "luang-prabang-2": {
+    image: "/images/destinations/chiang-mai.webp",
+    alt: "Luang Prabang staging night before Slow Boat",
+    tagline: "Pre-boat staging night · prep ~400k LAK, LDIF #2 & TDAC #2",
+    transitToNext: "07:30 tuk-tuk 6.1 km NE → Ban Don Slow Boat Pier",
+  },
+  "huay-xai-buffer": {
+    image: "/images/activities/sleeper-train.webp",
+    alt: "Mekong river crossing at Fourth Thai-Lao Friendship Bridge",
+    tagline: "Border buffer after 16:30–18:30 boat dock (Bridge #4 06:00–22:00)",
+    transitToNext: "Morning bus → Chiang Rai",
+  },
+  "srt-10-ayutthaya": {
+    image: "/images/activities/sleeper-train.webp",
+    alt: "Overnight SRT Sleeper Train #10 south to Ayutthaya",
+    tagline: "18:20 → 05:23–05:47 AM · 24/7 left-luggage (skip if Oct flood alert)",
+    transitToNext: "1h local train → Bangkok Finale",
+  },
+  "bangkok-finale": {
+    image: "/images/destinations/bangkok.webp",
+    alt: "Bangkok skyline and riverside temples at sunset",
+    tagline: "Wed Oct 13 King Bhumibol Day · final street food & laundry",
+    transitToNext: "Thu Oct 14 Flight #6 BKK → AMS/DUS (1d before Ok Phansa)",
   },
 };
 

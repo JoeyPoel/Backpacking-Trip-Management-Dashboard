@@ -1,0 +1,1237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>SEA 2027 Solo 100N - Final Adjusted Masterplan (Jul 6 - Oct 14, 2027)</name>
+    <description>Adjusted 100-night, 6-flight solo itinerary (Jul 6 - Oct 14, 2027). Includes: 29-day Indonesia (zero visa extension) exiting Day 29 on Scoot TR291 via Singapore; Koh Samui &amp; Canggu removed; Khao Sok shared dorm raft tour; Krabi Mainland &amp; Railay consolidated; Senggigi recovery; Hanoi &amp; Huay Xai buffers; 2n Nong Khiaw; Pa Pae Flexible Retreat; and verified coordinates for Surat Thani Station, Cheow Lan Pier, Ban Don Slow Boat Pier, SAI Airport &amp; Pa Pae.</description>
+    <Style id="stage1">
+      <IconStyle>
+        <color>ffcbb512</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/paddle/ltblu-circle.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="stage2">
+      <IconStyle>
+        <color>ff3e90fa</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/paddle/orange-circle.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="stage3">
+      <IconStyle>
+        <color>ffe8731a</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/paddle/blu-circle.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="stage4">
+      <IconStyle>
+        <color>ff95c981</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/paddle/grn-circle.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="hub">
+      <IconStyle>
+        <color>ffffffff</color>
+        <scale>0.95</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/shapes/placemark_square.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="sight">
+      <IconStyle>
+        <color>ff9b59b6</color>
+        <scale>0.95</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/paddle/purple-stars.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="nature">
+      <IconStyle>
+        <color>ff27ae60</color>
+        <scale>0.95</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/paddle/grn-diamond.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="line_flight">
+      <LineStyle>
+        <color>ff2530d9</color>
+        <width>3.5</width>
+      </LineStyle>
+    </Style>
+    <Style id="line_rail">
+      <LineStyle>
+        <color>fff98ac5</color>
+        <width>3.5</width>
+      </LineStyle>
+    </Style>
+    <Style id="line_sea">
+      <LineStyle>
+        <color>ffe8731a</color>
+        <width>3.0</width>
+      </LineStyle>
+    </Style>
+    <Style id="line_road">
+      <LineStyle>
+        <color>ff3e90fa</color>
+        <width>3.0</width>
+      </LineStyle>
+    </Style>
+    <Style id="line_moto">
+      <LineStyle>
+        <color>ff33aa33</color>
+        <width>3.5</width>
+      </LineStyle>
+    </Style>
+    <Folder>
+      <name>1. Adjusted 100-Night Route Stops (Jul 6 - Oct 14, 2027)</name>
+      <Placemark>
+        <name>01. Bangkok (Tue Jul 6 - Fri Jul 9 | 3n)</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/4Y1A1159_Bangkok_%2833536795515%29.jpg/960px-4Y1A1159_Bangkok_%2833536795515%29.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Land BKK Tue Jul 6. Swap EUR 500 crisp cash at SuperRich (zero ATM fee). Grand Palace 500 THB, Wat Pho 300, Wat Arun 200, Song Wat, Chinatown street food.</p>]]></description>
+        <styleUrl>#stage1</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/4Y1A1159_Bangkok_%2833536795515%29.jpg/960px-4Y1A1159_Bangkok_%2833536795515%29.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>100.5018,13.7563,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>02a. Kanchanaburi (Fri Jul 9 - Sat Jul 10 | 1n)</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Kanchanaburi_city_gate.JPG/960px-Kanchanaburi_city_gate.JPG&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>2.5h bus from Sai Tai Mai. Erawan 7-Tier Waterfalls (300 THB), Bridge over the River Kwai, Death Railway &amp; Wat Tham Suea.</p>]]></description>
+        <styleUrl>#stage1</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Kanchanaburi_city_gate.JPG/960px-Kanchanaburi_city_gate.JPG&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>99.5328,14.0228,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>02b. SRT Sleeper Express #85 South (Sat Jul 10 - Sun Jul 11 | 1n)</name>
+        <description>Book T-30d (~Jun 10, 2027). Departs Nakhon Pathom 20:52 -&gt; arrives Surat Thani (Phunphin) 06:23 AM.</description>
+        <styleUrl>#stage1</styleUrl>
+        <Point>
+          <coordinates>100.0443,13.8196,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>03. Khao Sok National Park (Sun Jul 11 - Wed Jul 14 | 3n)</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/1022_KhaoSokNationalPark_2.jpg/960px-1022_KhaoSokNationalPark_2.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>2D1N Cheow Lan Lake floating raft (join hostel shared dorm tour in village to avoid 6,000 THB solo bungalow fee) + night jungle walk. Coral Cave ONLY (Nam Talu closed Jun-Nov).</p>]]></description>
+        <styleUrl>#stage1</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/1022_KhaoSokNationalPark_2.jpg/960px-1022_KhaoSokNationalPark_2.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>98.5284,8.9158,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>04. Koh Tao (Wed Jul 14 - Sun Jul 18 | 4n)</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Ban_Mae_Haad_Ko_Tao.jpg/960px-Ban_Mae_Haad_Ko_Tao.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Dry Gulf rain shadow. Koh Nang Yuan sandbar (250 THB), John-Suwan Viewpoint, Shark Bay &amp; Aow Leuk shore snorkeling.</p>]]></description>
+        <styleUrl>#stage1</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Ban_Mae_Haad_Ko_Tao.jpg/960px-Ban_Mae_Haad_Ko_Tao.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>99.8381,10.09,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>05. Koh Phangan (Sun Jul 18 - Thu Jul 22 | 4n)</name>
+        <description><![CDATA[<img src="https://upload.wikimedia.org/wikipedia/commons/f/fd/Koh_Phangan01.jpg" width="400" /><br/><p>Asalha Bucha Sun Jul 18, Khao Phansa Mon Jul 19, Shifted Full Moon Party Tue Jul 20, full recovery day Wed Jul 21 (replaces Koh Samui).</p>]]></description>
+        <styleUrl>#stage1</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://upload.wikimedia.org/wikipedia/commons/f/fd/Koh_Phangan01.jpg</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>100.03,9.74,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>06. Krabi Mainland - Ao Nang / Nong Thale (Thu Jul 22 - Sun Jul 25 | 3n)</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Wat_Tham_Sua_18.jpg/960px-Wat_Tham_Sua_18.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Ao Luk / Bor Thor mangrove kayaks (3,000-yr cave art), Dragon's Crest hike (200 THB, strict 14:00 cutoff), Tiger Cave Temple (1,260 steps) &amp; Emerald Pool (400 THB; Blue Pool closed May-Oct).</p>]]></description>
+        <styleUrl>#stage1</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Wat_Tham_Sua_18.jpg/960px-Wat_Tham_Sua_18.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>98.8235,8.0322,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>07. Railay &amp; Tonsai Peninsula (Sun Jul 25 - Tue Jul 27 | 2n)</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Natalija_Gros_in_Kamenjak%2C_Croatia%2C_2009_photo_Jure_Breceljnik.jpg/960px-Natalija_Gros_in_Kamenjak%2C_Croatia%2C_2009_photo_Jure_Breceljnik.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>15m longtail from Ao Nang. Guided cliff rock climbing with Basecamp Tonsai (skip DWS if rough July swell or uninsured).</p>]]></description>
+        <styleUrl>#stage1</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Natalija_Gros_in_Kamenjak%2C_Croatia%2C_2009_photo_Jure_Breceljnik.jpg/960px-Natalija_Gros_in_Kamenjak%2C_Croatia%2C_2009_photo_Jure_Breceljnik.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>98.8394,8.0106,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>08. Phi Phi Islands (Tue Jul 27 - Wed Jul 28 | 1n)</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/KohPhiPhi.JPG/960px-KohPhiPhi.JPG&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Wed Jul 28 (King's Birthday holiday): 07:00 longtail to Maya Bay right before Aug 1 closure (knee-deep wading only, 400 THB).</p>]]></description>
+        <styleUrl>#stage1</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/KohPhiPhi.JPG/960px-KohPhiPhi.JPG&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>98.7786,7.7529,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>09. Krabi Town - Mainland Flight Buffer (Wed Jul 28 - Thu Jul 29 | 1n)</name>
+        <description>Replaces Ko Lanta. Eliminates monsoon ferry risk before Flight #2 Thu Jul 29 Scoot TR685 KBV-&gt;SIN (17:25-20:20, 10 kg cabin free).</description>
+        <styleUrl>#stage1</styleUrl>
+        <Point>
+          <coordinates>98.9063,8.0863,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>10. Singapore (Thu Jul 29 - Sun Aug 1 | 3n)</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Flag_of_Singapore.svg/960px-Flag_of_Singapore.svg.png&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>90d visa-free + free SGAC. Gardens by the Bay, Maxwell &amp; Chinatown hawkers, Sultan Mosque/Haji Lane, Little India, MacRitchie TreeTop Walk. Flight #3 Sun Aug 1 Scoot TR248 SIN-&gt;YIA (08:00-09:30).</p>]]></description>
+        <styleUrl>#stage1</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Flag_of_Singapore.svg/960px-Flag_of_Singapore.svg.png&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>103.8448,1.2834,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>11. Yogyakarta - Indonesia Day 1 (Sun Aug 1 - Wed Aug 4 | 3n)</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Tower_in_Taman_Sari%2C_2014-05-19.jpg/960px-Tower_in_Taman_Sari%2C_2014-05-19.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>30d e-VOA (500k IDR) + free All Indonesia Card. Sun Keraton (closes ~14:00-14:30) &amp; Taman Sari (15:00); Mon Jomblang Cave; Tue Borobudur climb (455k) + Prambanan (400k) + Ramayana Ballet.</p>]]></description>
+        <styleUrl>#stage2</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Tower_in_Taman_Sari%2C_2014-05-19.jpg/960px-Tower_in_Taman_Sari%2C_2014-05-19.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>110.3644,-7.8014,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>12. Tumpak Sewu Waterfall (Wed Aug 4 - Thu Aug 5 | 1n)</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Air_Terjun_Tumpak_Sewu.jpg/960px-Air_Terjun_Tumpak_Sewu.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Wed KA Malioboro Ekspres (10:50-17:30 Malang) + 2h driver; descend 120m waterfall canyon Thu 07:00.</p>]]></description>
+        <styleUrl>#stage2</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Air_Terjun_Tumpak_Sewu.jpg/960px-Air_Terjun_Tumpak_Sewu.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>112.9169,-8.2303,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>13. Mount Bromo - Cemoro Lawang (Thu Aug 5 - Fri Aug 6 | 1n)</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Bromo-Semeru-Batok-Widodaren.jpg/960px-Bromo-Semeru-Batok-Widodaren.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Online e-ticket ONLY (255k IDR at bromotenggersemeru.id). Fri 03:00 sunrise (2-5C; pack MT100 down) -&gt; catch 14:59 KA Sri Tanjung from Probolinggo (NOT 15:40!).</p>]]></description>
+        <styleUrl>#stage2</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Bromo-Semeru-Batok-Widodaren.jpg/960px-Bromo-Semeru-Batok-Widodaren.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>112.9631,-7.9217,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>14. Kawah Ijen - Banyuwangi (Fri Aug 6 - Sun Aug 8 | 2n)</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Sulfur_mining_in_Kawah_Ijen_-_Indonesia_-_20110608.jpg/960px-Sulfur_mining_in_Kawah_Ijen_-_Indonesia_-_20110608.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Sat Aug 7 hike clears Fri Aug 6 Clean Friday. Online 150k + doctor cert &lt;=3d + gas mask. Full recovery night. Sun ferry + Love Bali Levy (150k IDR).</p>]]></description>
+        <styleUrl>#stage2</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Sulfur_mining_in_Kawah_Ijen_-_Indonesia_-_20110608.jpg/960px-Sulfur_mining_in_Kawah_Ijen_-_Indonesia_-_20110608.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>114.3691,-8.2192,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>15. Uluwatu - Bukit Peninsula (Sun Aug 8 - Tue Aug 10 | 2n)</name>
+        <description>Replaces Canggu gridlock. Peak Aug offshore surf, Padang Padang/Bingin cliffs, Uluwatu Temple &amp; Kecak fire dance.</description>
+        <styleUrl>#stage2</styleUrl>
+        <Point>
+          <coordinates>115.0849,-8.8291,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>16. Ubud (Tue Aug 10 - Fri Aug 13 | 3n)</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/One_Ring_Blender_Render.png/960px-One_Ring_Blender_Render.png&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Arrive Tue Aug 10 BEFORE Wed Aug 11 Galungan processions &amp; roadblocks. Bamboo penjor arches, Tirta Empul melukat, Tegalalang, Tukad Cepung &amp; Leke-Leke.</p>]]></description>
+        <styleUrl>#stage2</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/One_Ring_Blender_Render.png/960px-One_Ring_Blender_Render.png&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>115.2625,-8.5069,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>17. East Bali - Sidemen &amp; Amed (Fri Aug 13 - Mon Aug 16 | 3n)</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Statue_of_God_Vishnu.jpg/960px-Statue_of_God_Vishnu.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Consolidated East Bali base: Sidemen rice valleys, Gembleng Waterfall, Tenganan Bali Aga village, Besakih, Lahangan Sweet Mt Agung sunrise &amp; Tulamben USAT Liberty wreck.</p>]]></description>
+        <styleUrl>#stage2</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Statue_of_God_Vishnu.jpg/960px-Statue_of_God_Vishnu.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>115.4417,-8.4833,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>18. Nusa Penida (Mon Aug 16 - Wed Aug 18 | 2n)</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Broken_Bay%2C_Nusa_Penida.jpg/960px-Broken_Bay%2C_Nusa_Penida.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Morning Bali Eka Jaya fast boat from Padang Bai (check BMKG swell!). Kelingking, Diamond Beach, Manta Point. Tue Aug 17 Indonesian Independence Day.</p>]]></description>
+        <styleUrl>#stage2</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Broken_Bay%2C_Nusa_Penida.jpg/960px-Broken_Bay%2C_Nusa_Penida.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>115.5333,-8.7333,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>19. Gili Trawangan / Gili Air (Wed Aug 18 - Fri Aug 20 | 2n)</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Gili_Islands_Region_map.png/960px-Gili_Islands_Region_map.png&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Direct Bali Eka Jaya fast boat from Penida. East-shore turtle snorkeling &amp; Gili Meno statues (Gili Air recommended for quiet pre-Rinjani sleep).</p>]]></description>
+        <styleUrl>#stage2</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Gili_Islands_Region_map.png/960px-Gili_Islands_Region_map.png&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>116.0434,-8.3539,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>20. Mount Rinjani 3D2N (Fri Aug 20 - Mon Aug 23 | 3n)</name>
+        <description>Fri base-village night (med cert &lt;=1d) + 2 mountain camp nights (Sat-Mon). 2026 TNGR SOP: 250k/day + 290k ins + prior hike proof + shared group.</description>
+        <styleUrl>#stage2</styleUrl>
+        <Point>
+          <coordinates>116.4047,-8.3016,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>21. Senggigi / North Lombok Recovery (Mon Aug 23 - Tue Aug 24 | 1n)</name>
+        <description>Replaces Kuta Lombok: saves ~5h backtracking and sits 25 min inside Wanua Adventure's free Bangsal pickup zone.</description>
+        <styleUrl>#stage2</styleUrl>
+        <Point>
+          <coordinates>116.046,-8.49,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>22. Komodo 4D3N Liveaboard - Wanua Tue Aug 24 (Tue Aug 24 - Fri Aug 27 | 3n)</name>
+        <description>Departs Kayangan Port Tue Aug 24 -&gt; Kenawa, Saleh Bay whale sharks, Komodo dragons, Pink Beach, Padar (SiOra 1,000/day cap; Jan 2026 park night-sailing ban).</description>
+        <styleUrl>#stage2</styleUrl>
+        <Point>
+          <coordinates>119.4833,-8.55,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>23. Labuan Bajo - Indonesia Day 29 Exit (Fri Aug 27 - Sun Aug 29 | 2n)</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Labuan_Bajo%2C_a_port_in_West_Flores%2C_Nusa_Tenggara%2C_Indonesia%3B_January_2020.jpg/960px-Labuan_Bajo%2C_a_port_in_West_Flores%2C_Nusa_Tenggara%2C_Indonesia%3B_January_2020.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>41h sea/ash buffer + Rangko Cave. Exit Day 29 on Flight #4A Sun Aug 29 Scoot TR291 LBJ-&gt;SIN (09:40-12:55, 10 kg cabin free) -&gt; ZERO e-VOA extension!</p>]]></description>
+        <styleUrl>#stage2</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Labuan_Bajo%2C_a_port_in_West_Flores%2C_Nusa_Tenggara%2C_Indonesia%3B_January_2020.jpg/960px-Labuan_Bajo%2C_a_port_in_West_Flores%2C_Nusa_Tenggara%2C_Indonesia%3B_January_2020.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>119.8877,-8.4964,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>24. Singapore Overnight Transit (Sun Aug 29 - Mon Aug 30 | 1n)</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Jewel_Changi_Airport_13-11-2023%281%29.jpg/960px-Jewel_Changi_Airport_13-11-2023%281%29.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Submit SGAC #2. Jewel Rain Vortex + 1n pod -&gt; Flight #4B Mon Aug 30 Singapore Airlines SQ164 SIN-&gt;SAI (08:25-09:40, 25 kg checked bag free).</p>]]></description>
+        <styleUrl>#stage1</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Jewel_Changi_Airport_13-11-2023%281%29.jpg/960px-Jewel_Changi_Airport_13-11-2023%281%29.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>103.9915,1.3644,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>25. Siem Reap - Angkor (Mon Aug 30 - Thu Sep 2 | 3n)</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Front_porch_of_Wat_Damnak.jpg/960px-Front_porch_of_Wat_Damnak.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>$30 stickerless e-Visa + free e-Arrival. SAI airport is 44.7 km E. $62 3-day Angkor Pass incl. Beng Mealea.</p>]]></description>
+        <styleUrl>#stage3</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Front_porch_of_Wat_Damnak.jpg/960px-Front_porch_of_Wat_Damnak.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>103.8597,13.3622,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>26. Phnom Penh (Thu Sep 2 - Sat Sep 4 | 2n)</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Soekarno-Hatta_Airport_aerial_view.jpg/960px-Soekarno-Hatta_Airport_aerial_view.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>6h Giant Ibis bus. Royal Palace, Tuol Sleng S-21 &amp; Choeung Ek Killing Fields.</p>]]></description>
+        <styleUrl>#stage3</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Soekarno-Hatta_Airport_aerial_view.jpg/960px-Soekarno-Hatta_Airport_aerial_view.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>104.9211,11.5694,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>27. Ho Chi Minh City (Sat Sep 4 - Mon Sep 6 | 2n)</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Ho_Chi_Minh_City%2C_City_Hall%2C_2020-01_CN-03.jpg/960px-Ho_Chi_Minh_City%2C_City_Hall%2C_2020-01_CN-03.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>6-7h Giant Ibis via Bavet/Moc Bai. Dutch passport 45d visa-free (Resolution 229/NQ-CP). War Remnants Museum, Cu Chi Tunnels, street food.</p>]]></description>
+        <styleUrl>#stage3</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Ho_Chi_Minh_City%2C_City_Hall%2C_2020-01_CN-03.jpg/960px-Ho_Chi_Minh_City%2C_City_Hall%2C_2020-01_CN-03.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>106.7009,10.7769,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>28. Da Lat (Mon Sep 6 - Wed Sep 8 | 2n)</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Xuan_Huong_Lake_11.jpg/960px-Xuan_Huong_Lake_11.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Datanla Waterfall Canyoning ($63-73), Pongour Waterfall, Crazy House. WEATHER CHECKPOINT: fly DLI-&gt;HAN if severe typhoon hits Hoi An.</p>]]></description>
+        <styleUrl>#stage3</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Xuan_Huong_Lake_11.jpg/960px-Xuan_Huong_Lake_11.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>108.4583,11.9404,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>29. Hoi An (Wed Sep 8 - Sat Sep 11 | 3n)</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/10549-Hoi-An_%2837621348460%29.jpg/960px-10549-Hoi-An_%2837621348460%29.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Replaces 1n Hue rush (Ho Thuy Tien renovated into public park). Ancient Town lanterns, tailoring, My Son &amp; Hai Van Pass Easy Rider ride.</p>]]></description>
+        <styleUrl>#stage3</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/10549-Hoi-An_%2837621348460%29.jpg/960px-10549-Hoi-An_%2837621348460%29.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>108.3319,15.8797,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>30. Phong Nha-Ke Bang (Sat Sep 11 - Mon Sep 13 | 2n)</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Phongnhakebang6.jpg/960px-Phongnhakebang6.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Moved 3d earlier before mid-Sep flood peak. Sat night village + Sun full cave day (Paradise, Dark, River Cave) + Sun night sleeper bus north (or Mon day bus).</p>]]></description>
+        <styleUrl>#stage3</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Phongnhakebang6.jpg/960px-Phongnhakebang6.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>106.1514,17.5372,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>31. Ninh Binh - Tam Coc / Trang An (Mon Sep 13 - Thu Sep 16 | 3n)</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Tam_Coc_by_Tuan_Mai_%22007%22_%288888350545%29.jpg/960px-Tam_Coc_by_Tuan_Mai_%22007%22_%288888350545%29.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Catches Vietnam Mid-Autumn Festival (Tet Trung Thu) Wed Sep 15! Trang An rowboat, Hang Mua, Bich Dong, valley cycling.</p>]]></description>
+        <styleUrl>#stage3</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Tam_Coc_by_Tuan_Mai_%22007%22_%288888350545%29.jpg/960px-Tam_Coc_by_Tuan_Mai_%22007%22_%288888350545%29.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>105.8964,20.2567,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>32. Cat Ba Island &amp; Lan Ha Bay (Thu Sep 16 - Sat Sep 18 | 2n)</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Cat_Ba_town.JPG/960px-Cat_Ba_town.JPG&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>4.5h bus+ferry. Lan Ha Bay kayaking, bioluminescent plankton night paddle &amp; Hospital Cave.</p>]]></description>
+        <styleUrl>#stage3</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Cat_Ba_town.JPG/960px-Cat_Ba_town.JPG&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>107.011,20.795,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>33. Hanoi - Pre-Loop (Sat Sep 18 - Mon Sep 20 | 2n)</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Hanoi_skyline_with_Ba_Vi_Mountain.jpg/960px-Hanoi_skyline_with_Ba_Vi_Mountain.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Old Quarter, Temple of Literature, Train Street, egg coffee &amp; Bia Hoi.</p>]]></description>
+        <styleUrl>#stage3</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Hanoi_skyline_with_Ba_Vi_Mountain.jpg/960px-Hanoi_skyline_with_Ba_Vi_Mountain.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>105.8542,21.0285,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>34. Ha Giang Loop 4D3N (Mon Sep 20 - Fri Sep 24 | 4n)</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Ma_Pi_Leng_Pass_winding_road_Ha_Giang_Vietnam.jpg/960px-Ma_Pi_Leng_Pass_winding_road_Ha_Giang_Vietnam.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Mon night VIP sleeper + Tue-Fri 4D3N Easy Rider ($229 + 260k VND border permit). Monitor Sep typhoon/landslide forecasts.</p>]]></description>
+        <styleUrl>#stage3</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Ma_Pi_Leng_Pass_winding_road_Ha_Giang_Vietnam.jpg/960px-Ma_Pi_Leng_Pass_winding_road_Ha_Giang_Vietnam.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>104.9833,22.8333,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>35. Hanoi / Noi Bai Flight Buffer (Fri Sep 24 - Sat Sep 25 | 1n)</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Domestic_Terminal_of_Noi_Bai_International_Airport_20231213.jpg/960px-Domestic_Terminal_of_Noi_Bai_International_Airport_20231213.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Ha Giang return bus arrives ~22:00 Fri -&gt; full night sleep -&gt; Flight #5 Sat Sep 25 Vietnam Airlines VN931 HAN-&gt;LPQ (12:40-13:50).</p>]]></description>
+        <styleUrl>#stage3</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Domestic_Terminal_of_Noi_Bai_International_Airport_20231213.jpg/960px-Domestic_Terminal_of_Noi_Bai_International_Airport_20231213.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>105.8031,21.2139,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>36a. Luang Prabang - Part 1 (Sat Sep 25 - Mon Sep 27 | 2n)</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Temple_Wat_Xieng_Thong_-_Luang_Prabang_-_Laos.jpg/960px-Temple_Wat_Xieng_Thong_-_Luang_Prabang_-_Laos.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>$40 crisp USD VOA (or $50 e-Visa) + MANDATORY free LDIF arrival QR. Kuang Si Waterfalls, Wat Xieng Thong, Phousi sunset.</p>]]></description>
+        <styleUrl>#stage4</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Temple_Wat_Xieng_Thong_-_Luang_Prabang_-_Laos.jpg/960px-Temple_Wat_Xieng_Thong_-_Luang_Prabang_-_Laos.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>102.1347,19.89,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>37. Nong Khiaw &amp; Muang Ngoi (Mon Sep 27 - Wed Sep 29 | 2n)</name>
+        <description>Upgraded to 2n so 4-5h van + 10:30 Muang Ngoi boat + Pha Daeng Peak sunrise work smoothly.</description>
+        <styleUrl>#stage4</styleUrl>
+        <Point>
+          <coordinates>102.6115,20.5713,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>36b. Luang Prabang - Part 2 (Wed Sep 29 - Thu Sep 30 | 1n)</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Temple_Wat_Xieng_Thong_-_Luang_Prabang_-_Laos.jpg/960px-Temple_Wat_Xieng_Thong_-_Luang_Prabang_-_Laos.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Pre-boat staging night. Take 07:30 tuk-tuk 6.1 km NE to Ban Don Slow Boat Pier.</p>]]></description>
+        <styleUrl>#stage4</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Temple_Wat_Xieng_Thong_-_Luang_Prabang_-_Laos.jpg/960px-Temple_Wat_Xieng_Thong_-_Luang_Prabang_-_Laos.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>102.1347,19.89,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>38. Pakbeng - Mekong Slow Boat Day 1 (Thu Sep 30 - Fri Oct 1 | 1n)</name>
+        <description>Upstream Slow Boat Day 1 (8-10h, 400k LAK total).</description>
+        <styleUrl>#stage4</styleUrl>
+        <Point>
+          <coordinates>101.1317,19.8949,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>39. Huay Xai / Chiang Khong Border Buffer (Fri Oct 1 - Sat Oct 2 | 1n)</name>
+        <description>Upstream boat arrives 16:30-18:30 (misses last public buses). Submit LDIF departure + TH TDAC #2; cross Bridge #4 (open 06-22h).</description>
+        <styleUrl>#stage4</styleUrl>
+        <Point>
+          <coordinates>100.4178,20.27,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>40. Chiang Rai (Sat Oct 2 - Sun Oct 3 | 1n)</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/%E0%B8%AB%E0%B8%AD%E0%B8%99%E0%B8%B2%E0%B8%AC%E0%B8%B4%E0%B8%81%E0%B8%B2%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B8%A3%E0%B8%B2%E0%B8%A2_Chiang_Rai_Clock_Tower.jpg/960px-%E0%B8%AB%E0%B8%AD%E0%B8%99%E0%B8%B2%E0%B8%AC%E0%B8%B4%E0%B8%81%E0%B8%B2%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B8%A3%E0%B8%B2%E0%B8%A2_Chiang_Rai_Clock_Tower.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>White Temple, Blue Temple, Black House &amp; Khun Korn Waterfall. Onward vans to Pai route via Chiang Mai (~7-8h).</p>]]></description>
+        <styleUrl>#stage4</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/%E0%B8%AB%E0%B8%AD%E0%B8%99%E0%B8%B2%E0%B8%AC%E0%B8%B4%E0%B8%81%E0%B8%B2%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B8%A3%E0%B8%B2%E0%B8%A2_Chiang_Rai_Clock_Tower.jpg/960px-%E0%B8%AB%E0%B8%AD%E0%B8%99%E0%B8%B2%E0%B8%AC%E0%B8%B4%E0%B8%81%E0%B8%B2%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B8%A3%E0%B8%B2%E0%B8%A2_Chiang_Rai_Clock_Tower.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>99.8406,19.9105,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>41. Pai + Pa Pae Flexible Retreat (Sun Oct 3 - Thu Oct 7 | 4n)</name>
+        <description><![CDATA[<img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Dhammakaya_cetiya_night.jpg" width="400" /><br/><p>Pai Canyon, Tham Nam Lod Cave, Sai Ngam Hot Springs, Bamboo Bridge + 1-2n Flexible Retreat at Pa Pae (Hwy 1095).</p>]]></description>
+        <styleUrl>#stage4</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://upload.wikimedia.org/wikipedia/commons/c/c3/Dhammakaya_cetiya_night.jpg</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>98.4405,19.3582,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>42. Chiang Mai (Thu Oct 7 - Mon Oct 11 | 4n)</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/0020-%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%AA%E0%B8%B4%E0%B8%87%E0%B8%AB%E0%B9%8C%E0%B8%A7%E0%B8%A3%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%A7%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3.jpg/960px-0020-%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%AA%E0%B8%B4%E0%B8%87%E0%B8%AB%E0%B9%8C%E0%B8%A7%E0%B8%A3%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%A7%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Monk's Trail, Elephant Nature Park, Doi Inthanon Pha Dok Siew (open Oct), Bua Thong Sticky Waterfalls, Sunday Walking Street (Sun Oct 10).</p>]]></description>
+        <styleUrl>#stage4</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/0020-%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%AA%E0%B8%B4%E0%B8%87%E0%B8%AB%E0%B9%8C%E0%B8%A7%E0%B8%A3%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%A7%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3.jpg/960px-0020-%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%AA%E0%B8%B4%E0%B8%87%E0%B8%AB%E0%B9%8C%E0%B8%A7%E0%B8%A3%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%A7%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>98.9986,18.7953,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>43. SRT Sleeper Train #10 -&gt; Ayutthaya Stop (Mon Oct 11 - Tue Oct 12 | 1n)</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/%E0%B8%AA%E0%B8%96%E0%B8%B2%E0%B8%99%E0%B8%B5%E0%B8%AD%E0%B8%A2%E0%B8%B8%E0%B8%98%E0%B8%A2%E0%B8%B2.jpg/960px-%E0%B8%AA%E0%B8%96%E0%B8%B2%E0%B8%99%E0%B8%B5%E0%B8%AD%E0%B8%A2%E0%B8%B8%E0%B8%98%E0%B8%A2%E0%B8%B2.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Dep CNX 18:20 -&gt; arr Ayutthaya 05:23-05:47 (24/7 station luggage storage; temples open 08:00; skip if Oct floods!).</p>]]></description>
+        <styleUrl>#stage4</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/%E0%B8%AA%E0%B8%96%E0%B8%B2%E0%B8%99%E0%B8%B5%E0%B8%AD%E0%B8%A2%E0%B8%B8%E0%B8%98%E0%B8%A2%E0%B8%B2.jpg/960px-%E0%B8%AA%E0%B8%96%E0%B8%B2%E0%B8%99%E0%B8%B5%E0%B8%AD%E0%B8%A2%E0%B8%B8%E0%B8%98%E0%B8%A2%E0%B8%B2.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>100.583,14.3567,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>44. Bangkok Finale (Tue Oct 12 - Thu Oct 14 | 2n)</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/4Y1A1159_Bangkok_%2833536795515%29.jpg/960px-4Y1A1159_Bangkok_%2833536795515%29.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Wed Oct 13 King Bhumibol Memorial Day. Flight #6 Thu Oct 14 BKK -&gt; AMS/DUS (1 day before Fri Oct 15 Ok Phansa).</p>]]></description>
+        <styleUrl>#stage4</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/4Y1A1159_Bangkok_%2833536795515%29.jpg/960px-4Y1A1159_Bangkok_%2833536795515%29.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>100.5018,13.7563,0</coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>2. Verified Transport Hubs &amp; Fixed Pins (23 Hubs)</name>
+      <Placemark>
+        <name>BKK Suvarnabhumi Airport</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Suvarnabhumi_Airport_Logo.png/960px-Suvarnabhumi_Airport_Logo.png&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Flights #1 &amp; #6 hub.</p>]]></description>
+        <styleUrl>#hub</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Suvarnabhumi_Airport_Logo.png/960px-Suvarnabhumi_Airport_Logo.png&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>100.7505,13.6924,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Krung Thep Aphiwat Central Terminal (Bangkok)</name>
+        <description>Main SRT long-distance rail hub.</description>
+        <styleUrl>#hub</styleUrl>
+        <Point>
+          <coordinates>100.5417,13.804,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Nakhon Pathom Railway Station</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Nakhon_Pathom_railway_station_in_the_evening_-_img_01.jpg/960px-Nakhon_Pathom_railway_station_in_the_evening_-_img_01.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Board SRT Express #85 South at 20:52 on Sat Jul 10.</p>]]></description>
+        <styleUrl>#hub</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Nakhon_Pathom_railway_station_in_the_evening_-_img_01.jpg/960px-Nakhon_Pathom_railway_station_in_the_evening_-_img_01.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>100.0443,13.8196,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Surat Thani Railway Station (Phunphin)</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Surat_Thani_skyline.jpg/960px-Surat_Thani_skyline.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Verified station pin (fixed from 14 km S error); alight 06:23 AM for Khao Sok van.</p>]]></description>
+        <styleUrl>#hub</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Surat_Thani_skyline.jpg/960px-Surat_Thani_skyline.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>99.2306,9.1039,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Cheow Lan Lake Ratchaprapha Dam Pier</name>
+        <description>Longtail boat pier 33.3 km E of Khao Sok HQ.</description>
+        <styleUrl>#hub</styleUrl>
+        <Point>
+          <coordinates>98.8245,8.9788,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Donsak Pier</name>
+        <description><![CDATA[<img src="https://upload.wikimedia.org/wikipedia/commons/4/49/Don_Sak_Wat_Khao_Suwan_Pradit.jpg" width="400" /><br/><p>Lomprayah catamaran pier to Koh Tao.</p>]]></description>
+        <styleUrl>#hub</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://upload.wikimedia.org/wikipedia/commons/4/49/Don_Sak_Wat_Khao_Suwan_Pradit.jpg</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>99.745,9.3292,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Ao Nang Nopparat Thara Pier</name>
+        <description>Longtail departure to Railay/Tonsai &amp; ferry to Phi Phi.</description>
+        <styleUrl>#hub</styleUrl>
+        <Point>
+          <coordinates>98.7985,8.0476,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Krabi International Airport (KBV)</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Checkin_counter_at_KBV.jpg/960px-Checkin_counter_at_KBV.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Flight #2 Thu Jul 29 Scoot TR685 -&gt; SIN (17:25).</p>]]></description>
+        <styleUrl>#hub</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Checkin_counter_at_KBV.jpg/960px-Checkin_counter_at_KBV.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>98.9847,8.1008,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Singapore Changi Airport (SIN)</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Jewel_Changi_Airport_13-11-2023%281%29.jpg/960px-Jewel_Changi_Airport_13-11-2023%281%29.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Flights #2, #3, #4A &amp; #4B hub.</p>]]></description>
+        <styleUrl>#hub</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Jewel_Changi_Airport_13-11-2023%281%29.jpg/960px-Jewel_Changi_Airport_13-11-2023%281%29.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>103.9915,1.3644,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Yogyakarta International Airport (YIA)</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/1772022271357282_397a1cda1c_berita_yogyakarta.webp/960px-1772022271357282_397a1cda1c_berita_yogyakarta.webp&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Flight #3 arrival Sun Aug 1 09:30; 36m Airport Train to town.</p>]]></description>
+        <styleUrl>#hub</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/1772022271357282_397a1cda1c_berita_yogyakarta.webp/960px-1772022271357282_397a1cda1c_berita_yogyakarta.webp&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>110.0544,-7.9075,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Padang Bai Fast Boat Harbour (Bali)</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Padangbai_harbour_2017-08-14_%282%29.jpg/960px-Padangbai_harbour_2017-08-14_%282%29.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Morning Bali Eka Jaya fast boat to Nusa Penida.</p>]]></description>
+        <styleUrl>#hub</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Padangbai_harbour_2017-08-14_%282%29.jpg/960px-Padangbai_harbour_2017-08-14_%282%29.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>115.5083,-8.5333,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Bangsal Harbour (North Lombok)</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Gili_Islands_Region_map.png/960px-Gili_Islands_Region_map.png&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Arrival from Gilis; Rinjani &amp; Wanua Adventure meeting point.</p>]]></description>
+        <styleUrl>#hub</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Gili_Islands_Region_map.png/960px-Gili_Islands_Region_map.png&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>116.0999,-8.3945,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Kayangan Port (East Lombok)</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Flag_of_Perlis.svg/960px-Flag_of_Perlis.svg.png&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Wanua Adventure Komodo 4D3N liveaboard boarding (Tue Aug 24).</p>]]></description>
+        <styleUrl>#hub</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Flag_of_Perlis.svg/960px-Flag_of_Perlis.svg.png&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>116.6747,-8.4866,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Komodo International Airport (LBJ)</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Labuan_Bajo%2C_a_port_in_West_Flores%2C_Nusa_Tenggara%2C_Indonesia%3B_January_2020.jpg/960px-Labuan_Bajo%2C_a_port_in_West_Flores%2C_Nusa_Tenggara%2C_Indonesia%3B_January_2020.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Flight #4A Sun Aug 29 Scoot TR291 -&gt; SIN (09:40).</p>]]></description>
+        <styleUrl>#hub</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Labuan_Bajo%2C_a_port_in_West_Flores%2C_Nusa_Tenggara%2C_Indonesia%3B_January_2020.jpg/960px-Labuan_Bajo%2C_a_port_in_West_Flores%2C_Nusa_Tenggara%2C_Indonesia%3B_January_2020.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>119.8892,-8.4867,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Siem Reap Angkor International Airport (SAI)</name>
+        <description>Flight #4B Mon Aug 30 arrival (44.7 km E of old REP).</description>
+        <styleUrl>#hub</styleUrl>
+        <Point>
+          <coordinates>104.2238,13.3697,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Bavet / Moc Bai Cambodia-Vietnam Border</name>
+        <description>Giant Ibis overland crossing Phnom Penh -&gt; HCMC.</description>
+        <styleUrl>#hub</styleUrl>
+        <Point>
+          <coordinates>106.1654,11.0734,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Hanoi Noi Bai International Airport (HAN)</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Domestic_Terminal_of_Noi_Bai_International_Airport_20231213.jpg/960px-Domestic_Terminal_of_Noi_Bai_International_Airport_20231213.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Flight #5 Sat Sep 25 VN931 -&gt; LPQ (12:40).</p>]]></description>
+        <styleUrl>#hub</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Domestic_Terminal_of_Noi_Bai_International_Airport_20231213.jpg/960px-Domestic_Terminal_of_Noi_Bai_International_Airport_20231213.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>105.8031,21.2139,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Luang Prabang International Airport (LPQ)</name>
+        <description>Flight #5 arrival.</description>
+        <styleUrl>#hub</styleUrl>
+        <Point>
+          <coordinates>102.1608,19.8972,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Luang Prabang Slow Boat Pier (Ban Don)</name>
+        <description>6.1 km NE of Old Town (07:30 tuk-tuk on Thu Sep 30).</description>
+        <styleUrl>#hub</styleUrl>
+        <Point>
+          <coordinates>102.1806,19.9246,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Fourth Thai-Lao Friendship Bridge</name>
+        <description>Huay Xai / Chiang Khong border crossing (open 06:00-22:00).</description>
+        <styleUrl>#hub</styleUrl>
+        <Point>
+          <coordinates>100.4539,20.2139,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Pa Pae Meditation Retreat (Hwy 1095)</name>
+        <description>Verified Hwy 1095 location (fixed from 8.6 km N error).</description>
+        <styleUrl>#hub</styleUrl>
+        <Point>
+          <coordinates>98.7124,19.1142,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Chiang Mai Railway Station</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Chiang_Mai_Thailand_Chiang-Mai-Railway-Station-01.jpg/960px-Chiang_Mai_Thailand_Chiang-Mai-Railway-Station-01.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Board SRT Train #10 South at 18:20 on Mon Oct 11.</p>]]></description>
+        <styleUrl>#hub</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Chiang_Mai_Thailand_Chiang-Mai-Railway-Station-01.jpg/960px-Chiang_Mai_Thailand_Chiang-Mai-Railway-Station-01.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>99.0169,18.7836,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Ayutthaya Railway Station</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/%E0%B8%AA%E0%B8%96%E0%B8%B2%E0%B8%99%E0%B8%B5%E0%B8%AD%E0%B8%A2%E0%B8%B8%E0%B8%98%E0%B8%A2%E0%B8%B2.jpg/960px-%E0%B8%AA%E0%B8%96%E0%B8%B2%E0%B8%99%E0%B8%B5%E0%B8%AD%E0%B8%A2%E0%B8%B8%E0%B8%98%E0%B8%A2%E0%B8%B2.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>24/7 left-luggage room; alight 05:23-05:47 Tue Oct 12.</p>]]></description>
+        <styleUrl>#hub</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/%E0%B8%AA%E0%B8%96%E0%B8%B2%E0%B8%99%E0%B8%B5%E0%B8%AD%E0%B8%A2%E0%B8%B8%E0%B8%98%E0%B8%A2%E0%B8%B2.jpg/960px-%E0%B8%AA%E0%B8%96%E0%B8%B2%E0%B8%99%E0%B8%B5%E0%B8%AD%E0%B8%A2%E0%B8%B8%E0%B8%98%E0%B8%A2%E0%B8%B2.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>100.583,14.3567,0</coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>3. Mode-Coded Transit Lines (Flights, Rail, Sea, Road &amp; Motorbike)</name>
+      <Placemark>
+        <name>FLIGHT #2: Krabi (KBV) -&gt; Singapore (SIN) [Thu Jul 29 TR685]</name>
+        <description>Scoot TR685 17:25-20:20 (10 kg cabin free).</description>
+        <styleUrl>#line_flight</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>98.9847,8.1008,0 103.9915,1.3644,0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>FLIGHT #3: Singapore (SIN) -&gt; Yogyakarta (YIA) [Sun Aug 1 TR248]</name>
+        <description>Scoot TR248 08:00-09:30 (10 kg cabin free).</description>
+        <styleUrl>#line_flight</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>103.9915,1.3644,0 110.0544,-7.9075,0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>FLIGHT #4A: Labuan Bajo (LBJ) -&gt; Singapore (SIN) [Sun Aug 29 TR291]</name>
+        <description>Indonesia Day 29 exit: Scoot TR291 09:40-12:55.</description>
+        <styleUrl>#line_flight</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>119.8892,-8.4867,0 103.9915,1.3644,0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>FLIGHT #4B: Singapore (SIN) -&gt; Siem Reap (SAI) [Mon Aug 30 SQ164]</name>
+        <description>Singapore Airlines SQ164 08:25-09:40 (25 kg checked free).</description>
+        <styleUrl>#line_flight</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>103.9915,1.3644,0 104.2238,13.3697,0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>FLIGHT #5: Hanoi (HAN) -&gt; Luang Prabang (LPQ) [Sat Sep 25 VN931]</name>
+        <description>Vietnam Airlines VN931 12:40-13:50.</description>
+        <styleUrl>#line_flight</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>105.8031,21.2139,0 102.1608,19.8972,0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>ROAD: Bangkok -&gt; Kanchanaburi -&gt; Nakhon Pathom</name>
+        <description>Bus + evening station transfer.</description>
+        <styleUrl>#line_road</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>100.5018,13.7563,0 99.5328,14.0228,0 100.0443,13.8196,0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>RAIL: Nakhon Pathom -&gt; Surat Thani (SRT Express #85)</name>
+        <description>Overnight sleeper 20:52 -&gt; 06:23 AM.</description>
+        <styleUrl>#line_rail</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>100.0443,13.8196,0 99.2306,9.1039,0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>ROAD: Surat Thani -&gt; Khao Sok -&gt; Cheow Lan Pier -&gt; Donsak Pier</name>
+        <description>Shared minivans.</description>
+        <styleUrl>#line_road</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>99.2306,9.1039,0 98.5284,8.9158,0 98.8245,8.9788,0 99.745,9.3292,0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>SEA: Gulf &amp; Andaman Crossings (Donsak -&gt; Tao -&gt; Phangan -&gt; Krabi -&gt; Railay -&gt; Phi Phi -&gt; Krabi Town)</name>
+        <description>Catamarans, longtails &amp; ferries.</description>
+        <styleUrl>#line_sea</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>99.745,9.3292,0 99.8381,10.09,0 100.03,9.74,0 99.745,9.3292,0 98.8235,8.0322,0 98.8394,8.0106,0 98.7786,7.7529,0 98.9063,8.0863,0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>RAIL: Java Overland (YIA -&gt; Yogya -&gt; Malang -&gt; Tumpak Sewu -&gt; Bromo -&gt; Probolinggo -&gt; Banyuwangi)</name>
+        <description>KAI Malioboro Ekspres + 14:59 Sri Tanjung.</description>
+        <styleUrl>#line_rail</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>110.0544,-7.9075,0 110.3644,-7.8014,0 112.6326,-7.9778,0 112.9169,-8.2303,0 112.9631,-7.9217,0 113.2158,-7.7543,0 114.3691,-8.2192,0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>ROAD: Bali Overland (Banyuwangi Ferry -&gt; Uluwatu -&gt; Ubud -&gt; East Bali -&gt; Padang Bai)</name>
+        <description>Shuttle &amp; private drivers.</description>
+        <styleUrl>#line_road</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>114.3691,-8.2192,0 114.435,-8.163,0 115.0849,-8.8291,0 115.2625,-8.5069,0 115.4417,-8.4833,0 115.5083,-8.5333,0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>SEA: Bali Eka Jaya Fast Boats (Padang Bai -&gt; Penida -&gt; Gili -&gt; Bangsal)</name>
+        <description>Morning fast-boat chain.</description>
+        <styleUrl>#line_sea</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>115.5083,-8.5333,0 115.5333,-8.7333,0 116.0434,-8.3539,0 116.0999,-8.3945,0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>ROAD: Lombok Rinjani &amp; Senggigi Loop (Bangsal -&gt; Senaru -&gt; Senggigi -&gt; Bangsal -&gt; Kayangan Port)</name>
+        <description>Eliminates Kuta Lombok backtrack.</description>
+        <styleUrl>#line_road</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>116.0999,-8.3945,0 116.4047,-8.3016,0 116.046,-8.49,0 116.0999,-8.3945,0 116.6747,-8.4866,0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>SEA: Wanua Komodo 4D3N Liveaboard (Kayangan Port -&gt; Komodo -&gt; Labuan Bajo)</name>
+        <description>Tue Aug 24 - Fri Aug 27 sailing.</description>
+        <styleUrl>#line_sea</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>116.6747,-8.4866,0 119.4833,-8.55,0 119.8877,-8.4964,0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>ROAD: Cambodia &amp; Vietnam Spine (Siem Reap -&gt; Phnom Penh -&gt; Bavet -&gt; HCMC -&gt; Da Lat -&gt; Hoi An -&gt; Phong Nha -&gt; Ninh Binh -&gt; Cat Ba -&gt; Hanoi)</name>
+        <description>Giant Ibis &amp; Vietnamese sleeper buses.</description>
+        <styleUrl>#line_road</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>103.8597,13.3622,0 104.9211,11.5694,0 106.1654,11.0734,0 106.7009,10.7769,0 108.4583,11.9404,0 108.3319,15.8797,0 106.1514,17.5372,0 105.8964,20.2567,0 107.011,20.795,0 105.8542,21.0285,0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>MOTORBIKE: Ha Giang Loop 4D3N (Hanoi -&gt; Ha Giang -&gt; Dong Van -&gt; Ma Pi Leng -&gt; Du Gia -&gt; Hanoi)</name>
+        <description>Easy Rider 4D3N loop + VIP sleeper buses.</description>
+        <styleUrl>#line_moto</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>105.8542,21.0285,0 104.9833,22.8333,0 105.3636,23.2778,0 105.405,23.245,0 105.23,22.94,0 104.9833,22.8333,0 105.8031,21.2139,0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>ROAD: Northern Laos Side Trip (Luang Prabang &lt;-&gt; Nong Khiaw)</name>
+        <description>Minivan + Nam Ou River boat.</description>
+        <styleUrl>#line_road</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>102.1347,19.89,0 102.6115,20.5713,0 102.1347,19.89,0 102.1806,19.9246,0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>RIVER: Upstream Mekong Slow Boat (Ban Don Pier -&gt; Pakbeng -&gt; Huay Xai)</name>
+        <description>2-day wooden riverboat.</description>
+        <styleUrl>#line_sea</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>102.1806,19.9246,0 101.1317,19.8949,0 100.4178,20.27,0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>ROAD: Northern Thailand Corridor (Bridge #4 -&gt; Chiang Rai -&gt; Chiang Mai -&gt; Pai -&gt; Pa Pae -&gt; Chiang Mai)</name>
+        <description>Routed via Chiang Mai hub.</description>
+        <styleUrl>#line_road</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>100.4539,20.2139,0 99.8406,19.9105,0 98.9986,18.7953,0 98.4405,19.3582,0 98.7124,19.1142,0 98.9986,18.7953,0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>RAIL: Chiang Mai -&gt; Ayutthaya -&gt; Bangkok (SRT Train #10)</name>
+        <description>Overnight sleeper 18:20 -&gt; 05:23-05:47 Ayutthaya -&gt; 1h commuter train to BKK.</description>
+        <styleUrl>#line_rail</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>99.0169,18.7836,0 100.583,14.3567,0 100.5417,13.804,0</coordinates>
+        </LineString>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>4. Headline Temples, Caves, Volcanoes &amp; Adventure Anchors (24 Pins)</name>
+      <Placemark>
+        <name>Grand Palace, Wat Pho &amp; Wat Arun (Bangkok)</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Wat_Phra_Kaew_by_Ninara_TSP_edit_crop.jpg/960px-Wat_Phra_Kaew_by_Ninara_TSP_edit_crop.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Classic riverfront temples + Song Wat &amp; Chinatown food.</p>]]></description>
+        <styleUrl>#sight</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Wat_Phra_Kaew_by_Ninara_TSP_edit_crop.jpg/960px-Wat_Phra_Kaew_by_Ninara_TSP_edit_crop.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>100.4913,13.75,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Erawan 7-Tier Waterfalls (Kanchanaburi)</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Erawan_Waterfall%2C_Kanchanaburi_Province%2C_Thailand_-_June_2004.jpg/960px-Erawan_Waterfall%2C_Kanchanaburi_Province%2C_Thailand_-_June_2004.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Emerald limestone cascades (300 THB).</p>]]></description>
+        <styleUrl>#nature</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Erawan_Waterfall%2C_Kanchanaburi_Province%2C_Thailand_-_June_2004.jpg/960px-Erawan_Waterfall%2C_Kanchanaburi_Province%2C_Thailand_-_June_2004.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>99.1449,14.3688,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Coral Cave / Pakarang Cave (Khao Sok)</name>
+        <description>Jungle hike + bamboo raft inside Cheow Lan Lake (Nam Talu closed Jun-Nov).</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>98.718,9.012,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Koh Nang Yuan &amp; John-Suwan Viewpoint (Koh Tao)</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Ban_Mae_Haad_Ko_Tao.jpg/960px-Ban_Mae_Haad_Ko_Tao.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Sandbar islets &amp; granite ridge panorama.</p>]]></description>
+        <styleUrl>#nature</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Ban_Mae_Haad_Ko_Tao.jpg/960px-Ban_Mae_Haad_Ko_Tao.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>99.8128,10.1181,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Haad Rin Full Moon Beach (Koh Phangan)</name>
+        <description>Shifted Full Moon Party Tue Jul 20 (closed-toe shoes).</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>100.068,9.675,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Dragon's Crest / Ngon Nak Trail (Krabi)</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Friedrich-Johann-Justin-Bertuch_Mythical-Creature-Dragon_1806.jpg/960px-Friedrich-Johann-Justin-Bertuch_Mythical-Creature-Dragon_1806.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>200 THB entry, strict 14:00 gate cutoff.</p>]]></description>
+        <styleUrl>#nature</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Friedrich-Johann-Justin-Bertuch_Mythical-Creature-Dragon_1806.jpg/960px-Friedrich-Johann-Justin-Bertuch_Mythical-Creature-Dragon_1806.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>98.761,8.093,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Maya Bay (Phi Phi Leh)</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Lifeguard_stand%2C_Miami_Beach.jpg/960px-Lifeguard_stand%2C_Miami_Beach.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Visit Wed Jul 28 right before Aug 1 closure (knee-deep wading only, 400 THB).</p>]]></description>
+        <styleUrl>#nature</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Lifeguard_stand%2C_Miami_Beach.jpg/960px-Lifeguard_stand%2C_Miami_Beach.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>98.7658,7.6779,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Gardens by the Bay &amp; Cloud Forest (Singapore)</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Supertree_Grove%2C_Gardens_by_the_Bay%2C_Singapore_-_20120712-02.jpg/960px-Supertree_Grove%2C_Gardens_by_the_Bay%2C_Singapore_-_20120712-02.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Supertree Grove free light show &amp; cooled conservatories.</p>]]></description>
+        <styleUrl>#nature</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Supertree_Grove%2C_Gardens_by_the_Bay%2C_Singapore_-_20120712-02.jpg/960px-Supertree_Grove%2C_Gardens_by_the_Bay%2C_Singapore_-_20120712-02.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>103.8636,1.2816,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Borobudur &amp; Prambanan Temples (Yogyakarta)</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Pradaksina.jpg/960px-Pradaksina.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Borobudur structure climb (455k IDR) + Prambanan (400k IDR) + Tue Ramayana Ballet.</p>]]></description>
+        <styleUrl>#sight</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Pradaksina.jpg/960px-Pradaksina.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>110.2038,-7.6079,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Jomblang Cave (Yogyakarta)</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Lokasi_DIY_Kabupaten_Gunungkidul.svg/960px-Lokasi_DIY_Kabupaten_Gunungkidul.svg.png&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>60m vertical rappel into Heaven's Light.</p>]]></description>
+        <styleUrl>#nature</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Lokasi_DIY_Kabupaten_Gunungkidul.svg/960px-Lokasi_DIY_Kabupaten_Gunungkidul.svg.png&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>110.6381,-8.0285,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Tirta Empul &amp; Tegalalang (Ubud)</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Bali_-_bathing_%28Melukat%29_at_Pura_Tirta_Empul_%282025%29_-_img_07.jpg/960px-Bali_-_bathing_%28Melukat%29_at_Pura_Tirta_Empul_%282025%29_-_img_07.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Holy spring purification &amp; rice terraces (Galungan Wed Aug 11).</p>]]></description>
+        <styleUrl>#sight</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Bali_-_bathing_%28Melukat%29_at_Pura_Tirta_Empul_%282025%29_-_img_07.jpg/960px-Bali_-_bathing_%28Melukat%29_at_Pura_Tirta_Empul_%282025%29_-_img_07.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>115.3153,-8.4157,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>USAT Liberty Shipwreck (Tulamben, East Bali)</name>
+        <description><![CDATA[<img src="https://upload.wikimedia.org/wikipedia/commons/a/a0/USAT_Liberty.jpg" width="400" /><br/><p>Shore-snorkelable WWII wreck.</p>]]></description>
+        <styleUrl>#nature</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://upload.wikimedia.org/wikipedia/commons/a/a0/USAT_Liberty.jpg</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>115.5931,-8.2741,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Kelingking &amp; Manta Point (Nusa Penida)</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Broken_Bay%2C_Nusa_Penida.jpg/960px-Broken_Bay%2C_Nusa_Penida.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Limestone sea cliffs &amp; reef manta rays.</p>]]></description>
+        <styleUrl>#nature</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Broken_Bay%2C_Nusa_Penida.jpg/960px-Broken_Bay%2C_Nusa_Penida.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>115.4735,-8.7509,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Saleh Bay Whale Sharks &amp; Padar Island (Komodo)</name>
+        <description>Wanua 4D3N liveaboard highlights.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>119.5618,-8.6476,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Angkor Wat, Bayon &amp; Ta Prohm (Siem Reap)</name>
+        <description>$62 3-day Angkor Pass incl. Beng Mealea.</description>
+        <styleUrl>#sight</styleUrl>
+        <Point>
+          <coordinates>103.867,13.4125,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Datanla Waterfall Canyoning (Da Lat)</name>
+        <description>Rappelling &amp; waterfall slides ($63-73).</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>108.4494,11.9044,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Paradise Cave &amp; Dark Cave (Phong Nha)</name>
+        <description><![CDATA[<img src="https://upload.wikimedia.org/wikipedia/commons/3/37/Jaskiniaraj.jpg" width="400" /><br/><p>Cathedral karst cavern + river zipline &amp; mud bath.</p>]]></description>
+        <styleUrl>#nature</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://upload.wikimedia.org/wikipedia/commons/3/37/Jaskiniaraj.jpg</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>106.223,17.5192,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Trang An &amp; Hang Mua (Ninh Binh)</name>
+        <description><![CDATA[<img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Muaxuantamcoc.jpg" width="400" /><br/><p>3h bamboo rowboat caves + 500-step dragon ridge.</p>]]></description>
+        <styleUrl>#nature</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://upload.wikimedia.org/wikipedia/commons/0/08/Muaxuantamcoc.jpg</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>105.9158,20.2507,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Ma Pi Leng Pass &amp; Tu San Canyon (Ha Giang)</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/S%C3%B4ng_Nho_Qu%E1%BA%BF_2022_-_NKS.jpg/960px-S%C3%B4ng_Nho_Qu%E1%BA%BF_2022_-_NKS.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>800m gorge &amp; Nho Que River boat ride.</p>]]></description>
+        <styleUrl>#nature</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/S%C3%B4ng_Nho_Qu%E1%BA%BF_2022_-_NKS.jpg/960px-S%C3%B4ng_Nho_Qu%E1%BA%BF_2022_-_NKS.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>105.405,23.2469,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Kuang Si Waterfalls (Luang Prabang)</name>
+        <description>Turquoise travertine pools &amp; bear sanctuary.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>101.9922,19.7494,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Pha Daeng Peak &amp; Muang Ngoi (Nong Khiaw)</name>
+        <description>Sunrise above clouds over Nam Ou canyon.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>102.625,20.5765,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Wat Rong Khun — White Temple (Chiang Rai)</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Wat_Rong_Khun_-_Chiang_Rai.jpg/960px-Wat_Rong_Khun_-_Chiang_Rai.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Mirrored contemporary temple.</p>]]></description>
+        <styleUrl>#sight</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Wat_Rong_Khun_-_Chiang_Rai.jpg/960px-Wat_Rong_Khun_-_Chiang_Rai.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>99.7634,19.8242,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Tham Nam Lod Cave &amp; Pai Canyon (Pai)</name>
+        <description><![CDATA[<img src="https://thumb.wikimedia.org/wikipedia/en/thumb/4/49/Tham_Lot_Cave_Exit_2025.jpg/960px-Tham_Lot_Cave_Exit_2025.jpg&utm_campaign=api&utm_content=thumbnail" width="400" /><br/><p>Bamboo lantern raft through giant river cavern.</p>]]></description>
+        <styleUrl>#nature</styleUrl>
+        <ExtendedData>
+          <Data name="gx_media_links"><value>https://thumb.wikimedia.org/wikipedia/en/thumb/4/49/Tham_Lot_Cave_Exit_2025.jpg/960px-Tham_Lot_Cave_Exit_2025.jpg&amp;utm_campaign=api&amp;utm_content=thumbnail</value></Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>98.2797,19.5674,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Elephant Nature Park &amp; Wat Pha Lat (Chiang Mai)</name>
+        <description>Ethical sanctuary + Monk's Trail forest hike.</description>
+        <styleUrl>#nature</styleUrl>
+        <Point>
+          <coordinates>98.8594,19.2144,0</coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+  </Document>
+</kml>

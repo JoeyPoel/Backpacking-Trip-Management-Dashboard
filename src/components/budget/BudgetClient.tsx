@@ -143,7 +143,7 @@ export function BudgetClient({ data }: { data: BudgetData }) {
           </p>
           <p className="mt-1 text-xs font-medium text-stone-700">
             {isSea
-              ? "100n Gulf + Andaman · KBV→SIN saves €100–€150"
+              ? "€7,619 no-Rabies · €7,813 w/ Rabies (+€194)"
               : `${formatEur(perNightEur)}/night across ${totalNights} nights`}
           </p>
         </Card>
@@ -198,8 +198,8 @@ export function BudgetClient({ data }: { data: BudgetData }) {
             <span>Include Pre-Trip One-Bag Gear Spend in Combined Grand Total</span>
           </label>
           <p className="text-xs text-stone-600">
-            Non-destructive overlay: keeps audited 4-pillar trip math unchanged and excludes Airalo
-            eSIM (€63.88) to prevent double-counting.
+            Non-destructive overlay: keeps audited trip math unchanged and excludes Airalo
+            eSIM (€85) to prevent double-counting.
           </p>
         </div>
 

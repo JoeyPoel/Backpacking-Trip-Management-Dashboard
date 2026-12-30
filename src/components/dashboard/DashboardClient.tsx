@@ -265,11 +265,11 @@ export function DashboardClient({ data }: { data: DashboardData }) {
             </div>
             <p className="mt-1.5 font-serif text-lg font-semibold text-stone-950">
               {isSea
-                ? `${data.activePlan?.totalNights ?? 100}n · e-VOA + ext`
+                ? "29d ID e-VOA · Zero ext."
                 : (data.activePlan?.indonesiaVisaType ?? "Verified")}
             </p>
             <p className="mt-1 text-xs font-medium text-stone-700">
-              {isSea ? "Only bottleneck: Indonesia" : `${data.stages.length} stages compliant`}
+              {isSea ? "All 6 countries compliant" : `${data.stages.length} stages compliant`}
             </p>
           </Card>
         </Link>

@@ -18,13 +18,11 @@ import { formatEur } from "@/lib/fx";
 import type { getFlightsAndTransitData } from "@/server/services/flights";
 
 const REGIONAL_FLIGHT_PHOTOS: Record<string, string> = {
-  "reg-usm-sin": "/images/destinations/singapore.webp",
-  "reg-sin-yia": "/images/destinations/java-bromo.webp",
-  "reg-lbj-sai": "/images/destinations/bangkok.webp",
-  "reg-han-lpq": "/images/destinations/taman-negara.webp",
-  "reg-cnx-urt": "/images/destinations/thai-islands.webp",
-  "reg-pen-kbr": "/images/destinations/perhentian.webp",
-  "reg-lbj-dps": "/images/destinations/bali-ubud.webp",
+  "reg-flight-2-kbv-sin": "/images/destinations/singapore.webp",
+  "reg-flight-3-sin-yia": "/images/destinations/java-bromo.webp",
+  "reg-flight-4a-lbj-sin": "/images/destinations/singapore.webp",
+  "reg-flight-4b-sin-sai": "/images/destinations/bangkok.webp",
+  "reg-flight-5-han-lpq": "/images/destinations/taman-negara.webp",
 };
 
 type FlightsData = Awaited<ReturnType<typeof getFlightsAndTransitData>>;
@@ -123,7 +121,7 @@ export function FlightsClient({ data }: { data: FlightsData }) {
             Section A — Intercontinental Strategy Matrix
           </h2>
           <span className="rounded-lg border border-stone-200 bg-white px-2.5 py-1 font-mono text-xs font-medium text-stone-700">
-            Flight #1 PAID (€630) · Return Flight #6 target €600 (Oct 14)
+            Flight #1 PAID (€630) · Return #6 1-stop ~€370 (Oct 14)
           </span>
         </div>
 
@@ -323,7 +321,7 @@ export function FlightsClient({ data }: { data: FlightsData }) {
       {/* Section B: Boarding-Pass Regional Hops + Bypass Options */}
       <section className="space-y-3">
         <h2 className="font-serif text-lg font-medium text-stone-900">
-          Section B — 4 Required Regional Flights &amp; Optional TH→MY Bypass
+          Section B — Regional Flights (#2, #3, #4A/#4B, #5) &amp; Storm Bypass
         </h2>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {regionalCore.map((fl) => {
@@ -488,8 +486,14 @@ export function FlightsClient({ data }: { data: FlightsData }) {
               Basic/Standard 2×23 kg), KLM / China Southern Standard (1×23 kg).
             </li>
             <li>
-              <strong className="text-sky-700">Regional Freebies:</strong> Firefly FY2446 (10 kg
-              checked + 7 kg carry-on FREE); Scoot TR248 (10 kg cabin FREE across 2 pieces).
+              <strong className="text-sky-700">Regional Freebies:</strong> Scoot TR685 / TR248 /
+              TR291 (10 kg cabin FREE); Singapore Airlines SQ164 (25 kg checked bag FREE + 7 kg
+              cabin); avoids AirAsia 7 kg cabin trap.
+            </li>
+            <li>
+              <strong className="text-amber-800">Power Bank Rule (Jan 1, 2027):</strong> SIA &amp;
+              Scoot strictly enforce &gt;100 Wh bans — crisp factory Wh label required, seat pocket
+              only, never overhead bin or charging in flight.
             </li>
           </ul>
         </Card>

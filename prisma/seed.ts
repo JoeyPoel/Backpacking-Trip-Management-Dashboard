@@ -17,13 +17,14 @@ import { seedWishlistAndFlex } from "./seeds/wishlist";
 import { seedVaccinations } from "./seeds/vaccinations";
 
 /**
- * Orchestrates idempotent seeding of the updated 6-country Southeast Asia 2027 Solo Master Trip
- * (100n, Mon Jul 5 – Thu Oct 14, 2027, 43 bases, 318 KML map features, Gulf + Andaman Coast, no Flores loop).
+ * Orchestrates idempotent seeding of the Final Adjusted 6-country Southeast Asia 2027 Solo Master Trip
+ * (100n, Mon Jul 5 – Thu Oct 14, 2027, 8 stages, 45 stops, 6 flights, 29d ID e-VOA w/ zero extension,
+ * 113 KML map features).
  * Cleans obsolete seeded child rows on `sea-2027-solo` while preserving user-created records
  * and leaving all other saved tours untouched.
  */
 async function main(): Promise<void> {
-  console.log("Seeding Southeast Asia 2027 — 100-Night Gulf + Andaman Master Trip...");
+  console.log("Seeding Southeast Asia 2027 — Final Adjusted 100-Night Solo Master Trip...");
 
   const existingActive = await prisma.trip.findFirst({ where: { isActive: true } });
 
@@ -38,7 +39,7 @@ async function main(): Promise<void> {
       homeCurrency: "EUR",
       isActive: !existingActive,
       isSeeded: true,
-      notes: "100n Solo Master Plan — Gulf + Andaman Coast, No Flores (€7,700 Sweet Spot / €7,070 cash needed — €630 outbound flight paid).",
+      notes: "100n Final Adjusted Solo Master Plan — 29d ID e-VOA (zero ext.), 6 flights, €7,619 no-Rabies / €7,813 w/ Rabies (€630 outbound paid).",
     },
     update: {
       title: "Southeast Asia 2027 Solo",
@@ -46,7 +47,7 @@ async function main(): Promise<void> {
       regionLabel: "6 Countries · SEA",
       coverImage: "/images/destinations/komodo-rinjani.webp",
       isSeeded: true,
-      notes: "100n Solo Master Plan — Gulf + Andaman Coast, No Flores (€7,700 Sweet Spot / €7,070 cash needed — €630 outbound flight paid).",
+      notes: "100n Final Adjusted Solo Master Plan — 29d ID e-VOA (zero ext.), 6 flights, €7,619 no-Rabies / €7,813 w/ Rabies (€630 outbound paid).",
     },
   });
 
