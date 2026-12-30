@@ -2,7 +2,9 @@
 
 import { useMemo, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { Clock } from "lucide-react";
 import { ItineraryDayStoryline } from "@/components/itinerary/ItineraryDayStoryline";
 import { ItineraryPlanCompare } from "@/components/itinerary/ItineraryPlanCompare";
 import { ItineraryStopCard } from "@/components/itinerary/ItineraryStopCard";
@@ -170,34 +172,43 @@ export function ItineraryClient({
           `${data.activeTrip.subtitle} · ${data.activePlan?.totalNights ?? data.stages.reduce((a, s) => a + s.nights, 0)} nights`
         }
         actions={
-          <div className="grid w-full grid-cols-3 rounded-xl border border-stone-300 bg-white p-1 sm:flex sm:w-auto">
-            {(
-              [
-                { id: "stages" as const, label: "Journey" },
-                { id: "days" as const, label: `${data.days.length} Days` },
-                ...(primaryPlan && secondaryPlan
-                  ? [
-                      {
-                        id: "compare" as const,
-                        label: `${primaryPlan.totalNights}n vs ${secondaryPlan.totalNights}n`,
-                      },
-                    ]
-                  : []),
-              ]
-            ).map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setViewMode(tab.id)}
-                className={`min-h-[38px] rounded-lg px-3 py-1.5 text-center text-xs font-semibold transition-colors ${
-                  viewMode === tab.id
-                    ? "bg-stone-900 text-white"
-                    : "text-stone-700 hover:text-stone-950"
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
+          <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
+            <Link
+              href="/pacing"
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-xs font-semibold text-stone-900 hover:bg-stone-50"
+            >
+              <Clock className="h-3.5 w-3.5 text-amber-700" />
+              Nights &amp; Travel
+            </Link>
+            <div className="grid flex-1 grid-cols-3 rounded-xl border border-stone-300 bg-white p-1 sm:flex sm:flex-none">
+              {(
+                [
+                  { id: "stages" as const, label: "Journey" },
+                  { id: "days" as const, label: `${data.days.length} Days` },
+                  ...(primaryPlan && secondaryPlan
+                    ? [
+                        {
+                          id: "compare" as const,
+                          label: `${primaryPlan.totalNights}n vs ${secondaryPlan.totalNights}n`,
+                        },
+                      ]
+                    : []),
+                ]
+              ).map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setViewMode(tab.id)}
+                  className={`min-h-[38px] rounded-lg px-3 py-1.5 text-center text-xs font-semibold transition-colors ${
+                    viewMode === tab.id
+                      ? "bg-stone-900 text-white"
+                      : "text-stone-700 hover:text-stone-950"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
           </div>
         }
       />
