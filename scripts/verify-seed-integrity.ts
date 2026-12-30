@@ -106,8 +106,18 @@ async function main(): Promise<void> {
 
   const mapPins = await prisma.mapPin.findMany({ where: { tripId: seaTrip.id } });
   const routeLegs = await prisma.mapRouteLeg.findMany({ where: { tripId: seaTrip.id } });
-  assert.equal(mapPins.length, 93, `Expected 93 KML pins, got ${mapPins.length}`);
+  assert.equal(mapPins.length, 172, `Expected 172 KML pins (93 spine + 79 supplementary), got ${mapPins.length}`);
   assert.equal(routeLegs.length, 20, `Expected 20 KML route legs, got ${routeLegs.length}`);
+  const detourPins = mapPins.filter((p) => p.layer === "OFF_ROUTE_DETOURS");
+  const sleepsPins = mapPins.filter((p) => p.layer === "EXTRA_SLEEPS");
+  const fearsPins = mapPins.filter((p) => p.layer === "EXTRA_FEARS");
+  const oceanPins = mapPins.filter((p) => p.layer === "EXTRA_OCEAN");
+  const culturePins = mapPins.filter((p) => p.layer === "EXTRA_CULTURE");
+  assert.equal(detourPins.length, 49, `Expected 49 off-route detours, got ${detourPins.length}`);
+  assert.equal(sleepsPins.length, 5, `Expected 5 extra sleeps, got ${sleepsPins.length}`);
+  assert.equal(fearsPins.length, 7, `Expected 7 extra fears, got ${fearsPins.length}`);
+  assert.equal(oceanPins.length, 5, `Expected 5 extra ocean, got ${oceanPins.length}`);
+  assert.equal(culturePins.length, 13, `Expected 13 extra culture, got ${culturePins.length}`);
 
   const weatherCount = await prisma.weatherSegment.count({ where: { tripId: seaTrip.id } });
   const wishlistCount = await prisma.wishlistItem.count({ where: { tripId: seaTrip.id } });
@@ -157,7 +167,7 @@ async function main(): Promise<void> {
   console.log(`- Days: ${days.length} (${days[0]?.date} -> ${days[days.length - 1]?.date})`);
   console.log(`- Flights: ${icCount} IC + ${regCount} Regional (#4A/#4B split) + ${bypassCount} Bypass = €${coreFlightSum} (F1 PAID €${paidEur})`);
   console.log(`- Budget: €${totalBudgetEur.toFixed(2)} (€${paidEur} paid, €${totalBudgetEur - paidEur} cash needed; w/ Rabies €7,813)`);
-  console.log(`- KML Map: ${mapPins.length} pins + ${routeLegs.length} routes = ${mapPins.length + routeLegs.length}`);
+  console.log(`- KML Map: ${mapPins.length} pins (93 spine + ${detourPins.length} detours + ${sleepsPins.length + fearsPins.length + oceanPins.length + culturePins.length} extras) + ${routeLegs.length} routes = ${mapPins.length + routeLegs.length}`);
   console.log(`- Weather: ${weatherCount} | Wishlist: ${wishlistCount} | Flex Options: ${flexCount}`);
   console.log(`- Vaccinations: ${vaccinations.length} (Reisprik Hoorn 5 core = €${coreVacSum}, Rabies = €194, 1 restricted)`);
   console.log(`- Gear: ${gearItems.length} items (${tel.inBagVolumeLiters} L / 40 L, ${tel.inBagWeightKg} kg) + ${gearExclusions.length} exclusions`);

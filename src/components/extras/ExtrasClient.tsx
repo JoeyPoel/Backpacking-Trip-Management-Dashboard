@@ -89,7 +89,7 @@ export function ExtrasClient({ data }: { data: ExtrasDataProp }) {
     whyWorthIt: "",
   });
 
-  const baseNights = data.activePlan?.totalNights ?? 94;
+  const baseNights = data.activePlan?.totalNights ?? 100;
   const selectedFlexNights = flexDays
     .filter((f) => f.isSelected)
     .reduce((acc, f) => acc + f.extraNights, 0);
@@ -216,7 +216,7 @@ export function ExtrasClient({ data }: { data: ExtrasDataProp }) {
     <div className="space-y-6">
       <PageHeader
         title="Extras, Detours & Extra Flex Days"
-        subtitle="Priced extraordinary experiences, 59 slightly off-route KML detours, and toggleable bonus days when you want to slow down."
+        subtitle={`Priced extraordinary experiences, ${detourPins.length} slightly off-route KML detours, and toggleable bonus days when you want to slow down.`}
         actions={
           <Link
             href="/map"
